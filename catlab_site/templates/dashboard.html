@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% block title %}Overview · {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Overview</h1>
+<p class="muted">Source: {{ summary.mode }}{% if summary.built_at %} · store built {{ summary.built_at[:10] }}{% endif %}{% if summary.exported_at %} · exported {{ summary.exported_at[:10] }}{% endif %}. Reference extractions, not gold.</p>
+<section class="tiles">
+  <a class="tile" href="/kb/documents"><span class="n">{{ summary.n_documents }}</span><span>papers</span></a>
+  <a class="tile" href="/kb/values"><span class="n">{{ summary.n_values }}</span><span>extracted values</span></a>
+  <a class="tile" href="/kb/values?disputed=true"><span class="n">{{ summary.n_disputed }}</span><span>disputed values</span></a>
+  {% if summary.n_figures is not none %}<a class="tile" href="/kb/documents"><span class="n">{{ summary.n_figures }}</span><span>figures catalogued</span></a>{% endif %}
+</section>
+<div class="cols">
+  <section class="card">
+    <h2>Values by field</h2>
+    <table class="compact">
+      {% for f, n in summary.by_field %}<tr><td><a href="/kb/values?field={{ f }}&include_cited=true"><code>{{ f }}</code></a></td><td class="num">{{ n }}</td></tr>{% endfor %}
+    </table>
+  </section>
+  <section class="card">
+    <h2>Values by anode</h2>
+    <table class="compact">
+      {% for a, n in summary.by_anode %}<tr><td>{% if a != '—' %}<a href="/kb/values?anode={{ a }}&include_cited=true">{{ a }}</a>{% else %}<span class="muted">no anode in record (cited)</span>{% endif %}</td><td class="num">{{ n }}</td></tr>{% endfor %}
+    </table>
+    <h2>Provenance</h2>
+    <p>{% for p, n in summary.provenance.items() %}<span class="chip {{ p }}">{{ p }} {{ n }}</span> {% endfor %}</p>
+  </section>
+</div>
+<section class="card">
+  <h2>Papers</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Paper</th><th>Anode</th><th>Process</th><th class="num">Values</th></tr></thead>
+    <tbody>
+    {% for d in documents %}
+      <tr>
+        <td><a href="/kb/documents/{{ d.doc_id }}"><code>{{ d.doc_id }}</code></a></td>
+        <td><a href="/kb/documents/{{ d.doc_id }}">{{ d.title }}</a><br><span class="muted">{{ d.first_author }} {{ d.year }} · {{ d.journal }}</span></td>
+        <td>{{ (d.facets.anode_material or []) | join(', ') }}</td>
+        <td>{{ (d.facets.process or []) | join(', ') }}</td>
+        <td class="num">{{ d.n_values }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

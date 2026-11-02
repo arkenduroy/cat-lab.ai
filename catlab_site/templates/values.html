@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Values · {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Values</h1>
+<form class="filters" hx-get="/kb/values" hx-target="#results" hx-trigger="change, keyup changed delay:300ms from:input[name=q]" hx-push-url="true">
+  <label>Field<select name="field"><option value="">any</option>{% for f in fields.value_fields %}<option value="{{ f }}" {{ 'selected' if q.field == f }}>{{ f }}</option>{% endfor %}<option value="other" {{ 'selected' if q.field == 'other' }}>other</option></select></label>
+  <label>Anode<select name="anode"><option value="">any</option>{% for a in fields.vocab.anode_material %}<option value="{{ a }}" {{ 'selected' if q.anode == a }}>{{ a }}</option>{% endfor %}</select></label>
+  <label>Pollutant / probe<select name="pollutant"><option value="">any</option>{% for p in fields.vocab.pollutants %}<option value="{{ p }}" {{ 'selected' if q.pollutant == p }}>{{ p }}</option>{% endfor %}</select></label>
+  <label>Paper<select name="doc_id"><option value="">any</option>{% for id, d in docs.items() %}<option value="{{ id }}" {{ 'selected' if q.doc_id == id }}>{{ id }} · {{ d.first_author }} {{ d.year }}</option>{% endfor %}</select></label>
+  <label>Provenance<select name="provenance"><option value="">reported (default)</option>{% for p in fields.provenance %}<option value="{{ p }}" {{ 'selected' if q.provenance == p }}>{{ p }}</option>{% endfor %}</select></label>
+  <label>Disputed<select name="disputed"><option value="">any</option><option value="true" {{ 'selected' if q.disputed == 'true' }}>only disputed</option><option value="false" {{ 'selected' if q.disputed == 'false' }}>exclude disputed</option></select></label>
+  <label>Min<input type="number" step="any" name="min" value="{{ q.min or '' }}"></label>
+  <label>Max<input type="number" step="any" name="max" value="{{ q.max or '' }}"></label>
+  <label>Sort<select name="sort"><option value="default">default</option><option value="value" {{ 'selected' if q.sort == 'value' }}>value ↑</option><option value="-value" {{ 'selected' if q.sort == '-value' }}>value ↓</option></select></label>
+  <label class="wide">Search conditions<input type="search" name="q" placeholder="e.g. NaCl, 1.60 V, methylene blue" value="{{ q.q or '' }}"></label>
+  <label class="check"><input type="checkbox" name="include_cited" value="true" {{ 'checked' if q.include_cited == 'true' }}> include cited values</label>
+</form>
+<div id="results">{% include "_values_table.html" %}</div>
+{% endblock %}

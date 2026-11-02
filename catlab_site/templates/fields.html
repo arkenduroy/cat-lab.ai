@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Fields · {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Fields &amp; vocabulary <span class="muted">ontology {{ fields.ontology_version }}</span></h1>
+<div class="cols">
+<section class="card"><h2>Value fields</h2><table class="compact"><thead><tr><th>field</th><th>unit</th><th>meaning</th></tr></thead>
+{% for k, f in fields.value_fields.items() %}<tr><td><a href="/kb/values?field={{ k }}&include_cited=true"><code>{{ k }}</code></a></td><td><code>{{ f.unit }}</code></td><td class="small">{{ f.description or f.label or '' }}</td></tr>{% endfor %}</table></section>
+<section class="card"><h2>Closed vocabularies</h2>
+{% for name, terms in fields.vocab.items() %}<p><b>{{ name }}</b> <span class="muted small">({{ terms | length }})</span><br><span class="small">{{ terms | join(' · ') }}</span></p>{% endfor %}</section>
+</div>
+{% endblock %}

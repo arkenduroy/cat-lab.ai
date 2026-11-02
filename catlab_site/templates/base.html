@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site_name }}{% endblock %}</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f766e'/%3E%3Ctext x='16' y='21' font-size='14' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-weight='700'%3E%E2%80%A2OH%3C/text%3E%3C/svg%3E">
+<script src="https://unpkg.com/htmx.org@2.0.4" crossorigin="anonymous"></script>
+</head>
+<body>
+{% if user %}
+<header class="top">
+  <a class="brand" href="/kb"><span class="dot"></span>{{ site_name }} <span class="muted">· knowledge base</span></a>
+  <nav>
+    <a href="/kb" class="{{ 'on' if path == '/kb' }}">Overview</a>
+    <a href="/kb/values" class="{{ 'on' if path.startswith('/kb/values') }}">Values</a>
+    <a href="/kb/documents" class="{{ 'on' if path.startswith('/kb/documents') }}">Papers</a>
+    <a href="/kb/evidence" class="{{ 'on' if path.startswith('/kb/evidence') }}">Evidence</a>
+    <a href="/kb/fields" class="{{ 'on' if path.startswith('/kb/fields') }}">Fields</a>
+  </nav>
+  <form method="post" action="/logout" class="inline"><button class="ghost">Sign out</button></form>
+</header>
+{% endif %}
+<main class="{% block mainclass %}wrap{% endblock %}">
+{% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  <span>•OH generation &amp; electro-oxidation of organic pollutants · private knowledge base</span>
+  <span>values, snippets ≤ 25 words, page &amp; DOI references only · v{{ version }}</span>
+</footer>
+</body>
+</html>

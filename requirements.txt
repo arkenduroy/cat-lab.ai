@@ -1,2 +1,7 @@
-pyserial==3.5
-pymodbus==3.5.2
+# cat-lab.ai web app (Python 3.11+). The lab instrument scripts have their own lab/requirements.txt.
+fastapi==0.121.0
+uvicorn==0.38.0
+jinja2==3.1.6
+itsdangerous==2.2.0
+httpx==0.28.1
+python-multipart==0.0.20

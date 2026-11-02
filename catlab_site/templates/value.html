@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}{{ v.field }} = {{ v | fmt_value }} · {{ site_name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/kb/values">Values</a> › <a href="/kb/documents/{{ doc.doc_id }}">{{ doc.doc_id }}</a> › value {{ v.value_id }}</p>
+<h1><code>{{ v.field }}</code> = {{ v | fmt_value }} <code class="unit">{{ v.unit or '' }}</code>
+  {% if v.headline %}<span class="chip head">headline</span>{% endif %}<span class="chip {{ v.provenance }}">{{ v.provenance }}</span></h1>
+<p class="muted">{{ doc.first_author }} {{ doc.year }}, <i>{{ doc.journal }}</i> — {{ doc.title }} · {% if v.doi_url %}<a href="{{ v.doi_url }}" target="_blank" rel="noopener">{{ v.doi }}</a>{% endif %} · page {{ v.page or v.page_label or '?' }}{% if v.figure_id %} · figure {{ v.figure_id.split(':')[1] }}{% endif %}{% if v.table_id %} · table {{ v.table_id.split(':')[1] }}{% endif %} · source <code>{{ v.source }}</code></p>
+{% if v.dispute %}
+<section class="card warnbox">
+  <h2>Disputed value</h2>
+  {% for f in v.dispute.flags %}<p><b>{{ f['class'] }}</b> · scope {{ f.scope }} · {{ f.arb_item }} · queue {{ f.queue }}<br><span class="small">{{ f.text }}</span></p>{% endfor %}
+  <p class="muted small">A dispute is never hidden and the stored number is never silently corrected.</p>
+</section>
+{% endif %}
+<div class="cols">
+<section class="card">
+  <h2>Evidence</h2>
+  {% for e in evidence %}<blockquote>“{{ e.quote }}”<footer>{{ e.doc_id }} p.{{ e.page }}{% if e.label %} · {{ e.label }}{% endif %} · {{ e.kind }}{% if e.start is not none %} · chars {{ e.start }}–{{ e.end }}{% endif %}</footer></blockquote>
+  {% else %}<p class="muted">No printed quote: this number is read from a figure or rescaled from the printed form{% if v.value_text %} (“{{ v.value_text }}”){% endif %}.</p>{% endfor %}
+  {% if figure %}<h3>Figure {{ figure.label }} (p.{{ figure.page }})</h3><p>{{ figure.caption_snippet }}</p><p class="muted small">{{ figure.kind or '' }}{% if figure.quantities %} · {{ figure.quantities | join(', ') }}{% endif %}{% if figure.digitizable %} · digitizable{% endif %}</p>{% endif %}
+</section>
+<section class="card">
+  <h2>Conditions record {% if v.conditions.cid %}<code>{{ v.conditions.cid }}</code>{% endif %}</h2>
+  <table class="kv">
+  {% for k, val in v.conditions.items() if val is not none and val != '' and k != 'ctx' %}<tr><th>{{ k }}</th><td>{{ val }}</td></tr>{% endfor %}
+  </table>
+  {% if v.conditions.ctx %}<p class="muted small">ctx: {{ v.conditions.ctx }}</p>{% endif %}
+  {% if v.value_min is not none %}<p class="muted small">range {{ v.value_min }} – {{ v.value_max }}, stored midpoint {{ v.value }}</p>{% endif %}
+</section>
+</div>
+{% endblock %}

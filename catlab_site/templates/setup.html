@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Setup · {{ site_name }}{% endblock %}
+{% block mainclass %}center{% endblock %}
+{% block content %}
+<div class="card login">
+  <div class="brand big"><span class="dot"></span>{{ site_name }}</div>
+  <h2>Not configured yet</h2>
+  <p>The site serves nothing until the owner login is configured through environment variables:</p>
+  <pre><code>python -m catlab_site.auth hash     # → CATLAB_PASSWORD_HASH
+python -m catlab_site.auth secret   # → CATLAB_SECRET</code></pre>
+  <p class="muted">Set both in the hosting dashboard (Vercel → Settings → Environment Variables) or in a local <code>.env</code>, then redeploy. Optional: <code>CATLAB_API_URL</code> to read from the engine API instead of the bundled export.</p>
+</div>
+{% endblock %}

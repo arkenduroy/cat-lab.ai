@@ -1,0 +1,26 @@
+<p class="muted">{{ result.total }} value{{ '' if result.total == 1 else 's' }}{% if result.total > result.limit %} · showing {{ result.offset + 1 }}–{{ result.offset + result['items'] | length }}{% endif %}</p>
+<table class="values">
+  <thead><tr><th>Field</th><th class="num">Value</th><th>Unit</th><th>Conditions</th><th>Paper · page</th><th>Quote</th></tr></thead>
+  <tbody>
+  {% for v in result['items'] %}
+    <tr class="{{ 'disputed' if v.dispute }} {{ 'cited' if v.provenance == 'cited' }}">
+      <td><a href="/kb/values/{{ v.value_id }}"><code>{{ v.field }}</code></a>{% if v.field == 'other' and v.conditions.quantity %}<br><span class="muted small">{{ v.conditions.quantity }}</span>{% endif %}{% if v.headline %} <span class="chip head" title="headline value of the paper">★</span>{% endif %}</td>
+      <td class="num"><a href="/kb/values/{{ v.value_id }}">{{ v | fmt_value }}</a></td>
+      <td><code>{{ v.unit or '' }}</code></td>
+      <td class="cond">{% if v.conditions.anode %}<b>{{ v.conditions.anode }}</b>{% endif %}{% if v.conditions.pollutant %} · {{ v.conditions.pollutant }}{% endif %}{% if v.conditions.j_mA_cm2 %} · {{ v.conditions.j_mA_cm2 }} mA cm⁻²{% endif %}{% if v.conditions.E_V %} · {{ v.conditions.E_V }} V {{ v.conditions.E_ref or '' }}{% endif %}{% if v.conditions.electrolyte_raw %} · {{ v.conditions.electrolyte_raw }}{% endif %}<br><span class="muted small">{{ v.conditions.ctx or '' }}</span>
+        {% if v.dispute %}<br><span class="chip warn" title="{{ v.dispute.flags[0].text }}">disputed · {{ v.dispute.flags[0]['class'] }}</span>{% endif %}
+        {% if v.provenance != 'reported' %}<span class="chip {{ v.provenance }}">{{ v.provenance }}</span>{% endif %}</td>
+      <td><a href="/kb/documents/{{ v.doc_id }}"><code>{{ v.doc_id }}</code></a> p.{{ v.page or v.page_label or '?' }}{% if v.figure_id %} · {{ v.figure_id.split(':')[1] }}{% endif %}{% if v.table_id %} · {{ v.table_id.split(':')[1] }}{% endif %}<br>{% if v.doi_url %}<a class="muted small" href="{{ v.doi_url }}" target="_blank" rel="noopener">{{ v.doi }}</a>{% endif %}</td>
+      <td class="quote">{% if v.quote %}“{{ v.quote }}”{% else %}<span class="muted small">not printed on the page (figure-only or rescaled)</span>{% endif %}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="muted">Nothing matches these filters.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if result.total > result.limit %}
+<p class="pager">
+  {% set qs = q.copy() %}{% if result.offset > 0 %}{% set _ = qs.update({'offset': [0, result.offset - result.limit] | max}) %}<a href="/kb/values?{{ qs | urlencode }}">← previous</a>{% endif %}
+  {% if result.offset + result.limit < result.total %}{% set _ = qs.update({'offset': result.offset + result.limit}) %}<a href="/kb/values?{{ qs | urlencode }}">next →</a>{% endif %}
+</p>
+{% endif %}

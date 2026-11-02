@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Papers · {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Papers</h1>
+<form class="filters" method="get">
+  <label>Anode<select name="anode" onchange="this.form.submit()"><option value="">any</option>{% for a in fields.vocab.anode_material %}<option value="{{ a }}" {{ 'selected' if q.anode == a }}>{{ a }}</option>{% endfor %}</select></label>
+  <label>Process<select name="process" onchange="this.form.submit()"><option value="">any</option>{% for p in fields.vocab.process %}<option value="{{ p }}" {{ 'selected' if q.process == p }}>{{ p }}</option>{% endfor %}</select></label>
+</form>
+<p class="muted">{{ result.total }} paper{{ '' if result.total == 1 else 's' }}</p>
+<div class="grid">
+{% for d in result['items'] %}
+  <a class="card doc" href="/kb/documents/{{ d.doc_id }}">
+    <div class="row"><code>{{ d.doc_id }}</code><span class="muted">{{ d.first_author }} {{ d.year }}</span><span class="chip">{{ d.n_values }} values</span></div>
+    <h3>{{ d.title }}</h3>
+    <p class="muted small">{{ d.journal }} · {{ d.licence }}</p>
+    <p>{% for a in d.facets.anode_material or [] %}<span class="chip">{{ a }}</span> {% endfor %}{% for p in d.facets.process or [] %}<span class="chip alt">{{ p }}</span> {% endfor %}{% for o in d.facets.oh_detection or [] %}<span class="chip alt2">{{ o }}</span> {% endfor %}</p>
+  </a>
+{% endfor %}
+</div>
+{% endblock %}

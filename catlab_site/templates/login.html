@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Sign in · {{ site_name }}{% endblock %}
+{% block mainclass %}center{% endblock %}
+{% block content %}
+<div class="card login">
+  <div class="brand big"><span class="dot"></span>{{ site_name }}</div>
+  <p class="muted">Private knowledge base of hydroxyl-radical generation and electro-oxidation literature. Owner access only.</p>
+  <form method="post" action="/login" class="stack">
+    <input type="hidden" name="next" value="{{ next }}">
+    <label>Password<input type="password" name="password" autocomplete="current-password" autofocus required></label>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <button class="primary">Sign in</button>
+  </form>
+</div>
+{% endblock %}

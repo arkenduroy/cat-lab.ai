@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Evidence · {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Evidence</h1>
+<p class="muted">Search the stored snippets — value quotes, captions and table rows, each at most 25 words — with page and DOI. Full text is never served.</p>
+<form class="filters" hx-get="/kb/evidence" hx-target="#results" hx-trigger="keyup changed delay:300ms from:input[name=q], submit" hx-push-url="true" onsubmit="return false">
+  <label class="wide">Query<input type="search" name="q" value="{{ q }}" placeholder="e.g. rate constant, DMPO, 0.0045" autofocus></label>
+</form>
+<div id="results">{% include "_evidence_list.html" %}</div>
+{% endblock %}
