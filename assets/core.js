@@ -1,7 +1,8 @@
 /*
- * Cat Lab static data browser: pure logic, no DOM.
+ * Cat Lab static site: pure logic, no DOM.
  * In the browser this attaches to window.CatLab; in Node it is module.exports (tests/js/core.test.mjs).
- * Filtering, sorting, URL-state encode/decode, display formatting, dispute badges, DOI validation.
+ * Filtering, sorting, pagination, URL-state encode/decode, CSV export, column and condition descriptions, display
+ * formatting, dispute badges, DOI validation, grouping for the paper page.
  */
 (function (root, factory) {
   'use strict';
@@ -14,13 +15,16 @@
   var NONE = '__none__';            // anode: not tied to an anode; pollutant: neither pollutant nor probe recorded
   var PROBE_PREFIX = 'probe:';      // pollutant filter "probe:DMPO" = runs whose •OH probe / spin trap is DMPO
   var PROBE_ANY = 'probe:*';        // pollutant filter: probe-only runs (a probe, no pollutant)
-  var PAGE_SIZE = 200;
+  var PAGE_SIZES = [25, 50, 100];   // rows per page in the value browser
+  var DEFAULT_PAGE_SIZE = 50;
+  var MAX_PAGE = 100000;
   var MAX_WORDS = 25;
   var MAX_CHARS = 400;              // same cap as tools/sync_site_data.py: no string is a block of text
   var ZW = /[\u200b-\u200d\u2060\ufeff]/g;  // zero-width characters: word breaks for counting, never shown
 
   var DEFAULT_STATE = Object.freeze({
-    anode: '', pollutant: '', field: '', q: '', prov: '', disputed: false, adjacent: true, sort: '', dir: 'asc'
+    anode: '', pollutant: '', field: '', q: '', prov: '', disputed: false, adjacent: true, sort: '', dir: 'asc',
+    page: 1, size: DEFAULT_PAGE_SIZE
   });
   var PAPER_DEFAULT_STATE = Object.freeze({
     q: '', type: '', adjacent: true, withValues: false, sort: 'paper', dir: 'asc'
@@ -247,7 +251,7 @@
     ['electrolyte', 'electrolyte'], ['supporting_ion', 'supporting ion'], ['cell_mode', 'cell mode']
   ];
 
-  // Every non-empty condition as [label, text] pairs, for the expanded row.
+  // Every non-empty condition as [label, text, key] triples, for the expanded row.
   function conditionList(c) {
     var out = [];
     if (!c) return out;
@@ -255,12 +259,12 @@
     CONDITION_LABELS.forEach(function (pair) {
       known[pair[0]] = true;
       var t = fmtNum(c[pair[0]]);
-      if (t) out.push([pair[1], t]);
+      if (t) out.push([pair[1], t, pair[0]]);
     });
     Object.keys(c).forEach(function (k) {
       if (known[k] || k === 'ctx') return;
       var t = fmtNum(c[k]);
-      if (t && typeof c[k] !== 'object') out.push([k.replace(/_/g, ' '), t]);
+      if (t && typeof c[k] !== 'object') out.push([k.replace(/_/g, ' '), t, k]);
     });
     return out;
   }
@@ -332,13 +336,26 @@
     ].filter(function (x) { return !isBlank(x); }).join(' \u0001 '));
   }
 
-  // One row per value: {idx, v, p (its papers.json record or null), adjacent, hay (normalised search text)}.
+  // One row per value: {idx, v, p (its papers.json record or null), adjacent, hay}. hay, the normalised search text,
+  // is built once per row on first use (hayOf), or ahead of time in idle slices (indexRows): never per keystroke.
   function prepare(values, papers) {
     var by = indexPapers(papers);
     return (values || []).map(function (v, i) {
       var p = by[v.doc_id] || null;
-      return { idx: i, v: v, p: p, adjacent: !!(p && p.adjacent === true), hay: haystack(v, p) };
+      return { idx: i, v: v, p: p, adjacent: !!(p && p.adjacent === true), hay: null };
     });
+  }
+
+  function hayOf(r) {
+    if (r.hay === null || r.hay === undefined) r.hay = haystack(r.v, r.p);
+    return r.hay;
+  }
+
+  // Builds the search text of rows[from, from + n); returns the next index (rows.length when done).
+  function indexRows(rows, from, n) {
+    var end = Math.min(rows.length, (from || 0) + (n || rows.length));
+    for (var i = from || 0; i < end; i++) hayOf(rows[i]);
+    return end;
   }
 
   function matchAnode(v, sel) {
@@ -366,7 +383,7 @@
       if (s.prov && v.provenance !== s.prov) return false;
       if (s.disputed && v.disputed !== true) return false;
       if (s.adjacent === false && r.adjacent) return false;
-      return matchesAll(r.hay, res);
+      return !res.length || matchesAll(hayOf(r), res);
     });
   }
 
@@ -444,13 +461,21 @@
     return sign * collator.compare(String(a), String(b));
   }
 
+  // A row's sort key for key/dir, computed once and kept on the row.
+  function sortKey(r, key, dir, get) {
+    var slot = key + (key === 'value' ? ':' + dir : '');
+    if (!r.sk) r.sk = Object.create(null);
+    if (!(slot in r.sk)) r.sk[slot] = get(r, dir);
+    return r.sk[slot];
+  }
+
   // Stable sort of rows by key/dir; '' or unknown key = the export's own order.
   function sortRows(rows, key, dir) {
     var get = sortFn(key);
     var out = rows.slice();
     if (!get) return out.sort(function (a, b) { return a.idx - b.idx; });
     var sign = dir === 'desc' ? -1 : 1;
-    var dec = out.map(function (r) { return { r: r, k: get(r, dir) }; });
+    var dec = out.map(function (r) { return { r: r, k: sortKey(r, key, dir, get) }; });
     dec.sort(function (a, b) {
       for (var i = 0; i < a.k.length; i++) {
         var c = cmpOne(a.k[i], b.k[i], sign);
@@ -526,9 +551,13 @@
       p.set('sort', s.sort);
       if (s.dir === 'desc') p.set('dir', 'desc');
     }
+    if (Number.isInteger(s.page) && s.page > 1) p.set('page', String(Math.min(s.page, MAX_PAGE)));
+    if (PAGE_SIZES.indexOf(s.size) >= 0 && s.size !== DEFAULT_PAGE_SIZE) p.set('size', String(s.size));
     var out = p.toString();
     return out ? '?' + out : '';
   }
+
+  function intParam(x) { return /^\d{1,6}$/.test(str(x)) ? parseInt(x, 10) : null; }
 
   function decodeState(search) {
     var p = new URLSearchParams(search || '');
@@ -545,9 +574,26 @@
       disputed: flag(p.get('disputed')),
       adjacent: !off(p.get('adjacent')),
       sort: sortFn(sort) ? sort : '',
-      dir: sortFn(sort) && p.get('dir') === 'desc' ? 'desc' : 'asc'
+      dir: sortFn(sort) && p.get('dir') === 'desc' ? 'desc' : 'asc',
+      page: Math.min(Math.max(intParam(p.get('page')) || 1, 1), MAX_PAGE),
+      size: PAGE_SIZES.indexOf(intParam(p.get('size'))) >= 0 ? intParam(p.get('size')) : DEFAULT_PAGE_SIZE
     };
   }
+
+  /* ---------- pagination ---------- */
+
+  // {page, pages, size, start, end, total} for a 1-based page, clamped to the pages there are (at least one).
+  function paginate(total, page, size) {
+    var n = Number.isInteger(total) && total > 0 ? total : 0;
+    var sz = Number.isInteger(size) && size > 0 ? size : DEFAULT_PAGE_SIZE;
+    var pages = Math.max(1, Math.ceil(n / sz));
+    var pg = Math.min(Math.max(Number.isInteger(page) ? page : 1, 1), pages);
+    var start = (pg - 1) * sz;
+    return { page: pg, pages: pages, size: sz, start: start, end: Math.min(start + sz, n), total: n };
+  }
+
+  // The page that keeps the row at index `start` in view after the page size changes.
+  function pageForRow(start, size) { return Math.floor(Math.max(start, 0) / size) + 1; }
 
   function isPaperSort(key) { return typeof key === 'string' && Object.prototype.hasOwnProperty.call(PAPER_SORTS, key); }
 
@@ -598,6 +644,174 @@
     return order.map(function (cid) { return { cid: cid || null, values: groups[cid] }; });
   }
 
+  /* ---------- column and condition descriptions (tooltips) ---------- */
+
+  // Built-in explanations, used when meta.json carries none (meta.columns / meta.condition_fields come from the
+  // engine's ontology.yaml). Each is one sentence of at most 25 words.
+  var COLUMN_HELP = {
+    paper: 'The paper the value comes from: first author and year. Opens the paper’s page.',
+    anode: 'Anode or catalyst material of the run, with its dopant and architecture when recorded.',
+    pollutant: 'Target pollutant of the run, or the •OH probe or spin trap when the run used no pollutant.',
+    field: 'What was measured: a field of the closed vocabulary, or “other” with the paper’s own name for the '
+      + 'quantity.',
+    value: 'The number as printed in the paper, with its unit; ranges and bounds as printed.',
+    unit: 'Unit of the value as printed in the paper.',
+    conditions: 'Operating point of the run: current density, potential or cell voltage, pH, temperature and '
+      + 'electrolyte. Hover or expand for all conditions.',
+    page: 'Page of the paper the number is printed on; p.S… is a page of the supporting information.',
+    figure_table: 'Figure or table the number was read from, when it is not only in the text.',
+    provenance: 'Reported: measured in this paper. Cited: the paper attributes the number to another work.',
+    dispute: 'Flag from blinded arbitration between two independent extractions; the value shown is the knowledge '
+      + 'base’s, unchanged.',
+    quote: 'Expand for a verbatim quote of at most 25 words from the cited page, and every recorded condition.',
+    source: 'Link to the paper by its DOI; the full text is not served here.',
+    run: 'The paper’s own label for the run, and its operating conditions.'
+  };
+
+  var CONDITION_HELP = {
+    j_mA_cm2: { unit: 'mA cm-2', description: 'applied current density' },
+    E_V: { unit: 'V', description: 'applied anode potential, against the reference electrode given' },
+    E_ref: { unit: null, description: 'reference electrode of the potential' },
+    cell_voltage_V: { unit: 'V', description: 'voltage across the two-electrode cell' },
+    pH: { unit: null, description: 'pH of the solution' },
+    temperature_C: { unit: '°C', description: 'temperature of the solution' },
+    c0_mg_L: { unit: 'mg L-1', description: 'initial concentration of the pollutant' },
+    supporting_ion: { unit: null, description: 'main ion of the supporting electrolyte' },
+    cell_mode: { unit: null, description: 'how the cell was operated, e.g. batch or flow-through' },
+    electrolyte: { unit: null, description: 'supporting electrolyte and its concentration' }
+  };
+
+  function own(obj, key) { return !!obj && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, key); }
+
+  // The explanation of a table column: meta.columns[key] when the export has one, else the built-in text.
+  function columnHelp(key, meta) {
+    var cols = meta && meta.columns;
+    if (own(cols, key) && typeof cols[key] === 'string' && cols[key].trim()) return clipWords(cols[key]);
+    return own(COLUMN_HELP, key) ? COLUMN_HELP[key] : '';
+  }
+
+  // {unit, description} of a condition key: meta.condition_fields when present, else the built-in text.
+  function conditionHelp(key, meta) {
+    var cf = meta && meta.condition_fields;
+    var base = own(CONDITION_HELP, key) ? CONDITION_HELP[key] : { unit: null, description: '' };
+    var f = own(cf, key) && cf[key] && typeof cf[key] === 'object' ? cf[key] : null;
+    var d = f && typeof f.description === 'string' && f.description.trim() ? clipWords(f.description) : base.description;
+    var u = f && typeof f.unit === 'string' && f.unit.trim() ? clipWords(f.unit, 6) : base.unit;
+    return { unit: u || null, description: d || '' };
+  }
+
+  // {unit, description} of a metric field from meta.fields; "other" has a fixed explanation.
+  function fieldHelp(key, meta) {
+    if (key === 'other') return { unit: null, description: 'any other quantity, named as in the paper' };
+    var f = meta && own(meta.fields, key) ? meta.fields[key] : null;
+    return { unit: f && f.unit ? String(f.unit) : null, description: f && f.description ? clipWords(f.description) : '' };
+  }
+
+  // The conditions cell's tooltip: one line per recorded condition, "label: value — description". The lines are
+  // separate fields side by side; the context line (≤ 25 words, as exported) comes last.
+  function conditionTooltip(c, meta) {
+    if (!c) return '';
+    var lines = [];
+    CONDITION_LABELS.forEach(function (pair) {
+      var k = pair[0];
+      if (k === 'cid') return;
+      var t = fmtNum(c[k]);
+      if (!t) return;
+      var help = conditionHelp(k, meta);
+      lines.push(pair[1] + ': ' + t + (help.description ? ' — ' + help.description : ''));
+    });
+    if (!isBlank(c.ctx)) lines.push('run: ' + clipWords(c.ctx));
+    return lines.join('\n');
+  }
+
+  /* ---------- CSV of the filtered view ---------- */
+
+  var CSV_COLUMNS = [
+    'id', 'doi', 'doi_url', 'first_author', 'year', 'journal', 'anode', 'dopant', 'pollutant', 'probe', 'field',
+    'quantity', 'value', 'value_min', 'value_max', 'value_text', 'unit', 'page', 'figure', 'table', 'provenance',
+    'disputed', 'dispute_class', 'cid', 'j_mA_cm2', 'E_V', 'E_ref', 'cell_voltage_V', 'pH', 'temperature_C', 'c0_mg_L',
+    'electrolyte', 'supporting_ion', 'cell_mode', 'context'
+  ];
+  var PLAIN_NUMBER = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+  var FORMULA_START = /^\s*[=+\-@]|^[\t\r]/;
+
+  function numCell(x) { return isNum(x) ? String(x) : ''; }
+  function textCell(x) { return isBlank(x) ? '' : clipWords(String(x)); }
+
+  // The page as a number when the label is just "p.<page>", else the label as printed ("p.S3", "p.3–4").
+  function csvPage(v) {
+    var label = str(v.page_label);
+    if (Number.isInteger(v.page) && (!label || label === 'p.' + v.page)) return String(v.page);
+    return pageLabel(v);
+  }
+
+  // One value as {column: text} for the CSV: values, units, conditions, page / figure / table, DOI. Never the quote
+  // or the dispute note.
+  function csvRecord(v) {
+    var c = v.conditions || {};
+    return {
+      id: textCell(v.id), doi: isValidDoi(v.doi) ? v.doi : '', doi_url: doiUrl(v.doi) || '',
+      first_author: textCell(v.first_author), year: numCell(v.year), journal: textCell(v.journal),
+      anode: textCell(v.anode), dopant: textCell(listText(v.dopant)), pollutant: textCell(v.pollutant),
+      probe: textCell(v.probe), field: textCell(v.field), quantity: textCell(v.quantity), value: numCell(v.value),
+      value_min: numCell(v.value_min), value_max: numCell(v.value_max), value_text: textCell(v.value_text),
+      unit: textCell(v.unit), page: csvPage(v), figure: textCell(v.figure), table: textCell(v.table),
+      provenance: textCell(v.provenance), disputed: v.disputed === true ? 'true' : 'false',
+      dispute_class: v.dispute && typeof v.dispute === 'object' ? textCell(v.dispute.class) : '',
+      cid: textCell(c.cid), j_mA_cm2: fmtNum(c.j_mA_cm2), E_V: fmtNum(c.E_V), E_ref: textCell(c.E_ref),
+      cell_voltage_V: fmtNum(c.cell_voltage_V), pH: fmtNum(c.pH), temperature_C: fmtNum(c.temperature_C),
+      c0_mg_L: fmtNum(c.c0_mg_L), electrolyte: textCell(c.electrolyte), supporting_ion: textCell(c.supporting_ion),
+      cell_mode: textCell(c.cell_mode), context: textCell(c.ctx)
+    };
+  }
+
+  // RFC 4180 field: quoted when it holds a comma, quote or line break (quotes doubled). A cell that a spreadsheet
+  // would run as a formula (= + - @ first, or a leading tab / carriage return) gets a leading ' unless it is a plain
+  // number such as -0.5.
+  function csvCell(x) {
+    var s = isBlank(x) ? '' : String(x).replace(ZW, '');
+    if (FORMULA_START.test(s) && !PLAIN_NUMBER.test(s)) s = '\'' + s;
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  // The whole CSV text: UTF-8 byte-order mark, a header row, one CRLF-terminated line per value.
+  function toCsv(values) {
+    var lines = [CSV_COLUMNS.join(',')];
+    (values || []).forEach(function (v) {
+      var rec = csvRecord(v);
+      lines.push(CSV_COLUMNS.map(function (k) { return csvCell(rec[k]); }).join(','));
+    });
+    return '﻿' + lines.join('\r\n') + '\r\n';
+  }
+
+  function slug(s, max) {
+    return norm(s).replace(/[^a-z0-9_]+/g, '-').replace(/^-+|-+$/g, '').slice(0, max || 40).replace(/-+$/, '');
+  }
+
+  function ymd(d) {
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  // catlab-values-<filters>-<YYYY-MM-DD>.csv, e.g. catlab-values-k_obs_min-1_disputed-2026-12-08.csv; "all" without
+  // filters.
+  function csvFilename(state, date) {
+    var s = state || DEFAULT_STATE;
+    var parts = [];
+    if (s.field) parts.push(slug(s.field));
+    if (s.anode) parts.push(s.anode === NONE ? 'no-anode' : slug(s.anode));
+    if (s.pollutant) {
+      parts.push(s.pollutant === NONE ? 'no-pollutant' : s.pollutant === PROBE_ANY ? 'probe-runs'
+        : slug(s.pollutant.replace(PROBE_PREFIX, 'probe-')));
+    }
+    if (s.q && s.q.trim()) parts.push('q-' + slug(s.q, 30));
+    if (s.prov) parts.push(s.prov);
+    if (s.disputed) parts.push('disputed');
+    if (s.adjacent === false) parts.push('core');
+    var filters = parts.filter(Boolean).join('_').slice(0, 80).replace(/[-_]+$/, '') || 'all';
+    return 'catlab-values-' + filters + '-' + ymd(date instanceof Date && !isNaN(date) ? date : new Date()) + '.csv';
+  }
+
   /* ---------- the QA summary (dataset/qa.json, optional) ---------- */
 
   // [{key, label, count}] from qa.json's categories, skipping malformed entries; null when there is no usable summary.
@@ -614,7 +828,8 @@
   }
 
   return {
-    NONE: NONE, PROBE_PREFIX: PROBE_PREFIX, PROBE_ANY: PROBE_ANY, PAGE_SIZE: PAGE_SIZE, MAX_WORDS: MAX_WORDS,
+    NONE: NONE, PROBE_PREFIX: PROBE_PREFIX, PROBE_ANY: PROBE_ANY, PAGE_SIZES: PAGE_SIZES,
+    DEFAULT_PAGE_SIZE: DEFAULT_PAGE_SIZE, MAX_WORDS: MAX_WORDS,
     MAX_CHARS: MAX_CHARS, DEFAULT_STATE: DEFAULT_STATE, SORT_KEYS: SORT_KEYS, DISPUTE_CLASSES: DISPUTE_CLASSES,
     PAPER_SORT_KEYS: PAPER_SORT_KEYS, PAPER_DEFAULT_STATE: PAPER_DEFAULT_STATE, PAPER_TYPES: PAPER_TYPES,
     norm: norm, tokens: tokens, tokenMatchers: tokenMatchers, wordCount: wordCount, clipWords: clipWords,
@@ -627,6 +842,10 @@
     indexPapers: indexPapers, prepare: prepare, filterRows: filterRows, summarize: summarize,
     distinctCounts: distinctCounts, sortRows: sortRows, encodeState: encodeState, decodeState: decodeState,
     groupByCondition: groupByCondition, filterPapers: filterPapers, sortPapers: sortPapers,
-    encodePaperState: encodePaperState, decodePaperState: decodePaperState, qaCategories: qaCategories
+    encodePaperState: encodePaperState, decodePaperState: decodePaperState, qaCategories: qaCategories,
+    hayOf: hayOf, indexRows: indexRows, paginate: paginate, pageForRow: pageForRow,
+    COLUMN_HELP: COLUMN_HELP, CONDITION_HELP: CONDITION_HELP, columnHelp: columnHelp, conditionHelp: conditionHelp,
+    fieldHelp: fieldHelp, conditionTooltip: conditionTooltip,
+    CSV_COLUMNS: CSV_COLUMNS, csvRecord: csvRecord, csvCell: csvCell, toCsv: toCsv, csvFilename: csvFilename
   };
 });

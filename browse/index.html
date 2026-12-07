@@ -29,57 +29,63 @@
   <p class="lead">Every number extracted from the papers, with its anode, pollutant and operating conditions, the page
     and figure or table it was printed on, and a link to the paper. Read-only static snapshot.</p>
 
-  <div class="panel notice" id="notice" role="note"><strong>Reference extractions, not gold.</strong> Loading the snapshot…</div>
+  <div class="panel notice" id="notice" role="note"><strong>Not gold.</strong> <span id="disclaimer">Reference
+    extractions, cross-checked by a second model and arbitrated; not yet fully hand-validated.</span> Check any value
+    against the cited page before relying on it. <a href="/methods/#disputes">What the dispute badges mean</a>.</div>
 
-  <form class="panel filters" id="filters" role="search" aria-label="Filter values">
+  <form class="panel filters" id="filters" role="search" aria-label="Filter values" aria-busy="true">
     <label class="f" for="f-anode">Anode / catalyst
-      <select id="f-anode" name="anode"><option value="">All anodes</option></select>
+      <select id="f-anode" name="anode" disabled><option value="">All anodes</option></select>
     </label>
     <label class="f" for="f-pollutant">Pollutant or probe
-      <select id="f-pollutant" name="pollutant"><option value="">All pollutants and probes</option></select>
+      <select id="f-pollutant" name="pollutant" disabled><option value="">All pollutants and probes</option></select>
     </label>
     <label class="f wide" for="f-field">Field
-      <select id="f-field" name="field"><option value="">All fields</option></select>
+      <select id="f-field" name="field" disabled><option value="">All fields</option></select>
     </label>
     <label class="f wide" for="f-q">Search quantity, value, paper, conditions
-      <input id="f-q" name="q" type="search" placeholder="e.g. BDD sulfate, Marselli, cm-2, coumarin" autocomplete="off" spellcheck="false">
+      <input id="f-q" name="q" type="search" placeholder="e.g. BDD sulfate, Marselli, cm-2, coumarin" autocomplete="off"
+        spellcheck="false" enterkeyhint="search" disabled>
     </label>
     <label class="f" for="f-prov">Provenance
-      <select id="f-prov" name="prov">
+      <select id="f-prov" name="prov" disabled>
         <option value="">Reported and cited</option>
         <option value="reported">Reported (measured in the paper)</option>
         <option value="cited">Cited (from other work)</option>
       </select>
     </label>
     <div class="checks">
-      <label class="check" for="f-disputed"><input id="f-disputed" name="disputed" type="checkbox"> Disputed only</label>
-      <label class="check" for="f-adjacent"><input id="f-adjacent" name="adjacent" type="checkbox" checked> Include adjacent papers</label>
-      <button class="btn ghost" id="f-reset" type="button">Reset filters</button>
+      <label class="check" for="f-disputed"><input id="f-disputed" name="disputed" type="checkbox" disabled> Disputed only</label>
+      <label class="check" for="f-adjacent"><input id="f-adjacent" name="adjacent" type="checkbox" checked disabled> Include adjacent papers</label>
+      <button class="btn ghost" id="f-reset" type="button" disabled>Reset filters</button>
     </div>
   </form>
 
   <div class="statusbar">
-    <p id="count" role="status" aria-live="polite">Loading…</p>
-    <div class="legend" aria-label="Badge legend">
-      <span class="badge dispute-strong">competing reading favoured</span>
-      <span class="badge dispute-warn">unresolved</span>
-      <span class="badge dispute-mild">KB reading favoured</span>
-      <span class="badge cited">cited</span>
-      <span>“setup disputed · …” (same colours): the flag is on the run’s conditions, not the number</span>
-      <a href="/methods/#disputes">what these mean</a>
-    </div>
+    <p id="count" role="status" aria-live="polite">Loading the values…</p>
+    <button class="btn csv" id="csv" type="button" disabled aria-describedby="csv-note">Download CSV</button>
+    <span class="sr-only" id="csv-note">All rows of the current filtered view, not only this page: values, units,
+      conditions, page, figure or table and DOI; no quotes.</span>
+  </div>
+  <div class="legend" aria-label="Badge legend">
+    <span class="badge dispute-strong">competing reading favoured</span>
+    <span class="badge dispute-warn">unresolved</span>
+    <span class="badge dispute-mild">KB reading favoured</span>
+    <span class="badge cited">cited</span>
+    <span>“setup disputed · …” (same colours): the flag is on the run’s conditions, not the number</span>
+    <a href="/methods/#disputes">what these mean</a>
   </div>
 
   <p class="hint small" id="sort-hint" role="note" hidden>Values of different fields and units are mixed — pick a field
     to compare like with like.</p>
-  <div id="table" tabindex="-1"></div>
+  <div id="table" class="loading" tabindex="-1"></div>
 
-  <p class="muted small" id="downloads">Download the data:
+  <p class="muted small" id="downloads">Download the whole snapshot:
     <a href="/dataset/values.json" download>values.json</a> ·
     <a href="/dataset/papers.json" download>papers.json</a> ·
     <a href="/dataset/meta.json" download>meta.json</a>
     — <span id="meta-line"></span>. Values, conditions, page / figure / table references, quotes of at most 25 words
-    and DOI links only; never full text.</p>
+    and DOI links only; never full text. The CSV of a filtered view leaves the quotes out.</p>
 </main>
 <footer class="site">Cat Lab · scope: •OH generation and electro-oxidation of organic pollutants ·
   <a href="/browse/">Browse values</a> · <a href="/papers/">Papers</a> · <a href="/methods/">Methods</a> ·

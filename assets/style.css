@@ -61,15 +61,39 @@ input[type=search],select{width:100%;background:#0f1620;color:var(--text);border
 input[type=checkbox]{width:1.05rem;height:1.05rem;accent-color:var(--accent2)}
 input:disabled,select:disabled,.btn:disabled{opacity:.45;cursor:not-allowed}
 input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.statusbar{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:.2rem 0 .6rem}
-#count{font-size:.95rem}#count strong{color:var(--accent)}
+.statusbar{display:flex;justify-content:space-between;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;margin:.2rem 0 .4rem}
+#count{font-size:.95rem;margin:0;min-height:1.5em;flex:1 1 24rem}#count strong{color:var(--accent)}
+.btn.csv{padding:.4rem .9rem;font-size:.88rem;font-weight:600;min-width:15rem;justify-content:center}
+.statusbar + .legend{margin:0 0 .7rem}
 .hint{margin:-.2rem 0 .6rem;padding:.35rem .7rem;border-left:3px solid var(--warn);background:rgba(245,158,11,.06);border-radius:0 8px 8px 0;color:#fcd34d}
 
 /* table */
+/* While values.json loads, the table's place is held, so nothing below it moves into view when the rows arrive. */
+#table.loading{min-height:calc(100vh - 3rem)}
+/* The head is laid out but not shown until the rows arrive: column widths settle with the rows, never move. */
+#table.loading thead{visibility:hidden}
+tr.loading td{height:60vh;vertical-align:top}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:rgba(18,25,35,.95)}
+.table-wrap:focus{outline:none}.table-wrap:focus-visible{outline:2px solid var(--accent)}
 table.values{width:100%;min-width:1040px;border-collapse:collapse;font-size:.87rem}
 table.values th,table.values td{text-align:left;padding:.5rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
-table.values thead th{color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;background:#0f1620;white-space:nowrap}
+table.values thead th{position:relative;color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;background:#0f1620;white-space:normal}
+table.values thead th button.sort,table.values thead th .th-label{white-space:nowrap}
+/* column explanations: ⓘ shows them on hover, focus or tap */
+button.tip-btn{all:unset;cursor:help;margin-left:.25rem;padding:0 .15rem;border-radius:4px;color:var(--muted);font-size:.8rem;line-height:1;text-transform:none;vertical-align:baseline}
+button.tip-btn:hover,button.tip-btn[aria-expanded=true]{color:var(--accent)}
+button.tip-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tip-pop{position:absolute;top:calc(100% - .2rem);left:.3rem;z-index:6;width:max-content;max-width:17rem;white-space:normal;text-transform:none;letter-spacing:0;font-weight:400;font-size:.8rem;line-height:1.4;color:var(--text);background:#0d141c;border:1px solid var(--accent2);border-radius:8px;padding:.45rem .6rem;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.tip-pop.right{left:auto;right:.3rem}
+/* pages of rows */
+.pager{display:flex;justify-content:space-between;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;padding:.8rem .2rem}
+.pg-buttons{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.btn.pg{padding:.35rem .7rem;font-size:.85rem;font-weight:500}
+.pager-status{color:var(--muted);font-size:.88rem;padding:0 .3rem;font-variant-numeric:tabular-nums}
+.pg-size-label{color:var(--muted);font-size:.85rem;display:flex;align-items:center;gap:.4rem}
+select.pg-size{width:auto;padding:.3rem .5rem}
+.dispute-note{max-width:22rem}
+.run-label{font-weight:500}
 table.values th button.sort{all:unset;cursor:pointer;color:inherit;border-radius:4px;padding:.1rem .15rem}
 table.values th button.sort:hover,table.values th button.sort[aria-pressed=true]{color:var(--text)}
 table.values th button.sort:focus-visible{outline:2px solid var(--accent)}
@@ -165,6 +189,8 @@ ul.issues li{display:flex;gap:.7rem;align-items:baseline}
   /* Paper, anode, pollutant, field, value, page and DOI fit with modest scrolling; conditions, figure / table and
      provenance stay in each row's expanded details */
   table.values .c-cond,table.values .c-fig,table.values .c-prov{display:none}
+  .btn.csv{min-width:0;width:100%}.pager{justify-content:center}.btn.pg{padding:.35rem .55rem}
+  #count{min-height:3em}
   table.values,.group table.values{min-width:520px;font-size:.8rem}
   table.values th,table.values td{padding:.45rem .35rem}
   table.values thead th{white-space:normal;font-size:.62rem;letter-spacing:.03em}

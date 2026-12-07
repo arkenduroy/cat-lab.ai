@@ -173,7 +173,7 @@ test('text sort is case-insensitive with nulls last; unknown key keeps export or
 test('URL state round trip, defaults omitted, junk ignored', () => {
   assert.equal(C.encodeState(C.DEFAULT_STATE), '');
   const s = { anode: 'SnO2-Sb', pollutant: 'probe:DMPO', field: 'k_obs_min-1', q: 'Na2SO4 & "x" •OH', prov: 'cited',
-    disputed: true, adjacent: false, sort: 'value', dir: 'desc' };
+    disputed: true, adjacent: false, sort: 'value', dir: 'desc', page: 1, size: 50 };
   const qs = C.encodeState(s);
   assert.match(qs, /^\?/);
   assert.deepEqual(C.decodeState(qs), s);
@@ -364,4 +364,200 @@ test('every internal link of the site is root-relative and passes the href check
   for (const ok of ['/browse/?q=BDD', '/papers/?sort=year', '/methods/#disputes', '/site/qa/REPORT.md'])
     assert.ok(C.isSafeHref(ok), ok);
   assert.ok(!C.isSafeHref('//evil.example/x'));
+});
+
+/* ---------- M2: pagination, URL state with page and size, CSV, explanations ---------- */
+
+test('pagination: pages of 25 / 50 / 100, clamped, at least one page', () => {
+  assert.deepEqual(C.PAGE_SIZES, [25, 50, 100]);
+  assert.equal(C.DEFAULT_PAGE_SIZE, 50);
+  assert.deepEqual(C.paginate(3197, 1, 50), { page: 1, pages: 64, size: 50, start: 0, end: 50, total: 3197 });
+  assert.deepEqual(C.paginate(3197, 64, 50), { page: 64, pages: 64, size: 50, start: 3150, end: 3197, total: 3197 });
+  assert.equal(C.paginate(3197, 65, 50).page, 64);                 // past the end: the last page
+  assert.equal(C.paginate(3197, 0, 50).page, 1);
+  assert.equal(C.paginate(3197, -3, 50).page, 1);
+  assert.equal(C.paginate(3197, 2.5, 50).page, 1);
+  assert.equal(C.paginate(3197, 1, 25).pages, 128);
+  assert.equal(C.paginate(3197, 1, 100).pages, 32);
+  assert.deepEqual(C.paginate(0, 3, 50), { page: 1, pages: 1, size: 50, start: 0, end: 0, total: 0 });
+  assert.deepEqual(C.paginate(50, 2, 50), { page: 1, pages: 1, size: 50, start: 0, end: 50, total: 50 });
+  assert.equal(C.paginate(51, 2, 50).end - C.paginate(51, 2, 50).start, 1);
+  assert.equal(C.paginate(10, 1, 0).size, 50);                     // nonsense size: the default
+});
+
+test('page size change keeps the first row of the page in view', () => {
+  assert.equal(C.pageForRow(0, 25), 1);
+  assert.equal(C.pageForRow(100, 25), 5);                          // page 3 of 50 (rows 101–150) → page 5 of 25
+  assert.equal(C.pageForRow(100, 100), 2);
+  assert.equal(C.pageForRow(150, 100), 2);
+});
+
+test('URL round trip with page and size; defaults omitted; junk falls back', () => {
+  assert.equal(C.encodeState({ ...C.DEFAULT_STATE, page: 1, size: 50 }), '');
+  const s = { ...C.DEFAULT_STATE, field: 'k_obs_min-1', disputed: true, sort: 'year', dir: 'desc', page: 3, size: 25 };
+  const qs = C.encodeState(s);
+  assert.equal(qs, '?field=k_obs_min-1&disputed=1&sort=year&dir=desc&page=3&size=25');
+  assert.deepEqual(C.decodeState(qs), s);
+  assert.deepEqual(C.decodeState('?q=BDD&page=2'), { ...C.DEFAULT_STATE, q: 'BDD', page: 2 });
+  assert.deepEqual(C.decodeState('?size=100'), { ...C.DEFAULT_STATE, size: 100 });
+  for (const junk of ['?page=0', '?page=-2', '?page=abc', '?page=1.5', '?page=', '?page=9999999'])
+    assert.ok(Number.isInteger(C.decodeState(junk).page) && C.decodeState(junk).page >= 1, junk);
+  assert.equal(C.decodeState('?page=0').page, 1);
+  for (const junk of ['?size=10', '?size=1000', '?size=x', '?size=-50'])
+    assert.equal(C.decodeState(junk).size, 50, junk);
+  assert.equal(C.encodeState({ ...C.DEFAULT_STATE, size: 75 }), '');   // not an offered size: not written
+  assert.equal(C.encodeState({ ...C.DEFAULT_STATE, page: 1 }), '');
+  // the home page's search box lands here with only q
+  assert.deepEqual(C.decodeState('?q=BDD+phenol'), { ...C.DEFAULT_STATE, q: 'BDD phenol' });
+});
+
+const csvValues = [
+  V('A:1', 'A', { value: 0.5, value_text: '0.5', quote: 'k reached 0.5 min-1 SECRET-QUOTE', unit: 'min-1',
+    conditions: { cid: 'c1', j_mA_cm2: [10, 50], E_V: 2.5, E_ref: 'SCE', pH: 3, electrolyte: '0.05 M Na2SO4',
+      ctx: 'run "a", with commas' }, figure: 'Fig. 2', disputed: true,
+    dispute: { class: 'UNRESOLVED', note: 'SECRET-NOTE arbiters split', item: 'ARB1', scope: 'value' } }),
+  V('A:2', 'A', { value: -0.25, value_text: '=HYPERLINK("http://x")', unit: '+1 mV', anode: '@anode', pollutant: '-x',
+    dopant: ['Sb', 'Er'], page: null, page_label: 'p.S3', conditions: { cid: 'c2', ctx: 'line one\nline two' } }),
+  V('A:3', 'A', { doi: '10.1002/(SICI)1097-4660(199709)70:1<41::AID-JCTB651>3.0.CO;2-#', value: null,
+    value_min: 85, value_max: 92, value_text: '85–92', unit: '%', page: 3, page_label: 'p.3–4', journal: 'J. “Q”' })
+];
+
+function parseCsv(text) {            // a small RFC 4180 reader for the tests
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cell); cell = ''; } else if (ch === '\r' && text[i + 1] === '\n') {
+      row.push(cell); rows.push(row); row = []; cell = ''; i++;
+    } else cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+test('CSV: BOM, CRLF, header of the contract columns, no quote and no dispute note', () => {
+  const text = C.toCsv(csvValues);
+  assert.ok(text.startsWith('﻿id,doi,doi_url,first_author,year,journal,anode,dopant,pollutant,probe,field,'));
+  assert.ok(text.endsWith('\r\n'));
+  const rows = parseCsv(text.slice(1));
+  assert.deepEqual(rows[0], C.CSV_COLUMNS);
+  assert.equal(C.CSV_COLUMNS.length, 35);
+  assert.ok(!C.CSV_COLUMNS.includes('quote') && !C.CSV_COLUMNS.includes('dispute_note'));
+  assert.ok(!text.includes('SECRET-QUOTE') && !text.includes('SECRET-NOTE'));
+  assert.equal(rows.length, 4);
+  assert.ok(rows.every((r) => r.length === 35));
+  const rec = Object.fromEntries(C.CSV_COLUMNS.map((k, i) => [k, rows[1][i]]));
+  assert.equal(rec.id, 'A:1');
+  assert.equal(rec.doi_url, 'https://doi.org/10.5555/a.1');
+  assert.equal(rec.value, '0.5');
+  assert.equal(rec.unit, 'min-1');
+  assert.equal(rec.page, '3');
+  assert.equal(rec.figure, 'Fig. 2');
+  assert.equal(rec.disputed, 'true');
+  assert.equal(rec.dispute_class, 'UNRESOLVED');
+  assert.equal(rec.j_mA_cm2, '10–50');
+  assert.equal(rec.E_V, '2.5');
+  assert.equal(rec.E_ref, 'SCE');
+  assert.equal(rec.pH, '3');
+  assert.equal(rec.context, 'run "a", with commas');
+});
+
+test('CSV: RFC 4180 quoting and the formula-injection guard', () => {
+  assert.equal(C.csvCell('plain'), 'plain');
+  assert.equal(C.csvCell('a,b'), '"a,b"');
+  assert.equal(C.csvCell('say "hi"'), '"say ""hi"""');
+  assert.equal(C.csvCell('two\nlines'), '"two\nlines"');
+  assert.equal(C.csvCell(null), '');
+  assert.equal(C.csvCell(0), '0');
+  assert.equal(C.csvCell('=1+2'), "'=1+2");
+  assert.equal(C.csvCell('+1 mV'), "'+1 mV");
+  assert.equal(C.csvCell('-x'), "'-x");
+  assert.equal(C.csvCell('@anode'), "'@anode");
+  assert.equal(C.csvCell('\t=cmd'), "'\t=cmd");
+  assert.equal(C.csvCell(' =cmd'), "' =cmd");
+  assert.equal(C.csvCell('=HYPERLINK("x")'), '"\'=HYPERLINK(""x"")"');
+  for (const n of ['-0.25', '+3', '-1e-5', '-.5', '12'])          // plain numbers stay numbers
+    assert.equal(C.csvCell(n), n);
+  assert.equal(C.csvCell('w​ord'), 'word');                 // zero-width characters never reach the file
+  const rows = parseCsv(C.toCsv(csvValues).slice(1));
+  const rec = Object.fromEntries(C.CSV_COLUMNS.map((k, i) => [k, rows[2][i]]));
+  assert.equal(rec.value, '-0.25');
+  assert.equal(rec.value_text, "'=HYPERLINK(\"http://x\")");
+  assert.equal(rec.unit, "'+1 mV");
+  assert.equal(rec.anode, "'@anode");
+  assert.equal(rec.pollutant, "'-x");
+  assert.equal(rec.dopant, 'Sb, Er');
+  assert.equal(rec.page, 'p.S3');
+  assert.equal(rec.context, 'line one\nline two');
+  const rec3 = Object.fromEntries(C.CSV_COLUMNS.map((k, i) => [k, rows[3][i]]));
+  assert.equal(rec3.page, 'p.3–4');                              // the label when it says more than the page number
+  assert.equal(rec3.value, '');
+  assert.equal(rec3.value_min, '85');
+  assert.equal(rec3.value_max, '92');
+  assert.equal(rec3.journal, 'J. “Q”');
+  assert.match(rec3.doi_url, /^https:\/\/doi\.org\/10\.1002\/\(SICI\)/);
+  assert.equal(C.toCsv([]), '﻿' + C.CSV_COLUMNS.join(',') + '\r\n');
+});
+
+test('CSV file name names the filters and the date', () => {
+  const d = new Date(2026, 11, 8);
+  assert.equal(C.csvFilename(C.DEFAULT_STATE, d), 'catlab-values-all-2026-12-08.csv');
+  assert.equal(C.csvFilename({ ...C.DEFAULT_STATE, field: 'k_obs_min-1', disputed: true }, d),
+    'catlab-values-k_obs_min-1_disputed-2026-12-08.csv');
+  assert.equal(C.csvFilename({ ...C.DEFAULT_STATE, anode: 'SnO2-Sb', pollutant: 'probe:DMPO', q: 'Na2SO4 µM',
+    prov: 'cited', adjacent: false }, d), 'catlab-values-sno2-sb_probe-dmpo_q-na2so4-um_cited_core-2026-12-08.csv');
+  assert.equal(C.csvFilename({ ...C.DEFAULT_STATE, anode: C.NONE, pollutant: C.PROBE_ANY }, d),
+    'catlab-values-no-anode_probe-runs-2026-12-08.csv');
+  const long = C.csvFilename({ ...C.DEFAULT_STATE, q: 'x'.repeat(300), anode: 'y'.repeat(300) }, d);
+  assert.ok(long.length < 120 && /^catlab-values-[a-z0-9._-]+-2026-12-08\.csv$/.test(long), long);
+  assert.match(C.csvFilename({ ...C.DEFAULT_STATE, q: '../../etc/passwd' }, d), /^catlab-values-q-etc-passwd-/);
+});
+
+test('column and condition explanations: meta first, built-in fallbacks, at most 25 words', () => {
+  for (const [k, t] of Object.entries(C.COLUMN_HELP)) assert.ok(C.wordCount(t) <= 25 && t.length > 10, k);
+  for (const [k, t] of Object.entries(C.CONDITION_HELP)) assert.ok(t.description && C.wordCount(t.description) <= 25, k);
+  for (const k of ['paper', 'anode', 'pollutant', 'field', 'value', 'unit', 'conditions', 'page', 'figure_table',
+    'provenance', 'dispute', 'quote']) assert.ok(C.columnHelp(k, null), k);
+  const meta = { columns: { page: 'Printed page.', value: '   ', quote: Array(40).fill('w').join(' ') },
+    condition_fields: { pH: { unit: null, description: 'acidity of the bulk' }, j_mA_cm2: { unit: 'A m-2' } },
+    fields: { 'k_obs_min-1': { unit: 'min-1', description: 'observed rate constant' } } };
+  assert.equal(C.columnHelp('page', meta), 'Printed page.');
+  assert.equal(C.columnHelp('value', meta), C.COLUMN_HELP.value);  // blank in meta: the fallback
+  assert.equal(C.wordCount(C.columnHelp('quote', meta)), 25);
+  assert.equal(C.columnHelp('__proto__', meta), '');
+  assert.deepEqual(C.conditionHelp('pH', meta), { unit: null, description: 'acidity of the bulk' });
+  assert.deepEqual(C.conditionHelp('j_mA_cm2', meta), { unit: 'A m-2', description: 'applied current density' });
+  assert.deepEqual(C.conditionHelp('E_V', null), C.CONDITION_HELP.E_V);
+  assert.deepEqual(C.fieldHelp('k_obs_min-1', meta), { unit: 'min-1', description: 'observed rate constant' });
+  assert.equal(C.fieldHelp('other', meta).description, 'any other quantity, named as in the paper');
+  const tip = C.conditionTooltip({ cid: 'c1', j_mA_cm2: 10, pH: 3, ctx: 'NaCl run' }, meta).split('\n');
+  assert.deepEqual(tip, ['current density (mA cm⁻²): 10 — applied current density', 'pH: 3 — acidity of the bulk',
+    'run: NaCl run']);
+  assert.equal(C.conditionTooltip(null, meta), '');
+});
+
+test('search text is built once per row, lazily or ahead of time', () => {
+  const rs = C.prepare(values, papers);
+  assert.ok(rs.every((r) => r.hay === null));
+  assert.equal(C.filterRows(rs, { ...C.DEFAULT_STATE, field: 'other' }).length, 1);
+  assert.ok(rs.every((r) => r.hay === null));                     // no search: nothing built
+  assert.equal(C.indexRows(rs, 0, 2), 2);
+  assert.ok(rs[0].hay && rs[1].hay && rs[2].hay === null);
+  assert.equal(C.indexRows(rs, 2, 100), 6);
+  const before = rs[3].hay;
+  assert.deepEqual(ids(C.filterRows(rs, { ...C.DEFAULT_STATE, q: 'tafel' })), ['Z:1']);
+  assert.equal(rs[3].hay, before);
+});
+
+test('sort keys are computed once per row and key', () => {
+  const rs = C.prepare(values, papers);
+  C.sortRows(rs, 'value', 'asc');
+  assert.ok(rs.every((r) => r.sk && 'value:asc' in r.sk));
+  assert.deepEqual(ids(C.sortRows(rs, 'value', 'desc')), ['A:2', 'Z:1', 'A:3', 'B:2', 'A:1', 'B:1']);
+  assert.deepEqual(ids(C.sortRows(rs, 'value', 'asc')), ['A:1', 'B:2', 'A:3', 'Z:1', 'A:2', 'B:1']);
 });

@@ -1,5 +1,5 @@
 /*
- * Cat Lab static data browser: DOM helpers shared by the browser (/browse/), the paper pages and the paper list.
+ * Cat Lab static site: DOM helpers shared by the browser (/browse/), the paper pages and the paper list.
  * Every data string reaches the page through textContent / createTextNode / setAttribute; never through HTML parsing.
  */
 (function () {
@@ -77,6 +77,20 @@
     ]));
   }
 
+  // Saves text as a file: Blob + object URL + <a download>. The URL is made here, never taken from data.
+  function downloadText(text, filename, type) {
+    var blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.setAttribute('href', url);
+    a.setAttribute('download', filename);
+    a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+  }
+
   function badge(text, cls, title) { return h('span', { class: 'badge ' + (cls || ''), title: title || null, text: text }); }
 
   function disputeBadgeEl(d) {
@@ -92,36 +106,72 @@
       text || 'doi ↗');
   }
 
-  /* ---------- the value table ---------- */
-
-  var COLUMNS = {
-    toggle: { head: 'Details', srOnly: true, cls: 'c-toggle' },
-    paper: { head: 'Paper', sort: ['paper', 'year'], sortLabels: ['Paper', 'year'], cls: 'c-paper' },
-    anode: { head: 'Anode / catalyst', sort: ['anode'], cls: 'c-anode' },
-    pollutant: { head: 'Pollutant', sort: ['pollutant'], cls: 'c-pollutant' },
-    field: { head: 'Field / quantity', sort: ['field'], cls: 'c-field' },
-    value: { head: 'Value', sort: ['value'], cls: 'c-value' },
-    conditions: { head: 'Conditions', cls: 'c-cond' },
-    page: { head: 'Page', sort: ['page'], cls: 'c-page' },
-    figtable: { head: 'Fig / Table', sort: ['figtable'], cls: 'c-fig' },
-    prov: { head: 'Provenance', sort: ['prov'], cls: 'c-prov' },
-    source: { head: 'Source', cls: 'c-source' }
-  };
-
   var seq = 0;
 
   /*
-   * new ValueTable({container, columns, sort, dir, onSort, caption, pageSize})
-   * .setRows(rows) with rows from CatLab.prepare (already filtered); .setSort(key, dir).
-   * Renders pageSize rows at a time with "show more" / "show all".
+   * A column explanation: a small ⓘ button that shows the text on hover, focus or tap (Escape closes it), and the
+   * same text as the accessible description of the button and of the header's sort buttons (aria-describedby).
+   * Returns {nodes, id}.
+   */
+  function infoTip(text, label, alignRight) {
+    var id = 'tip' + (++seq);
+    var tip = h('span', { class: 'tip-pop' + (alignRight ? ' right' : ''), id: id, role: 'tooltip', hidden: true,
+      text: text });
+    var btn = h('button', { type: 'button', class: 'tip-btn', 'aria-label': 'About ' + label,
+      'aria-describedby': id, 'aria-expanded': 'false' }, h('span', { 'aria-hidden': 'true', text: 'ⓘ' }));
+    var shownAt = 0;
+    function show() {
+      if (!tip.hidden) return;
+      tip.hidden = false;
+      shownAt = Date.now();
+      btn.setAttribute('aria-expanded', 'true');
+    }
+    function hide() { tip.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('focus', show);
+    btn.addEventListener('blur', hide);
+    btn.addEventListener('mouseenter', show);
+    btn.addEventListener('mouseleave', function () { if (document.activeElement !== btn) hide(); });
+    // A tap focuses and clicks at once: only a later click closes what the focus opened.
+    btn.addEventListener('click', function () { if (tip.hidden) show(); else if (Date.now() - shownAt > 400) hide(); });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    return { nodes: [btn, tip], id: id };
+  }
+
+  /* ---------- the value table ---------- */
+
+  // help: the key of the column's explanation (CatLab.columnHelp; meta.columns when the export has it).
+  var COLUMNS = {
+    toggle: { head: 'Details', srOnly: true, cls: 'c-toggle', help: 'quote' },
+    paper: { head: 'Paper', sort: ['paper', 'year'], sortLabels: ['Paper', 'year'], cls: 'c-paper', help: 'paper' },
+    anode: { head: 'Anode / catalyst', sort: ['anode'], cls: 'c-anode', help: 'anode' },
+    pollutant: { head: 'Pollutant', sort: ['pollutant'], cls: 'c-pollutant', help: 'pollutant' },
+    field: { head: 'Field / quantity', sort: ['field'], cls: 'c-field', help: 'field' },
+    quantity: { head: 'Quantity', sort: ['field'], cls: 'c-field', help: 'field' },
+    value: { head: 'Value', sort: ['value'], cls: 'c-value', help: 'value' },
+    conditions: { head: 'Conditions', cls: 'c-cond', help: 'conditions' },
+    run: { head: 'Run / conditions', cls: 'c-cond c-run', help: 'run' },
+    page: { head: 'Page', sort: ['page'], cls: 'c-page', help: 'page' },
+    figtable: { head: 'Fig / Table', sort: ['figtable'], cls: 'c-fig', help: 'figure_table' },
+    prov: { head: 'Provenance', sort: ['prov'], cls: 'c-prov', help: 'provenance' },
+    source: { head: 'Source', cls: 'c-source', help: 'source' }
+  };
+
+  /*
+   * new ValueTable({container, columns, caption, meta, sort, dir, onSort, presorted, page, pageSize, onPage,
+   *                 emptyText, disputeNotes})
+   * .setRows(rows, page) with rows from CatLab.prepare (already filtered; already sorted when presorted, i.e. when
+   * the caller sorts, as the browser does from its cache); .setSort(key, dir, deferRender); .goTo(page).
+   * Only the current page's rows are in the DOM. Pager: first / previous / next / last, "page N of M", rows per page
+   * (25 / 50 / 100); onPage(page, size) after the reader changes either.
    */
   function ValueTable(opts) {
     this.opts = opts;
     this.columns = opts.columns;
+    this.meta = opts.meta || null;
     this.sort = opts.sort || '';
     this.dir = opts.dir || 'asc';
-    this.pageSize = opts.pageSize || C.PAGE_SIZE;
-    this.limit = this.pageSize;
+    this.page = opts.page || 1;
+    this.size = opts.pageSize || C.DEFAULT_PAGE_SIZE;
     this.rows = [];
     this.sorted = [];
     this.open = Object.create(null);
@@ -135,58 +185,92 @@
     if (this.opts.caption) append(this.table, h('caption', { class: 'sr-only', text: this.opts.caption }));
     var tr = h('tr');
     this.ths = {};
-    this.columns.forEach(function (key) {
+    this.tips = [];
+    this.columns.forEach(function (key, ci) {
       var col = COLUMNS[key];
-      var th = h('th', { scope: 'col', class: col.cls });
+      var help = C.columnHelp(col.help, self.meta);
+      var th = h('th', { scope: 'col', class: col.cls, title: help || null });
+      var tip = help ? infoTip(help, col.head === 'Details' ? 'the details column' : 'the ' + col.head + ' column',
+        ci >= self.columns.length - 3) : null;
+      if (tip) self.tips.push({ th: th, pop: tip.nodes[1], help: col.help });
       if (col.srOnly) append(th, h('span', { class: 'sr-only', text: col.head }));
-      else if (!col.sort) th.textContent = col.head;
+      else if (!col.sort) append(th, h('span', { class: 'th-label', text: col.head }));
       else {
         col.sort.forEach(function (sk, i) {
           var label = col.sortLabels ? col.sortLabels[i] : col.head;
-          var btn = h('button', { type: 'button', class: 'sort', 'data-sort': sk }, [
-            label, h('span', { class: 'ind', 'aria-hidden': 'true' })
-          ]);
+          var btn = h('button', { type: 'button', class: 'sort', 'data-sort': sk,
+            'aria-describedby': tip ? tip.id : null }, [label, h('span', { class: 'ind', 'aria-hidden': 'true' })]);
           btn.addEventListener('click', function () { self.toggleSort(sk); });
           append(th, btn);
           self.ths[sk] = { th: th, btn: btn };
         });
       }
+      if (tip) append(th, tip.nodes);
       append(tr, th);
     });
     append(this.table, h('thead', null, tr));
     this.tbody = h('tbody');
+    append(this.tbody, h('tr', { class: 'empty loading' }, h('td', { colspan: this.columns.length },
+      this.opts.loadingText || 'Loading the values…')));
     append(this.table, this.tbody);
-    this.more = h('div', { class: 'more', hidden: true });
-    this.moreText = h('span', { class: 'muted' });
-    var moreBtn = h('button', { type: 'button', class: 'btn' }, 'Show ' + this.pageSize + ' more');
-    var allBtn = h('button', { type: 'button', class: 'btn ghost' }, 'Show all');
-    moreBtn.addEventListener('click', function () { self.showMoreFromButton(self.limit + self.pageSize); });
-    allBtn.addEventListener('click', function () { self.showMoreFromButton(self.sorted.length); });
-    append(this.more, [this.moreText, moreBtn, allBtn]);
-    // Announces rows added by "show more" / "show all"; stays in the page when the buttons are hidden.
-    this.live = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
     this.wrap = h('div', { class: 'table-wrap', tabindex: '-1' }, this.table);
+    this.buildPager();
+    // Announces the page after the reader moves to another one (filter results are announced by the page's own
+    // status line).
+    this.live = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
     clear(this.opts.container);
-    append(this.opts.container, [this.wrap, this.more, this.live]);
+    append(this.opts.container, [this.wrap, this.pager, this.live]);
     this.renderHeader();
   };
 
-  // The button that was clicked disappears once every row is shown: keyboard focus then moves to the first new row
-  // (its expand button) instead of falling back to the top of the page, and the new count is announced.
-  ValueTable.prototype.showMoreFromButton = function (limit) {
-    var first = this.rendered;
-    this.showMore(limit);
-    this.live.textContent = 'Showing ' + this.rendered + ' of ' + this.sorted.length + ' rows.';
-    if (!this.more.hidden) return;
-    var tr = this.tbody.querySelectorAll('tr.vrow')[first];
-    var target = tr ? tr.querySelector('button.expand, a[href]') : null;
-    (target || this.wrap).focus();
+  // The header's explanations follow meta.columns once meta.json has arrived (the head is drawn before the data).
+  ValueTable.prototype.setMeta = function (meta) {
+    this.meta = meta;
+    this.tips.forEach(function (t) {
+      var help = C.columnHelp(t.help, meta);
+      if (!help) return;
+      t.th.setAttribute('title', help);
+      t.pop.textContent = help;
+    });
+  };
+
+  ValueTable.prototype.buildPager = function () {
+    var self = this;
+    var label = (this.opts.caption || 'Values') + ': pages';
+    function btn(text, aria, fn) {
+      var b = h('button', { type: 'button', class: 'btn pg', 'aria-label': aria }, text);
+      b.addEventListener('click', function () { fn(); });
+      return b;
+    }
+    this.pgFirst = btn('« First', 'First page', function () { self.goTo(1, true); });
+    this.pgPrev = btn('‹ Prev', 'Previous page', function () { self.goTo(self.page - 1, true); });
+    this.pgNext = btn('Next ›', 'Next page', function () { self.goTo(self.page + 1, true); });
+    this.pgLast = btn('Last »', 'Last page', function () { self.goTo(self.info.pages, true); });
+    this.pgStatus = h('span', { class: 'pager-status' });
+    var sid = this.uid + '-size';
+    this.pgSize = h('select', { id: sid, class: 'pg-size' }, C.PAGE_SIZES.map(function (n) {
+      return h('option', { value: String(n), text: String(n) });
+    }));
+    this.pgSize.value = String(this.size);
+    this.pgSize.addEventListener('change', function () {
+      var size = parseInt(self.pgSize.value, 10);
+      var start = self.info ? self.info.start : 0;
+      self.size = size;
+      self.goTo(C.pageForRow(start, size), true);
+    });
+    this.pgSizeWrap = h('label', { class: 'pg-size-label', for: sid }, ['Rows per page ', this.pgSize]);
+    this.pgButtons = h('div', { class: 'pg-buttons' }, [this.pgFirst, this.pgPrev, this.pgStatus, this.pgNext,
+      this.pgLast]);
+    this.pager = h('nav', { class: 'pager', 'aria-label': label, hidden: true }, [this.pgButtons, this.pgSizeWrap]);
   };
 
   ValueTable.prototype.toggleSort = function (key) {
     var dir = this.sort === key && this.dir === 'asc' ? 'desc' : 'asc';
-    this.setSort(key, dir);
-    if (this.opts.onSort) this.opts.onSort(this.sort, this.dir);
+    this.sort = key;
+    this.dir = dir;
+    this.renderHeader();
+    if (this.opts.onSort) this.opts.onSort(this.sort, this.dir);     // the caller re-sorts and calls setRows
+    else { this.sorted = C.sortRows(this.rows, this.sort, this.dir); this.page = 1; this.render(); }
   };
 
   // deferRender: the caller is about to call setRows anyway, so skip the extra re-sort.
@@ -194,7 +278,9 @@
     this.sort = key || '';
     this.dir = dir === 'desc' ? 'desc' : 'asc';
     this.renderHeader();
-    if (!deferRender) this.resort();
+    if (deferRender) return;
+    this.sorted = this.opts.presorted ? this.rows : C.sortRows(this.rows, this.sort, this.dir);
+    this.render();
   };
 
   ValueTable.prototype.renderHeader = function () {
@@ -215,42 +301,57 @@
     }
   };
 
-  ValueTable.prototype.setRows = function (rows) {
+  // rows: filtered (and, when presorted, sorted) rows; page: the 1-based page to show (clamped). Returns the page.
+  ValueTable.prototype.setRows = function (rows, page, size) {
     this.rows = rows;
-    this.limit = this.pageSize;
-    this.resort();
+    this.sorted = this.opts.presorted ? rows : C.sortRows(rows, this.sort, this.dir);
+    if (size) { this.size = size; this.pgSize.value = String(size); }
+    this.page = page || 1;
+    this.render();
+    return this.page;
   };
 
-  ValueTable.prototype.resort = function () {
-    this.sorted = C.sortRows(this.rows, this.sort, this.dir);
-    clear(this.tbody);
-    this.rendered = 0;
-    this.showMore(this.limit);
-    if (!this.sorted.length) {
-      append(this.tbody, h('tr', { class: 'empty' }, h('td', { colspan: this.columns.length },
-        this.opts.emptyText || 'No values match these filters.')));
-    }
+  // Moves to another page; fromPager: the reader asked for it, so announce it and move focus to the table.
+  ValueTable.prototype.goTo = function (page, fromPager) {
+    this.page = page;
+    this.render();
+    if (!fromPager) return;
+    var i = this.info;
+    this.live.textContent = 'Page ' + i.page + ' of ' + i.pages + ': rows ' + (i.total ? i.start + 1 : 0) + ' to '
+      + i.end + ' of ' + i.total + '.';
+    this.wrap.focus({ preventScroll: true });
+    this.wrap.scrollIntoView({ block: 'start' });
+    if (this.opts.onPage) this.opts.onPage(this.page, this.size);
   };
 
-  ValueTable.prototype.showMore = function (limit) {
-    this.limit = Math.min(Math.max(limit, this.pageSize), Math.max(this.sorted.length, this.pageSize));
+  ValueTable.prototype.render = function () {
+    var i = C.paginate(this.sorted.length, this.page, this.size);
+    this.info = i;
+    this.page = i.page;
     var frag = document.createDocumentFragment();
-    var end = Math.min(this.limit, this.sorted.length);
-    for (var i = this.rendered; i < end; i++) {
-      var pair = this.renderRow(this.sorted[i]);
+    for (var k = i.start; k < i.end; k++) {
+      var pair = this.renderRow(this.sorted[k]);
       frag.appendChild(pair[0]);
       frag.appendChild(pair[1]);
     }
+    clear(this.tbody);
+    if (!i.total) {
+      frag.appendChild(h('tr', { class: 'empty' }, h('td', { colspan: this.columns.length },
+        this.opts.emptyText || 'No values match these filters.')));
+    }
     this.tbody.appendChild(frag);
-    this.rendered = end;
-    var rest = this.sorted.length - end;
-    this.more.hidden = rest <= 0;
-    this.moreText.textContent = 'Displaying ' + end + ' of ' + this.sorted.length + ' rows.';
+    this.pager.hidden = i.total <= C.PAGE_SIZES[0] && i.pages <= 1;
+    this.pgButtons.hidden = i.pages <= 1;
+    this.pgFirst.disabled = this.pgPrev.disabled = i.page <= 1;
+    this.pgNext.disabled = this.pgLast.disabled = i.page >= i.pages;
+    this.pgStatus.textContent = 'Page ' + i.page + ' of ' + i.pages;
+    this.pgSize.value = String(this.size);
   };
 
   ValueTable.prototype.renderRow = function (r) {
     var self = this;
     var v = r.v;
+    var meta = this.meta;
     var detailId = this.uid + '-d' + r.idx;
     var isOpen = !!this.open[r.idx];
     var cls = ['vrow'];
@@ -294,28 +395,56 @@
           }
           break;
         }
-        case 'field':
+        case 'field': {
+          var fh = C.fieldHelp(v.field, meta);
           append(td, [
             h('span', { text: v.quantity || v.field }),
-            h('div', { class: 'sub mono', text: v.field }),
+            h('div', { class: 'sub mono', text: v.field, title: fh.description || null }),
             v.headline === true ? badge('headline', 'tag head', 'The paper’s headline value for this field') : null
+          ]);
+          break;
+        }
+        case 'quantity':
+          append(td, [
+            h('span', { text: v.quantity || v.field }),
+            v.headline === true ? [' ', badge('headline', 'tag head', 'The paper’s headline value for this field')]
+              : null
           ]);
           break;
         case 'value': {
           append(td, h('span', { class: 'val', text: C.formatValue(v) }));
           var db = disputeBadgeEl(v.dispute);
           if (db) append(td, h('div', null, db));
+          if (db && self.opts.disputeNotes && v.dispute.note) {
+            append(td, h('div', { class: 'sub dispute-note', text: C.clipWords(v.dispute.note) }));
+          }
           break;
         }
         case 'conditions': {
           var c = v.conditions || {};
           var compact = C.compactConditions(c);
-          append(td, h('span', { class: 'cond', title: c.ctx || null, text: compact || (c.ctx ? c.ctx : '—') }));
+          append(td, h('span', { class: 'cond', title: C.conditionTooltip(c, meta) || null,
+            text: compact || (c.ctx ? c.ctx : '—') }));
           break;
         }
-        case 'page':
-          td.textContent = C.pageLabel(v) || '—';
+        case 'run': {
+          var rc = v.conditions || {};
+          var label = C.runLabel(v);
+          var cc = C.compactConditions(rc);
+          var tipText = C.conditionTooltip(rc, meta) || null;
+          if (label) append(td, h('span', { class: 'run-label', title: tipText, text: label }));
+          if (cc) append(td, h('div', { class: label ? 'sub' : 'cond', title: tipText, text: cc }));
+          if (!label && !cc) append(td, h('span', { class: rc.ctx ? 'cond' : 'muted', title: tipText,
+            text: rc.ctx ? rc.ctx : '—' }));
+          if (rc.cid) append(td, h('div', { class: 'sub mono', text: String(rc.cid) }));
           break;
+        }
+        case 'page': {
+          td.textContent = C.pageLabel(v) || '—';
+          var qp = C.quotePageLabel(v);
+          if (v.quote && qp && qp !== C.pageLabel(v)) append(td, h('div', { class: 'sub', text: 'quote ' + qp }));
+          break;
+        }
         case 'figtable':
           td.textContent = C.figTable(v) || '—';
           break;
@@ -352,6 +481,7 @@
   ValueTable.prototype.renderDetail = function (r) {
     var v = r.v;
     var c = v.conditions || {};
+    var meta = this.meta;
     var box = h('div', { class: 'detail-box' });
     var ql = C.quotePageLabel(v);
     if (v.quote) {
@@ -374,18 +504,18 @@
       ]));
     }
     var dl = h('dl', { class: 'kv' });
-    function row(k, val) {
+    function row(k, val, title) {
       if (val === null || val === undefined || val === '') return;
-      append(dl, [h('dt', { text: k }), h('dd', null, val)]);
+      append(dl, [h('dt', { text: k, title: title || null }), h('dd', null, val)]);
     }
     row('quantity', v.quantity);
-    row('field', v.field + (v.unit ? ' · ' + v.unit : ''));
+    row('field', v.field + (v.unit ? ' · ' + v.unit : ''), C.fieldHelp(v.field, meta).description);
     var bound = C.boundInfo(v);
     if (bound) row(bound.label, bound.text);
     row('run', C.runLabel(v));
     row('substrate', v.substrate);
     row('context', c.ctx);
-    C.conditionList(c).forEach(function (pair) { row(pair[0], pair[1]); });
+    C.conditionList(c).forEach(function (pair) { row(pair[0], pair[1], C.conditionHelp(pair[2], meta).description); });
     row('figure / table', C.figTable(v));
     row('provenance', v.provenance === 'cited' ? 'cited (attributed by the paper to another work)' : v.provenance);
     row('paper', h('span', null, [
@@ -400,6 +530,7 @@
 
   window.CatLabUI = {
     h: h, append: append, clear: clear, fetchJson: fetchJson, loadData: loadData, dataError: dataError, badge: badge,
-    disputeBadgeEl: disputeBadgeEl, doiLink: doiLink, ValueTable: ValueTable
+    disputeBadgeEl: disputeBadgeEl, doiLink: doiLink, downloadText: downloadText, infoTip: infoTip,
+    ValueTable: ValueTable, COLUMNS: COLUMNS
   };
 })();

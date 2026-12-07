@@ -723,3 +723,21 @@ def test_readme_documents_the_new_paths():
                    "python3 -m http.server"):
         assert needle in readme, needle
     assert "site/data" not in readme.replace("catlab-kb-engine/site/data", "")   # the engine's export dir is fine
+
+
+def test_browser_shell_renders_before_the_data_and_offers_the_csv():
+    html = _html(BROWSE)
+    assert re.search(r'<button class="btn csv" id="csv" type="button" disabled[^>]*>Download CSV</button>', html)
+    assert '<div id="table" class="loading"' in html                      # height held while values.json loads
+    for ctl in ("f-anode", "f-pollutant", "f-field", "f-q", "f-prov", "f-disputed", "f-adjacent", "f-reset"):
+        assert re.search(rf'id="{ctl}"[^>]*\sdisabled', html), ctl        # enabled once the data is in
+    js = (ASSETS_DIR / "browser.js").read_text(encoding="utf-8")
+    assert "var SEARCH_DELAY = 250;" in js
+    assert "C.toCsv(filtered.map" in js and "U.downloadText(" in js and "C.csvFilename(state" in js
+    # the shell (table head, pager) is built before loadData() resolves
+    assert js.index("table = new U.ValueTable(") < js.index("U.loadData().then(")
+    css = (ASSETS_DIR / "style.css").read_text(encoding="utf-8")
+    assert "#table.loading{min-height:" in css and "#table.loading thead{visibility:hidden}" in css
+    ui = (ASSETS_DIR / "ui.js").read_text(encoding="utf-8")
+    assert "URL.createObjectURL(blob)" in ui and "setAttribute('download', filename)" in ui
+    assert "'aria-describedby': id" in ui and "role: 'tooltip'" in ui           # header explanations are accessible
