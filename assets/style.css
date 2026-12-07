@@ -94,6 +94,7 @@ button.tip-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 select.pg-size{width:auto;padding:.3rem .5rem}
 .dispute-note{max-width:22rem}
 .run-label{font-weight:500}
+td.c-run{min-width:10rem;max-width:280px;color:#c9d4e0}
 table.values th button.sort{all:unset;cursor:pointer;color:inherit;border-radius:4px;padding:.1rem .15rem}
 table.values th button.sort:hover,table.values th button.sort[aria-pressed=true]{color:var(--text)}
 table.values th button.sort:focus-visible{outline:2px solid var(--accent)}
@@ -142,12 +143,20 @@ dl.kv dt{color:var(--muted)}dl.kv dd{margin:0}
 .facet-label{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;min-width:8.5rem;font-weight:600}
 ul.disputes{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.4rem}
 .section-title{margin:1.6rem 0 .8rem}.group .ctx{margin:.1rem 0 .2rem;color:#c9d4e0}.group .table-wrap{margin-top:.6rem}
-.group table.values{min-width:900px}
+.group table.values{min-width:760px}
+.paper-head .authors{margin:.1rem 0 .2rem;color:#c9d4e0}
+.field-index ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0 0 1rem}
+.field-index a{display:inline-block;padding:.2rem .65rem;border:1px solid var(--line);border-radius:999px;font-size:.84rem;background:rgba(18,25,35,.9)}
+.field-index a:hover{border-color:var(--accent);text-decoration:none}
+.group h3{font-size:1.05rem}.group .field-key{margin:.1rem 0 .2rem}
+.group{scroll-margin-top:4.5rem}
 
 /* papers list */
 table.values.papers{min-width:880px}
 table.papers td.c-title{min-width:16rem;max-width:34rem}table.papers td.c-journal{max-width:14rem;color:#c9d4e0}
 table.papers td.c-num{white-space:nowrap;font-variant-numeric:tabular-nums}
+table.papers td.c-anodes{min-width:7rem;max-width:12rem}table.papers a.title-link{color:var(--text)}
+table.papers a.title-link:hover{color:var(--accent)}
 .badge.adj{color:#fcd34d;border-color:rgba(245,158,11,.5)}
 
 /* methods page */
@@ -192,6 +201,8 @@ ul.issues li{display:flex;gap:.7rem;align-items:baseline}
   .btn.csv{min-width:0;width:100%}.pager{justify-content:center}.btn.pg{padding:.35rem .55rem}
   #count{min-height:3em}
   table.values,.group table.values{min-width:520px;font-size:.8rem}
+  .group table.values{min-width:0}.group table.values .c-anode,.group table.values .c-pollutant{max-width:6rem}
+  td.c-run{min-width:7rem;max-width:11rem}
   table.values th,table.values td{padding:.45rem .35rem}
   table.values thead th{white-space:normal;font-size:.62rem;letter-spacing:.03em}
   table.values th button.sort + button.sort{display:block;margin:.2rem 0 0}

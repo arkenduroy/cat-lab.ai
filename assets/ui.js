@@ -149,7 +149,7 @@
     quantity: { head: 'Quantity', sort: ['field'], cls: 'c-field', help: 'field' },
     value: { head: 'Value', sort: ['value'], cls: 'c-value', help: 'value' },
     conditions: { head: 'Conditions', cls: 'c-cond', help: 'conditions' },
-    run: { head: 'Run / conditions', cls: 'c-cond c-run', help: 'run' },
+    run: { head: 'Run / conditions', cls: 'c-run', help: 'run' },
     page: { head: 'Page', sort: ['page'], cls: 'c-page', help: 'page' },
     figtable: { head: 'Fig / Table', sort: ['figtable'], cls: 'c-fig', help: 'figure_table' },
     prov: { head: 'Provenance', sort: ['prov'], cls: 'c-prov', help: 'provenance' },
@@ -158,7 +158,7 @@
 
   /*
    * new ValueTable({container, columns, caption, meta, sort, dir, onSort, presorted, page, pageSize, onPage,
-   *                 emptyText, disputeNotes})
+   *                 pagerAlways, emptyText, loadingText, disputeNotes})
    * .setRows(rows, page) with rows from CatLab.prepare (already filtered; already sorted when presorted, i.e. when
    * the caller sorts, as the browser does from its cache); .setSort(key, dir, deferRender); .goTo(page).
    * Only the current page's rows are in the DOM. Pager: first / previous / next / last, "page N of M", rows per page
@@ -340,7 +340,8 @@
         this.opts.emptyText || 'No values match these filters.')));
     }
     this.tbody.appendChild(frag);
-    this.pager.hidden = i.total <= C.PAGE_SIZES[0] && i.pages <= 1;
+    // The size select alone is worth showing in the browser (pagerAlways); elsewhere only when there are pages.
+    this.pager.hidden = !(i.pages > 1 || (this.opts.pagerAlways && i.total > C.PAGE_SIZES[0]));
     this.pgButtons.hidden = i.pages <= 1;
     this.pgFirst.disabled = this.pgPrev.disabled = i.page <= 1;
     this.pgNext.disabled = this.pgLast.disabled = i.page >= i.pages;

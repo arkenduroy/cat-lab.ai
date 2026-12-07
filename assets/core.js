@@ -27,8 +27,9 @@
     page: 1, size: DEFAULT_PAGE_SIZE
   });
   var PAPER_DEFAULT_STATE = Object.freeze({
-    q: '', type: '', adjacent: true, withValues: false, sort: 'paper', dir: 'asc'
+    q: '', type: '', adjacent: true, withValues: false, anode: '', sort: 'paper', dir: 'asc'
   });
+  var MAX_AUTHORS_SHOWN = 10;
   var PROVENANCES = ['reported', 'cited'];
   var PAPER_TYPES = ['paper', 'review', 'context'];
 
@@ -488,13 +489,50 @@
 
   /* ---------- the paper list ---------- */
 
+  function strList(x) {
+    return Array.isArray(x) ? x.filter(function (y) { return typeof y === 'string' && y.trim(); }) : [];
+  }
+
   function paperHay(p) {
-    return norm([p.first_author, p.year, p.title, p.journal, p.doc_id, p.doi, p.type, (p.process || []).join(' '),
-      (p.anodes || []).join(' '), (p.pollutants || []).join(' '), (p.probes || []).join(' ')]
+    return norm([p.first_author, strList(p.authors).join(' '), p.year, p.title, p.journal, p.doc_id, p.doi, p.type,
+      strList(p.process).join(' '), strList(p.anodes).join(' '), strList(p.pollutants).join(' '),
+      strList(p.probes).join(' ')]
       .filter(function (x) { return !isBlank(x); }).join(' \u0001 '));
   }
 
-  // papers.json records matching {q, type, adjacent, withValues}; the order is kept.
+  // The byline: papers.authors when the export has them (the first 10, then "et al."), else the first author and
+  // "et al."; '' when neither is known. The names are separate fields, joined.
+  function authorsText(p) {
+    var list = strList(p && p.authors);
+    if (list.length) {
+      var shown = list.slice(0, MAX_AUTHORS_SHOWN).map(function (a) { return clipWords(a, 8); }).join(', ');
+      return list.length > MAX_AUTHORS_SHOWN ? shown + ' et al.' : shown;
+    }
+    return p && !isBlank(p.first_author) ? clipWords(p.first_author, 8) + ' et al.' : '';
+  }
+
+  // The paper's alphabetically first anode (case-insensitive, numbers in order); null when it lists none.
+  function firstAnode(p) {
+    var list = strList(p && p.anodes).slice().sort(collator.compare);
+    return list.length ? list[0] : null;
+  }
+
+  // [[anode, number of papers], …] over the papers' anode lists, sorted by name.
+  function paperAnodeCounts(papers) {
+    var counts = Object.create(null);
+    (papers || []).forEach(function (p) {
+      var seen = Object.create(null);
+      strList(p.anodes).forEach(function (a) {
+        if (seen[a]) return;
+        seen[a] = true;
+        counts[a] = (counts[a] || 0) + 1;
+      });
+    });
+    return Object.keys(counts).sort(collator.compare).map(function (k) { return [k, counts[k]]; });
+  }
+
+  // papers.json records matching {q, type, adjacent, withValues, anode}; the order is kept. anode NONE = papers that
+  // list no anode.
   function filterPapers(papers, opts) {
     var o = opts || {};
     var res = tokenMatchers(o.q);
@@ -502,6 +540,8 @@
       if (o.type && p.type !== o.type) return false;
       if (o.adjacent === false && p.adjacent === true) return false;
       if (o.withValues && !(p.n_values > 0)) return false;
+      if (o.anode === NONE && strList(p.anodes).length) return false;
+      if (o.anode && o.anode !== NONE && strList(p.anodes).indexOf(o.anode) < 0) return false;
       return !res.length || matchesAll(paperHay(p), res);
     });
   }
@@ -512,6 +552,7 @@
     paper: function (p) { return [textOrNull(p.first_author), intOrNull(p.year), str(p.doc_id)]; },
     year: function (p) { return [intOrNull(p.year), textOrNull(p.first_author)]; },
     title: function (p) { return [textOrNull(p.title)]; },
+    anode: function (p) { return [firstAnode(p), textOrNull(p.first_author), intOrNull(p.year)]; },
     journal: function (p) { return [textOrNull(p.journal)]; },
     values: function (p) { return [intOrNull(p.n_values)]; },
     disputed: function (p) {
@@ -597,7 +638,7 @@
 
   function isPaperSort(key) { return typeof key === 'string' && Object.prototype.hasOwnProperty.call(PAPER_SORTS, key); }
 
-  // /papers/: {q, type, adjacent, withValues, sort, dir}; defaults (all papers, by first author) are omitted.
+  // /papers/: {q, type, adjacent, withValues, anode, sort, dir}; defaults (all papers, by first author) are omitted.
   function encodePaperState(state) {
     var s = state || PAPER_DEFAULT_STATE;
     var p = new URLSearchParams();
@@ -605,6 +646,7 @@
     if (PAPER_TYPES.indexOf(s.type) >= 0) p.set('type', s.type);
     if (s.adjacent === false) p.set('adjacent', '0');
     if (s.withValues) p.set('values', '1');
+    if (s.anode) p.set('anode', s.anode);
     var sort = isPaperSort(s.sort) ? s.sort : 'paper';
     if (sort !== 'paper') p.set('sort', sort);
     if (s.dir === 'desc') p.set('dir', 'desc');
@@ -621,6 +663,7 @@
       type: PAPER_TYPES.indexOf(type) >= 0 ? type : '',
       adjacent: !/^(0|false|no|off)$/i.test(str(p.get('adjacent'))),
       withValues: /^(1|true|yes|on)$/i.test(str(p.get('values'))),
+      anode: str(p.get('anode')),
       sort: isPaperSort(sort) ? sort : 'paper',
       dir: p.get('dir') === 'desc' ? 'desc' : 'asc'
     };
@@ -642,6 +685,34 @@
       return collator.compare(a, b);
     });
     return order.map(function (cid) { return { cid: cid || null, values: groups[cid] }; });
+  }
+
+  // The paper page's sections: one per field, the metric fields first in meta.fields order (fields the export does
+  // not describe next, by name), then "other" quantities. Each {field, label, unit, description, values}; metric
+  // values keep the export's order, "other" values are ordered by quantity name.
+  function groupByField(values, meta) {
+    var groups = Object.create(null);
+    (values || []).forEach(function (v) {
+      var f = isBlank(v.field) ? 'other' : String(v.field);
+      (groups[f] = groups[f] || []).push(v);
+    });
+    var known = meta && meta.fields && typeof meta.fields === 'object' ? Object.keys(meta.fields) : [];
+    var order = known.filter(function (f) { return f !== 'other' && groups[f]; });
+    Object.keys(groups).sort(collator.compare).forEach(function (f) {
+      if (f !== 'other' && order.indexOf(f) < 0) order.push(f);
+    });
+    if (groups.other) order.push('other');
+    return order.map(function (f) {
+      var vs = groups[f];
+      if (f === 'other') {
+        vs = vs.map(function (v, i) { return { v: v, i: i }; }).sort(function (a, b) {
+          return cmpOne(textOrNull(a.v.quantity), textOrNull(b.v.quantity), 1) || a.i - b.i;
+        }).map(function (d) { return d.v; });
+      }
+      var help = fieldHelp(f, meta);
+      return { field: f, label: f === 'other' ? 'Other quantities' : help.description || f, unit: help.unit,
+        description: help.description, values: vs };
+    });
   }
 
   /* ---------- column and condition descriptions (tooltips) ---------- */
@@ -695,7 +766,8 @@
     var cf = meta && meta.condition_fields;
     var base = own(CONDITION_HELP, key) ? CONDITION_HELP[key] : { unit: null, description: '' };
     var f = own(cf, key) && cf[key] && typeof cf[key] === 'object' ? cf[key] : null;
-    var d = f && typeof f.description === 'string' && f.description.trim() ? clipWords(f.description) : base.description;
+    var d = f && typeof f.description === 'string' && f.description.trim() ? clipWords(f.description)
+      : base.description;
     var u = f && typeof f.unit === 'string' && f.unit.trim() ? clipWords(f.unit, 6) : base.unit;
     return { unit: u || null, description: d || '' };
   }
@@ -704,7 +776,8 @@
   function fieldHelp(key, meta) {
     if (key === 'other') return { unit: null, description: 'any other quantity, named as in the paper' };
     var f = meta && own(meta.fields, key) ? meta.fields[key] : null;
-    return { unit: f && f.unit ? String(f.unit) : null, description: f && f.description ? clipWords(f.description) : '' };
+    return { unit: f && f.unit ? String(f.unit) : null,
+      description: f && f.description ? clipWords(f.description) : '' };
   }
 
   // The conditions cell's tooltip: one line per recorded condition, "label: value — description". The lines are
@@ -843,6 +916,7 @@
     distinctCounts: distinctCounts, sortRows: sortRows, encodeState: encodeState, decodeState: decodeState,
     groupByCondition: groupByCondition, filterPapers: filterPapers, sortPapers: sortPapers,
     encodePaperState: encodePaperState, decodePaperState: decodePaperState, qaCategories: qaCategories,
+    authorsText: authorsText, firstAnode: firstAnode, paperAnodeCounts: paperAnodeCounts, groupByField: groupByField,
     hayOf: hayOf, indexRows: indexRows, paginate: paginate, pageForRow: pageForRow,
     COLUMN_HELP: COLUMN_HELP, CONDITION_HELP: CONDITION_HELP, columnHelp: columnHelp, conditionHelp: conditionHelp,
     fieldHelp: fieldHelp, conditionTooltip: conditionTooltip,

@@ -301,7 +301,8 @@ test('summarize splits disputed values into flags on the number and on the run s
 
 test('paper list URL state round trip, defaults omitted, junk ignored', () => {
   assert.equal(C.encodePaperState(C.PAPER_DEFAULT_STATE), '');
-  const s = { q: 'BDD & "x" •OH', type: 'review', adjacent: false, withValues: true, sort: 'year', dir: 'desc' };
+  const s = { q: 'BDD & "x" •OH', type: 'review', adjacent: false, withValues: true, anode: 'SnO2-Sb', sort: 'year',
+    dir: 'desc' };
   const qs = C.encodePaperState(s);
   assert.match(qs, /^\?/);
   assert.deepEqual(C.decodePaperState(qs), s);
@@ -560,4 +561,79 @@ test('sort keys are computed once per row and key', () => {
   assert.ok(rs.every((r) => r.sk && 'value:asc' in r.sk));
   assert.deepEqual(ids(C.sortRows(rs, 'value', 'desc')), ['A:2', 'Z:1', 'A:3', 'B:2', 'A:1', 'B:1']);
   assert.deepEqual(ids(C.sortRows(rs, 'value', 'asc')), ['A:1', 'B:2', 'A:3', 'Z:1', 'A:2', 'B:1']);
+});
+
+/* ---------- M3: paper pages and the paper list ---------- */
+
+test('authors: the first 10 then "et al."; without papers.authors the first author and "et al."', () => {
+  const names = Array.from({ length: 14 }, (_, i) => `Author${i + 1} A`);
+  assert.equal(C.authorsText({ authors: names.slice(0, 3), first_author: 'X' }), 'Author1 A, Author2 A, Author3 A');
+  assert.equal(C.authorsText({ authors: names.slice(0, 10) }), names.slice(0, 10).join(', '));
+  assert.equal(C.authorsText({ authors: names }), names.slice(0, 10).join(', ') + ' et al.');
+  assert.equal(C.authorsText({ authors: [], first_author: 'Iniesta' }), 'Iniesta et al.');
+  assert.equal(C.authorsText({ first_author: 'Iniesta' }), 'Iniesta et al.');
+  assert.equal(C.authorsText({ authors: null, first_author: 'Iniesta' }), 'Iniesta et al.');
+  assert.equal(C.authorsText({ authors: ['', 3, 'González-García J'], first_author: 'X' }), 'González-García J');
+  assert.equal(C.authorsText({ authors: [] }), '');
+  assert.equal(C.authorsText({}), '');
+});
+
+test('values grouped by field: metric fields in meta.fields order, then unknown fields, then "other"', () => {
+  const meta = { fields: { 'k_obs_min-1': { unit: 'min-1', description: 'observed pseudo-first-order rate constant' },
+    TOC_removal_pct: { unit: '%', description: 'TOC removal' }, oh_yield_uM: { unit: 'uM', description: '•OH yield' } } };
+  const vs = [
+    { id: 'o1', field: 'other', quantity: 'Tafel slope' },
+    { id: 't1', field: 'TOC_removal_pct' },
+    { id: 'k1', field: 'k_obs_min-1' },
+    { id: 'o2', field: 'other', quantity: 'charge transfer resistance' },
+    { id: 'z1', field: 'zeta_new' },
+    { id: 'k2', field: 'k_obs_min-1' },
+    { id: 'o3', field: 'other', quantity: null },
+    { id: 'o4', field: 'other', quantity: 'Tafel slope' }
+  ];
+  const g = C.groupByField(vs, meta);
+  assert.deepEqual(g.map((x) => x.field), ['k_obs_min-1', 'TOC_removal_pct', 'zeta_new', 'other']);
+  assert.deepEqual(g.map((x) => x.values.map((v) => v.id)), [['k1', 'k2'], ['t1'], ['z1'], ['o2', 'o1', 'o4', 'o3']]);
+  assert.equal(g[0].label, 'observed pseudo-first-order rate constant');
+  assert.equal(g[0].unit, 'min-1');
+  assert.equal(g[2].label, 'zeta_new');
+  assert.equal(g[3].label, 'Other quantities');
+  assert.deepEqual(C.groupByField([], meta), []);
+  assert.deepEqual(C.groupByField(vs.slice(0, 1), null).map((x) => x.field), ['other']);
+  assert.deepEqual(C.groupByField([{ id: 'a', field: 'b' }, { id: 'c', field: 'a' }], null).map((x) => x.field),
+    ['a', 'b']);
+});
+
+const plist = [
+  { doc_id: 'P1', first_author: 'Marselli', year: 2003, anodes: ['PbO2', 'BDD'], n_values: 21, type: 'paper' },
+  { doc_id: 'P2', first_author: 'Evans', year: 2019, anodes: [], n_values: 0, type: 'review' },
+  { doc_id: 'P3', first_author: 'Dunn', year: 2020, anodes: ['IrO2'], n_values: 4, type: 'paper' },
+  { doc_id: 'P4', first_author: 'Abe', year: 2011, anodes: ['bdd-foam'], n_values: 7, type: 'paper' },
+  { doc_id: 'P5', first_author: 'Cho', year: 2015, n_values: 2, type: 'paper' },
+  { doc_id: 'P6', first_author: 'Ba', year: 2010, anodes: ['BDD'], n_values: 3, type: 'paper',
+    authors: ['Ba K', 'Iniesta J'] }
+];
+const did = (xs) => xs.map((p) => p.doc_id);
+
+test('paper list: anode sort by the first anode alphabetically, papers without anode last in both directions', () => {
+  assert.equal(C.firstAnode(plist[0]), 'BDD');
+  assert.equal(C.firstAnode(plist[1]), null);
+  assert.equal(C.firstAnode(plist[4]), null);
+  assert.deepEqual(did(C.sortPapers(plist, 'anode', 'asc')), ['P6', 'P1', 'P4', 'P3', 'P5', 'P2']);
+  assert.deepEqual(did(C.sortPapers(plist, 'anode', 'desc')), ['P3', 'P4', 'P1', 'P6', 'P2', 'P5']);   // ties: author, reversed too
+  assert.ok(C.PAPER_SORT_KEYS.includes('anode'));
+});
+
+test('paper list: sort by year and number of values; filter by anode; search finds authors', () => {
+  assert.deepEqual(did(C.sortPapers(plist, 'year', 'asc')), ['P1', 'P6', 'P4', 'P5', 'P2', 'P3']);
+  assert.deepEqual(did(C.sortPapers(plist, 'values', 'desc')), ['P1', 'P4', 'P3', 'P6', 'P5', 'P2']);
+  assert.deepEqual(did(C.filterPapers(plist, { anode: 'BDD' })), ['P1', 'P6']);
+  assert.deepEqual(did(C.filterPapers(plist, { anode: C.NONE })), ['P2', 'P5']);
+  assert.deepEqual(did(C.filterPapers(plist, { anode: 'nothing' })), []);
+  assert.deepEqual(did(C.filterPapers(plist, { q: 'iniesta' })), ['P6']);
+  assert.deepEqual(C.paperAnodeCounts(plist), [['BDD', 2], ['bdd-foam', 1], ['IrO2', 1], ['PbO2', 1]]);
+  assert.deepEqual(C.decodePaperState(C.encodePaperState({ ...C.PAPER_DEFAULT_STATE, anode: C.NONE, sort: 'anode' })),
+    { ...C.PAPER_DEFAULT_STATE, anode: C.NONE, sort: 'anode' });
+  assert.equal(C.encodePaperState({ ...C.PAPER_DEFAULT_STATE, sort: 'anode', dir: 'desc', withValues: true }),
+    '?values=1&sort=anode&dir=desc');
 });

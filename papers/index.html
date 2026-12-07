@@ -27,11 +27,16 @@
 <main id="main">
   <h1>All <em>papers</em></h1>
   <p class="lead">Every paper in the snapshot, including reviews and context papers without extracted values. Each
-    links to its own page with its anodes, pollutants, values and flags, and to the paper itself by DOI.</p>
+    links to its own page with its anodes, pollutants, values grouped by field and flags, and to the paper itself by
+    DOI. Sort by year, anode, number of values, author, title or journal.</p>
 
   <form class="panel filters" id="p-filters" role="search" aria-label="Filter papers">
     <label class="f wide" for="p-q">Search author, title, journal, anode, pollutant
-      <input id="p-q" name="q" type="search" placeholder="e.g. BDD, Marselli, PFOA" autocomplete="off" spellcheck="false">
+      <input id="p-q" name="q" type="search" placeholder="e.g. BDD, Marselli, PFOA" autocomplete="off" spellcheck="false"
+        enterkeyhint="search">
+    </label>
+    <label class="f" for="p-anode">Anode
+      <select id="p-anode" name="anode"><option value="">All anodes</option></select>
     </label>
     <label class="f" for="p-type">Type
       <select id="p-type" name="type">

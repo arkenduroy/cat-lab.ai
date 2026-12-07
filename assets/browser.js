@@ -173,7 +173,9 @@
     if (meta.vault_commit) bits.push('vault ' + meta.vault_commit);
     if (meta.ontology_version) bits.push('ontology v' + meta.ontology_version);
     var fb = meta.flag_batch || {};
-    if (fb.name) bits.push('dispute badges from arbitration batch ' + fb.name + (fb.status ? ' (' + fb.status + ')' : ''));
+    if (fb.name) {
+      bits.push('dispute badges from arbitration batch ' + fb.name + (fb.status ? ' (' + fb.status + ')' : ''));
+    }
     // Every paper, including those without values, is reachable from the paper list.
     U.append(els.meta, [bits.join(' · '), bits.length ? ' · ' : '',
       h('a', { href: '/papers/', text: papers.length + (papers.length === 1 ? ' paper' : ' papers') })]);
@@ -206,7 +208,7 @@
     container: els.table,
     columns: ['toggle', 'paper', 'anode', 'pollutant', 'field', 'value', 'conditions', 'page', 'figtable', 'prov',
       'source'],
-    sort: state.sort, dir: state.dir, page: state.page, pageSize: state.size, presorted: true,
+    sort: state.sort, dir: state.dir, page: state.page, pageSize: state.size, presorted: true, pagerAlways: true,
     caption: 'Extracted values',
     onSort: function (key, dir) {
       state.sort = key;

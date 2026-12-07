@@ -741,3 +741,27 @@ def test_browser_shell_renders_before_the_data_and_offers_the_csv():
     ui = (ASSETS_DIR / "ui.js").read_text(encoding="utf-8")
     assert "URL.createObjectURL(blob)" in ui and "setAttribute('download', filename)" in ui
     assert "'aria-describedby': id" in ui and "role: 'tooltip'" in ui           # header explanations are accessible
+
+
+def test_paper_page_groups_values_by_field_and_shows_authors():
+    js = (ASSETS_DIR / "paper.js").read_text(encoding="utf-8")
+    assert "C.groupByField(values, meta)" in js and "C.authorsText(paper)" in js
+    assert "C.findPaper(data.papers, window.location.search)" in js          # ?doi= or ?id=
+    assert "No numeric values were extracted from this paper" in js
+    for col in ("'value'", "'run'", "'page'", "'figtable'", "'prov'", "'quantity'"):
+        assert col in js, col
+    assert "disputeNotes: true" in js
+    ui = (ASSETS_DIR / "ui.js").read_text(encoding="utf-8")
+    assert "C.quotePageLabel(v)" in ui and "'quote ' + qp" in ui               # quote from another page
+
+
+def test_papers_index_sorts_and_filters_in_the_url():
+    html = _html(PAPERS)
+    assert '<select id="p-anode" name="anode">' in html
+    for ctl in ('id="p-q"', 'id="p-type"', 'id="p-adjacent"', 'id="p-values"'):
+        assert ctl in html, ctl
+    js = (ASSETS_DIR / "papers.js").read_text(encoding="utf-8")
+    for sort in ("['paper', 'year']", "['title']", "['journal']", "['anode']", "['values']", "['disputed']"):
+        assert f"sort: {sort}" in js, sort
+    assert "C.encodePaperState(state)" in js and "C.decodePaperState(window.location.search)" in js
+    assert "C.paperHref(p)" in js and "U.doiLink(p.doi)" in js

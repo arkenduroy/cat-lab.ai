@@ -1,4 +1,9 @@
-/* Cat Lab static data browser: /paper/?doi=<doi> (or ?id=<doc_id>) — one paper and all its values. */
+/*
+ * Cat Lab paper page: /paper/?doi=<doi> (or ?id=<doc_id>) — one paper: title, authors, year, journal, DOI, anodes,
+ * pollutants, probes, tags, flags on its categories, and its values grouped by field (metric fields in meta.fields
+ * order, then other quantities), each with its run, page, figure / table, provenance, dispute badge and note, and
+ * the quote in the row's details.
+ */
 (function () {
   'use strict';
   var C = window.CatLab;
@@ -10,7 +15,7 @@
     if (!Array.isArray(list) || !list.length) return null;
     return h('div', { class: 'facet' }, [
       h('span', { class: 'facet-label', text: label }),
-      list.map(function (x) { return h('span', { class: 'pill ' + (cls || ''), text: String(x) }); })
+      list.map(function (x) { return h('span', { class: 'pill ' + (cls || ''), text: C.clipWords(String(x), 8) }); })
     ]);
   }
 
@@ -22,34 +27,43 @@
     U.append(main, h('div', { class: 'panel notice' }, [
       h('h1', { text: 'Paper not found' }),
       h('p', null, asked
-        ? ['There is no paper with ', h('code', { text: C.clipWords(asked, 5).slice(0, 100) }), ' in this snapshot of the knowledge base.']
+        ? ['There is no paper with ', h('code', { text: C.clipWords(asked, 5).slice(0, 100) }),
+          ' in this snapshot of the knowledge base.']
         : 'No paper was given. Use a link from the value browser or the paper list, or /paper/?doi=<DOI>.'),
-      h('p', null, [h('a', { href: '/papers/', text: '← All papers' }), ' · ', h('a', { href: '/browse/', text: 'Browse all values' })])
+      h('p', null, [h('a', { href: '/papers/', text: '← All papers' }), ' · ',
+        h('a', { href: '/browse/', text: 'Browse all values' })])
     ]));
   }
 
-  function render(data) {
-    var paper = C.findPaper(data.papers, window.location.search);
-    if (!paper) { notFound(window.location.search); return; }
-    var values = data.values.filter(function (v) { return v.doc_id === paper.doc_id; });
+  // An id for a section's anchor: letters, digits, - and _ only.
+  function anchor(field) { return 'field-' + String(field).replace(/[^A-Za-z0-9_-]+/g, '-'); }
+
+  function distinct(values, get) {
+    var seen = Object.create(null);
+    values.forEach(function (v) { seen[get(v) || ''] = true; });
+    return Object.keys(seen).length;
+  }
+
+  function head(paper, values) {
     var hasDoi = C.isValidDoi(paper.doi);
     var label = (paper.first_author || paper.doc_id) + (paper.year ? ' ' + paper.year : '');
-    document.title = label + ' — Cat Lab';
-    U.clear(main);
-
-    var tags = [h('span', { class: 'pill', text: paper.type || 'paper' })];
+    var nDisputed = values.filter(function (v) { return v.disputed === true; }).length;
+    var tags = [h('span', { class: 'pill', title: 'Type of paper', text: paper.type || 'paper' })];
     if (paper.adjacent === true) {
       tags.push(h('span', { class: 'pill tag', title: 'Adjacent to the core scope; kept for context', text: 'adjacent' }));
     }
-    (paper.process || []).forEach(function (p) { tags.push(h('span', { class: 'pill', text: String(p) })); });
-
-    var head = h('section', { class: 'panel paper-head' }, [
+    (paper.process || []).forEach(function (p) {
+      tags.push(h('span', { class: 'pill', title: 'Process', text: C.clipWords(String(p), 8) }));
+    });
+    var authors = C.authorsText(paper);
+    return h('section', { class: 'panel paper-head' }, [
       h('p', { class: 'crumbs' }, [h('a', { href: '/papers/', text: 'Papers' }), ' / ', paper.doc_id]),
       h('div', { class: 'tags' }, tags),
       h('h1', { text: C.clipWords(paper.title) || label }),
+      authors ? h('p', { class: 'authors', text: authors }) : null,
       h('p', { class: 'byline' }, [
-        h('strong', { text: paper.first_author || '—' }), paper.year ? ' · ' + paper.year : '',
-        paper.journal ? ' · ' + paper.journal : '', ' · ',
+        paper.year ? h('strong', { text: String(paper.year) }) : h('span', { class: 'muted', text: 'year not recorded' }),
+        paper.journal ? ' · ' + C.clipWords(paper.journal) : '', ' · ',
         hasDoi ? U.doiLink(paper.doi, 'doi:' + paper.doi + ' ↗') : h('span', { class: 'muted', text: 'no DOI recorded' })
       ]),
       h('div', { class: 'facets' }, [
@@ -60,62 +74,85 @@
       ]),
       h('p', { class: 'muted small' }, [
         values.length + (values.length === 1 ? ' value' : ' values'),
-        values.filter(function (v) { return v.disputed === true; }).length
-          ? ' · ' + values.filter(function (v) { return v.disputed === true; }).length + ' disputed' : '',
+        nDisputed ? ' · ' + nDisputed + ' disputed' : '',
         hasDoi ? ' · the full text is not served here; follow the DOI to read the paper.'
           : ' · the full text is not served here.'
       ])
     ]);
-    U.append(main, head);
+  }
 
+  function paperDisputes(paper) {
     var disputes = Array.isArray(paper.disputes) ? paper.disputes : [];
-    if (disputes.length) {
-      U.append(main, h('section', { class: 'panel' }, [
-        h('h2', { text: 'Flags on this paper’s categories' }),
-        h('p', { class: 'muted small', text: 'Arbitration flags on categorical fields (not on a number). '
-          + 'The knowledge base’s entries above are shown unchanged.' }),
-        h('ul', { class: 'disputes' }, disputes.map(function (d) {
-          return h('li', null, [
-            U.disputeBadgeEl(d), ' ', h('code', { text: d.field || '?' }), ' — ',
-            h('span', { text: C.clipWords(d.note) }), d.item ? h('span', { class: 'muted', text: ' (' + d.item + ')' }) : null
-          ]);
-        }))
-      ]));
-    }
+    if (!disputes.length) return null;
+    return h('section', { class: 'panel', 'aria-labelledby': 'flags-h' }, [
+      h('h2', { id: 'flags-h', text: 'Flags on this paper’s categories' }),
+      h('p', { class: 'muted small', text: 'Arbitration flags on categorical fields (not on a number). '
+        + 'The knowledge base’s entries above are shown unchanged.' }),
+      h('ul', { class: 'disputes' }, disputes.map(function (d) {
+        return h('li', null, [
+          U.disputeBadgeEl(d), ' ', h('code', { text: d.field || '?' }), ' — ',
+          h('span', { text: C.clipWords(d.note) }), d.item ? h('span', { class: 'muted', text: ' (' + d.item + ')' })
+            : null
+        ]);
+      }))
+    ]);
+  }
+
+  function render(data) {
+    var paper = C.findPaper(data.papers, window.location.search);
+    if (!paper) { notFound(window.location.search); return; }
+    var meta = data.meta;
+    var values = data.values.filter(function (v) { return v.doc_id === paper.doc_id; });
+    document.title = (paper.first_author || paper.doc_id) + (paper.year ? ' ' + paper.year : '') + ' — Cat Lab';
+    U.clear(main);
+    U.append(main, [head(paper, values), paperDisputes(paper)]);
 
     if (!values.length) {
-      U.append(main, h('section', { class: 'panel' }, [
-        h('h2', { text: 'Values' }),
+      U.append(main, h('section', { class: 'panel', 'aria-labelledby': 'values-h' }, [
+        h('h2', { id: 'values-h', text: 'Values' }),
         h('p', { class: 'muted', text: 'No numeric values were extracted from this paper (it may be a review or kept '
           + 'for context). Its categories above are still part of the knowledge base.' })
       ]));
       return;
     }
 
-    var groups = C.groupByCondition(values);
+    var groups = C.groupByField(values, meta);
     var rowOf = new Map();
     C.prepare(values, [paper]).forEach(function (r) { rowOf.set(r.v, r); });
+    // Anode and pollutant columns only when the paper's values differ in them; otherwise the facets above say it.
+    var cols = ['toggle', 'value'];
+    if (distinct(values, function (v) { return v.anode; }) > 1) cols.push('anode');
+    if (distinct(values, function (v) { return C.pollutantInfo(v).name; }) > 1) cols.push('pollutant');
+    cols = cols.concat(['run', 'page', 'figtable', 'prov']);
 
-    U.append(main, h('h2', { class: 'section-title', text: 'Values, by condition' }));
+    U.append(main, h('h2', { class: 'section-title', id: 'values-h', text: 'Values, by field' }));
+    U.append(main, h('nav', { class: 'field-index', 'aria-label': 'Fields of this paper' },
+      h('ul', null, groups.map(function (g) {
+        return h('li', null, h('a', { href: '#' + anchor(g.field) }, [g.label,
+          h('span', { class: 'muted', text: ' ' + g.values.length })]));
+      }))));
+
     groups.forEach(function (g) {
-      var first = g.values[0] || {};
-      var c = (first.conditions) || {};
-      var title = g.cid ? 'Condition ' + g.cid : 'Not tied to a condition';
-      var sec = h('section', { class: 'panel group' }, [
-        h('h3', null, [title, h('span', { class: 'muted small', text: ' · ' + g.values.length
-          + (g.values.length === 1 ? ' value' : ' values') })]),
-        g.cid && c.ctx ? h('p', { class: 'ctx', text: c.ctx }) : null,
-        g.cid && C.compactConditions(c) ? h('p', { class: 'muted small', text: C.compactConditions(c) }) : null
+      var hid = anchor(g.field) + '-h';
+      var sec = h('section', { class: 'panel group', id: anchor(g.field), 'aria-labelledby': hid }, [
+        h('h3', { id: hid }, [
+          g.label,
+          h('span', { class: 'muted small',
+            text: ' · ' + g.values.length + (g.values.length === 1 ? ' value' : ' values') })
+        ]),
+        h('p', { class: 'muted small field-key' }, g.field === 'other'
+          ? 'Quantities outside the closed vocabulary, each named as in the paper.'
+          : [h('code', { text: g.field }), g.unit ? ' · unit ' + g.unit : ''])
       ]);
       var holder = h('div');
       U.append(sec, holder);
       U.append(main, sec);
       var t = new U.ValueTable({
-        container: holder,
-        columns: ['toggle', 'anode', 'pollutant', 'field', 'value', 'page', 'figtable', 'prov'],
-        caption: title + ' — values'
+        container: holder, meta: meta, disputeNotes: true, pageSize: 50,
+        columns: g.field === 'other' ? ['toggle', 'quantity'].concat(cols.slice(1)) : cols,
+        caption: g.label + ' — values', emptyText: 'No values.'
       });
-      t.setRows(g.values.map(function (v) { return rowOf.get(v); }));
+      t.setRows(g.values.map(function (v) { return rowOf.get(v); }), 1);
     });
   }
 
