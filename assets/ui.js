@@ -1,5 +1,5 @@
 /*
- * Cat Lab static data browser: DOM helpers shared by index.html and paper.html.
+ * Cat Lab static data browser: DOM helpers shared by the browser (/browse/), the paper pages and the paper list.
  * Every data string reaches the page through textContent / createTextNode / setAttribute; never through HTML parsing.
  */
 (function () {
@@ -44,9 +44,10 @@
     });
   }
 
-  // {values, papers, meta} from data/*.json, relative to the page (works at /site/ on any host).
+  // {values, papers, meta} from /dataset/*.json (the site is served at a domain root: cat-lab.ai or a local server).
   function loadData() {
-    return Promise.all([fetchJson('data/values.json'), fetchJson('data/papers.json'), fetchJson('data/meta.json')])
+    return Promise.all([fetchJson('/dataset/values.json'), fetchJson('/dataset/papers.json'),
+      fetchJson('/dataset/meta.json')])
       .then(function (res) {
         if (!Array.isArray(res[0]) || !Array.isArray(res[1]) || !res[2] || typeof res[2] !== 'object') {
           throw new Error('the data files do not have the expected shape');
@@ -71,8 +72,8 @@
       h('h2', { text: 'The data snapshot could not be loaded.' }),
       h('p', { text: proto
         ? 'Browsers do not let a page read files directly from disk. Serve the folder over HTTP, e.g. '
-          + '`python3 -m http.server 8765` in the repository root, then open http://localhost:8765/site/.'
-        : 'The files in site/data/ are missing or unreadable. (' + (err && err.message ? err.message : err) + ')' })
+          + '`python3 -m http.server 8765` in the repository root, then open http://localhost:8765/browse/.'
+        : 'The files in dataset/ are missing or unreadable. (' + (err && err.message ? err.message : err) + ')' })
     ]));
   }
 

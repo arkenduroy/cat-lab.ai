@@ -1,10 +1,10 @@
-// node --test tests/js/ — unit tests for site/assets/core.js (pure logic of the static data browser).
+// node --test tests/js/ — unit tests for assets/core.js (pure logic of the static site).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const C = require('../../site/assets/core.js');
+const C = require('../../assets/core.js');
 
 const base = {
   doi: '10.5555/a.1', first_author: 'Alpha', year: 2019, journal: 'J', anode: 'BDD', run_label: null, dopant: null,
@@ -208,9 +208,9 @@ test('DOI validation and links', () => {
   assert.equal(C.doiUrl('10.1002/(SICI)1097-4660(199709)70:1<41::AID-JCTB651>3.0.CO;2-#'),
     'https://doi.org/10.1002/(SICI)1097-4660(199709)70%3A1%3C41%3A%3AAID-JCTB651%3E3.0.CO%3B2-%23');
   assert.equal(C.doiUrl('javascript:alert(1)'), null);
-  assert.equal(C.paperHref({ doi: '10.5555/a b', doc_id: 'X&1' }), 'paper.html?id=X%261');
-  assert.equal(C.paperHref({ doi: '10.5555/a.1', doc_id: 'A' }), 'paper.html?doi=10.5555%2Fa.1');
-  for (const ok of ['paper.html?doi=10.5555%2Fa.1', './', '../index.html', 'data/values.json', 'https://doi.org/10.1/x'])
+  assert.equal(C.paperHref({ doi: '10.5555/a b', doc_id: 'X&1' }), '/paper/?id=X%261');
+  assert.equal(C.paperHref({ doi: '10.5555/a.1', doc_id: 'A' }), '/paper/?doi=10.5555%2Fa.1');
+  for (const ok of ['/paper/?doi=10.5555%2Fa.1', '/browse/', '/', '/dataset/values.json', 'https://doi.org/10.1/x'])
     assert.ok(C.isSafeHref(ok), ok);
   for (const bad of ['javascript:alert(1)', 'JAVASCRIPT:x', 'data:text/html,x', '//evil.example', 'http://x', ''])
     assert.ok(!C.isSafeHref(bad), bad);
@@ -338,4 +338,30 @@ test('paper list: filter by text, type, adjacency and values; sort with nulls la
   assert.deepEqual(d(C.sortPapers(ps, 'disputed', 'desc')), ['P1', 'P2', 'P3']);
   assert.deepEqual(d(C.sortPapers(ps, 'journal', 'asc')), ['P3', 'P1', 'P2']);
   assert.deepEqual(d(C.sortPapers(ps, 'bogus', 'asc')), d(C.sortPapers(ps, 'paper', 'asc')));
+});
+
+test('QA summary: categories with integer counts, labels clipped, junk skipped; null without a usable summary', () => {
+  assert.equal(C.qaCategories(null), null);
+  assert.equal(C.qaCategories({}), null);
+  assert.equal(C.qaCategories({ categories: 'x' }), null);
+  assert.equal(C.qaCategories({ categories: [] }), null);
+  const qa = { categories: [
+    { key: 'duplicates', label: 'Duplicate values (same paper, field, value and conditions)', count: 12 },
+    { key: 'no_page', label: 'Values without a page', count: 0 },
+    { key: 'bad', label: 'not a count', count: '3' },
+    { key: 'neg', label: 'negative', count: -1 },
+    null,
+    { key: 'long', label: Array(40).fill('w').join(' '), count: 1 },
+    { key: 'nolabel', count: 2 }
+  ] };
+  const cats = C.qaCategories(qa);
+  assert.deepEqual(cats.map((c) => [c.key, c.count]), [['duplicates', 12], ['no_page', 0], ['long', 1], ['nolabel', 2]]);
+  assert.equal(C.wordCount(cats[2].label), 25);
+  assert.equal(cats[3].label, 'nolabel');
+});
+
+test('every internal link of the site is root-relative and passes the href check', () => {
+  for (const ok of ['/browse/?q=BDD', '/papers/?sort=year', '/methods/#disputes', '/site/qa/REPORT.md'])
+    assert.ok(C.isSafeHref(ok), ok);
+  assert.ok(!C.isSafeHref('//evil.example/x'));
 });

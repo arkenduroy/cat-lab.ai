@@ -1,4 +1,4 @@
-/* Cat Lab static data browser: site/index.html. Filters mirrored in the URL; sortable, incrementally rendered table. */
+/* Cat Lab static data browser: /browse/. Filters mirrored in the URL; sortable, incrementally rendered table. */
 (function () {
   'use strict';
   var C = window.CatLab;
@@ -145,7 +145,7 @@
     if (meta.ontology_version) bits.push('ontology v' + meta.ontology_version);
     // Every paper, including those without values, is reachable from the paper list.
     U.append(els.meta, [bits.join(' · '), bits.length ? ' · ' : '',
-      h('a', { href: 'papers.html', text: papers.length + (papers.length === 1 ? ' paper' : ' papers') })]);
+      h('a', { href: '/papers/', text: papers.length + (papers.length === 1 ? ' paper' : ' papers') })]);
 
     U.clear(els.notice);
     var fb = meta.flag_batch || {};
@@ -156,7 +156,7 @@
       fb.name ? h('span', null, [
         'Dispute badges come from arbitration batch ', h('code', { text: fb.name }),
         fb.status ? ' (' + fb.status + ')' : '', '. ',
-        h('a', { href: 'methods.html#disputes', text: 'What the badges mean' }), '.'
+        h('a', { href: '/methods/#disputes', text: 'What the badges mean' }), '.'
       ]) : null
     ]);
     noticeShown = true;

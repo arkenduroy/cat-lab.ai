@@ -1,9 +1,11 @@
-/* Cat Lab static data browser — same tokens as the landing page (index.html). */
+/* Cat Lab site (home, browser, papers, paper pages, methods) — one set of brand tokens. */
+/* A local fallback with Inter's metrics, so the swap to the web font does not move the text. */
+@font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107.12%;ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%}
 :root{--bg:#0b0f14;--text:#e6edf3;--muted:#8b98a8;--accent:#2dd4bf;--accent2:#0f766e;--line:#233040;--panel:#121923;--panel2:#18222e;
   --strong:#f87171;--warn:#f59e0b;--mild:#93c5fd;--cited:#a78bfa;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:4.75rem}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif;background:var(--bg);overflow-x:hidden;display:flex;flex-direction:column}
+body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 Inter,"Inter Fallback",system-ui,sans-serif;background:var(--bg);overflow-x:hidden;display:flex;flex-direction:column}
 .sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 500px at 15% -10%,#12324a 0%,transparent 60%),radial-gradient(700px 500px at 110% 110%,#0f3b36 0%,transparent 60%)}
 .sky::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(45,212,191,.25) 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(circle at 50% 40%,black 0%,transparent 70%);animation:drift 60s linear infinite}
 @keyframes drift{to{background-position:38px 38px}}
@@ -127,6 +129,34 @@ table.papers td.c-num{white-space:nowrap;font-variant-numeric:tabular-nums}
 /* methods page */
 .prose p,.prose li{color:#cfd8e3}.prose h2{margin-top:1.6rem}.prose ul{padding-left:1.2rem}
 .served{border-color:var(--accent2)}.prose .served h2{color:var(--accent);margin-top:0}
+
+/* home */
+main.home{max-width:1040px;padding:7vh 1.5rem 4rem}
+.home h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 1rem;max-width:24ch}
+.home .lead{font-size:1.12rem;max-width:680px}
+.home-search{display:flex;gap:.6rem;max-width:680px;margin:1.6rem 0 1.4rem}
+.home-search input[type=search]{flex:1;min-width:0;padding:.75rem 1rem;font-size:1rem;border-radius:10px}
+.home-search .btn{padding:.7rem 1.2rem;white-space:nowrap;justify-content:center}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:0;max-width:760px}
+.count{display:flex;flex-direction:column-reverse;justify-content:flex-end;background:rgba(18,25,35,.8);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem}
+.count dd{margin:0;font-size:1.7rem;line-height:1.25;min-height:1.25em;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.count dt{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.counts-note{margin:.6rem 0 0;max-width:760px;min-height:1.4em}
+.entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2.6rem 0 1.6rem}
+.card{background:rgba(18,25,35,.8);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+.entry{position:relative}.entry:hover,.entry:focus-within{border-color:var(--accent)}
+.entry h2{margin:0 0 .4rem;font-size:1.1rem}.entry h2 a{color:var(--text)}
+.entry h2 a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.entry p{margin:0;color:var(--muted);font-size:.93rem}
+.home-rule{max-width:760px}
+@media(max-width:800px){.entries{grid-template-columns:minmax(0,1fr)}.counts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.home-search{flex-direction:column}main.home{padding-top:2rem}}
+
+/* methods: known issues */
+ul.issues{list-style:none;padding:0;margin:.6rem 0;display:flex;flex-direction:column;gap:.3rem}
+ul.issues li{display:flex;gap:.7rem;align-items:baseline}
+.issue-count{min-width:3.2rem;text-align:right;font-variant-numeric:tabular-nums;color:var(--warn)}
+.issue-count.zero{color:var(--accent)}
 
 /* small screens: the bar scrolls away with the page (nothing can hide under it) and the nav is compact */
 @media(max-width:700px){main{padding:1rem .8rem 3rem}.top{position:relative;padding:.6rem .8rem;gap:.4rem}

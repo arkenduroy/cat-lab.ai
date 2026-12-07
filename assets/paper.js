@@ -1,4 +1,4 @@
-/* Cat Lab static data browser: site/paper.html?doi=<doi> (or ?id=<doc_id>) — one paper and all its values. */
+/* Cat Lab static data browser: /paper/?doi=<doi> (or ?id=<doc_id>) — one paper and all its values. */
 (function () {
   'use strict';
   var C = window.CatLab;
@@ -23,8 +23,8 @@
       h('h1', { text: 'Paper not found' }),
       h('p', null, asked
         ? ['There is no paper with ', h('code', { text: C.clipWords(asked, 5).slice(0, 100) }), ' in this snapshot of the knowledge base.']
-        : 'No paper was given. Use a link from the value browser, or paper.html?doi=<DOI>.'),
-      h('p', null, [h('a', { href: './', text: '← Browse all values' })])
+        : 'No paper was given. Use a link from the value browser or the paper list, or /paper/?doi=<DOI>.'),
+      h('p', null, [h('a', { href: '/papers/', text: '← All papers' }), ' · ', h('a', { href: '/browse/', text: 'Browse all values' })])
     ]));
   }
 
@@ -44,7 +44,7 @@
     (paper.process || []).forEach(function (p) { tags.push(h('span', { class: 'pill', text: String(p) })); });
 
     var head = h('section', { class: 'panel paper-head' }, [
-      h('p', { class: 'crumbs' }, [h('a', { href: './', text: 'Browse values' }), ' / ', paper.doc_id]),
+      h('p', { class: 'crumbs' }, [h('a', { href: '/papers/', text: 'Papers' }), ' / ', paper.doc_id]),
       h('div', { class: 'tags' }, tags),
       h('h1', { text: C.clipWords(paper.title) || label }),
       h('p', { class: 'byline' }, [

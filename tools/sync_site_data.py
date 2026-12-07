@@ -1,10 +1,11 @@
-"""Copy the engine's static-site export into site/data/ after validating it against the data contract.
+"""Copy the engine's static-site export into dataset/ after validating it against the data contract.
 
     python tools/sync_site_data.py [SRC_DIR]         # default ../catlab-kb-engine/site/data
-    python tools/sync_site_data.py --check site/data # validate in place, copy nothing
+    python tools/sync_site_data.py --check dataset   # validate in place, copy nothing
 
-Reads values.json, papers.json and meta.json from SRC_DIR once, validates those bytes, and writes exactly those bytes
-into site/data/. Refuses (exit 1, nothing copied) unless all three parse as strict JSON (no NaN or Infinity), every
+Reads values.json, papers.json and meta.json (and qa.json, the engine's QA summary, when SRC_DIR has one) from SRC_DIR
+once, validates those bytes, and writes exactly those bytes into dataset/, which the site serves at /dataset/.
+Refuses (exit 1, nothing copied) unless every file parses as strict JSON (no NaN or Infinity), every
 record carries only the contract's keys (an allow-list) with the contract's types, value ids are unique, every value's
 doc_id is a paper, every DOI starts with "10.", no key is named like full text (abstract, pdf, page_text, chunk, …),
 every string and key is at most 25 words and 400 characters (a quote whose text layer lost its spaces is counted by an
@@ -26,15 +27,19 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-DEST = REPO / "site" / "data"
+DEST = REPO / "dataset"
 DEFAULT_SRC = REPO.parent / "catlab-kb-engine" / "site" / "data"
 FILES = ("values.json", "papers.json", "meta.json")
+OPTIONAL_FILES = ("qa.json",)   # the QA summary for the Methods page's "Known issues"; the site works without it
 MAX_WORDS = 25
 MAX_CHARS = 400           # per string: a "word" without spaces (lost spacing in a PDF text layer) cannot be a page
 MAX_KEY_CHARS = 64
 MAX_LIST_ITEMS = 60       # per list inside a record
 MAX_LIST_WORDS = 150      # all strings of one list together
 MAX_ERRORS = 60
+MAX_AUTHORS = 200         # papers.authors: short name strings ("Iniesta J"); the site shows the first 10
+MAX_AUTHOR_CHARS = 80
+MAX_QA_CATEGORIES = 30
 OVERLAP_EDGE = 6          # two quotes are pieces of one passage when one ends with (at least) the other's first 6 words
 SPACELESS_RUN = 20        # a run of more than 20 letters in a quote is several words whose spaces the text layer lost
 LETTERS_PER_WORD = 8      # … counted as one word per 8 letters (rounded up)
@@ -83,6 +88,7 @@ PAPER_KEYS = (
     "doc_id", "doi", "title", "first_author", "year", "journal", "type", "adjacent", "process", "anodes", "pollutants",
     "probes", "oh_detection", "n_values", "n_disputed", "disputes",
 )
+PAPER_OPTIONAL = ("authors",)    # list of short author strings; missing or [] → the site shows first_author + "et al."
 PAPER_LISTS = ("process", "anodes", "pollutants", "probes", "oh_detection")
 META_KEYS = (
     "generated_at", "generator", "vault_commit", "ontology_version", "n_papers", "n_papers_with_values", "n_values",
@@ -96,6 +102,15 @@ META_INT_EXTRAS = (
 META_STR_EXTRAS = ("contract_version", "serving_rule")
 # Older exports only (now in the engine's local build report); accepted, never required, never read by the pages.
 META_OTHER_EXTRAS = ("excluded_notes", "build", "private_terms")    # private_terms: {n_terms, template_unchanged}
+# Descriptions from the engine's ontology.yaml for the site's tooltips; optional (the site has short fallbacks).
+META_COLUMNS = ("paper", "anode", "pollutant", "field", "value", "unit", "conditions", "page", "figure_table",
+                "provenance", "dispute", "quote")                    # meta.columns: column key → one sentence
+META_CONDITION_FIELDS = ("j_mA_cm2", "E_V", "E_ref", "cell_voltage_V", "pH", "temperature_C", "c0_mg_L",
+                         "supporting_ion", "cell_mode", "electrolyte")  # condition_fields: key → {unit, description}
+META_DESC_EXTRAS = ("columns", "condition_fields")
+QA_KEYS = ("generated_at", "generator", "report", "categories")
+QA_OPTIONAL = ("vault_commit", "n_values", "n_papers")
+QA_CATEGORY_KEYS = ("key", "label", "count")
 
 
 def _reject_constant(name: str):
@@ -332,6 +347,24 @@ def check_value(i: int, v, fields: set[str]) -> list[str]:
     return errs
 
 
+def _check_authors(where: str, authors) -> list[str]:
+    """papers.authors: a list of short name strings, or null. Names are metadata, not text from the paper."""
+    if authors is None:
+        return []
+    if not isinstance(authors, list) or not all(isinstance(a, str) for a in authors):
+        return [f"{where}: authors must be a list of strings"]
+    errs = []
+    if len(authors) > MAX_AUTHORS:
+        errs.append(f"{where}: authors has {len(authors)} names (max {MAX_AUTHORS})")
+    long = [a for a in authors if len(a) > MAX_AUTHOR_CHARS or word_count(a) > 8]
+    if long:
+        errs.append(f"{where}: author {long[0][:40]!r} is not a short name "
+                    f"(max 8 words, {MAX_AUTHOR_CHARS} characters)")
+    if any(not a.strip() for a in authors):
+        errs.append(f"{where}: authors has an empty name")
+    return errs
+
+
 def check_paper(i: int, p) -> list[str]:
     if not isinstance(p, dict):
         return [f"papers.json[{i}]: not an object"]
@@ -339,7 +372,9 @@ def check_paper(i: int, p) -> list[str]:
     errs = [f"{where}: missing key {k!r}" for k in PAPER_KEYS if k not in p]
     if errs:
         return errs
-    errs = _unknown(where, p, set(PAPER_KEYS))
+    errs = _unknown(where, p, set(PAPER_KEYS) | set(PAPER_OPTIONAL))
+    if "authors" in p:
+        errs += _check_authors(where, p["authors"])
     if not isinstance(p["doc_id"], str) or not p["doc_id"]:
         errs.append(f"{where}: doc_id must be a non-empty string")
     if p["doi"] is not None and not _doi_ok(p["doi"]):
@@ -368,12 +403,81 @@ def check_paper(i: int, p) -> list[str]:
     return errs
 
 
+def _check_descriptions(meta: dict) -> list[str]:
+    """meta.columns (column key → one sentence) and meta.condition_fields (key → {unit, description}), both optional.
+
+    Only the contract's keys: a column or condition the site does not know would never be shown."""
+    errs = []
+    cols = meta.get("columns")
+    if "columns" in meta:
+        if not isinstance(cols, dict) or not all(isinstance(v, str) for v in cols.values()):
+            errs.append("meta.json: columns must map column keys to strings")
+        else:
+            errs += [f"meta.json: columns.{k} is not one of {list(META_COLUMNS)}"
+                     for k in cols if k not in META_COLUMNS]
+    cf = meta.get("condition_fields")
+    if "condition_fields" in meta:
+        if not (isinstance(cf, dict) and all(
+                isinstance(f, dict) and set(f) <= {"unit", "description"} and all(_str_or_none(x) for x in f.values())
+                for f in cf.values())):
+            errs.append("meta.json: condition_fields must map condition keys to {unit, description} objects of strings")
+        else:
+            errs += [f"meta.json: condition_fields.{k} is not one of {list(META_CONDITION_FIELDS)}"
+                     for k in cf if k not in META_CONDITION_FIELDS]
+            for k, f in cf.items():
+                if isinstance(f.get("unit"), str) and (why := unit_problem(f["unit"])):
+                    errs.append(f"meta.json: condition_fields.{k}.unit {f['unit']!r} looks cut from a sentence ({why})")
+    return errs
+
+
+def check_qa(qa) -> list[str]:
+    """dataset/qa.json, the engine's QA summary: counts per category and a link to the report; never examples."""
+    if not isinstance(qa, dict):
+        return ["qa.json: must be an object"]
+    errs = [f"qa.json: missing key {k!r}" for k in QA_KEYS if k not in qa]
+    errs += _unknown("qa.json", qa, set(QA_KEYS) | set(QA_OPTIONAL))
+    for k in ("generated_at", "generator", "vault_commit"):
+        if k in qa and not _str_or_none(qa[k]):
+            errs.append(f"qa.json: {k} must be a string")
+    for k in ("n_values", "n_papers"):
+        if k in qa and not _is_int(qa[k]):
+            errs.append(f"qa.json: {k} must be an integer")
+    report = qa.get("report")
+    if "report" in qa and not (isinstance(report, str) and re.fullmatch(r"/[A-Za-z0-9._/-]*", report)
+                               and not report.startswith("//") and ".." not in report):
+        errs.append(f"qa.json: report must be a path on this site such as /site/qa/REPORT.md, not {report!r}")
+    cats = qa.get("categories")
+    if "categories" in qa:
+        if not isinstance(cats, list):
+            errs.append("qa.json: categories must be a list")
+        else:
+            if len(cats) > MAX_QA_CATEGORIES:
+                errs.append(f"qa.json: {len(cats)} categories (max {MAX_QA_CATEGORIES})")
+            keys = Counter(c.get("key") for c in cats if isinstance(c, dict))
+            errs += [f"qa.json: category key {k!r} repeats" for k, n in keys.items() if n > 1]
+            for j, c in enumerate(cats):
+                where = f"qa.json: categories[{j}]"
+                if not isinstance(c, dict):
+                    errs.append(f"{where} must be an object")
+                    continue
+                errs += [f"{where}: missing key {k!r}" for k in QA_CATEGORY_KEYS if k not in c]
+                errs += _unknown(where, c, set(QA_CATEGORY_KEYS))
+                if not (isinstance(c.get("key"), str) and re.fullmatch(r"[a-z][a-z0-9_]{0,40}", c["key"])):
+                    errs.append(f"{where}: key must be a short snake_case name")
+                if not (isinstance(c.get("label"), str) and c["label"].strip()):
+                    errs.append(f"{where}: label must be a non-empty string")
+                if not (_is_int(c.get("count")) and c["count"] >= 0):
+                    errs.append(f"{where}: count must be a non-negative integer")
+    return errs
+
+
 def check_meta(meta) -> list[str]:
     if not isinstance(meta, dict):
         return ["meta.json: must be an object"]
     errs = [f"meta.json: missing key {k!r}" for k in META_KEYS if k not in meta]
-    errs += _unknown("meta.json", meta,
-                     set(META_KEYS) | set(META_INT_EXTRAS) | set(META_STR_EXTRAS) | set(META_OTHER_EXTRAS))
+    errs += _unknown("meta.json", meta, set(META_KEYS) | set(META_INT_EXTRAS) | set(META_STR_EXTRAS)
+                     | set(META_OTHER_EXTRAS) | set(META_DESC_EXTRAS))
+    errs += _check_descriptions(meta)
     for k in ("generated_at", "generator", "ontology_version", "disclaimer", *META_STR_EXTRAS):
         if k in meta and not isinstance(meta[k], str):
             errs.append(f"meta.json: {k} must be a string")
@@ -472,8 +576,9 @@ def check_quote_overlap(values) -> list[str]:
     return errors
 
 
-def validate(values, papers, meta) -> tuple[list[str], list[str]]:
-    """(errors, warnings) for one export. Any error means the export must not be served."""
+def validate(values, papers, meta, qa=None) -> tuple[list[str], list[str]]:
+    """(errors, warnings) for one export (qa: the parsed qa.json, or None when there is none). Any error means the
+    export must not be served."""
     errors: list[str] = []
     warnings: list[str] = []
     if not isinstance(values, list):
@@ -481,6 +586,9 @@ def validate(values, papers, meta) -> tuple[list[str], list[str]]:
     if not isinstance(papers, list):
         return ["papers.json: must be a JSON array"], warnings
     errors += check_meta(meta)
+    if qa is not None:
+        errors += check_qa(qa)
+        errors += check_serving_rule("qa.json", qa)
     fields = set(meta["fields"]) if isinstance(meta, dict) and isinstance(meta.get("fields"), dict) else set()
     for name, obj in (("values.json", values), ("papers.json", papers), ("meta.json", meta)):
         errors += check_serving_rule(name, obj)
@@ -529,7 +637,7 @@ def counts(values, papers) -> dict:
 
 
 def read_dir(src: Path) -> tuple[dict[str, bytes], list[str]]:
-    """The raw bytes of the three files, each read exactly once."""
+    """The raw bytes of the three files (and of qa.json when present), each read exactly once."""
     raw, errors = {}, []
     for name in FILES:
         path = src / name
@@ -537,6 +645,9 @@ def read_dir(src: Path) -> tuple[dict[str, bytes], list[str]]:
             errors.append(f"{path}: missing")
             continue
         raw[name] = path.read_bytes()
+    for name in OPTIONAL_FILES:
+        if (src / name).is_file():
+            raw[name] = (src / name).read_bytes()
     return raw, errors
 
 
@@ -562,27 +673,28 @@ def validate_dir(src: Path) -> tuple[list[str], list[str], dict]:
     data, errors = load_dir(src)
     if errors:
         return errors, [], data
-    errs, warns = validate(data["values.json"], data["papers.json"], data["meta.json"])
+    errs, warns = validate(data["values.json"], data["papers.json"], data["meta.json"], data.get("qa.json"))
     return errs, warns, data
 
 
 def copy_into(raw: dict[str, bytes], dest: Path) -> None:
-    """Write exactly the validated bytes into dest: all three to temporary files first, then three atomic renames."""
+    """Write exactly the validated bytes into dest: every file to a temporary file first, then atomic renames."""
     dest.mkdir(parents=True, exist_ok=True)
+    names = [n for n in (*FILES, *OPTIONAL_FILES) if n in raw]
     tmps: dict[str, str] = {}
     try:
-        for name in FILES:
+        for name in names:
             fd, tmp = tempfile.mkstemp(prefix=f".{name}.", dir=dest)
             tmps[name] = tmp
             with os.fdopen(fd, "wb") as out:
                 out.write(raw[name])
-        for name in FILES:
+        for name in names:
             os.replace(tmps.pop(name), dest / name)
     finally:
         for tmp in tmps.values():
             if os.path.exists(tmp):
                 os.unlink(tmp)
-    for name in FILES:
+    for name in names:
         if hashlib.sha256((dest / name).read_bytes()).digest() != hashlib.sha256(raw[name]).digest():
             raise RuntimeError(f"{dest / name} changed while it was being written")
 
@@ -590,7 +702,7 @@ def copy_into(raw: dict[str, bytes], dest: Path) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("src", nargs="?", default=str(DEFAULT_SRC), help=f"export directory (default {DEFAULT_SRC})")
-    ap.add_argument("--dest", default=str(DEST), help="where the site reads its data (default site/data)")
+    ap.add_argument("--dest", default=str(DEST), help="where the site reads its data (default dataset/)")
     ap.add_argument("--check", action="store_true", help="validate SRC only; copy nothing")
     args = ap.parse_args(argv)
     src, dest = Path(args.src).resolve(), Path(args.dest).resolve()
@@ -601,7 +713,10 @@ def main(argv: list[str] | None = None) -> int:
     if not errors:
         data, errors = parse_all(raw, src)
     if not errors:
-        errors, warnings = validate(data["values.json"], data["papers.json"], data["meta.json"])
+        errors, warnings = validate(data["values.json"], data["papers.json"], data["meta.json"], data.get("qa.json"))
+    if "qa.json" not in raw and (dest / "qa.json").is_file() and src != dest and not args.check:
+        warnings.append(f"{src} has no qa.json; {dest / 'qa.json'} is kept from an earlier sync — check it still "
+                        f"describes this export, or delete it")
     for w in warnings:
         print(f"warning: {w}", file=sys.stderr)
     if errors:
@@ -618,6 +733,11 @@ def main(argv: list[str] | None = None) -> int:
           f"{c['paper_level_disputes']} paper-level flags")
     if c["quote_status"]:
         print("values without a quote: " + ", ".join(f"{n} {k}" for k, n in c["quote_status"].items()))
+    qa = data.get("qa.json")
+    if qa is not None:
+        print("qa.json: " + ", ".join(f"{x['key']} {x['count']}" for x in qa["categories"]))
+    else:
+        print("qa.json: none (the Methods page says the QA report is not available)")
     print("values per field:")
     for field, n in c["per_field"].items():
         print(f"  {field:<28} {n}")
@@ -625,7 +745,8 @@ def main(argv: list[str] | None = None) -> int:
         print("checked only; nothing copied.")
         return 0
     copy_into(raw, dest)
-    print(f"copied {', '.join(FILES)} → {dest} (exactly the bytes validated above)")
+    print(f"copied {', '.join(n for n in (*FILES, *OPTIONAL_FILES) if n in raw)} → {dest} "
+          f"(exactly the bytes validated above)")
     return 0
 
 

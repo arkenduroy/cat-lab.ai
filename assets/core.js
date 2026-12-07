@@ -101,15 +101,15 @@
   }
 
   function paperHref(rec) {
-    if (rec && isValidDoi(rec.doi)) return 'paper.html?doi=' + encodeURIComponent(rec.doi);
-    return 'paper.html?id=' + encodeURIComponent(str(rec && rec.doc_id));
+    if (rec && isValidDoi(rec.doi)) return '/paper/?doi=' + encodeURIComponent(rec.doi);
+    return '/paper/?id=' + encodeURIComponent(str(rec && rec.doc_id));
   }
 
   function cleanDoi(s) {
     return str(s).trim().replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i, '').toLowerCase();
   }
 
-  // papers.json record for paper.html?doi=… (case-insensitive) or ?id=…; null when unknown.
+  // papers.json record for /paper/?doi=… (case-insensitive) or ?id=…; null when unknown.
   function findPaper(papers, search) {
     var p = new URLSearchParams(search || '');
     var doi = cleanDoi(p.get('doi'));
@@ -551,7 +551,7 @@
 
   function isPaperSort(key) { return typeof key === 'string' && Object.prototype.hasOwnProperty.call(PAPER_SORTS, key); }
 
-  // papers.html: {q, type, adjacent, withValues, sort, dir}; defaults (all papers, by first author) are omitted.
+  // /papers/: {q, type, adjacent, withValues, sort, dir}; defaults (all papers, by first author) are omitted.
   function encodePaperState(state) {
     var s = state || PAPER_DEFAULT_STATE;
     var p = new URLSearchParams();
@@ -598,6 +598,21 @@
     return order.map(function (cid) { return { cid: cid || null, values: groups[cid] }; });
   }
 
+  /* ---------- the QA summary (dataset/qa.json, optional) ---------- */
+
+  // [{key, label, count}] from qa.json's categories, skipping malformed entries; null when there is no usable summary.
+  function qaCategories(qa) {
+    if (!qa || typeof qa !== 'object' || !Array.isArray(qa.categories)) return null;
+    var out = [];
+    qa.categories.forEach(function (c) {
+      if (!c || typeof c !== 'object' || !Number.isInteger(c.count) || c.count < 0) return;
+      var label = clipWords(str(c.label) || str(c.key));
+      if (!label) return;
+      out.push({ key: str(c.key), label: label, count: c.count });
+    });
+    return out.length ? out : null;
+  }
+
   return {
     NONE: NONE, PROBE_PREFIX: PROBE_PREFIX, PROBE_ANY: PROBE_ANY, PAGE_SIZE: PAGE_SIZE, MAX_WORDS: MAX_WORDS,
     MAX_CHARS: MAX_CHARS, DEFAULT_STATE: DEFAULT_STATE, SORT_KEYS: SORT_KEYS, DISPUTE_CLASSES: DISPUTE_CLASSES,
@@ -612,6 +627,6 @@
     indexPapers: indexPapers, prepare: prepare, filterRows: filterRows, summarize: summarize,
     distinctCounts: distinctCounts, sortRows: sortRows, encodeState: encodeState, decodeState: decodeState,
     groupByCondition: groupByCondition, filterPapers: filterPapers, sortPapers: sortPapers,
-    encodePaperState: encodePaperState, decodePaperState: decodePaperState
+    encodePaperState: encodePaperState, decodePaperState: decodePaperState, qaCategories: qaCategories
   };
 });

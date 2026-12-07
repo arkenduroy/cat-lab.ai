@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Methods — Cat Lab</title>
+<meta name="description" content="How the Cat Lab values were extracted, cross-checked by a second model and arbitrated, and what the site serves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f766e'/%3E%3Ctext x='16' y='21' font-size='14' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-weight='700'%3E%E2%80%A2OH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="sky"></div>
+<header class="top">
+  <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>Cat Lab<span class="sr-only"> home</span></a>
+  <nav aria-label="Site">
+    <a href="/browse/">Browse values</a>
+    <a href="/papers/">Papers</a>
+    <a href="/methods/" aria-current="page">Methods</a>
+  </nav>
+</header>
+<main id="main" class="narrow prose">
+  <h1>Methods</h1>
+  <p class="lead">How the values on this site were extracted, cross-checked and arbitrated, and how far to trust them.</p>
+  <p class="panel">In short: the values are <strong>reference extractions</strong>, <strong>cross-checked by a second
+  model and arbitrated</strong>, and <strong>not yet fully hand-validated</strong>. <strong>Every value links to its
+  paper's DOI</strong> and carries its page, and <strong>quotes are limited to 25 words</strong>.</p>
+
+  <section class="panel served" aria-labelledby="served-h">
+    <h2 id="served-h">What is served</h2>
+    <p>Only extracted values with their units and conditions, verbatim snippets of at most 25 words, page / figure /
+      table references and DOI links. Never full text, abstracts, PDFs or page images. The site is a set of static
+      files: no server, no accounts, no model calls.</p>
+    <p class="small muted">This snapshot: <span data-meta="n_values">…</span> values from
+      <span data-meta="n_papers">…</span> papers (<span data-meta="n_papers_with_values">…</span> with values),
+      <span data-meta="n_disputed">…</span> of them disputed<span id="disputed-split" hidden> (<span
+      data-meta="n_disputed_value_scope">…</span> on the number, <span data-meta="n_disputed_setup_scope">…</span> on
+      the run’s setup)</span>; generated <span data-meta="generated_at">…</span> from
+      vault commit <code data-meta="vault_commit">…</code>, ontology v<span data-meta="ontology_version">…</span>.
+      <span id="quote-line" hidden><span data-meta="n_values_with_quote">…</span> values carry a quote<span
+      id="quote-split" hidden>; for <span data-meta="n_quote_withheld">…</span> the quote is withheld to keep quotes
+      apart, <span data-meta="n_quote_not_located">…</span> were not located automatically, <span
+      data-meta="n_quote_no_text">…</span> have no text layer</span>.</span>
+      <span id="snapshot-missing" hidden>(The data snapshot could not be loaded.)</span></p>
+  </section>
+
+  <h2>Scope</h2>
+  <p>•OH generation and electro-oxidation of organic pollutants: anodic oxidation on any anode material, detection and
+    quantification of •OH, anode materials and their stability for this purpose, and reactor design. Electro-Fenton
+    and persulfate activation are included only where an electrode-generated species is central. Some papers are kept
+    as adjacent context (for example OER catalysis) and are tagged “adjacent”.</p>
+
+  <h2>Extraction</h2>
+  <p>Each of the <span data-meta="n_papers">…</span> production notes was extracted once by a Claude Sonnet extractor working from the page-marked text
+    layer of the PDF; a page image was rendered only for figures or garbled tables, at most four pages per paper. The
+    result is a structured note in a closed vocabulary (ontology v0.3). Every number carries the page it was printed
+    on, and a number without a page fails validation. A value that is not in the paper is left empty, never estimated.
+    Numbers the paper attributes to other work are kept separately with provenance “cited”. A Claude Haiku checker
+    reviewed each note, and a validator enforces the schema.</p>
+  <p>The browser lists every per-condition metric, every cited value, and every numeric key-numbers row not already
+    represented, each with the anode, pollutant and operating conditions of the run, the page, figure / table pointers
+    and, where the number was located on that page, a verbatim quote of at most 25 words — unless a nearby quote of
+    the same paper is already served: quotes are kept at least 25 words apart and at most 75 quoted words per page, so
+    they can never be pieced together into longer text.</p>
+
+  <h2>Cross-check</h2>
+  <p>The figures in this section and the next are from the October 2026 cross-check and arbitration run. An
+    independent model, Qwen3.5-397B (temperature 0), re-extracted 128 of the papers with the same brief, twice. A
+    field-by-field comparison (numbers within 2 %, ranges, units, pages ±1, vocabulary synonyms) found agreement with
+    the knowledge base on 89.1 % of the fields both filled (95 % interval 87.7–90.5 %, both runs). Qwen agreed with
+    itself on 96.7 % (95.9–97.4 %).</p>
+
+  <h2 id="disputes">Arbitration and dispute badges</h2>
+  <p>516 disagreements (455 conflicts Qwen repeated in both runs, and 61 knowledge-base statements the Qwen verifier
+    rejected in both runs) were each judged blind by two arbiters, Qwen3.5-397B and an isolated Claude Sonnet agent.
+    Each saw the field definition, the relevant page text and page images, and the two candidates in random order
+    without their source. A third arbiter (Claude Opus) judged the 173 left unresolved. 17 items were excluded as
+    cross-check artefacts before the flags were queued, so the flag batch itself lists no exclusions.</p>
+  <ul>
+    <li><span class="badge dispute-strong">competing reading favoured</span> PROBABLE Qwen-right: the arbiters agree
+      with the competing reading. Treat the value shown with the most caution.</li>
+    <li><span class="badge dispute-warn">unresolved</span> UNRESOLVED: the arbiters did not settle it.</li>
+    <li><span class="badge dispute-mild">KB reading favoured</span> PROBABLE production-right: the arbiters agree with
+      the knowledge base. This is weaker evidence than the reverse, because the Claude arbiters share a model family
+      with the extractor.</li>
+    <li>A badge that begins “setup disputed”, such as <span class="badge dispute-strong">setup disputed · competing
+      reading favoured</span>, keeps its class colour: the flag is on the run’s conditions or record, not on the number
+      itself.</li>
+  </ul>
+  <p>Every arbitrated value carries a badge and a one-line note; the value shown is always the knowledge base’s,
+    unchanged, never silently corrected. The flags come from the batch <code data-meta="flag_batch.name">…</code>
+    (<span data-meta="flag_batch.status">…</span>; <span data-meta="flag_batch.n_pending">…</span> pending flags).</p>
+
+  <h2>Validation status</h2>
+  <p>These are reference extractions, not gold, and not yet fully hand-validated: an owner hand-check of 40 sampled
+    disagreements is pending, and a hand-annotated gold set is in progress. Use the page reference and the DOI to check any value
+    against the paper before relying on it.</p>
+
+  <section class="panel known" id="known-issues" aria-labelledby="known-h">
+    <h2 id="known-h">Known issues</h2>
+    <p>An automatic quality pass over the exported values counts the problems below. It changes nothing: the values
+      are served as extracted, and the report lists the worst examples of each kind.</p>
+    <p class="muted" id="qa-loading">Loading the QA summary…</p>
+    <ul class="issues" id="qa-list" hidden></ul>
+    <p class="small muted" id="qa-meta" hidden></p>
+    <p id="qa-missing" hidden>The QA report is not available for this snapshot.</p>
+  </section>
+
+  <p><a class="btn primary" href="/browse/">Browse the values →</a></p>
+</main>
+<footer class="site">Cat Lab · scope: •OH generation and electro-oxidation of organic pollutants ·
+  <a href="/browse/">Browse values</a> · <a href="/papers/">Papers</a> · <a href="/methods/">Methods</a> ·
+  <a href="https://kb.cat-lab.ai/">Owner sign-in</a> · <a href="https://github.com/arkenduroy/cat-lab.ai">Site source</a></footer>
+<script src="/assets/core.js"></script>
+<script src="/assets/methods.js"></script>
+</body>
+</html>

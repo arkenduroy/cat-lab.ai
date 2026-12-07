@@ -1,4 +1,5 @@
-"""The static data browser (site/): data contract and serving rule, local-only scripts, CSP, no HTML injection."""
+"""The static site (/, /browse/, /papers/, /paper/, /methods/, assets/, dataset/; /site/* redirects): data contract and
+serving rule, local-only scripts, CSP, no HTML injection."""
 from __future__ import annotations
 
 import copy
@@ -12,10 +13,30 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parent.parent
-SITE = REPO / "site"
-DATA = SITE / "data"
-PAGES = ("index.html", "paper.html", "papers.html", "methods.html")
-ASSETS = ("core.js", "ui.js", "browser.js", "paper.js", "papers.js", "methods.js", "style.css")
+DATA = REPO / "dataset"
+ASSETS_DIR = REPO / "assets"
+HOME = "index.html"
+BROWSE = "browse/index.html"
+PAPER = "paper/index.html"
+PAPERS = "papers/index.html"
+METHODS = "methods/index.html"
+PAGES = (HOME, BROWSE, PAPER, PAPERS, METHODS)
+# The first site version's pages, now redirects that keep the query string and hash.
+REDIRECTS = {"site/index.html": "/browse/", "site/paper.html": "/paper/", "site/papers.html": "/papers/",
+             "site/methods.html": "/methods/"}
+ASSETS = ("core.js", "ui.js", "browser.js", "paper.js", "papers.js", "methods.js", "home.js", "redirect.js",
+          "style.css")
+CSP_DIRECTIVES = ("default-src 'self'", "script-src 'self'", "connect-src 'self'", "img-src 'self' data:",
+                  "style-src 'self' https://fonts.googleapis.com", "font-src https://fonts.gstatic.com",
+                  "object-src 'none'", "base-uri 'self'", "form-action 'self'")
+
+
+def _html(page: str) -> str:
+    return (REPO / page).read_text(encoding="utf-8")
+
+
+def _text(html: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
 
 _spec = importlib.util.spec_from_file_location("sync_site_data", REPO / "tools" / "sync_site_data.py")
 sync = importlib.util.module_from_spec(_spec)
@@ -59,9 +80,24 @@ def _dataset():
     return values, papers, meta
 
 
-def _write(dirpath: Path, values, papers, meta) -> Path:
+def _qa():
+    return {
+        "generated_at": "2026-12-08T01:00:00Z", "generator": "catlab-kb-engine eval/export/qa_report.py",
+        "report": "/site/qa/REPORT.md",
+        "categories": [
+            {"key": "duplicates", "label": "Duplicate values (same paper, field, value and conditions)", "count": 12},
+            {"key": "no_page", "label": "Values without a page", "count": 0},
+            {"key": "quotes_touching", "label": "Quotes from one page whose spans touch or overlap", "count": 0},
+        ],
+    }
+
+
+def _write(dirpath: Path, values, papers, meta, qa=None) -> Path:
     dirpath.mkdir(parents=True, exist_ok=True)
-    for name, obj in (("values.json", values), ("papers.json", papers), ("meta.json", meta)):
+    files = [("values.json", values), ("papers.json", papers), ("meta.json", meta)]
+    if qa is not None:
+        files.append(("qa.json", qa))
+    for name, obj in files:
         (dirpath / name).write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
     return dirpath
 
@@ -70,7 +106,7 @@ def _errors(values, papers, meta):
     return sync.validate(values, papers, meta)[0]
 
 
-# ---------- the data actually in site/data ----------
+# ---------- the data actually in dataset/ ----------
 
 # Errors from the content rules added with the run_label export (vault-internal remarks, units cut from a sentence,
 # quotes from a text layer without spaces). The export from before that change is known to carry them.
@@ -80,8 +116,9 @@ _CONTENT_RULES = re.compile(r"vault-internal remark|looks cut from a sentence|qu
 def test_site_data_obeys_contract_and_serving_rule():
     present = sorted(p.name for p in DATA.glob("*.json"))
     if not present:
-        pytest.skip("site/data holds no export yet (run tools/sync_site_data.py)")
-    assert present == sorted(sync.FILES), f"site/data must hold exactly {sync.FILES}, found {present}"
+        pytest.skip("dataset/ holds no export yet (run tools/sync_site_data.py)")
+    assert set(sync.FILES) <= set(present) <= set(sync.FILES) | set(sync.OPTIONAL_FILES), \
+        f"dataset/ must hold {sync.FILES} (and optionally {sync.OPTIONAL_FILES}), found {present}"
     errors, _warnings, data = sync.validate_dir(DATA)
     content = [e for e in errors if _CONTENT_RULES.search(e)]
     other = [e for e in errors if not _CONTENT_RULES.search(e)]
@@ -89,7 +126,7 @@ def test_site_data_obeys_contract_and_serving_rule():
     assert data["values.json"], "values.json is empty"
     legacy = not any("run_label" in v for v in data["values.json"])
     if content and legacy:
-        pytest.xfail(f"site/data predates the run_label export: {len(content)} content-rule problems; "
+        pytest.xfail(f"dataset/ predates the run_label export: {len(content)} content-rule problems; "
                      f"re-sync with tools/sync_site_data.py (which refuses this export)")
     assert not content, "\n".join(content[:30])
 
@@ -98,8 +135,9 @@ def test_site_data_dir_is_tracked_not_ignored():
     assert (DATA / ".gitkeep").exists()
     if shutil.which("git") is None:
         pytest.skip("git not available")
-    r = subprocess.run(["git", "check-ignore", "-q", "site/data/values.json"], cwd=REPO, capture_output=True)
-    assert r.returncode == 1, "site/data/*.json must not be git-ignored"
+    for name in ("values.json", "qa.json"):
+        r = subprocess.run(["git", "check-ignore", "-q", f"dataset/{name}"], cwd=REPO, capture_output=True)
+        assert r.returncode == 1, f"dataset/{name} must not be git-ignored"
 
 
 # ---------- the validator ----------
@@ -407,40 +445,175 @@ def test_sync_refuses_missing_or_broken_files(tmp_path):
     assert not (tmp_path / "dest").exists()
 
 
+# ---------- optional data: qa.json, papers.authors, meta.columns, meta.condition_fields ----------
+
+def test_validator_accepts_the_optional_keys_and_works_without_them():
+    values, papers, meta = _dataset()
+    assert _errors(values, papers, meta) == []                         # none of them present
+    papers[0]["authors"] = ["Iniesta J", "González-García J", "Expósito E"] + [f"Author{i} A" for i in range(40)]
+    meta["columns"] = {k: f"What the {k} column shows." for k in sync.META_COLUMNS}
+    meta["condition_fields"] = {k: {"unit": None, "description": f"the {k} of the run"}
+                                for k in sync.META_CONDITION_FIELDS}
+    meta["condition_fields"]["j_mA_cm2"]["unit"] = "mA cm-2"
+    assert sync.validate(values, papers, meta, _qa())[0] == []
+    papers[0]["authors"] = []
+    assert _errors(values, papers, meta) == []
+
+
+@pytest.mark.parametrize("bad, expect", [
+    ("x", "authors must be a list of strings"),
+    ([1, 2], "authors must be a list of strings"),
+    ([" ".join(["w"] * 9)], "not a short name"),
+    (["A"] * 201, "max 200"),
+    ([""], "empty name"),
+])
+def test_validator_rejects_bad_authors(bad, expect):
+    values, papers, meta = _dataset()
+    papers[0]["authors"] = bad
+    assert any(expect in e for e in _errors(values, papers, meta)), expect
+
+
+def test_validator_checks_column_and_condition_descriptions():
+    cases = {
+        "columns must map": lambda m: m.update(columns=["paper"]),
+        "columns.doi_text is not one of": lambda m: m.update(columns={"doi_text": "x"}),
+        "string of 26 words": lambda m: m.update(columns={"quote": " ".join(["w"] * 26)}),
+        "condition_fields must map": lambda m: m.update(condition_fields={"pH": "acidity"}),
+        "condition_fields.ctx is not one of": lambda m: m.update(condition_fields={"ctx": {"description": "x"}}),
+        "condition_fields.pH": lambda m: m.update(condition_fields={"pH": {"unit": "mg/", "description": "x"}}),
+    }
+    for expect, mutate in cases.items():
+        values, papers, meta = _dataset()
+        mutate(meta)
+        errs = _errors(values, papers, meta)
+        assert any(expect in e for e in errs), (expect, errs)
+
+
+def test_qa_json_is_validated():
+    values, papers, meta = _dataset()
+    assert sync.validate(values, papers, meta, _qa())[0] == []
+    assert any("qa.json: must be an object" in e for e in sync.validate(values, papers, meta, ["x"])[0])
+    cases = {
+        "missing key 'categories'": lambda q: q.pop("categories"),
+        "not in the data contract": lambda q: q["categories"][0].update(examples=["a quote"]),
+        "count must be a non-negative integer": lambda q: q["categories"][0].update(count=-1),
+        "label must be a non-empty string": lambda q: q["categories"][1].update(label=""),
+        "key must be a short snake_case name": lambda q: q["categories"][1].update(key="No Page"),
+        "repeats": lambda q: q["categories"][2].update(key="no_page"),
+        "report must be a path on this site": lambda q: q.update(report="https://evil.example/r.md"),
+        "string of 26 words": lambda q: q["categories"][0].update(label=" ".join(["w"] * 26)),
+        "is not allowed": lambda q: q.update(page_text="short"),
+    }
+    for expect, mutate in cases.items():
+        qa = _qa()
+        mutate(qa)
+        errs = sync.validate(values, papers, meta, qa)[0]
+        assert any(expect in e for e in errs), (expect, errs)
+    for report in ("//evil.example/x", "/site/../../etc", "javascript:alert(1)"):
+        qa = _qa()
+        qa["report"] = report
+        assert any("report must be a path" in e for e in sync.validate(values, papers, meta, qa)[0]), report
+
+
+def test_sync_copies_qa_json_when_present_and_validates_it(tmp_path, capsys):
+    src = _write(tmp_path / "src", *_dataset(), qa=_qa())
+    dest = tmp_path / "dest"
+    assert sync.main([str(src), "--dest", str(dest)]) == 0
+    assert sorted(p.name for p in dest.iterdir()) == sorted((*sync.FILES, "qa.json"))
+    assert (dest / "qa.json").read_bytes() == (src / "qa.json").read_bytes()
+    assert "duplicates 12" in capsys.readouterr().out
+    bad = _qa()
+    bad["categories"][0]["count"] = "12"
+    src2 = _write(tmp_path / "src2", *_dataset(), qa=bad)
+    assert sync.main([str(src2), "--dest", str(tmp_path / "dest2")]) == 1
+    assert not (tmp_path / "dest2").exists()
+    errors, _w, _d = sync.validate_dir(src2)
+    assert any("count must be a non-negative integer" in e for e in errors)
+
+
+def test_sync_default_destination_is_dataset():
+    assert sync.DEST == REPO / "dataset"
+
+
 # ---------- the pages and scripts ----------
 
-@pytest.mark.parametrize("page", PAGES)
-def test_page_exists_with_csp_local_scripts_and_nav(page):
-    html = (SITE / page).read_text(encoding="utf-8")
+def _scripts(html: str) -> list[str]:
+    out = []
+    for attrs, body in re.findall(r"<script\b([^>]*)>(.*?)</script>", html, flags=re.S | re.I):
+        src = re.search(r'src="([^"]+)"', attrs)
+        assert src and not body.strip(), "inline script"
+        out.append(src.group(1))
+    return out
+
+
+def _check_csp_and_local_files(page: str, html: str) -> None:
     csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', html)
     assert csp, f"{page}: no CSP meta"
     policy = csp.group(1)
-    for directive in ("default-src 'self'", "script-src 'self'", "connect-src 'self'", "img-src 'self' data:",
-                      "style-src 'self' https://fonts.googleapis.com", "font-src https://fonts.gstatic.com"):
+    for directive in CSP_DIRECTIVES:
         assert directive in policy, f"{page}: CSP lacks {directive}"
     assert "unsafe-inline" not in policy and "unsafe-eval" not in policy
-    scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", html, flags=re.S | re.I)
-    assert scripts, f"{page}: no scripts"
-    for attrs, body in scripts:
-        src = re.search(r'src="([^"]+)"', attrs)
-        assert src and not body.strip(), f"{page}: inline script"
-        assert not re.match(r"^(https?:)?//", src.group(1)), f"{page}: remote script {src.group(1)}"
-        assert (SITE / src.group(1)).is_file(), f"{page}: missing {src.group(1)}"
+    assert html.index("Content-Security-Policy") < html.index("<script"), f"{page}: CSP must come before scripts"
+    for src in _scripts(html):
+        assert src.startswith("/assets/") and not src.startswith("//"), f"{page}: script {src} not in /assets/"
+        assert (REPO / src.lstrip("/")).is_file(), f"{page}: missing {src}"
     assert not re.search(r"\son[a-z]+\s*=", html, flags=re.I), f"{page}: inline event handler"
     assert not re.search(r"\sstyle\s*=", html, flags=re.I), f"{page}: inline style attribute (blocked by the CSP)"
     assert "<style" not in html.lower(), f"{page}: inline <style> (blocked by the CSP)"
-    for href in ('href="../index.html"', 'href="./"', 'href="papers.html"', 'href="methods.html"',
-                 'href="https://kb.cat-lab.ai/"'):
-        assert href in html, f"{page}: nav link {href} missing"
     for link in re.findall(r'<link\b[^>]*href="([^"]+)"', html):
-        assert link.startswith(("assets/", "https://fonts.googleapis.com", "data:image/svg+xml")), link
+        assert link.startswith(("/assets/", "https://fonts.googleapis.com", "data:image/svg+xml")), link
+        if link.startswith("/assets/"):
+            assert (REPO / link.lstrip("/")).is_file(), f"{page}: missing {link}"
+    assert '<meta name="referrer" content="strict-origin-when-cross-origin">' in html, page
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_page_exists_with_csp_local_scripts_and_nav(page):
+    html = _html(page)
+    _check_csp_and_local_files(page, html)
+    assert _scripts(html), f"{page}: no scripts"
+    header = re.search(r'<header class="top">(.*?)</header>', html, flags=re.S).group(1)
+    for href in ('href="/"', 'href="/browse/"', 'href="/papers/"', 'href="/methods/"'):
+        assert href in header, f"{page}: nav link {href} missing"
+    footer = re.search(r'<footer class="site">(.*?)</footer>', html, flags=re.S).group(1)
+    for href in ('href="https://kb.cat-lab.ai/">Owner sign-in', 'href="https://github.com/arkenduroy/cat-lab.ai">'
+                 'Site source', 'href="/browse/"', 'href="/papers/"', 'href="/methods/"'):
+        assert href in footer, f"{page}: footer link {href} missing"
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_pages_never_link_the_old_addresses(page):
+    html = _html(page)
+    for href in re.findall(r'(?:href|action|src)="([^"]+)"', html):
+        if href.startswith(("https://", "data:", "#")):
+            continue
+        assert not href.startswith(("site/", "/site/", "../", "data/")) or href.startswith("/site/qa/"), (page, href)
+        assert not href.endswith(".html"), (page, href)
+    for name in ("core.js", "ui.js", "browser.js", "paper.js", "papers.js", "methods.js", "home.js"):
+        src = (ASSETS_DIR / name).read_text(encoding="utf-8")
+        assert not re.search(r"['\"](?:\.\./|site/|data/|paper\.html|papers\.html|methods\.html)", src), name
+
+
+@pytest.mark.parametrize("page, target", sorted(REDIRECTS.items()))
+def test_old_pages_redirect_keeping_query_and_hash(page, target):
+    html = _html(page)
+    _check_csp_and_local_files(page, html)
+    assert '<meta name="robots" content="noindex, nofollow">' in html
+    assert f'<meta name="catlab-redirect" content="{target}">' in html
+    assert re.search(r'<noscript><meta http-equiv="refresh" content="0; url=' + re.escape(target) + r'"></noscript>',
+                     html), "no-JS fallback to the bare target"
+    assert _scripts(html) == ["/assets/redirect.js"]
+    assert html.index('name="catlab-redirect"') < html.index("/assets/redirect.js")
+    assert f'<a id="redirect-link" href="{target}">' in html, "visible link"
+    js = (ASSETS_DIR / "redirect.js").read_text(encoding="utf-8")
+    assert "location.replace(target + window.location.search + window.location.hash)" in js
 
 
 def test_assets_exist_and_never_parse_html():
     banned = re.compile(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\s*\(|new Function|"
                         r"setTimeout\(\s*['\"]|createContextualFragment|DOMParser")
     for name in ASSETS:
-        path = SITE / "assets" / name
+        path = ASSETS_DIR / name
         assert path.is_file(), name
         if name.endswith(".js"):
             src = path.read_text(encoding="utf-8")
@@ -449,10 +622,31 @@ def test_assets_exist_and_never_parse_html():
             assert not re.search(r"https?://(?!doi\.org/|kb\.cat-lab\.ai/|localhost)", src), f"{name}: remote URL"
 
 
+def test_home_has_the_purpose_counts_search_and_entry_points():
+    html = _html(HOME)
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.S).group(1)
+    assert _text(h1).strip() == ("A citation-backed dataset of •OH generation and electro-oxidation of organic "
+                                 "pollutants.")
+    for key in ("papers", "values", "fields", "disputed"):
+        assert f'data-count="{key}"' in html, key
+    assert ">disputed values<" in html
+    form = re.search(r"<form\b([^>]*)>(.*?)</form>", html, flags=re.S)
+    assert 'action="browse/"' in form.group(1) and 'method="get"' in form.group(1)
+    assert re.search(r'<input id="home-q" name="q" type="search"', form.group(2))
+    entries = re.search(r'<nav class="entries"[^>]*>(.*?)</nav>', html, flags=re.S).group(1)
+    for href, label in (("browse/", "Browse values"), ("papers/", "Papers"), ("methods/", "Methods")):
+        assert re.search(rf'<a href="{href}">{label}\b', entries), label
+    js = (ASSETS_DIR / "home.js").read_text(encoding="utf-8")
+    assert "fetch('/dataset/meta.json'" in js
+    for key in ("meta.n_papers", "meta.n_values", "Object.keys(vpf).length", "meta.n_disputed"):
+        assert key in js, key
+    assert "Values carry a verbatim quote of at most 25 words where the number could be located" in html
+    assert (REPO / "CNAME").read_text().strip() == "cat-lab.ai" and (REPO / ".nojekyll").exists()
+
+
 def test_methods_page_states_the_status_and_the_serving_rule():
-    html = (SITE / "methods.html").read_text(encoding="utf-8")
-    text = re.sub(r"<[^>]+>", " ", html)
-    text = re.sub(r"\s+", " ", text)
+    html = _html(METHODS)
+    text = _text(html)
     for phrase in ("not yet fully hand-validated", "Qwen3.5-397B", "at most 25 words", "never silently corrected",
                    "Never full text", "arbiters", "reference extractions",
                    "40 sampled disagreements is pending", "gold set is in progress",
@@ -463,52 +657,52 @@ def test_methods_page_states_the_status_and_the_serving_rule():
     assert '<span data-meta="n_papers">…</span> production notes' in html
     for key in ("n_values_with_quote", "n_quote_withheld", "n_quote_not_located", "n_quote_no_text"):
         assert f'data-meta="{key}"' in html, key
-    prose = re.search(r"<h2>Scope</h2>(.*)</main>", html, flags=re.S).group(1)
+    prose = re.search(r'<h2>Scope</h2>(.*)<section class="panel known"', html, flags=re.S).group(1)
     words = len(re.sub(r"<[^>]+>", " ", prose).split())
     assert 300 <= words <= 650, words
 
 
+def test_methods_page_has_known_issues_from_qa_json():
+    html = _html(METHODS)
+    section = re.search(r'<section class="panel known" id="known-issues"[^>]*>(.*?)</section>', html, flags=re.S)
+    assert section and "<h2" in section.group(1) and "Known issues" in section.group(1)
+    assert 'id="qa-list"' in section.group(1)
+    assert "The QA report is not available for this snapshot." in section.group(1)
+    js = (ASSETS_DIR / "methods.js").read_text(encoding="utf-8")
+    assert "getJson('/dataset/qa.json')" in js and "'/site/qa/REPORT.md'" in js
+
+
 def test_pages_never_show_the_run_label_as_an_electrode():
     for name in ("ui.js", "browser.js", "paper.js", "papers.js"):
-        src = (SITE / "assets" / name).read_text(encoding="utf-8")
+        src = (ASSETS_DIR / name).read_text(encoding="utf-8")
         assert not re.search(r"\.(anode_label|run_label)\b", src), f"{name}: read the run label through C.runLabel"
         assert "'electrode'" not in src, name
-    ui = (SITE / "assets" / "ui.js").read_text(encoding="utf-8")
+    ui = (ASSETS_DIR / "ui.js").read_text(encoding="utf-8")
     assert "row('run', C.runLabel(v))" in ui
 
 
 def test_browser_page_has_the_mixed_units_hint():
-    html = (SITE / "index.html").read_text(encoding="utf-8")
+    html = _html(BROWSE)
     assert re.search(r'<p class="hint small" id="sort-hint" role="note" hidden>Values of different fields and units '
                      r"are mixed — pick a field\s+to compare like with like\.</p>", html)
 
 
-def test_landing_page_links_the_browser_and_keeps_owner_sign_in():
-    html = (REPO / "index.html").read_text(encoding="utf-8")
-    assert "Published papers on anodic oxidation" in html and "Open-access papers" not in html
-    assert ("Values carry a verbatim quote of at most 25 words where the number could be located on its page, and "
-            "quotes are spaced so they can never be pieced together.") in html
-    assert "Each value carries a verbatim quote" not in html
-    assert 'class="btn primary" href="site/"' in html
-    assert 'href="https://kb.cat-lab.ai/">Owner sign-in' in html
-    assert 'href="site/methods.html"' in html
-    assert "Private by design" not in html
-    assert (REPO / "CNAME").read_text().strip() == "cat-lab.ai" and (REPO / ".nojekyll").exists()
-
-
-PUBLIC_PAGES = ["index.html", "site/index.html", "site/paper.html", "site/papers.html", "site/methods.html"]
+PUBLIC_PAGES = list(PAGES) + sorted(REDIRECTS)
 
 
 @pytest.mark.parametrize("page", PUBLIC_PAGES)
 def test_every_public_page_is_noindex_and_free_of_trackers(page):
-    html = (REPO / page).read_text(encoding="utf-8")
+    html = _html(page)
     assert '<meta name="robots" content="noindex, nofollow">' in html
     lowered = html.lower()
     for tracker in ("googletagmanager", "google-analytics", "gtag(", "plausible", "matomo", "hotjar",
                     'type="email"', 'type="password"', "sign up", "sign-up", "subscribe", "newsletter"):
         assert tracker not in lowered, (page, tracker)
     assert not re.search(r'<script[^>]+src="https?://', html), page
-    assert not re.search(r'<form[^>]+action=', html), page            # filter forms only; they submit nowhere
+    # Filter forms submit nowhere; the home search is a plain GET into the browser on this site.
+    for action in re.findall(r'<form[^>]+action="([^"]*)"', html):
+        assert page == HOME and action == "browse/", (page, action)
+    assert not re.search(r'<form[^>]+method="post"', html, flags=re.I), page
 
 
 def test_robots_txt_disallows_everything():
@@ -516,9 +710,16 @@ def test_robots_txt_disallows_everything():
 
 
 def test_methods_states_the_trust_level():
-    text = re.sub(r"<[^>]+>", " ", (REPO / "site/methods.html").read_text(encoding="utf-8"))
-    text = re.sub(r"\s+", " ", text)
+    text = _text(_html(METHODS))
     for phrase in ("reference extractions", "cross-checked by a second model and arbitrated",
                    "not yet fully hand-validated", "Every value links to its paper's DOI",
                    "quotes are limited to 25 words"):
         assert phrase in text, phrase
+
+
+def test_readme_documents_the_new_paths():
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    for needle in ("python tools/sync_site_data.py", "dataset/", "/browse/", "/paper/?doi=", "/papers/", "/methods/",
+                   "python3 -m http.server"):
+        assert needle in readme, needle
+    assert "site/data" not in readme.replace("catlab-kb-engine/site/data", "")   # the engine's export dir is fine

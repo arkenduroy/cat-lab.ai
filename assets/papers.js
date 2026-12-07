@@ -1,5 +1,5 @@
 /*
- * Cat Lab static data browser: site/papers.html — every paper in the snapshot, sortable, linking to paper.html.
+ * Cat Lab static data browser: /papers/ — every paper in the snapshot, sortable, linking to its /paper/ page.
  * Filters and sort are mirrored in the URL (replaceState while typing, pushState for the other controls; back and
  * forward restore them), like the value browser.
  */
@@ -123,7 +123,7 @@
     document.body.setAttribute('data-ready', 'error');
   }
 
-  U.fetchJson('data/papers.json').then(function (data) {
+  U.fetchJson('/dataset/papers.json').then(function (data) {
     if (!Array.isArray(data)) throw new Error('papers.json is not a list');
     papers = data;
     state = C.decodePaperState(window.location.search);

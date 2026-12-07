@@ -4,53 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Cat Lab — hydroxyl radical &amp; electro-oxidation knowledge base</title>
-<meta name="description" content="Cat Lab: a page-anchored knowledge base of •OH generation and electro-oxidation of organic pollutants, built from published literature.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cat Lab — a citation-backed dataset of •OH generation and electro-oxidation</title>
+<meta name="description" content="A citation-backed dataset of •OH generation and electro-oxidation of organic pollutants: values with units, conditions, page references and DOI links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f766e'/%3E%3Ctext x='16' y='21' font-size='14' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-weight='700'%3E%E2%80%A2OH%3C/text%3E%3C/svg%3E">
-<style>
-:root{--bg:#0b0f14;--text:#e6edf3;--muted:#8b98a8;--accent:#2dd4bf;--accent2:#0f766e;--line:#233040;--panel:#121923}
-*{box-sizing:border-box}html{color-scheme:dark}
-body{margin:0;min-height:100vh;color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;background:var(--bg);overflow-x:hidden}
-.sky{position:fixed;inset:0;z-index:0;background:radial-gradient(900px 500px at 15% -10%,#12324a 0%,transparent 60%),radial-gradient(700px 500px at 110% 110%,#0f3b36 0%,transparent 60%)}
-.sky::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(45,212,191,.25) 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(circle at 50% 40%,black 0%,transparent 70%);animation:drift 60s linear infinite}
-@keyframes drift{to{background-position:38px 38px}}
-main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:7vh 24px 5rem}
-.brand{display:flex;align-items:center;gap:.7rem;font-weight:700;letter-spacing:-.01em}
-.dot{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--accent),var(--accent2));box-shadow:0 0 18px var(--accent)}
-h1{font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.08;letter-spacing:-.03em;margin:2.2rem 0 1rem;font-weight:700}
-h1 em{font-style:normal;background:linear-gradient(90deg,#99f6e4,var(--accent),#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:1.15rem;color:var(--muted);max-width:640px}
-.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin:2rem 0 3.5rem}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border-radius:10px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;background:var(--panel)}
-.btn.primary{background:linear-gradient(135deg,var(--accent2),#115e59);border-color:transparent}.btn:hover{border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
-.card{background:rgba(18,25,35,.8);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;backdrop-filter:blur(6px)}
-.card h3{margin:0 0 .4rem;font-size:1rem}.card p{margin:0;color:var(--muted);font-size:.93rem}
-.pill{display:inline-block;font-size:.75rem;padding:.15rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-bottom:.6rem}
-footer{position:relative;z-index:1;color:var(--muted);font-size:.8rem;text-align:center;padding:1.5rem;border-top:1px solid var(--line)}
-footer a{color:var(--muted)}
-</style>
+<link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body class="home-page">
+<a class="skip" href="#main">Skip to the content</a>
 <div class="sky"></div>
-<main>
-  <div class="brand"><span class="dot"></span>Cat Lab</div>
-  <h1>A page-anchored knowledge base of <em>hydroxyl-radical</em> generation and electro-oxidation.</h1>
-  <p class="lead">Published papers on anodic oxidation of organic pollutants, turned into extracted values with units, conditions and page references, verbatim snippets of at most 25 words, figure and table pointers, and DOI links. Nothing else leaves the engine.</p>
-  <div class="cta">
-    <a class="btn primary" href="site/">Browse the values →</a>
-    <a class="btn" href="https://kb.cat-lab.ai/">Owner sign-in</a>
-    <a class="btn" href="https://github.com/arkenduroy/cat-lab.ai">Site source</a>
-  </div>
-  <div class="grid">
-    <div class="card"><span class="pill">values</span><h3>Every number has a page</h3><p>Rate constants, removal, current efficiency, energy per order and •OH yields, each with its anode, pollutant, electrolyte and operating point, and the page it was printed on.</p></div>
-    <div class="card"><span class="pill">evidence</span><h3>Sentence-level citations</h3><p>Values carry a verbatim quote of at most 25 words where the number could be located on its page, and quotes are spaced so they can never be pieced together. Disputed readings stay flagged, never silently corrected.</p></div>
-    <div class="card"><span class="pill">figures</span><h3>Figures catalogued, digitised</h3><p>Figure and table regions are located and described; plotted series can be read off and checked against printed values.</p></div>
-    <div class="card"><span class="pill">access</span><h3>Open to read, private to edit</h3><p>The extracted values are browsable read-only on this site as a static snapshot, with page references and DOI links. The full owner app stays private. The anode-materials scope: BDD, PbO₂, SnO₂–Sb, Ti₄O₇, MMO, and more.</p></div>
-  </div>
+<header class="top">
+  <a class="brand" href="/" aria-current="page"><span class="dot" aria-hidden="true"></span>Cat Lab<span class="sr-only"> home</span></a>
+  <nav aria-label="Site">
+    <a href="/browse/">Browse values</a>
+    <a href="/papers/">Papers</a>
+    <a href="/methods/">Methods</a>
+  </nav>
+</header>
+<main id="main" class="home">
+  <section class="hero" aria-labelledby="hero-h">
+    <h1 id="hero-h">A citation-backed dataset of <em>•OH generation</em> and electro-oxidation of organic pollutants.</h1>
+    <p class="lead">Numbers from published papers on anodic oxidation, each with its units and operating conditions, the
+      page and figure or table it was printed on, and a link to the paper.</p>
+    <form class="home-search" action="browse/" method="get" role="search" aria-label="Search the values">
+      <label class="sr-only" for="home-q">Search the values</label>
+      <input id="home-q" name="q" type="search" placeholder="e.g. BDD phenol, Marselli, coumarin"
+        autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button class="btn primary" type="submit">Search values</button>
+    </form>
+    <dl class="counts" id="counts">
+      <div class="count"><dt>papers</dt><dd data-count="papers">…</dd></div>
+      <div class="count"><dt>values</dt><dd data-count="values">…</dd></div>
+      <div class="count"><dt>fields</dt><dd data-count="fields">…</dd></div>
+      <div class="count"><dt>disputed values</dt><dd data-count="disputed">…</dd></div>
+    </dl>
+    <p class="muted small counts-note" id="counts-note">Counts from the current snapshot.</p>
+  </section>
+
+  <nav class="entries" aria-label="Start here">
+    <div class="card entry">
+      <span class="pill">values</span>
+      <h2><a href="browse/">Browse values <span aria-hidden="true">→</span></a></h2>
+      <p>Filter every extracted number by anode, pollutant, field and conditions. Each row has its page, figure or
+        table and DOI; download the filtered view as CSV.</p>
+    </div>
+    <div class="card entry">
+      <span class="pill">papers</span>
+      <h2><a href="papers/">Papers <span aria-hidden="true">→</span></a></h2>
+      <p>Every paper in the snapshot, sortable by year, anode and number of values, each with a page of its values
+        grouped by field.</p>
+    </div>
+    <div class="card entry">
+      <span class="pill">methods</span>
+      <h2><a href="methods/">Methods <span aria-hidden="true">→</span></a></h2>
+      <p>How the values were extracted, cross-checked by a second model and arbitrated, what the dispute badges mean,
+        and the known issues.</p>
+    </div>
+  </nav>
+
+  <p class="muted small home-rule">Values carry a verbatim quote of at most 25 words where the number could be located
+    on its page, and quotes are spaced so they can never be pieced together. No full text, PDFs or page images are
+    served. Reference extractions, not yet fully hand-validated: check the cited page before relying on a value.</p>
 </main>
-<footer>Cat Lab · scope: •OH generation and electro-oxidation of organic pollutants · <a href="site/">browse values</a> · <a href="site/methods.html">methods</a> · <a href="https://kb.cat-lab.ai/">owner sign-in</a></footer>
+<footer class="site">Cat Lab · scope: •OH generation and electro-oxidation of organic pollutants ·
+  <a href="/browse/">Browse values</a> · <a href="/papers/">Papers</a> · <a href="/methods/">Methods</a> ·
+  <a href="https://kb.cat-lab.ai/">Owner sign-in</a> · <a href="https://github.com/arkenduroy/cat-lab.ai">Site source</a></footer>
+<script src="/assets/home.js"></script>
 </body>
 </html>
