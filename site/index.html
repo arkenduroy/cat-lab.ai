@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Browse the values — Cat Lab</title>
+<meta name="description" content="Browse extracted values on •OH generation and electro-oxidation of organic pollutants: anode, pollutant, conditions, page and figure references, DOI links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f766e'/%3E%3Ctext x='16' y='21' font-size='14' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-weight='700'%3E%E2%80%A2OH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#table">Skip to the table</a>
+<div class="sky"></div>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="dot" aria-hidden="true"></span>Cat Lab</a>
+  <nav aria-label="Site">
+    <a href="./" aria-current="page">Browse values</a>
+    <a href="papers.html">Papers</a>
+    <a href="methods.html">Methods</a>
+    <a class="owner" href="https://kb.cat-lab.ai/">Owner sign-in</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Browse the <em>values</em></h1>
+  <p class="lead">Every number extracted from the papers, with its anode, pollutant and operating conditions, the page
+    and figure or table it was printed on, and a link to the paper. Read-only static snapshot.</p>
+
+  <div class="panel notice" id="notice" role="note"><strong>Reference extractions, not gold.</strong> Loading the snapshot…</div>
+
+  <form class="panel filters" id="filters" role="search" aria-label="Filter values">
+    <label class="f" for="f-anode">Anode / catalyst
+      <select id="f-anode" name="anode"><option value="">All anodes</option></select>
+    </label>
+    <label class="f" for="f-pollutant">Pollutant or probe
+      <select id="f-pollutant" name="pollutant"><option value="">All pollutants and probes</option></select>
+    </label>
+    <label class="f wide" for="f-field">Field
+      <select id="f-field" name="field"><option value="">All fields</option></select>
+    </label>
+    <label class="f wide" for="f-q">Search quantity, value, paper, conditions
+      <input id="f-q" name="q" type="search" placeholder="e.g. BDD sulfate, Marselli, cm-2, coumarin" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="f" for="f-prov">Provenance
+      <select id="f-prov" name="prov">
+        <option value="">Reported and cited</option>
+        <option value="reported">Reported (measured in the paper)</option>
+        <option value="cited">Cited (from other work)</option>
+      </select>
+    </label>
+    <div class="checks">
+      <label class="check" for="f-disputed"><input id="f-disputed" name="disputed" type="checkbox"> Disputed only</label>
+      <label class="check" for="f-adjacent"><input id="f-adjacent" name="adjacent" type="checkbox" checked> Include adjacent papers</label>
+      <button class="btn ghost" id="f-reset" type="button">Reset filters</button>
+    </div>
+  </form>
+
+  <div class="statusbar">
+    <p id="count" role="status" aria-live="polite">Loading…</p>
+    <div class="legend" aria-label="Badge legend">
+      <span class="badge dispute-strong">competing reading favoured</span>
+      <span class="badge dispute-warn">unresolved</span>
+      <span class="badge dispute-mild">KB reading favoured</span>
+      <span class="badge cited">cited</span>
+      <span>“setup disputed · …” (same colours): the flag is on the run’s conditions, not the number</span>
+      <a href="methods.html#disputes">what these mean</a>
+    </div>
+  </div>
+
+  <p class="hint small" id="sort-hint" role="note" hidden>Values of different fields and units are mixed — pick a field
+    to compare like with like.</p>
+  <div id="table" tabindex="-1"></div>
+
+  <p class="muted small" id="downloads">Download the data:
+    <a href="data/values.json" download>values.json</a> ·
+    <a href="data/papers.json" download>papers.json</a> ·
+    <a href="data/meta.json" download>meta.json</a>
+    — <span id="meta-line"></span>. Values, conditions, page / figure / table references, quotes of at most 25 words
+    and DOI links only; never full text.</p>
+</main>
+<footer class="site">Cat Lab · scope: •OH generation and electro-oxidation of organic pollutants ·
+  <a href="papers.html">Papers</a> · <a href="methods.html">Methods</a> · <a href="https://kb.cat-lab.ai/">owner sign-in</a></footer>
+<script src="assets/core.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/browser.js"></script>
+</body>
+</html>

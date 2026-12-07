@@ -1,0 +1,633 @@
+"""Copy the engine's static-site export into site/data/ after validating it against the data contract.
+
+    python tools/sync_site_data.py [SRC_DIR]         # default ../catlab-kb-engine/site/data
+    python tools/sync_site_data.py --check site/data # validate in place, copy nothing
+
+Reads values.json, papers.json and meta.json from SRC_DIR once, validates those bytes, and writes exactly those bytes
+into site/data/. Refuses (exit 1, nothing copied) unless all three parse as strict JSON (no NaN or Infinity), every
+record carries only the contract's keys (an allow-list) with the contract's types, value ids are unique, every value's
+doc_id is a paper, every DOI starts with "10.", no key is named like full text (abstract, pdf, page_text, chunk, …),
+every string and key is at most 25 words and 400 characters (a quote whose text layer lost its spaces is counted by an
+estimate), no string carries a vault-internal remark, units are not cut from a sentence, and the quotes of one paper do
+not overlap so that, joined, they rebuild more than 25 consecutive words of the paper. Prints the counts. Standard
+library only.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import sys
+import tempfile
+from collections import Counter, defaultdict
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+DEST = REPO / "site" / "data"
+DEFAULT_SRC = REPO.parent / "catlab-kb-engine" / "site" / "data"
+FILES = ("values.json", "papers.json", "meta.json")
+MAX_WORDS = 25
+MAX_CHARS = 400           # per string: a "word" without spaces (lost spacing in a PDF text layer) cannot be a page
+MAX_KEY_CHARS = 64
+MAX_LIST_ITEMS = 60       # per list inside a record
+MAX_LIST_WORDS = 150      # all strings of one list together
+MAX_ERRORS = 60
+OVERLAP_EDGE = 6          # two quotes are pieces of one passage when one ends with (at least) the other's first 6 words
+SPACELESS_RUN = 20        # a run of more than 20 letters in a quote is several words whose spaces the text layer lost
+LETTERS_PER_WORD = 8      # … counted as one word per 8 letters (rounded up)
+
+# Zero-width characters join words invisibly; they count as separators, never as part of one long "word".
+_ZW = re.compile("[​-‍⁠﻿]")
+_FORBIDDEN_EXACT = {"text", "full", "body", "content", "html"}
+_FORBIDDEN_PARTS = ("abstract", "fulltext", "full_text", "pdf", "page_text", "pagetext", "chunk", "paragraph",
+                    "page_image")
+_ALLOWED_TEXT_KEYS = {"value_text", "n_quote_no_text"}      # a value's printed form; a count
+_LETTER_RUN = re.compile(r"[^\W\d_]+")
+# Remarks from the vault's notes that are about the note, not the paper; they must never reach the site.
+_VAULT_REMARK = re.compile(r"(?i)\bsee (##\s*)?(Notes on structure|Limitations|Key numbers)\b|pollutants\.yaml|"
+                           r"no ontology metric|\bontology\b")
+_BRACKETS = {"(": ")", "[": "]", "{": "}"}
+
+DISPUTE_CLASSES = {"PROBABLE production-right", "PROBABLE Qwen-right", "UNRESOLVED"}
+DISPUTE_SCOPES = {"value", "condition", "record"}
+PAPER_DISPUTE_SCOPES = {"paper", "value", "condition", "record"}
+PROVENANCE = {"reported", "cited"}
+PAPER_TYPES = {"paper", "review", "context"}
+QUOTE_STATUS = {"withheld", "not_located", "no_text"}    # why quote is null: page budget / not found / no text layer
+
+VALUE_KEYS = (
+    "id", "doc_id", "doi", "first_author", "year", "journal", "anode", "dopant", "architecture",
+    "substrate", "pollutant", "probe", "field", "quantity", "value", "value_min", "value_max", "value_text", "unit",
+    "conditions", "page", "page_label", "figure", "table", "quote", "provenance", "headline", "disputed", "dispute",
+)
+VALUE_OPTIONAL = (
+    "quote_page",       # the page the quote was found on, when the value spans two pages
+    "quote_status",     # why quote is null (QUOTE_STATUS)
+    "run_label",        # the paper's own label for the run or condition; never an electrode
+    "anode_label",      # the same, under its name in older exports
+)
+VALUE_STR_OR_NULL = (
+    "doi", "first_author", "journal", "anode", "anode_label", "run_label", "architecture", "substrate", "pollutant",
+    "probe", "quantity", "unit", "page_label", "figure", "table", "quote",
+)
+COND_NUMERIC = ("j_mA_cm2", "E_V", "cell_voltage_V", "pH", "temperature_C", "c0_mg_L")   # number, [min, max] or null
+COND_STR = ("cid", "E_ref", "electrolyte", "supporting_ion", "cell_mode", "ctx", "section", "cited_ref", "cited_id")
+COND_BOOL = ("cid_inferred",)
+VALUE_DISPUTE_KEYS = {"class", "note", "item", "scope", "arbiters", "weak", "n_flags"}
+PAPER_DISPUTE_KEYS = {"field", "class", "note", "item", "scope"}
+
+PAPER_KEYS = (
+    "doc_id", "doi", "title", "first_author", "year", "journal", "type", "adjacent", "process", "anodes", "pollutants",
+    "probes", "oh_detection", "n_values", "n_disputed", "disputes",
+)
+PAPER_LISTS = ("process", "anodes", "pollutants", "probes", "oh_detection")
+META_KEYS = (
+    "generated_at", "generator", "vault_commit", "ontology_version", "n_papers", "n_papers_with_values", "n_values",
+    "n_disputed", "values_per_field", "fields", "flag_batch", "disclaimer",
+)
+META_INT_EXTRAS = (
+    "vault_notes_uncommitted", "n_disputed_value_scope", "n_disputed_setup_scope", "n_paper_disputes_listed",
+    "n_paper_disputes_setup", "n_paper_disputes_paper_level", "n_values_reported", "n_values_cited",
+    "n_values_with_quote", "n_quote_withheld", "n_quote_not_located", "n_quote_no_text",
+)
+META_STR_EXTRAS = ("contract_version", "serving_rule")
+# Older exports only (now in the engine's local build report); accepted, never required, never read by the pages.
+META_OTHER_EXTRAS = ("excluded_notes", "build", "private_terms")    # private_terms: {n_terms, template_unchanged}
+
+
+def _reject_constant(name: str):
+    raise ValueError(f"non-finite number {name} (NaN and Infinity are not JSON; browsers refuse the file)")
+
+
+def _finite_float(s: str) -> float:
+    x = float(s)
+    if not math.isfinite(x):
+        raise ValueError(f"number {s} overflows to infinity")
+    return x
+
+
+def parse_json(raw: bytes):
+    """Strict JSON: UTF-8, and no NaN, Infinity or overflowing numbers."""
+    return json.loads(raw.decode("utf-8"), parse_constant=_reject_constant, parse_float=_finite_float)
+
+
+def word_count(s: str) -> int:
+    return len(_ZW.sub(" ", s).split())
+
+
+def quote_word_estimate(s: str) -> int:
+    """Words in a quote, counting a letter run longer than SPACELESS_RUN as one word per LETTERS_PER_WORD letters.
+
+    A text layer that lost its spaces yields tokens like 'determinedusingtheferricyanide': one "word" to split(), but
+    several words of the paper."""
+    n = 0
+    for tok in _ZW.sub(" ", s).split():
+        runs = [len(r) for r in _LETTER_RUN.findall(tok) if len(r) > SPACELESS_RUN]
+        n += max(1, sum(math.ceil(r / LETTERS_PER_WORD) for r in runs))
+    return n
+
+
+def unit_problem(unit: str) -> str | None:
+    """Why a unit looks cut from a sentence ('mg L-1); Er3+ not detected', 'µm — see Limitations', 'kg CODr/')."""
+    stack = []
+    for ch in unit:
+        if ch in _BRACKETS:
+            stack.append(_BRACKETS[ch])
+        elif ch in _BRACKETS.values() and (not stack or stack.pop() != ch):
+            return "unbalanced brackets"
+    if stack:
+        return "unbalanced brackets"
+    if "see " in unit.lower():
+        return "contains 'see '"
+    if ";" in unit:
+        return "contains ';'"
+    if unit.rstrip().endswith("/"):
+        return "ends in '/'"
+    return None
+
+
+def _is_num(x) -> bool:
+    return isinstance(x, int | float) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def _is_int(x) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def _str_or_none(x) -> bool:
+    return x is None or isinstance(x, str)
+
+
+def _doi_ok(doi) -> bool:
+    return isinstance(doi, str) and doi.startswith("10.") and "/" in doi and not any(c.isspace() for c in doi)
+
+
+def _num_or_range(x) -> bool:
+    if x is None or _is_num(x):
+        return True
+    return isinstance(x, list) and len(x) == 2 and all(_is_num(y) for y in x)
+
+
+def _scalar(x) -> bool:
+    return x is None or isinstance(x, str | bool) or _is_num(x)
+
+
+def key_forbidden(key) -> bool:
+    k = re.sub(r"[^a-z0-9]+", "_", str(key).lower()).strip("_")
+    if k in _ALLOWED_TEXT_KEYS:
+        return False
+    return k in _FORBIDDEN_EXACT or k.endswith("_text") or any(part in k for part in _FORBIDDEN_PARTS)
+
+
+def walk(obj, where: str):
+    """Yield (path, key, string) for every dict key and every string value in a JSON tree."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield f"{where}.{k}", k, None
+            yield from walk(v, f"{where}.{k}")
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from walk(v, f"{where}[{i}]")
+    elif isinstance(obj, str):
+        yield where, None, obj
+
+
+def check_serving_rule(name: str, obj) -> list[str]:
+    errors = []
+    for path, key, s in walk(obj, name):
+        if key is not None:
+            key = str(key)
+            if key_forbidden(key):
+                errors.append(f"{path}: key {key!r} is not allowed (no full text, abstracts, PDFs or page text)")
+            if word_count(key) > MAX_WORDS or len(key) > MAX_KEY_CHARS:
+                errors.append(f"{path}: key of {len(key)} characters is too long: {key[:40]!r}…")
+        if s is not None:
+            n = word_count(s)
+            if n > MAX_WORDS:
+                hint = " (zero-width characters count as word breaks; strip them)" if _ZW.search(s) else ""
+                errors.append(f"{path}: string of {n} words (max {MAX_WORDS}){hint}: {s[:60]!r}…")
+            if len(s) > MAX_CHARS:
+                errors.append(f"{path}: string of {len(s)} characters (max {MAX_CHARS}): {s[:40]!r}…")
+    return errors
+
+
+def check_vault_remarks(name: str, obj) -> list[str]:
+    """No string may carry a remark about the vault note itself ('see Notes on structure', 'no ontology metric')."""
+    errors = []
+    for path, _key, s in walk(obj, name):
+        if s is not None and (m := _VAULT_REMARK.search(s)):
+            errors.append(f"{path}: vault-internal remark {m.group(0)!r} (not about the paper): {s[:60]!r}")
+    return errors
+
+
+def _unknown(where: str, obj: dict, allowed) -> list[str]:
+    return [f"{where}: key {k!r} is not in the data contract" for k in obj if k not in allowed]
+
+
+def _check_list_of_str(where: str, x) -> list[str]:
+    if not isinstance(x, list) or not all(isinstance(s, str) for s in x):
+        return [f"{where} must be a list of strings"]
+    errs = []
+    if len(x) > MAX_LIST_ITEMS:
+        errs.append(f"{where}: {len(x)} items (max {MAX_LIST_ITEMS})")
+    words = sum(word_count(s) for s in x)
+    if words > MAX_LIST_WORDS:
+        errs.append(f"{where}: {words} words in one list (max {MAX_LIST_WORDS})")
+    return errs
+
+
+def _check_dispute(where: str, d, scoped: bool) -> list[str]:
+    if not isinstance(d, dict):
+        return [f"{where}: dispute must be an object"]
+    errs = _unknown(where, d, VALUE_DISPUTE_KEYS if scoped else PAPER_DISPUTE_KEYS)
+    if d.get("class") not in DISPUTE_CLASSES:
+        errs.append(f"{where}: dispute class {d.get('class')!r} not one of {sorted(DISPUTE_CLASSES)}")
+    if not isinstance(d.get("note"), str) or not d["note"].strip():
+        errs.append(f"{where}: dispute note missing")
+    if not _str_or_none(d.get("item")):
+        errs.append(f"{where}: dispute item must be a string")
+    if scoped:
+        if d.get("scope") not in DISPUTE_SCOPES:
+            errs.append(f"{where}: dispute scope {d.get('scope')!r} not one of {sorted(DISPUTE_SCOPES)}")
+        if not _str_or_none(d.get("arbiters")):
+            errs.append(f"{where}: dispute arbiters must be a string or null")
+        if d.get("weak") is not None and not isinstance(d.get("weak"), bool):
+            errs.append(f"{where}: dispute weak must be true, false or null")
+        if d.get("n_flags") is not None and not _is_int(d.get("n_flags")):
+            errs.append(f"{where}: dispute n_flags must be an integer or null")
+    else:
+        if not isinstance(d.get("field"), str):
+            errs.append(f"{where}: paper dispute needs a field")
+        if d.get("scope") is not None and d.get("scope") not in PAPER_DISPUTE_SCOPES:
+            errs.append(f"{where}: dispute scope {d.get('scope')!r} not one of {sorted(PAPER_DISPUTE_SCOPES)}")
+    return errs
+
+
+def _check_conditions(where: str, c) -> list[str]:
+    if not isinstance(c, dict):
+        return [f"{where}: conditions must be an object"]
+    errs = _unknown(f"{where} conditions", c, set(COND_NUMERIC) | set(COND_STR) | set(COND_BOOL))
+    errs += [f"{where}: conditions.{k} must be a number, a [min, max] pair or null"
+             for k in COND_NUMERIC if not _num_or_range(c.get(k))]
+    errs += [f"{where}: conditions.{k} must be a string or null" for k in COND_STR if not _str_or_none(c.get(k))]
+    errs += [f"{where}: conditions.{k} must be true, false or null"
+             for k in COND_BOOL if c.get(k) is not None and not isinstance(c.get(k), bool)]
+    return errs
+
+
+def check_value(i: int, v, fields: set[str]) -> list[str]:
+    if not isinstance(v, dict):
+        return [f"values.json[{i}]: not an object"]
+    where = f"values.json[{i}] ({v.get('id')!r})"
+    errs = [f"{where}: missing key {k!r}" for k in VALUE_KEYS if k not in v]
+    if errs:
+        return errs
+    errs = _unknown(where, v, set(VALUE_KEYS) | set(VALUE_OPTIONAL))
+    if not isinstance(v["id"], str) or not v["id"]:
+        errs.append(f"{where}: id must be a non-empty string")
+    if not isinstance(v["doc_id"], str) or not v["doc_id"]:
+        errs.append(f"{where}: doc_id must be a non-empty string")
+    errs += [f"{where}: {k} must be a string or null" for k in VALUE_STR_OR_NULL if not _str_or_none(v.get(k))]
+    status = v.get("quote_status")
+    if status is not None:
+        if status not in QUOTE_STATUS:
+            errs.append(f"{where}: quote_status {status!r} not one of {sorted(QUOTE_STATUS)}")
+        if v["quote"] is not None:
+            errs.append(f"{where}: quote_status is only for a value without a quote")
+    if isinstance(v["quote"], str) and (n := quote_word_estimate(v["quote"])) > MAX_WORDS:
+        errs.append(f"{where}: quote of about {n} words (max {MAX_WORDS}; letter runs over {SPACELESS_RUN} characters "
+                    f"are words whose spaces the text layer lost): {v['quote'][:60]!r}")
+    if isinstance(v["unit"], str) and (why := unit_problem(v["unit"])):
+        errs.append(f"{where}: unit {v['unit']!r} looks cut from a sentence ({why})")
+    # dopant: one string, or a list of strings for a co-doped electrode (["Sb", "Er", "Gd"]); the site joins the list.
+    if not _str_or_none(v["dopant"]) and _check_list_of_str("dopant", v["dopant"]):
+        errs.append(f"{where}: dopant must be a string, a short list of strings or null")
+    if v["doi"] is not None and not _doi_ok(v["doi"]):
+        errs.append(f"{where}: DOI {v['doi']!r} does not start with '10.'")
+    if v["year"] is not None and not _is_int(v["year"]):
+        errs.append(f"{where}: year must be an integer or null")
+    for k in ("value", "value_min", "value_max"):
+        if v[k] is not None and not _is_num(v[k]):
+            errs.append(f"{where}: {k} must be a finite number or null")
+    if not isinstance(v["value_text"], str):
+        errs.append(f"{where}: value_text must be a string")
+    for k in ("page", "quote_page"):
+        if v.get(k) is not None and not _is_int(v[k]):
+            errs.append(f"{where}: {k} must be an integer or null")
+    errs += _check_conditions(where, v["conditions"])
+    if v["field"] != "other" and v["field"] not in fields:
+        errs.append(f"{where}: field {v['field']!r} is neither a meta.fields key nor 'other'")
+    if v["provenance"] not in PROVENANCE:
+        errs.append(f"{where}: provenance {v['provenance']!r} not one of {sorted(PROVENANCE)}")
+    for k in ("headline", "disputed"):
+        if not isinstance(v[k], bool):
+            errs.append(f"{where}: {k} must be true or false")
+    if (v["disputed"] is True and v["dispute"] is None) or (v["disputed"] is False and v["dispute"] is not None):
+        errs.append(f"{where}: disputed and dispute disagree")
+    if v["dispute"] is not None:
+        errs += _check_dispute(where, v["dispute"], scoped=True)
+    return errs
+
+
+def check_paper(i: int, p) -> list[str]:
+    if not isinstance(p, dict):
+        return [f"papers.json[{i}]: not an object"]
+    where = f"papers.json[{i}] ({p.get('doc_id')!r})"
+    errs = [f"{where}: missing key {k!r}" for k in PAPER_KEYS if k not in p]
+    if errs:
+        return errs
+    errs = _unknown(where, p, set(PAPER_KEYS))
+    if not isinstance(p["doc_id"], str) or not p["doc_id"]:
+        errs.append(f"{where}: doc_id must be a non-empty string")
+    if p["doi"] is not None and not _doi_ok(p["doi"]):
+        errs.append(f"{where}: DOI {p['doi']!r} does not start with '10.'")
+    for k in ("title", "first_author", "journal"):
+        if not _str_or_none(p[k]):
+            errs.append(f"{where}: {k} must be a string or null")
+    if p["year"] is not None and not _is_int(p["year"]):
+        errs.append(f"{where}: year must be an integer or null")
+    if p["type"] not in PAPER_TYPES:
+        errs.append(f"{where}: type {p['type']!r} not one of {sorted(PAPER_TYPES)}")
+    if not isinstance(p["adjacent"], bool):
+        errs.append(f"{where}: adjacent must be true or false")
+    for k in PAPER_LISTS:
+        errs += _check_list_of_str(f"{where}: {k}", p[k])
+    for k in ("n_values", "n_disputed"):
+        if not _is_int(p[k]):
+            errs.append(f"{where}: {k} must be an integer")
+    if not isinstance(p["disputes"], list):
+        errs.append(f"{where}: disputes must be a list")
+    else:
+        if len(p["disputes"]) > MAX_LIST_ITEMS:
+            errs.append(f"{where}: {len(p['disputes'])} disputes (max {MAX_LIST_ITEMS})")
+        for j, d in enumerate(p["disputes"]):
+            errs += _check_dispute(f"{where}.disputes[{j}]", d, scoped=False)
+    return errs
+
+
+def check_meta(meta) -> list[str]:
+    if not isinstance(meta, dict):
+        return ["meta.json: must be an object"]
+    errs = [f"meta.json: missing key {k!r}" for k in META_KEYS if k not in meta]
+    errs += _unknown("meta.json", meta,
+                     set(META_KEYS) | set(META_INT_EXTRAS) | set(META_STR_EXTRAS) | set(META_OTHER_EXTRAS))
+    for k in ("generated_at", "generator", "ontology_version", "disclaimer", *META_STR_EXTRAS):
+        if k in meta and not isinstance(meta[k], str):
+            errs.append(f"meta.json: {k} must be a string")
+    if "vault_commit" in meta and not _str_or_none(meta["vault_commit"]):
+        errs.append("meta.json: vault_commit must be a string or null")
+    for k in ("n_papers", "n_papers_with_values", "n_values", "n_disputed", *META_INT_EXTRAS):
+        if k in meta and not _is_int(meta[k]):
+            errs.append(f"meta.json: {k} must be an integer")
+    fields = meta.get("fields")
+    if "fields" in meta and not (isinstance(fields, dict) and all(
+            isinstance(f, dict) and set(f) <= {"unit", "description"} and all(_str_or_none(x) for x in f.values())
+            for f in fields.values())):
+        errs.append("meta.json: fields must map field keys to {unit, description} objects of strings")
+    elif isinstance(fields, dict):
+        for k, f in fields.items():
+            if isinstance(f.get("unit"), str) and (why := unit_problem(f["unit"])):
+                errs.append(f"meta.json: fields.{k}.unit {f['unit']!r} looks cut from a sentence ({why})")
+    vpf = meta.get("values_per_field")
+    if "values_per_field" in meta and not (isinstance(vpf, dict) and all(_is_int(n) for n in vpf.values())):
+        errs.append("meta.json: values_per_field must map field keys to integers")
+    for k in ("flag_batch", "build"):
+        if k in meta and not (isinstance(meta[k], dict) and all(_scalar(x) for x in meta[k].values())):
+            errs.append(f"meta.json: {k} must be an object of numbers, strings and booleans")
+    if "excluded_notes" in meta:
+        errs += _check_list_of_str("meta.json: excluded_notes", meta["excluded_notes"])
+    return errs
+
+
+def _quote_tokens(q: str) -> tuple[str, ...]:
+    return tuple(_ZW.sub(" ", q).replace("…", " ").replace("...", " ").lower().split())
+
+
+def _overlap_in_doc(quotes: dict[tuple, list[str]]) -> tuple[int, list[str]]:
+    """(consecutive words rebuilt, value ids) for the longest chain of overlapping quotes in one paper.
+
+    Two windows of one text overlap exactly when the end of one is the start of the other: an edge A → B means A's
+    last m ≥ OVERLAP_EDGE words are B's first m words (B not inside A). Chains of edges are followed; a chain longer
+    than MAX_WORDS words is a rebuilt passage. A phrase that merely recurs inside two different quotes (repeated
+    wording, table rows of 'nd nd nd') is not an overlap."""
+    qs = list(quotes)
+    by_head: dict[tuple, list[int]] = defaultdict(list)
+    for i, t in enumerate(qs):
+        by_head[t[:OVERLAP_EDGE]].append(i)
+    edges: dict[int, list[tuple[int, int]]] = defaultdict(list)       # a → [(b, words b adds)]
+    for a, ta in enumerate(qs):
+        for m in range(len(ta) - 1, OVERLAP_EDGE - 1, -1):
+            tail = ta[-m:]
+            for b in by_head.get(tail[:OVERLAP_EDGE], ()):
+                if b != a and len(qs[b]) > m and qs[b][:m] == tail:
+                    edges[a].append((b, len(qs[b]) - m))
+    best: dict[int, tuple[int, list[int]]] = {}
+
+    def longest(a: int, path: frozenset) -> tuple[int, list[int]]:
+        if a in best:
+            return best[a]
+        ext = (0, [])
+        for b, add in edges.get(a, ()):
+            if b in path:
+                continue
+            sub, chain = longest(b, path | {b})
+            if add + sub > ext[0]:
+                ext = (add + sub, chain)
+        best[a] = (ext[0], [a] + ext[1]) if ext[1] or ext[0] else (0, [a])
+        return best[a]
+
+    worst: tuple[int, list[str]] = (0, [])
+    for a in range(len(qs)):
+        extra, chain = longest(a, frozenset({a}))
+        span = len(qs[a]) + extra
+        if extra and span > MAX_WORDS and span > worst[0]:
+            worst = (span, [quotes[qs[i]][0] for i in chain])
+    return worst
+
+
+def check_quote_overlap(values) -> list[str]:
+    """The quotes of one paper must not be overlapping windows that, joined, rebuild more than 25 consecutive words.
+
+    Found without the paper's text: chains of quotes where one ends with the next one's first OVERLAP_EDGE or more
+    words (see _overlap_in_doc). Identical quotes (two numbers in one sentence) and a quote inside another are fine.
+    Quotes that merely sit next to each other without overlapping cannot be seen here; the engine guarantees and
+    checks that against the page text (catlab-kb-engine: eval/export/check_against_vault.py --coverage).
+    """
+    by_doc: dict[str, dict[tuple, list[str]]] = defaultdict(dict)
+    for v in values:
+        if isinstance(v, dict) and isinstance(v.get("quote"), str) and isinstance(v.get("doc_id"), str):
+            toks = _quote_tokens(v["quote"])
+            if toks:
+                by_doc[v["doc_id"]].setdefault(toks, []).append(str(v.get("id")))
+    errors = []
+    for doc, quotes in by_doc.items():
+        span, ids = _overlap_in_doc(quotes)
+        if span:
+            errors.append(f"values.json: {doc}: {len(ids)} overlapping quotes ({', '.join(ids[:3])}"
+                          f"{', …' if len(ids) > 3 else ''}) together reproduce about {span} consecutive words "
+                          f"(max {MAX_WORDS}); keep one quote per passage and set the others to null")
+    return errors
+
+
+def validate(values, papers, meta) -> tuple[list[str], list[str]]:
+    """(errors, warnings) for one export. Any error means the export must not be served."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    if not isinstance(values, list):
+        return ["values.json: must be a JSON array"], warnings
+    if not isinstance(papers, list):
+        return ["papers.json: must be a JSON array"], warnings
+    errors += check_meta(meta)
+    fields = set(meta["fields"]) if isinstance(meta, dict) and isinstance(meta.get("fields"), dict) else set()
+    for name, obj in (("values.json", values), ("papers.json", papers), ("meta.json", meta)):
+        errors += check_serving_rule(name, obj)
+    for name, obj in (("values.json", values), ("papers.json", papers)):     # meta is the exporter's own wording
+        errors += check_vault_remarks(name, obj)
+    for i, p in enumerate(papers):
+        errors += check_paper(i, p)
+    for i, v in enumerate(values):
+        errors += check_value(i, v, fields)
+    errors += check_quote_overlap(values)
+
+    doc_ids = Counter(p.get("doc_id") for p in papers if isinstance(p, dict))
+    errors += [f"papers.json: duplicate doc_id {d!r}" for d, n in doc_ids.items() if n > 1]
+    ids = Counter(v.get("id") for v in values if isinstance(v, dict))
+    errors += [f"values.json: duplicate id {i!r} ({n}×)" for i, n in ids.items() if n > 1]
+    dangling = sorted({str(v.get("doc_id")) for v in values if isinstance(v, dict) and v.get("doc_id") not in doc_ids})
+    errors += [f"values.json: doc_id {d!r} has no record in papers.json" for d in dangling]
+
+    if isinstance(meta, dict):
+        if meta.get("n_values") != len(values):
+            errors.append(f"meta.json: n_values {meta.get('n_values')!r} but values.json has {len(values)} records")
+        if meta.get("n_papers") != len(papers):
+            errors.append(f"meta.json: n_papers {meta.get('n_papers')!r} but papers.json has {len(papers)} records")
+        n_disp = sum(1 for v in values if isinstance(v, dict) and v.get("disputed") is True)
+        if meta.get("n_disputed") != n_disp:
+            warnings.append(f"meta.json: n_disputed {meta.get('n_disputed')!r}, values.json has {n_disp} disputed")
+    if not values:
+        warnings.append("values.json is empty")
+    return errors, warnings
+
+
+def counts(values, papers) -> dict:
+    per_field = Counter(v["field"] for v in values)
+    return {
+        "papers": len(papers),
+        "papers_with_values": len({v["doc_id"] for v in values}),
+        "adjacent_papers": sum(1 for p in papers if p.get("adjacent") is True),
+        "values": len(values),
+        "disputed": sum(1 for v in values if v.get("disputed") is True),
+        "cited": sum(1 for v in values if v.get("provenance") == "cited"),
+        "with_quote": sum(1 for v in values if v.get("quote")),
+        "quote_status": dict(Counter(v["quote_status"] for v in values if v.get("quote_status")).most_common()),
+        "paper_level_disputes": sum(len(p.get("disputes") or []) for p in papers),
+        "per_field": dict(per_field.most_common()),
+    }
+
+
+def read_dir(src: Path) -> tuple[dict[str, bytes], list[str]]:
+    """The raw bytes of the three files, each read exactly once."""
+    raw, errors = {}, []
+    for name in FILES:
+        path = src / name
+        if not path.is_file():
+            errors.append(f"{path}: missing")
+            continue
+        raw[name] = path.read_bytes()
+    return raw, errors
+
+
+def parse_all(raw: dict[str, bytes], src: Path) -> tuple[dict, list[str]]:
+    data, errors = {}, []
+    for name, b in raw.items():
+        try:
+            data[name] = parse_json(b)
+        except (UnicodeDecodeError, ValueError) as e:    # json.JSONDecodeError is a ValueError too
+            errors.append(f"{src / name}: not valid JSON ({e})")
+    return data, errors
+
+
+def load_dir(src: Path) -> tuple[dict, list[str]]:
+    raw, errors = read_dir(src)
+    if errors:
+        return {}, errors
+    return parse_all(raw, src)
+
+
+def validate_dir(src: Path) -> tuple[list[str], list[str], dict]:
+    """(errors, warnings, data) for a directory holding the three files."""
+    data, errors = load_dir(src)
+    if errors:
+        return errors, [], data
+    errs, warns = validate(data["values.json"], data["papers.json"], data["meta.json"])
+    return errs, warns, data
+
+
+def copy_into(raw: dict[str, bytes], dest: Path) -> None:
+    """Write exactly the validated bytes into dest: all three to temporary files first, then three atomic renames."""
+    dest.mkdir(parents=True, exist_ok=True)
+    tmps: dict[str, str] = {}
+    try:
+        for name in FILES:
+            fd, tmp = tempfile.mkstemp(prefix=f".{name}.", dir=dest)
+            tmps[name] = tmp
+            with os.fdopen(fd, "wb") as out:
+                out.write(raw[name])
+        for name in FILES:
+            os.replace(tmps.pop(name), dest / name)
+    finally:
+        for tmp in tmps.values():
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+    for name in FILES:
+        if hashlib.sha256((dest / name).read_bytes()).digest() != hashlib.sha256(raw[name]).digest():
+            raise RuntimeError(f"{dest / name} changed while it was being written")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("src", nargs="?", default=str(DEFAULT_SRC), help=f"export directory (default {DEFAULT_SRC})")
+    ap.add_argument("--dest", default=str(DEST), help="where the site reads its data (default site/data)")
+    ap.add_argument("--check", action="store_true", help="validate SRC only; copy nothing")
+    args = ap.parse_args(argv)
+    src, dest = Path(args.src).resolve(), Path(args.dest).resolve()
+
+    raw, errors = read_dir(src)          # the only read: what is validated below is what gets copied
+    data: dict = {}
+    warnings: list[str] = []
+    if not errors:
+        data, errors = parse_all(raw, src)
+    if not errors:
+        errors, warnings = validate(data["values.json"], data["papers.json"], data["meta.json"])
+    for w in warnings:
+        print(f"warning: {w}", file=sys.stderr)
+    if errors:
+        for e in errors[:MAX_ERRORS]:
+            print(f"error: {e}", file=sys.stderr)
+        if len(errors) > MAX_ERRORS:
+            print(f"error: … and {len(errors) - MAX_ERRORS} more", file=sys.stderr)
+        print(f"REFUSED: {len(errors)} problem(s) in {src}; nothing copied.", file=sys.stderr)
+        return 1
+
+    c = counts(data["values.json"], data["papers.json"])
+    print(f"OK: {c['papers']} papers ({c['papers_with_values']} with values, {c['adjacent_papers']} adjacent), "
+          f"{c['values']} values ({c['disputed']} disputed, {c['cited']} cited, {c['with_quote']} with a quote), "
+          f"{c['paper_level_disputes']} paper-level flags")
+    if c["quote_status"]:
+        print("values without a quote: " + ", ".join(f"{n} {k}" for k, n in c["quote_status"].items()))
+    print("values per field:")
+    for field, n in c["per_field"].items():
+        print(f"  {field:<28} {n}")
+    if args.check or src == dest:
+        print("checked only; nothing copied.")
+        return 0
+    copy_into(raw, dest)
+    print(f"copied {', '.join(FILES)} → {dest} (exactly the bytes validated above)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

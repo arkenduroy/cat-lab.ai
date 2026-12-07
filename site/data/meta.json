@@ -1,0 +1,134 @@
+{
+ "generated_at": "2026-12-07T22:42:29Z",
+ "generator": "catlab/export/vault_to_site.py",
+ "vault_commit": "bb06bf1",
+ "ontology_version": "0.3",
+ "contract_version": "1.0",
+ "n_papers": 138,
+ "n_papers_with_values": 103,
+ "n_values": 3197,
+ "n_disputed": 647,
+ "n_disputed_value_scope": 139,
+ "n_disputed_setup_scope": 508,
+ "n_paper_disputes_listed": 342,
+ "n_paper_disputes_setup": 191,
+ "n_paper_disputes_paper_level": 151,
+ "n_values_reported": 2791,
+ "n_values_cited": 406,
+ "n_values_with_quote": 1672,
+ "n_quote_withheld": 983,
+ "n_quote_not_located": 542,
+ "n_quote_no_text": 0,
+ "values_per_field": {
+  "other": 2313,
+  "pollutant_removal_pct": 211,
+  "k_obs_min-1": 129,
+  "tafel_slope_mV_dec": 85,
+  "COD_removal_pct": 74,
+  "TOC_removal_pct": 54,
+  "energy_kWh_kgCOD": 46,
+  "cell_voltage_V": 45,
+  "faradaic_efficiency_pct": 43,
+  "MCE_pct": 42,
+  "OER_overpotential_mV_10mA": 28,
+  "service_life_h": 22,
+  "oh_steady_state_M": 21,
+  "energy_kWh_kgTOC": 20,
+  "EEO_kWh_m3": 19,
+  "ICE_pct": 18,
+  "oh_yield_uM": 12,
+  "OEP_V_vs_SHE": 8,
+  "flat_band_potential_V": 7
+ },
+ "fields": {
+  "COD_removal_pct": {
+   "unit": "%",
+   "description": "COD removal"
+  },
+  "EEO_kWh_m3": {
+   "unit": "kWh m-3",
+   "description": "electrical energy per order"
+  },
+  "ICE_pct": {
+   "unit": "%",
+   "description": "instantaneous current efficiency"
+  },
+  "MCE_pct": {
+   "unit": "%",
+   "description": "mineralization current efficiency"
+  },
+  "OEP_V_vs_SHE": {
+   "unit": "V vs SHE",
+   "description": "oxygen evolution potential of the anode"
+  },
+  "OER_overpotential_mV_10mA": {
+   "unit": "mV",
+   "description": "OER overpotential at 10 mA cm-2"
+  },
+  "TOC_removal_pct": {
+   "unit": "%",
+   "description": "TOC removal"
+  },
+  "cell_voltage_V": {
+   "unit": "V",
+   "description": "two-electrode cell voltage"
+  },
+  "energy_kWh_kgCOD": {
+   "unit": "kWh kg-1",
+   "description": "specific energy per kg COD removed"
+  },
+  "energy_kWh_kgTOC": {
+   "unit": "kWh kg-1",
+   "description": "specific energy per kg TOC removed"
+  },
+  "faradaic_efficiency_pct": {
+   "unit": "%",
+   "description": "faradaic efficiency (incl. •OH generation efficiency)"
+  },
+  "flat_band_potential_V": {
+   "unit": "V",
+   "description": "flat-band potential"
+  },
+  "k_obs_min-1": {
+   "unit": "min-1",
+   "description": "observed pseudo-first-order rate constant"
+  },
+  "oh_rate_umol_h_cm2": {
+   "unit": "umol h-1 cm-2",
+   "description": "area-normalised •OH generation rate"
+  },
+  "oh_steady_state_M": {
+   "unit": "M",
+   "description": "steady-state •OH concentration"
+  },
+  "oh_yield_uM": {
+   "unit": "uM",
+   "description": "•OH (or trapped adduct) concentration"
+  },
+  "pollutant_removal_pct": {
+   "unit": "%",
+   "description": "target-compound removal"
+  },
+  "service_life_h": {
+   "unit": "h",
+   "description": "anode service life (accelerated or real)"
+  },
+  "tafel_slope_mV_dec": {
+   "unit": "mV dec-1",
+   "description": "Tafel slope"
+  }
+ },
+ "flag_batch": {
+  "name": "arbitration-2026-10-01",
+  "status": "queued for owner review, not yet applied to the notes",
+  "n_pending": 499,
+  "n_applied": 0,
+  "n_rejected_skipped": 8,
+  "n_excluded_by_arbitration": 0,
+  "n_value_level": 157,
+  "n_setup_level": 191,
+  "n_paper_level": 151
+ },
+ "serving_rule": "Values with units and conditions, page/figure/table references, DOI links, verbatim quotes of at most 25 words. No full text, abstracts, PDFs or page images.",
+ "disclaimer": "Reference extractions, cross-checked by a second model and arbitrated; not yet fully hand-validated."
+}
