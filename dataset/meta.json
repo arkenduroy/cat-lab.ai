@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-07T22:42:29Z",
+ "generated_at": "2026-12-08T00:13:52Z",
  "generator": "catlab/export/vault_to_site.py",
- "vault_commit": "bb06bf1",
+ "vault_commit": "3e5ac48",
  "ontology_version": "0.3",
  "contract_version": "1.0",
  "n_papers": 138,
@@ -41,21 +41,57 @@
   "flat_band_potential_V": 7
  },
  "fields": {
-  "COD_removal_pct": {
-   "unit": "%",
-   "description": "COD removal"
+  "k_obs_min-1": {
+   "unit": "min-1",
+   "description": "observed pseudo-first-order rate constant"
   },
-  "EEO_kWh_m3": {
-   "unit": "kWh m-3",
-   "description": "electrical energy per order"
+  "MCE_pct": {
+   "unit": "%",
+   "description": "mineralization current efficiency"
   },
   "ICE_pct": {
    "unit": "%",
    "description": "instantaneous current efficiency"
   },
-  "MCE_pct": {
+  "EEO_kWh_m3": {
+   "unit": "kWh m-3",
+   "description": "electrical energy per order"
+  },
+  "TOC_removal_pct": {
    "unit": "%",
-   "description": "mineralization current efficiency"
+   "description": "TOC removal"
+  },
+  "COD_removal_pct": {
+   "unit": "%",
+   "description": "COD removal"
+  },
+  "faradaic_efficiency_pct": {
+   "unit": "%",
+   "description": "faradaic efficiency (incl. •OH generation efficiency)"
+  },
+  "service_life_h": {
+   "unit": "h",
+   "description": "anode service life (accelerated or real)"
+  },
+  "oh_yield_uM": {
+   "unit": "uM",
+   "description": "•OH (or trapped adduct) concentration"
+  },
+  "oh_steady_state_M": {
+   "unit": "M",
+   "description": "steady-state •OH concentration"
+  },
+  "pollutant_removal_pct": {
+   "unit": "%",
+   "description": "target-compound removal"
+  },
+  "energy_kWh_kgCOD": {
+   "unit": "kWh kg-1",
+   "description": "specific energy per kg COD removed"
+  },
+  "oh_rate_umol_h_cm2": {
+   "unit": "umol h-1 cm-2",
+   "description": "area-normalised •OH generation rate"
   },
   "OEP_V_vs_SHE": {
    "unit": "V vs SHE",
@@ -65,57 +101,77 @@
    "unit": "mV",
    "description": "OER overpotential at 10 mA cm-2"
   },
-  "TOC_removal_pct": {
-   "unit": "%",
-   "description": "TOC removal"
-  },
-  "cell_voltage_V": {
-   "unit": "V",
-   "description": "two-electrode cell voltage"
-  },
-  "energy_kWh_kgCOD": {
-   "unit": "kWh kg-1",
-   "description": "specific energy per kg COD removed"
-  },
-  "energy_kWh_kgTOC": {
-   "unit": "kWh kg-1",
-   "description": "specific energy per kg TOC removed"
-  },
-  "faradaic_efficiency_pct": {
-   "unit": "%",
-   "description": "faradaic efficiency (incl. •OH generation efficiency)"
+  "tafel_slope_mV_dec": {
+   "unit": "mV dec-1",
+   "description": "Tafel slope"
   },
   "flat_band_potential_V": {
    "unit": "V",
    "description": "flat-band potential"
   },
-  "k_obs_min-1": {
-   "unit": "min-1",
-   "description": "observed pseudo-first-order rate constant"
+  "cell_voltage_V": {
+   "unit": "V",
+   "description": "two-electrode cell voltage"
   },
-  "oh_rate_umol_h_cm2": {
-   "unit": "umol h-1 cm-2",
-   "description": "area-normalised •OH generation rate"
+  "energy_kWh_kgTOC": {
+   "unit": "kWh kg-1",
+   "description": "specific energy per kg TOC removed"
+  }
+ },
+ "columns": {
+  "paper": "The source paper: first author and year; opens the paper's page on this site.",
+  "anode": "Anode material from the closed ontology vocabulary (anode_material), with dopant and architecture where stated.",
+  "pollutant": "Target pollutant of the run (its canonical compound name, or a real-water matrix); •OH probes shown separately.",
+  "field": "What was measured: an ontology metric key, whose name carries the unit, or 'other' with the paper's own quantity.",
+  "value": "The number as printed: a single value, a range, a bound or a list; never estimated, converted or corrected.",
+  "unit": "Unit of the value; for ontology metrics the unit is fixed by the field name.",
+  "conditions": "The run the value belongs to: current density, potential, pH, temperature, initial concentration, electrolyte, cell mode.",
+  "page": "Page of the paper where the value is printed; p.S… is the supporting information.",
+  "figure_table": "Figure or table that holds the value, when the extraction names one.",
+  "provenance": "reported: the paper's own result. cited: a number the paper attributes to another work.",
+  "dispute": "Arbitration flag: a second model read this differently and blinded arbiters judged it; the value shown is unchanged.",
+  "quote": "A verbatim snippet of at most 25 words from that page containing the number, where one could be served."
+ },
+ "condition_fields": {
+  "c0_mg_L": {
+   "unit": "mg L-1",
+   "description": "initial pollutant concentration"
   },
-  "oh_steady_state_M": {
-   "unit": "M",
-   "description": "steady-state •OH concentration"
+  "j_mA_cm2": {
+   "unit": "mA cm-2",
+   "description": "current density; a [min, max] list for a sweep"
   },
-  "oh_yield_uM": {
-   "unit": "uM",
-   "description": "•OH (or trapped adduct) concentration"
+  "E_V": {
+   "unit": "V",
+   "description": "electrode potential; E_ref required when set"
   },
-  "pollutant_removal_pct": {
-   "unit": "%",
-   "description": "target-compound removal"
+  "cell_voltage_V": {
+   "unit": "V",
+   "description": "two-electrode applied voltage"
   },
-  "service_life_h": {
-   "unit": "h",
-   "description": "anode service life (accelerated or real)"
+  "pH": {
+   "unit": "1",
+   "description": "pH"
   },
-  "tafel_slope_mV_dec": {
-   "unit": "mV dec-1",
-   "description": "Tafel slope"
+  "temperature_C": {
+   "unit": "degC",
+   "description": "temperature"
+  },
+  "E_ref": {
+   "unit": null,
+   "description": "reference electrode of the potential E_V (SHE, RHE, SCE, Ag/AgCl …)"
+  },
+  "supporting_ion": {
+   "unit": null,
+   "description": "dominant supporting-electrolyte ion: sulfate, perchlorate, chloride, nitrate, phosphate, carbonate, hydroxide, mixed, real-matrix, none"
+  },
+  "cell_mode": {
+   "unit": null,
+   "description": "cell operation: batch, flow-through, flow-by, recirculating"
+  },
+  "electrolyte": {
+   "unit": null,
+   "description": "electrolyte as the paper describes it"
   }
  },
  "flag_batch": {

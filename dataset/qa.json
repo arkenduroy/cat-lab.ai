@@ -1,7 +1,43 @@
 {
- "generated_at": null,
- "generator": "cat-lab.ai tools/sync_site_data.py (no QA summary in this export)",
- "report": null,
- "categories": null,
- "snapshot": "2026-12-07T22:42:29Z"
+ "generated_at": "2026-12-08T00:13:52Z",
+ "generator": "catlab-kb-engine eval/export/qa_report.py",
+ "report": "/site/qa/REPORT.md",
+ "snapshot": "2026-12-08T00:13:52Z",
+ "categories": [
+  {
+   "key": "duplicates",
+   "label": "Duplicate values (same paper, field, value and conditions)",
+   "count": 7
+  },
+  {
+   "key": "no_page",
+   "label": "Values without a page",
+   "count": 0
+  },
+  {
+   "key": "unit_not_normalised",
+   "label": "Units that fail normalisation",
+   "count": 165
+  },
+  {
+   "key": "sparse_fields",
+   "label": "Fields with fewer than 5 values",
+   "count": 1
+  },
+  {
+   "key": "papers_without_values",
+   "label": "Papers with no values",
+   "count": 35
+  },
+  {
+   "key": "quote_missing_number",
+   "label": "Quotes that do not contain their number",
+   "count": 0
+  },
+  {
+   "key": "quotes_touching",
+   "label": "Quotes from one page whose spans touch or overlap",
+   "count": 0
+  }
+ ]
 }
