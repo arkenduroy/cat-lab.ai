@@ -146,9 +146,10 @@
 
   function build() {
     var tr = h('tr');
-    COLS.forEach(function (c, ci) {
-      var th = h('th', { scope: 'col', class: c.cls, title: HELP[c.help] });
-      var tip = U.infoTip(HELP[c.help], 'the ' + c.labels[0] + ' column', ci >= COLS.length - 3);
+    COLS.forEach(function (c) {
+      // The header's name is the column's name alone; the explanation is the sort buttons' and the ⓘ's description.
+      var th = h('th', { scope: 'col', class: c.cls, 'aria-label': c.labels[0] });
+      var tip = U.infoTip(HELP[c.help], 'the ' + c.labels[0] + ' column');
       if (!c.sort) U.append(th, h('span', { class: 'th-label', text: c.labels[0] }));
       else {
         c.sort.forEach(function (sk, i) {

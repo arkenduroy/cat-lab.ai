@@ -2,7 +2,8 @@
  * Cat Lab paper page: /paper/?doi=<doi> (or ?id=<doc_id>) — one paper: title, authors, year, journal, DOI, anodes,
  * pollutants, probes, tags, flags on its categories, and its values grouped by field (metric fields in meta.fields
  * order, then other quantities), each with its run, page, figure / table, provenance, dispute badge and note, and
- * the quote in the row's details.
+ * the quote in the row's details. The head (title, authors, DOI, facets, flags) is drawn as soon as papers.json and
+ * meta.json are in; values.json is fetched after them and the values follow when it arrives.
  */
 (function () {
   'use strict';
@@ -44,10 +45,16 @@
     return Object.keys(seen).length;
   }
 
-  function head(paper, values) {
+  // "N values · M disputed" from the paper's own counts until values.json is in, then from its values.
+  function countText(nValues, nDisputed, hasDoi) {
+    return nValues + (nValues === 1 ? ' value' : ' values') + (nDisputed ? ' · ' + nDisputed + ' disputed' : '')
+      + (hasDoi ? ' · the full text is not served here; follow the DOI to read the paper.'
+        : ' · the full text is not served here.');
+  }
+
+  function head(paper) {
     var hasDoi = C.isValidDoi(paper.doi);
     var label = (paper.first_author || paper.doc_id) + (paper.year ? ' ' + paper.year : '');
-    var nDisputed = values.filter(function (v) { return v.disputed === true; }).length;
     var tags = [h('span', { class: 'pill', title: 'Type of paper', text: paper.type || 'paper' })];
     if (paper.adjacent === true) {
       tags.push(h('span', { class: 'pill tag', title: 'Adjacent to the core scope; kept for context', text: 'adjacent' }));
@@ -72,12 +79,9 @@
         pills('•OH probes', paper.probes),
         pills('•OH detection', paper.oh_detection)
       ]),
-      h('p', { class: 'muted small' }, [
-        values.length + (values.length === 1 ? ' value' : ' values'),
-        nDisputed ? ' · ' + nDisputed + ' disputed' : '',
-        hasDoi ? ' · the full text is not served here; follow the DOI to read the paper.'
-          : ' · the full text is not served here.'
-      ])
+      h('p', { class: 'muted small', id: 'paper-counts',
+        text: countText(Number.isInteger(paper.n_values) ? paper.n_values : 0,
+          Number.isInteger(paper.n_disputed) ? paper.n_disputed : 0, hasDoi) })
     ]);
   }
 
@@ -98,14 +102,27 @@
     ]);
   }
 
-  function render(data) {
+  // The paper's head and flags, and a placeholder where its values will go. Returns the paper, or null.
+  function renderHead(data) {
     var paper = C.findPaper(data.papers, window.location.search);
-    if (!paper) { notFound(window.location.search); return; }
-    var meta = data.meta;
-    var values = data.values.filter(function (v) { return v.doc_id === paper.doc_id; });
+    if (!paper) { notFound(window.location.search); return null; }
     document.title = (paper.first_author || paper.doc_id) + (paper.year ? ' ' + paper.year : '') + ' — Cat Lab';
     U.clear(main);
-    U.append(main, [head(paper, values), paperDisputes(paper)]);
+    U.append(main, [head(paper), paperDisputes(paper),
+      h('section', { class: 'panel', id: 'values-pending' }, h('p', { class: 'muted', role: 'status',
+        text: 'Loading the values…' }))]);
+    return paper;
+  }
+
+  function renderValues(paper, allValues, meta) {
+    var values = allValues.filter(function (v) { return v.doc_id === paper.doc_id; });
+    var pending = document.getElementById('values-pending');
+    if (pending) pending.parentNode.removeChild(pending);
+    var counts = document.getElementById('paper-counts');
+    if (counts) {
+      counts.textContent = countText(values.length, values.filter(function (v) { return v.disputed === true; }).length,
+        C.isValidDoi(paper.doi));
+    }
 
     if (!values.length) {
       U.append(main, h('section', { class: 'panel', 'aria-labelledby': 'values-h' }, [
@@ -148,7 +165,7 @@
       U.append(sec, holder);
       U.append(main, sec);
       var t = new U.ValueTable({
-        container: holder, meta: meta, disputeNotes: true, pageSize: 50,
+        container: holder, meta: meta, disputeNotes: true, locInValue: true, pageSize: 50,
         columns: g.field === 'other' ? ['toggle', 'quantity'].concat(cols.slice(1)) : cols,
         caption: g.label + ' — values', emptyText: 'No values.'
       });
@@ -156,16 +173,42 @@
     });
   }
 
-  U.loadData().then(function (data) {
-    try {
-      render(data);
-      document.body.setAttribute('data-ready', 'true');
-    } catch (err) {
-      U.dataError(main, err, 'render');
-      document.body.setAttribute('data-ready', 'error');
-    }
-  }, function (err) {
-    U.dataError(main, err, 'load');
+  function failed(err, phase) {
+    U.dataError(main, err, phase);
     document.body.setAttribute('data-ready', 'error');
-  });
+  }
+
+  // Resolves once the browser has painted what is on the page (the next frame), so the head is on screen first.
+  function afterPaint() {
+    return new Promise(function (resolve) {
+      var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+      raf(function () { setTimeout(resolve, 0); });
+    });
+  }
+
+  // The two small files first, so the head is drawn without sharing the connection with values.json (≈ 3 MB,
+  // ≈ 0.3 MB gzipped), which is requested once the head is painted (not at all when the paper is not found).
+  Promise.all([U.fetchJson('/dataset/papers.json'), U.fetchJson('/dataset/meta.json')]).then(function (res) {
+    if (!Array.isArray(res[0]) || !res[1] || typeof res[1] !== 'object') {
+      throw new Error('the data files do not have the expected shape');
+    }
+    var data = { papers: res[0], meta: res[1] };
+    var paper;
+    try {
+      paper = renderHead(data);
+    } catch (err) { failed(err, 'render'); return; }
+    if (!paper) { document.body.setAttribute('data-ready', 'true'); return; }
+    return afterPaint().then(function () { return U.fetchJson('/dataset/values.json'); }).then(function (values) {
+      if (!Array.isArray(values)) throw new Error('values.json is not a list');
+      try {
+        renderValues(paper, values, data.meta);
+        document.body.setAttribute('data-ready', 'true');
+      } catch (err) { failed(err, 'render'); }
+    }, function (err) {
+      // The head stays; the notice takes the values' place.
+      var pending = document.getElementById('values-pending');
+      if (pending) { U.dataError(pending, err, 'load'); document.body.setAttribute('data-ready', 'error'); }
+      else failed(err, 'load');
+    });
+  }).catch(function (err) { failed(err, 'load'); });
 })();

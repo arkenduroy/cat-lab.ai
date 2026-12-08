@@ -4,14 +4,18 @@
     python tools/sync_site_data.py --check dataset   # validate in place, copy nothing
 
 Reads values.json, papers.json and meta.json (and qa.json, the engine's QA summary, when SRC_DIR has one) from SRC_DIR
-once, validates those bytes, and writes exactly those bytes into dataset/, which the site serves at /dataset/.
+once, validates those bytes, and writes exactly those bytes into dataset/, which the site serves at /dataset/. When the
+export has no qa.json, a stub qa.json ("categories": null: no QA summary for this snapshot) is written in the same
+atomic step, so an older summary is never served beside newer data and the Methods page never requests a missing file.
 Refuses (exit 1, nothing copied) unless every file parses as strict JSON (no NaN or Infinity), every
 record carries only the contract's keys (an allow-list) with the contract's types, value ids are unique, every value's
 doc_id is a paper, every DOI starts with "10.", no key is named like full text (abstract, pdf, page_text, chunk, …),
 every string and key is at most 25 words and 400 characters (a quote whose text layer lost its spaces is counted by an
-estimate), no string carries a vault-internal remark, units are not cut from a sentence, and the quotes of one paper do
-not overlap so that, joined, they rebuild more than 25 consecutive words of the paper. Prints the counts. Standard
-library only.
+estimate), no value or paper string carries a vault-internal remark (the reader-visible descriptions in meta.json and
+the qa.json labels are held to the remarks about a note; a file name there is a warning), units are not cut from a
+sentence, qa.json describes this export (its snapshot and counts match meta.json), and the quotes of one paper do not
+overlap so that, joined, they rebuild more than 25 consecutive words of the paper. Prints the counts. Standard library
+only.
 """
 from __future__ import annotations
 
@@ -37,8 +41,10 @@ MAX_KEY_CHARS = 64
 MAX_LIST_ITEMS = 60       # per list inside a record
 MAX_LIST_WORDS = 150      # all strings of one list together
 MAX_ERRORS = 60
-MAX_AUTHORS = 200         # papers.authors: short name strings ("Iniesta J"); the site shows the first 10
-MAX_AUTHOR_CHARS = 80
+MAX_AUTHORS = 100         # papers.authors: short name strings ("Iniesta J"); the site shows the first 10
+MAX_AUTHOR_CHARS = 60
+MAX_AUTHOR_WORDS = 6      # per name ("de la Torre García M J")
+MAX_AUTHORS_WORDS = 300   # all names of one paper together
 MAX_QA_CATEGORIES = 30
 OVERLAP_EDGE = 6          # two quotes are pieces of one passage when one ends with (at least) the other's first 6 words
 SPACELESS_RUN = 20        # a run of more than 20 letters in a quote is several words whose spaces the text layer lost
@@ -54,6 +60,11 @@ _LETTER_RUN = re.compile(r"[^\W\d_]+")
 # Remarks from the vault's notes that are about the note, not the paper; they must never reach the site.
 _VAULT_REMARK = re.compile(r"(?i)\bsee (##\s*)?(Notes on structure|Limitations|Key numbers)\b|pollutants\.yaml|"
                            r"no ontology metric|\bontology\b")
+# The reader-visible descriptions in meta.json (columns, condition_fields, fields) and the qa.json labels are the
+# exporter's own wording about the dataset: "ontology" (the closed vocabulary the Methods page names) is fine there, a
+# remark about a vault note is not, and an internal file name is reported as a warning (reword it in the engine).
+_NOTE_REMARK = re.compile(r"(?i)\bsee (##\s*)?(Notes on structure|Limitations|Key numbers)\b|no ontology metric")
+_FILE_NAME = re.compile(r"(?i)\b[\w-]+\.(?:ya?ml|py|md|json|csv)\b")
 _BRACKETS = {"(": ")", "[": "]", "{": "}"}
 
 DISPUTE_CLASSES = {"PROBABLE production-right", "PROBABLE Qwen-right", "UNRESOLVED"}
@@ -109,7 +120,8 @@ META_CONDITION_FIELDS = ("j_mA_cm2", "E_V", "E_ref", "cell_voltage_V", "pH", "te
                          "supporting_ion", "cell_mode", "electrolyte")  # condition_fields: key → {unit, description}
 META_DESC_EXTRAS = ("columns", "condition_fields")
 QA_KEYS = ("generated_at", "generator", "report", "categories")
-QA_OPTIONAL = ("vault_commit", "n_values", "n_papers")
+QA_OPTIONAL = ("vault_commit", "n_values", "n_papers", "snapshot")   # snapshot: meta.generated_at of its export
+QA_STUB_GENERATOR = "cat-lab.ai tools/sync_site_data.py (no QA summary in this export)"
 QA_CATEGORY_KEYS = ("key", "label", "count")
 
 
@@ -238,6 +250,27 @@ def check_vault_remarks(name: str, obj) -> list[str]:
     return errors
 
 
+def check_description_remarks(meta, qa) -> tuple[list[str], list[str]]:
+    """(errors, warnings) for the texts the pages show from meta.json (column, condition and field descriptions) and
+    qa.json (category labels): no remark about a vault note (error); no internal file name (warning)."""
+    errors, warnings = [], []
+    parts = []
+    if isinstance(meta, dict):
+        parts += [(f"meta.json: {k}", meta[k]) for k in ("columns", "condition_fields", "fields") if k in meta]
+    if isinstance(qa, dict) and isinstance(qa.get("categories"), list):
+        parts.append(("qa.json: categories", qa["categories"]))
+    for name, obj in parts:
+        for path, _key, s in walk(obj, name):
+            if s is None:
+                continue
+            if m := _NOTE_REMARK.search(s):
+                errors.append(f"{path}: vault-internal remark {m.group(0)!r} (not about the data): {s[:60]!r}")
+            elif m := _FILE_NAME.search(s):
+                warnings.append(f"{path}: names the internal file {m.group(0)!r}, which readers see in the site's "
+                                f"help texts; reword it in the engine's export: {s[:60]!r}")
+    return errors, warnings
+
+
 def _unknown(where: str, obj: dict, allowed) -> list[str]:
     return [f"{where}: key {k!r} is not in the data contract" for k in obj if k not in allowed]
 
@@ -356,10 +389,13 @@ def _check_authors(where: str, authors) -> list[str]:
     errs = []
     if len(authors) > MAX_AUTHORS:
         errs.append(f"{where}: authors has {len(authors)} names (max {MAX_AUTHORS})")
-    long = [a for a in authors if len(a) > MAX_AUTHOR_CHARS or word_count(a) > 8]
+    long = [a for a in authors if len(a) > MAX_AUTHOR_CHARS or word_count(a) > MAX_AUTHOR_WORDS]
     if long:
         errs.append(f"{where}: author {long[0][:40]!r} is not a short name "
-                    f"(max 8 words, {MAX_AUTHOR_CHARS} characters)")
+                    f"(max {MAX_AUTHOR_WORDS} words, {MAX_AUTHOR_CHARS} characters)")
+    words = sum(word_count(a) for a in authors)
+    if words > MAX_AUTHORS_WORDS:
+        errs.append(f"{where}: authors has {words} words in all (max {MAX_AUTHORS_WORDS})")
     if any(not a.strip() for a in authors):
         errs.append(f"{where}: authors has an empty name")
     return errs
@@ -430,30 +466,58 @@ def _check_descriptions(meta: dict) -> list[str]:
     return errs
 
 
-def check_qa(qa) -> list[str]:
-    """dataset/qa.json, the engine's QA summary: counts per category and a link to the report; never examples."""
+def qa_stub(meta) -> dict:
+    """The qa.json written when an export has none: no categories (the Methods page says the QA report is not
+    available), tied to the export's snapshot so it can never pass for a summary of another one."""
+    snap = meta.get("generated_at") if isinstance(meta, dict) and isinstance(meta.get("generated_at"), str) else None
+    return {"generated_at": None, "generator": QA_STUB_GENERATOR, "report": None, "categories": None, "snapshot": snap}
+
+
+def qa_stub_bytes(meta) -> bytes:
+    return (json.dumps(qa_stub(meta), ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+
+
+def is_qa_stub(qa) -> bool:
+    return isinstance(qa, dict) and qa.get("categories") is None and qa.get("generator") == QA_STUB_GENERATOR
+
+
+def check_qa(qa, meta=None) -> list[str]:
+    """dataset/qa.json, the engine's QA summary: counts per category and a link to the report; never examples. It must
+    describe the export it is served with: snapshot (and n_values / n_papers, when given) match meta.json. The sync
+    tool's stub (categories null, report null) says there is no summary for this snapshot."""
     if not isinstance(qa, dict):
         return ["qa.json: must be an object"]
+    stub = is_qa_stub(qa)
     errs = [f"qa.json: missing key {k!r}" for k in QA_KEYS if k not in qa]
     errs += _unknown("qa.json", qa, set(QA_KEYS) | set(QA_OPTIONAL))
-    for k in ("generated_at", "generator", "vault_commit"):
+    for k in ("generated_at", "generator", "vault_commit", "snapshot"):
         if k in qa and not _str_or_none(qa[k]):
             errs.append(f"qa.json: {k} must be a string")
     for k in ("n_values", "n_papers"):
         if k in qa and not _is_int(qa[k]):
             errs.append(f"qa.json: {k} must be an integer")
+    if isinstance(meta, dict):
+        snap, gen = qa.get("snapshot"), meta.get("generated_at")
+        if isinstance(snap, str) and isinstance(gen, str) and snap != gen:
+            errs.append(f"qa.json: snapshot {snap!r} is not this export's meta.generated_at {gen!r}: the QA summary "
+                        f"describes another export (re-run the engine's QA report)")
+        for k in ("n_values", "n_papers"):
+            if _is_int(qa.get(k)) and _is_int(meta.get(k)) and qa[k] != meta[k]:
+                errs.append(f"qa.json: {k} {qa[k]} but meta.json has {meta[k]}: the QA summary describes another "
+                            f"export")
     report = qa.get("report")
-    if "report" in qa and not (isinstance(report, str) and re.fullmatch(r"/[A-Za-z0-9._/-]*", report)
-                               and not report.startswith("//") and ".." not in report):
+    if "report" in qa and not (stub and report is None) and not (
+            isinstance(report, str) and re.fullmatch(r"/[A-Za-z0-9._/-]*", report)
+            and not report.startswith("//") and ".." not in report):
         errs.append(f"qa.json: report must be a path on this site such as /site/qa/REPORT.md, not {report!r}")
     cats = qa.get("categories")
-    if "categories" in qa:
+    if "categories" in qa and not (stub and cats is None):
         if not isinstance(cats, list):
             errs.append("qa.json: categories must be a list")
         else:
             if len(cats) > MAX_QA_CATEGORIES:
                 errs.append(f"qa.json: {len(cats)} categories (max {MAX_QA_CATEGORIES})")
-            keys = Counter(c.get("key") for c in cats if isinstance(c, dict))
+            keys = Counter(c["key"] for c in cats if isinstance(c, dict) and isinstance(c.get("key"), str))
             errs += [f"qa.json: category key {k!r} repeats" for k, n in keys.items() if n > 1]
             for j, c in enumerate(cats):
                 where = f"qa.json: categories[{j}]"
@@ -587,13 +651,17 @@ def validate(values, papers, meta, qa=None) -> tuple[list[str], list[str]]:
         return ["papers.json: must be a JSON array"], warnings
     errors += check_meta(meta)
     if qa is not None:
-        errors += check_qa(qa)
+        errors += check_qa(qa, meta)
         errors += check_serving_rule("qa.json", qa)
     fields = set(meta["fields"]) if isinstance(meta, dict) and isinstance(meta.get("fields"), dict) else set()
     for name, obj in (("values.json", values), ("papers.json", papers), ("meta.json", meta)):
         errors += check_serving_rule(name, obj)
-    for name, obj in (("values.json", values), ("papers.json", papers)):     # meta is the exporter's own wording
+    for name, obj in (("values.json", values), ("papers.json", papers)):
         errors += check_vault_remarks(name, obj)
+    # meta.json's descriptions and qa.json's labels are shown on the pages too (tooltips, Known issues).
+    desc_errors, desc_warnings = check_description_remarks(meta, qa)
+    errors += desc_errors
+    warnings += desc_warnings
     for i, p in enumerate(papers):
         errors += check_paper(i, p)
     for i, v in enumerate(values):
@@ -710,13 +778,17 @@ def main(argv: list[str] | None = None) -> int:
     raw, errors = read_dir(src)          # the only read: what is validated below is what gets copied
     data: dict = {}
     warnings: list[str] = []
+    stub = False
     if not errors:
         data, errors = parse_all(raw, src)
+    if not errors and "qa.json" not in raw:
+        # No QA summary in this export: a stub replaces any older qa.json in the same atomic copy, so the Methods page
+        # says "not available" instead of showing another export's counts (and never requests a missing file).
+        raw["qa.json"] = qa_stub_bytes(data["meta.json"])
+        data["qa.json"] = parse_json(raw["qa.json"])
+        stub = True
     if not errors:
         errors, warnings = validate(data["values.json"], data["papers.json"], data["meta.json"], data.get("qa.json"))
-    if "qa.json" not in raw and (dest / "qa.json").is_file() and src != dest and not args.check:
-        warnings.append(f"{src} has no qa.json; {dest / 'qa.json'} is kept from an earlier sync — check it still "
-                        f"describes this export, or delete it")
     for w in warnings:
         print(f"warning: {w}", file=sys.stderr)
     if errors:
@@ -734,10 +806,14 @@ def main(argv: list[str] | None = None) -> int:
     if c["quote_status"]:
         print("values without a quote: " + ", ".join(f"{n} {k}" for k, n in c["quote_status"].items()))
     qa = data.get("qa.json")
-    if qa is not None:
-        print("qa.json: " + ", ".join(f"{x['key']} {x['count']}" for x in qa["categories"]))
+    if stub:
+        print("qa.json: none in this export; " + ("a sync writes a stub" if args.check or src == dest
+                                                   else "a stub is written")
+              + " (the Methods page says the QA report is not available)")
+    elif is_qa_stub(qa):
+        print("qa.json: stub (no QA summary for this snapshot)")
     else:
-        print("qa.json: none (the Methods page says the QA report is not available)")
+        print("qa.json: " + ", ".join(f"{x['key']} {x['count']}" for x in qa["categories"]))
     print("values per field:")
     for field, n in c["per_field"].items():
         print(f"  {field:<28} {n}")
@@ -746,7 +822,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     copy_into(raw, dest)
     print(f"copied {', '.join(n for n in (*FILES, *OPTIONAL_FILES) if n in raw)} → {dest} "
-          f"(exactly the bytes validated above)")
+          f"(exactly the bytes validated above{'; qa.json is the stub' if stub else ''})")
     return 0
 
 

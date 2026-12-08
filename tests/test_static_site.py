@@ -429,9 +429,12 @@ def test_sync_copies_good_export(tmp_path, capsys):
     src = _write(tmp_path / "src", *_dataset())
     dest = tmp_path / "dest"
     assert sync.main([str(src), "--dest", str(dest)]) == 0
-    assert sorted(p.name for p in dest.iterdir()) == sorted(sync.FILES)
+    # no qa.json in the export: the copy carries the stub ("no QA summary for this snapshot")
+    assert sorted(p.name for p in dest.iterdir()) == sorted((*sync.FILES, "qa.json"))
+    stub = json.loads((dest / "qa.json").read_text(encoding="utf-8"))
+    assert sync.is_qa_stub(stub) and stub["categories"] is None and stub["snapshot"] == _dataset()[2]["generated_at"]
     out = capsys.readouterr().out
-    assert "1 papers" in out and "2 values (1 disputed" in out
+    assert "1 papers" in out and "2 values (1 disputed" in out and "a stub is written" in out
     assert sync.main([str(src), "--dest", str(tmp_path / "d2"), "--check"]) == 0
     assert not (tmp_path / "d2").exists()
 
@@ -464,7 +467,10 @@ def test_validator_accepts_the_optional_keys_and_works_without_them():
     ("x", "authors must be a list of strings"),
     ([1, 2], "authors must be a list of strings"),
     ([" ".join(["w"] * 9)], "not a short name"),
-    (["A"] * 201, "max 200"),
+    (["A"] * 101, "max 100"),
+    ([" ".join(["w"] * 7)], "not a short name"),
+    (["x" * 61], "not a short name"),
+    ([" ".join(["Name"] * 6)] * 51, "words in all (max 300)"),
     ([""], "empty name"),
 ])
 def test_validator_rejects_bad_authors(bad, expect):
@@ -529,6 +535,61 @@ def test_sync_copies_qa_json_when_present_and_validates_it(tmp_path, capsys):
     assert not (tmp_path / "dest2").exists()
     errors, _w, _d = sync.validate_dir(src2)
     assert any("count must be a non-negative integer" in e for e in errors)
+
+
+def test_sync_accepts_the_engines_qa_json_with_its_snapshot():
+    """The engine's qa.json (eval/export/qa_report.py) carries "snapshot": meta.generated_at of its export."""
+    values, papers, meta = _dataset()
+    qa = _qa()
+    qa["snapshot"] = meta["generated_at"]
+    assert sync.validate(values, papers, meta, qa)[0] == []
+    qa["snapshot"] = "2026-11-01T00:00:00Z"                              # a summary of another export
+    assert any("describes another export" in e for e in sync.validate(values, papers, meta, qa)[0])
+    qa["snapshot"] = 5
+    assert any("snapshot must be a string" in e for e in sync.validate(values, papers, meta, qa)[0])
+    qa = _qa()
+    qa.update(n_values=meta["n_values"] + 1)
+    assert any("n_values" in e and "another export" in e for e in sync.validate(values, papers, meta, qa)[0])
+
+
+def test_sync_replaces_an_old_qa_json_when_the_export_has_none(tmp_path, capsys):
+    dest = tmp_path / "dest"
+    assert sync.main([str(_write(tmp_path / "src1", *_dataset(), qa=_qa())), "--dest", str(dest)]) == 0
+    assert not sync.is_qa_stub(json.loads((dest / "qa.json").read_text(encoding="utf-8")))
+    values, papers, meta = _dataset()
+    meta["generated_at"] = "2026-12-09T00:00:00Z"
+    assert sync.main([str(_write(tmp_path / "src2", values, papers, meta)), "--dest", str(dest)]) == 0
+    qa = json.loads((dest / "qa.json").read_text(encoding="utf-8"))
+    assert sync.is_qa_stub(qa) and qa["snapshot"] == "2026-12-09T00:00:00Z"   # never the old counts
+    assert sync.check_qa(qa, meta) == []
+    errors, _w, _d = sync.validate_dir(dest)
+    assert errors == []
+
+
+def test_qa_json_with_an_unhashable_key_is_refused_not_a_crash():
+    values, papers, meta = _dataset()
+    for bad in (["x"], {"a": 1}):
+        qa = _qa()
+        qa["categories"][0]["key"] = bad
+        errs = sync.validate(values, papers, meta, qa)[0]
+        assert any("key must be a short snake_case name" in e for e in errs), errs
+
+
+def test_descriptions_shown_on_the_pages_carry_no_vault_remarks():
+    values, papers, meta = _dataset()
+    meta["columns"] = {"anode": "Anode material from the closed ontology vocabulary."}   # fine: the vocabulary
+    errors, warnings = sync.validate(values, papers, meta)
+    assert errors == [] and warnings == []
+    meta["columns"]["pollutant"] = "Target pollutant (pollutants.yaml canonical name)."
+    errors, warnings = sync.validate(values, papers, meta)
+    assert errors == [] and any("internal file 'pollutants.yaml'" in w for w in warnings)
+    meta["condition_fields"] = {"pH": {"unit": None, "description": "pH; see Limitations"}}
+    assert any("condition_fields.pH.description: vault-internal remark" in e
+               for e in sync.validate(values, papers, meta)[0])
+    qa = _qa()
+    qa["categories"][0]["label"] = "Duplicates, see Notes on structure"
+    assert any("qa.json: categories[0].label: vault-internal remark" in e
+               for e in sync.validate(*_dataset(), qa)[0])
 
 
 def test_sync_default_destination_is_dataset():
@@ -765,3 +826,18 @@ def test_papers_index_sorts_and_filters_in_the_url():
         assert f"sort: {sort}" in js, sort
     assert "C.encodePaperState(state)" in js and "C.decodePaperState(window.location.search)" in js
     assert "C.paperHref(p)" in js and "U.doiLink(p.doi)" in js
+
+
+def test_pages_defer_their_scripts_and_tooltips_stay_inside_the_viewport():
+    for page in PAGES:
+        tags = re.findall(r"<script\b[^>]*>", _html(page))
+        assert tags and all(re.search(r"\sdefer\b", t) for t in tags), page   # never render-blocking
+    ui = (ASSETS_DIR / "ui.js").read_text(encoding="utf-8")
+    assert "C.placeTip(" in ui and "document.addEventListener('keydown', onKey, true)" in ui   # Escape from anywhere
+    assert "tip.addEventListener('mouseenter'" in ui                                         # hoverable (WCAG 1.4.13)
+    css = (ASSETS_DIR / "style.css").read_text(encoding="utf-8")
+    assert ".tip-pop{position:fixed;" in css and ".tip-pop.right" not in css
+    assert "min-width:24px;min-height:24px" in css                                          # 24 px targets
+    assert ".group .loc-narrow{display:block}" in css                                       # paper rows on a phone
+    html = _html(BROWSE)
+    assert '<div class="legend" role="group" aria-label="Badge legend">' in html

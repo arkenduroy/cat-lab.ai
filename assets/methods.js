@@ -34,17 +34,28 @@
         : Number.isInteger(v) && key.indexOf('version') < 0 ? v.toLocaleString('en-US') : String(v);
       el.textContent = C.clipWords(text);
     });
-    // Split of the disputed values into flags on the number and on the run's setup, when the export carries it.
-    var split = document.getElementById('disputed-split');
-    if (split && Number.isInteger(meta.n_disputed_value_scope) && Number.isInteger(meta.n_disputed_setup_scope)) {
-      split.hidden = false;
-    }
-    // How many values carry a quote and, when the export says, why the others do not.
+    // The optional parts stay only when the export carries their counts: the split of the disputed values into flags
+    // on the number and on the run's setup, how many values carry a quote and why the others do not.
     var ints = function (keys) { return keys.every(function (k) { return Number.isInteger(meta[k]); }); };
-    var quoteLine = document.getElementById('quote-line');
-    if (quoteLine && ints(['n_values_with_quote'])) quoteLine.hidden = false;
-    var quoteSplit = document.getElementById('quote-split');
-    if (quoteSplit && ints(['n_quote_withheld', 'n_quote_not_located', 'n_quote_no_text'])) quoteSplit.hidden = false;
+    optional(ints(['n_disputed_value_scope', 'n_disputed_setup_scope']), ints(['n_values_with_quote']),
+      ints(['n_quote_withheld', 'n_quote_not_located', 'n_quote_no_text']));
+    reveal();
+  }
+
+  // The snapshot line is laid out at its full length from the start and shown once filled, so neither the numbers
+  // arriving nor its optional parts move the text (no layout shift).
+  function optional(split, quoteLine, quoteSplit) {
+    var set = function (id, on) { var el = document.getElementById(id); if (el) el.hidden = !on; };
+    set('disputed-split', split);
+    set('quote-line', quoteLine);
+    set('quote-split', quoteSplit);
+  }
+
+  // Shown a frame after the numbers went in: the text moves while hidden, then appears where it stays.
+  function reveal() {
+    var line = document.getElementById('snapshot-line');
+    var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+    if (line) raf(function () { raf(function () { line.classList.remove('pending'); }); });
   }
 
   // Only a same-site path is ever linked as the report (the default when qa.json names none or something else).
@@ -84,6 +95,8 @@
   getJson('/dataset/meta.json').then(fill).catch(function () {
     var note = document.getElementById('snapshot-missing');
     if (note) note.hidden = false;
+    optional(false, false, false);
+    reveal();
     failed = true;
   }).then(done);
 

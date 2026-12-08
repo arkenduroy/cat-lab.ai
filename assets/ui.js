@@ -107,33 +107,70 @@
   }
 
   var seq = 0;
+  var openTip = null;                // the one column explanation that is open, if any
 
   /*
-   * A column explanation: a small ⓘ button that shows the text on hover, focus or tap (Escape closes it), and the
-   * same text as the accessible description of the button and of the header's sort buttons (aria-describedby).
-   * Returns {nodes, id}.
+   * A column explanation: a small ⓘ button that shows the text on hover, focus or tap, and the same text as the
+   * accessible description of the button and of the header's sort buttons (aria-describedby). The text opens in a
+   * fixed-position box placed from the button's position and kept inside the viewport (CatLab.placeTip), so a table's
+   * horizontal scroller never cuts it off. The pointer can move onto the open box (it closes 200 ms after the pointer
+   * leaves both), and Escape closes it wherever the focus is. Returns {nodes, id}.
    */
-  function infoTip(text, label, alignRight) {
+  function infoTip(text, label) {
     var id = 'tip' + (++seq);
-    var tip = h('span', { class: 'tip-pop' + (alignRight ? ' right' : ''), id: id, role: 'tooltip', hidden: true,
-      text: text });
+    var tip = h('span', { class: 'tip-pop', id: id, role: 'tooltip', hidden: true, text: text });
     var btn = h('button', { type: 'button', class: 'tip-btn', 'aria-label': 'About ' + label,
       'aria-describedby': id, 'aria-expanded': 'false' }, h('span', { 'aria-hidden': 'true', text: 'ⓘ' }));
     var shownAt = 0;
+    var hideTimer = null;
+    var self = { hide: hide };
+    function place() {
+      var r = btn.getBoundingClientRect();
+      var vw = document.documentElement.clientWidth || window.innerWidth;
+      var vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) { hide(); return; }          // the header scrolled out of view
+      var pos = C.placeTip({ left: r.left, top: r.top, bottom: r.bottom },
+        { width: tip.offsetWidth, height: tip.offsetHeight }, { width: vw, height: vh });
+      tip.style.left = pos.left + 'px';                             // CSSOM, not a style attribute: CSP-safe
+      tip.style.top = pos.top + 'px';
+    }
+    function onKey(e) { if (e.key === 'Escape' || e.key === 'Esc') hide(); }
+    function onMove() { if (!tip.hidden) place(); }
     function show() {
+      clearTimeout(hideTimer);
       if (!tip.hidden) return;
+      if (openTip && openTip !== self) openTip.hide();
+      openTip = self;
       tip.hidden = false;
+      place();
       shownAt = Date.now();
       btn.setAttribute('aria-expanded', 'true');
+      document.addEventListener('keydown', onKey, true);
+      window.addEventListener('scroll', onMove, true);              // also the table's own horizontal scroller
+      window.addEventListener('resize', onMove);
     }
-    function hide() { tip.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    function hide() {
+      clearTimeout(hideTimer);
+      if (tip.hidden) return;
+      tip.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (openTip === self) openTip = null;
+      document.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('scroll', onMove, true);
+      window.removeEventListener('resize', onMove);
+    }
+    function hideSoon() {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () { if (document.activeElement !== btn) hide(); }, 200);
+    }
     btn.addEventListener('focus', show);
     btn.addEventListener('blur', hide);
     btn.addEventListener('mouseenter', show);
-    btn.addEventListener('mouseleave', function () { if (document.activeElement !== btn) hide(); });
+    btn.addEventListener('mouseleave', hideSoon);
+    tip.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
+    tip.addEventListener('mouseleave', hideSoon);
     // A tap focuses and clicks at once: only a later click closes what the focus opened.
     btn.addEventListener('click', function () { if (tip.hidden) show(); else if (Date.now() - shownAt > 400) hide(); });
-    btn.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
     return { nodes: [btn, tip], id: id };
   }
 
@@ -158,7 +195,7 @@
 
   /*
    * new ValueTable({container, columns, caption, meta, sort, dir, onSort, presorted, page, pageSize, onPage,
-   *                 pagerAlways, emptyText, loadingText, disputeNotes})
+   *                 pagerAlways, emptyText, loadingText, disputeNotes, locInValue})
    * .setRows(rows, page) with rows from CatLab.prepare (already filtered; already sorted when presorted, i.e. when
    * the caller sorts, as the browser does from its cache); .setSort(key, dir, deferRender); .goTo(page).
    * Only the current page's rows are in the DOM. Pager: first / previous / next / last, "page N of M", rows per page
@@ -186,12 +223,14 @@
     var tr = h('tr');
     this.ths = {};
     this.tips = [];
-    this.columns.forEach(function (key, ci) {
+    this.columns.forEach(function (key) {
       var col = COLUMNS[key];
       var help = C.columnHelp(col.help, self.meta);
-      var th = h('th', { scope: 'col', class: col.cls, title: help || null });
-      var tip = help ? infoTip(help, col.head === 'Details' ? 'the details column' : 'the ' + col.head + ' column',
-        ci >= self.columns.length - 3) : null;
+      // The header's name is the column's name alone (not "Value About the Value column"): the explanation reaches
+      // assistive technology as the description of the sort buttons and of the ⓘ.
+      var th = h('th', { scope: 'col', class: col.cls, 'aria-label': col.head });
+      var tip = help ? infoTip(help, col.head === 'Details' ? 'the details column' : 'the ' + col.head + ' column')
+        : null;
       if (tip) self.tips.push({ th: th, pop: tip.nodes[1], help: col.help });
       if (col.srOnly) append(th, h('span', { class: 'sr-only', text: col.head }));
       else if (!col.sort) append(th, h('span', { class: 'th-label', text: col.head }));
@@ -213,8 +252,18 @@
     append(this.tbody, h('tr', { class: 'empty loading' }, h('td', { colspan: this.columns.length },
       this.opts.loadingText || 'Loading the values…')));
     append(this.table, this.tbody);
-    this.wrap = h('div', { class: 'table-wrap', tabindex: '-1' }, this.table);
     this.buildPager();
+    // A hidden-until-focused shortcut to the pager below the table: after a page change the focus is on the table,
+    // so Next is two keystrokes away instead of a Tab through every row.
+    this.skipPager = h('button', { type: 'button', class: 'skip-pager', hidden: true },
+      'Skip to the page controls');
+    this.skipPager.addEventListener('click', function () {
+      var target = [self.pgNext, self.pgPrev, self.pgSize].filter(function (b) { return !b.disabled; })[0];
+      if (target) target.focus();
+    });
+    // The focus target after a page change: a named region, so a screen reader says which table it is in.
+    this.wrap = h('div', { class: 'table-wrap', tabindex: '-1', role: 'region',
+      'aria-label': this.opts.caption || 'Values' }, [this.skipPager, this.table]);
     // Announces the page after the reader moves to another one (filter results are announced by the page's own
     // status line).
     this.live = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
@@ -229,7 +278,6 @@
     this.tips.forEach(function (t) {
       var help = C.columnHelp(t.help, meta);
       if (!help) return;
-      t.th.setAttribute('title', help);
       t.pop.textContent = help;
     });
   };
@@ -237,26 +285,36 @@
   ValueTable.prototype.buildPager = function () {
     var self = this;
     var label = (this.opts.caption || 'Values') + ': pages';
-    function btn(text, aria, fn) {
-      var b = h('button', { type: 'button', class: 'btn pg', 'aria-label': aria }, text);
+    // Visible word plus " page" for screen readers: the accessible name ("Previous page") contains the visible
+    // label, and the arrows are decoration.
+    function btn(before, word, after, fn) {
+      var b = h('button', { type: 'button', class: 'btn pg' }, [
+        before ? h('span', { 'aria-hidden': 'true', text: before + ' ' }) : null, word,
+        h('span', { class: 'sr-only', text: ' page' }),
+        after ? h('span', { 'aria-hidden': 'true', text: ' ' + after }) : null
+      ]);
       b.addEventListener('click', function () { fn(); });
       return b;
     }
-    this.pgFirst = btn('« First', 'First page', function () { self.goTo(1, true); });
-    this.pgPrev = btn('‹ Prev', 'Previous page', function () { self.goTo(self.page - 1, true); });
-    this.pgNext = btn('Next ›', 'Next page', function () { self.goTo(self.page + 1, true); });
-    this.pgLast = btn('Last »', 'Last page', function () { self.goTo(self.info.pages, true); });
+    this.pgFirst = btn('«', 'First', '', function () { self.goTo(1, true); });
+    this.pgPrev = btn('‹', 'Previous', '', function () { self.goTo(self.page - 1, true); });
+    this.pgNext = btn('', 'Next', '›', function () { self.goTo(self.page + 1, true); });
+    this.pgLast = btn('', 'Last', '»', function () { self.goTo(self.info.pages, true); });
     this.pgStatus = h('span', { class: 'pager-status' });
     var sid = this.uid + '-size';
     this.pgSize = h('select', { id: sid, class: 'pg-size' }, C.PAGE_SIZES.map(function (n) {
       return h('option', { value: String(n), text: String(n) });
     }));
     this.pgSize.value = String(this.size);
+    // A new page size keeps the first row in view and the focus on the select (no change of context on input).
     this.pgSize.addEventListener('change', function () {
       var size = parseInt(self.pgSize.value, 10);
       var start = self.info ? self.info.start : 0;
       self.size = size;
-      self.goTo(C.pageForRow(start, size), true);
+      self.page = C.pageForRow(start, size);
+      self.render();
+      self.announce();
+      if (self.opts.onPage) self.opts.onPage(self.page, self.size);
     });
     this.pgSizeWrap = h('label', { class: 'pg-size-label', for: sid }, ['Rows per page ', this.pgSize]);
     this.pgButtons = h('div', { class: 'pg-buttons' }, [this.pgFirst, this.pgPrev, this.pgStatus, this.pgNext,
@@ -311,14 +369,19 @@
     return this.page;
   };
 
+  // Says which rows are shown (the live region), after the reader moved to another page or changed the page size.
+  ValueTable.prototype.announce = function () {
+    var i = this.info;
+    this.live.textContent = 'Page ' + i.page + ' of ' + i.pages + ': rows ' + (i.total ? i.start + 1 : 0) + ' to '
+      + i.end + ' of ' + i.total + '.';
+  };
+
   // Moves to another page; fromPager: the reader asked for it, so announce it and move focus to the table.
   ValueTable.prototype.goTo = function (page, fromPager) {
     this.page = page;
     this.render();
     if (!fromPager) return;
-    var i = this.info;
-    this.live.textContent = 'Page ' + i.page + ' of ' + i.pages + ': rows ' + (i.total ? i.start + 1 : 0) + ' to '
-      + i.end + ' of ' + i.total + '.';
+    this.announce();
     this.wrap.focus({ preventScroll: true });
     this.wrap.scrollIntoView({ block: 'start' });
     if (this.opts.onPage) this.opts.onPage(this.page, this.size);
@@ -343,6 +406,7 @@
     // The size select alone is worth showing in the browser (pagerAlways); elsewhere only when there are pages.
     this.pager.hidden = !(i.pages > 1 || (this.opts.pagerAlways && i.total > C.PAGE_SIZES[0]));
     this.pgButtons.hidden = i.pages <= 1;
+    this.skipPager.hidden = this.pager.hidden;
     this.pgFirst.disabled = this.pgPrev.disabled = i.page <= 1;
     this.pgNext.disabled = this.pgLast.disabled = i.page >= i.pages;
     this.pgStatus.textContent = 'Page ' + i.page + ' of ' + i.pages;
@@ -418,6 +482,15 @@
           if (db) append(td, h('div', null, db));
           if (db && self.opts.disputeNotes && v.dispute.note) {
             append(td, h('div', { class: 'sub dispute-note', text: C.clipWords(v.dispute.note) }));
+          }
+          // Narrow screens (CSS shows it there and hides the page, figure / table and provenance columns): where the
+          // number is printed, and its provenance, under the value itself.
+          if (self.opts.locInValue) {
+            append(td, h('div', { class: 'sub loc-narrow' }, [
+              [C.pageLabel(v) || 'no page', C.figTable(v)].filter(Boolean).join(' · '), ' · ',
+              v.provenance === 'cited' ? badge('cited', 'cited', 'Attributed by the paper to another work')
+                : h('span', { text: v.provenance || '—' })
+            ]));
           }
           break;
         }

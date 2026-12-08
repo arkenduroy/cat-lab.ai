@@ -11,7 +11,7 @@ papers/             the paper list                           https://cat-lab.ai/
 paper/              one page per paper                       https://cat-lab.ai/paper/?doi=<DOI> (or ?id=<doc_id>)
 methods/            methods, trust level, known issues       https://cat-lab.ai/methods/
 assets/             the pages' CSS and JavaScript (no build step, no third-party scripts)
-dataset/            the data they read: values.json, papers.json, meta.json and, when present, qa.json
+dataset/            the data they read: values.json, papers.json, meta.json and qa.json (the QA summary, or a stub)
 site/               redirects from the first version's addresses (/site/, /site/paper.html?doi=…, …), keeping the
                     query string and hash; site/qa/ holds the QA report and screenshots
 tools/sync_site_data.py  validates the engine's site export and copies it into dataset/
@@ -68,8 +68,12 @@ joined they rebuild more than 25 consecutive words, a string carries a vault-int
 structure", "no ontology metric", …), a unit is cut from a sentence (unbalanced brackets, `see `, `;`, a trailing
 `/`), `quote_status` is not `withheld`, `not_located` or `no_text` (or is set beside a quote), a DOI does not start
 with `10.`, ids repeat, a value points at an unknown paper, an author is not a short name, a column or condition
-description names an unknown key, or `qa.json` has anything but counts and labels per category and a same-site report
-path (never examples or quotes). Quotes that merely abut cannot be detected without the paper's text; the engine
+description names an unknown key, a column, condition or field description or a QA label carries a remark about a
+vault note (an internal file name such as `pollutants.yaml` there is a warning: reword it in the engine), or `qa.json`
+has anything but counts and labels per category and a same-site report path (never examples or quotes) or describes
+another export (its `snapshot`, `n_values` or `n_papers` differ from `meta.json`). When the export has no `qa.json`, the
+tool writes a stub (`"categories": null`, tied to the snapshot) in the same atomic copy, so an older summary is never
+served beside newer data; the Methods page then says the QA report is not available. Quotes that merely abut cannot be detected without the paper's text; the engine
 guarantees spacing against the page text (catlab-kb-engine: `eval/export/check_against_vault.py --coverage`, across
 page breaks). Commit `dataset/*.json` with the pages; once merged to `main`, GitHub Pages serves them at
 <https://cat-lab.ai/>. The serving rule above applies unchanged, also to the CSV download (values, units, conditions,

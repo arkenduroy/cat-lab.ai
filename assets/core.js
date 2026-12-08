@@ -885,6 +885,20 @@
     return 'catlab-values-' + filters + '-' + ymd(date instanceof Date && !isNaN(date) ? date : new Date()) + '.csv';
   }
 
+  /* ---------- where a column explanation (ⓘ) opens ---------- */
+
+  // anchor: the ⓘ button's box {left, top, bottom}; box: the explanation's {width, height}; view: the viewport's
+  // {width, height}. Below the button (above it when there is no room below and there is above), left edge at the
+  // button's, then shifted so the whole box stays at least `margin` px inside the viewport. Returns {left, top}.
+  function placeTip(anchor, box, view, margin) {
+    var m = typeof margin === 'number' ? margin : 8;
+    var gap = 4;
+    var left = Math.max(m, Math.min(anchor.left, view.width - box.width - m));
+    var top = anchor.bottom + gap;
+    if (top + box.height > view.height - m && anchor.top - gap - box.height >= m) top = anchor.top - gap - box.height;
+    return { left: Math.round(left), top: Math.round(top) };
+  }
+
   /* ---------- the QA summary (dataset/qa.json, optional) ---------- */
 
   // [{key, label, count}] from qa.json's categories, skipping malformed entries; null when there is no usable summary.
@@ -919,7 +933,7 @@
     authorsText: authorsText, firstAnode: firstAnode, paperAnodeCounts: paperAnodeCounts, groupByField: groupByField,
     hayOf: hayOf, indexRows: indexRows, paginate: paginate, pageForRow: pageForRow,
     COLUMN_HELP: COLUMN_HELP, CONDITION_HELP: CONDITION_HELP, columnHelp: columnHelp, conditionHelp: conditionHelp,
-    fieldHelp: fieldHelp, conditionTooltip: conditionTooltip,
+    fieldHelp: fieldHelp, conditionTooltip: conditionTooltip, placeTip: placeTip,
     CSV_COLUMNS: CSV_COLUMNS, csvRecord: csvRecord, csvCell: csvCell, toCsv: toCsv, csvFilename: csvFilename
   };
 });

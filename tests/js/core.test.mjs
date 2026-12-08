@@ -346,6 +346,9 @@ test('QA summary: categories with integer counts, labels clipped, junk skipped; 
   assert.equal(C.qaCategories({}), null);
   assert.equal(C.qaCategories({ categories: 'x' }), null);
   assert.equal(C.qaCategories({ categories: [] }), null);
+  // the sync tool's stub for an export without a QA summary
+  assert.equal(C.qaCategories({ generated_at: null, generator: 'cat-lab.ai tools/sync_site_data.py', report: null,
+    categories: null, snapshot: '2026-12-07T22:42:29Z' }), null);
   const qa = { categories: [
     { key: 'duplicates', label: 'Duplicate values (same paper, field, value and conditions)', count: 12 },
     { key: 'no_page', label: 'Values without a page', count: 0 },
@@ -636,4 +639,23 @@ test('paper list: sort by year and number of values; filter by anode; search fin
     { ...C.PAPER_DEFAULT_STATE, anode: C.NONE, sort: 'anode' });
   assert.equal(C.encodePaperState({ ...C.PAPER_DEFAULT_STATE, sort: 'anode', dir: 'desc', withValues: true }),
     '?values=1&sort=anode&dir=desc');
+});
+
+test('column explanations open inside the viewport at phone width, never cut off at either edge', () => {
+  const view = { width: 390, height: 844 };
+  const box = { width: 272, height: 60 };
+  // ⓘ near the right edge (x = 330): shifted left so the box ends 8 px inside the screen
+  assert.deepEqual(C.placeTip({ left: 330, top: 100, bottom: 115 }, box, view), { left: 110, top: 119 });
+  // ⓘ near the left edge, or scrolled off it: never left of the margin
+  assert.deepEqual(C.placeTip({ left: 20, top: 100, bottom: 115 }, box, view), { left: 20, top: 119 });
+  assert.deepEqual(C.placeTip({ left: -40, top: 100, bottom: 115 }, box, view), { left: 8, top: 119 });
+  // no room below: opens above the button
+  assert.deepEqual(C.placeTip({ left: 100, top: 800, bottom: 815 }, box, view), { left: 100, top: 736 });
+  // a box wider than the screen still starts at the margin
+  const wide = C.placeTip({ left: 200, top: 10, bottom: 25 }, { width: 500, height: 40 }, view);
+  assert.equal(wide.left, 8);
+  for (let x = -50; x <= 450; x += 7) {
+    const p = C.placeTip({ left: x, top: 300, bottom: 315 }, box, view);
+    assert.ok(p.left >= 8 && p.left + box.width <= view.width - 8, `x=${x}`);
+  }
 });
