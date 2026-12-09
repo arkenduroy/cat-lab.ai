@@ -15,15 +15,15 @@
  "n_paper_disputes_paper_level": 151,
  "n_values_reported": 2791,
  "n_values_cited": 403,
- "n_values_with_quote": 1684,
- "n_quote_withheld": 1052,
- "n_quote_not_located": 458,
+ "n_values_with_quote": 1680,
+ "n_quote_withheld": 1026,
+ "n_quote_not_located": 488,
  "n_quote_no_text": 0,
  "n_quote_by_source": {
-  "format": 12,
+  "format": 9,
   "prose": 1669,
   "row": 1,
-  "table": 2
+  "table": 1
  },
  "values_per_field": {
   "other": 2311,
@@ -136,7 +136,7 @@
   "figure_table": "Figure or table that holds the value, when the extraction names one.",
   "provenance": "reported: the paper's own result. cited: a number the paper attributes to another work.",
   "dispute": "Under review: a second model read this value differently and blinded arbiters judged it; the review batch is pending; the value shown is unchanged.",
-  "qualifier": "What the number is of when the paper's unit cell holds more than a unit ('decrease', 'pKa', 'x higher'); the unit column then shows only…",
+  "qualifier": "Words from the paper's unit cell that are not a unit ('decrease', 'pKa', 'x higher'); the unit column keeps only the unit, if any.",
   "quote": "A verbatim snippet of at most 25 words from that page containing the number, where one could be served."
  },
  "condition_fields": {

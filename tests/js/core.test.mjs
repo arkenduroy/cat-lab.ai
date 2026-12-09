@@ -664,9 +664,12 @@ test('column explanations open inside the viewport at phone width, never cut off
 test('quote source labels and qualifier in the CSV', () => {
   assert.equal(C.quoteSourceText({ quote_source: null }), '');
   assert.match(C.quoteSourceText({ quote_source: 'table', quote_column: '[HO•] (× 10–14 M)' }),
-    /^table cell, column “\[HO•\] \(× 10–14 M\)”/);
-  assert.match(C.quoteSourceText({ quote_source: 'row' }), /^table row/);
-  assert.match(C.quoteSourceText({ quote_source: 'format' }), /another form/);
+    /^a table cell, column “\[HO•\] \(× 10–14 M\)”/);
+  assert.match(C.quoteSourceText({ quote_source: 'row' }), /^a table row/);
+  assert.match(C.quoteSourceText({ quote_source: 'format' }), /^the text, where the number is printed in another form/);
+  for (const src of ['table', 'row', 'caption', 'format']) {
+    assert.doesNotMatch('Quote from ' + C.quoteSourceText({ quote_source: src }), /\ba (the|a)\b/);
+  }
   const rec = C.csvRecord({ ...base, id: 'Q:1', doc_id: 'Q', unit: '%', qualifier: 'decrease', value: 36 });
   assert.equal(rec.unit, '%');
   assert.equal(rec.qualifier, 'decrease');

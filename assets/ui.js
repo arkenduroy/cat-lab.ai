@@ -560,7 +560,7 @@
     var ql = C.quotePageLabel(v);
     if (v.quote) {
       var qs = C.quoteSourceText(v);
-      if (qs) append(box, h('p', { class: 'sub quote-source', text: 'Quote from a ' + qs + ':' }));
+      if (qs) append(box, h('p', { class: 'sub quote-source', text: 'Quote from ' + qs + ':' }));
       append(box, h('blockquote', { class: 'quote' + (qs ? ' quote-' + v.quote_source : '') }, [
         '“' + C.clipWords(v.quote) + '”',
         h('span', { class: 'cite' }, [ql ? ' ' + ql : '', C.figTable(v) ? ' · ' + C.figTable(v) : ''])

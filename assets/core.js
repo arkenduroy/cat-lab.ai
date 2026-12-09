@@ -283,14 +283,14 @@
   function quoteSourceText(v) {
     switch (v.quote_source) {
       case 'table':
-        return 'table cell' + (isBlank(v.quote_column) ? '' : ', column “' + clipWords(v.quote_column) + '”')
-          + ' (row as printed; | between cells)';
+        return 'a table cell' + (isBlank(v.quote_column) ? '' : ', column “' + clipWords(v.quote_column) + '”')
+          + ' (its row as printed; | between cells)';
       case 'row':
-        return 'table row as printed (| between cells)';
+        return 'a table row as printed (| between cells)';
       case 'caption':
-        return 'figure caption';
+        return 'a figure caption';
       case 'format':
-        return 'the number printed in another form (e.g. 1,600 · 1.6 × 10³ · rounded)';
+        return 'the text, where the number is printed in another form (e.g. 1,600 · 1.6 × 10³ · rounded)';
       default:
         return '';
     }

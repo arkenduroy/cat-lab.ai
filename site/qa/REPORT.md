@@ -1,6 +1,6 @@
 # Data QA report — Cat Lab knowledge-base snapshot
 
-Snapshot 2026-12-09T00:00:00Z (vault 3e5ac48): 138 papers, 3194 values, 1684 quotes. Generated 2026-12-09 13:32 UTC by `catlab-kb-engine/eval/export/qa_report.py`. Read-only: nothing in the knowledge base was changed.
+Snapshot 2026-12-09T00:00:00Z (vault 3e5ac48): 138 papers, 3194 values, 1680 quotes. Generated 2026-12-09 14:09 UTC by `catlab-kb-engine/eval/export/qa_report.py`. Read-only: nothing in the knowledge base was changed.
 
 | check | count |
 |---|---|
@@ -12,7 +12,7 @@ Snapshot 2026-12-09T00:00:00Z (vault 3e5ac48): 138 papers, 3194 values, 1684 quo
 | Quotes that do not contain their number | 0 |
 | Quotes from one page whose spans touch or overlap | 0 |
 
-Also: 0 duplicate groups; 0 values cite a supporting-information page only (p.S…); 203 numeric 'other' values carry no unit (often dimensionless); smallest gap between two quotes of one page: 25 words.
+Also: 0 duplicate groups; 0 values cite a supporting-information page only (p.S…); 199 numeric 'other' values carry no unit (often dimensionless); smallest gap between two quotes of one page: 25 words.
 
 ## Duplicate values (same paper, field, value, unit, page, provenance and conditions)
 

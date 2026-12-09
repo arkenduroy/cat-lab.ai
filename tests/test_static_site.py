@@ -407,6 +407,10 @@ def test_validator_rejects_contract_breaks():
         "page must be an integer": lambda v, p, m: v[0].update(page="5"),
         "value must be a finite number": lambda v, p, m: v[0].update(value="0.01"),
         "missing key 'flag_batch'": lambda v, p, m: m.pop("flag_batch"),
+        "dispute note says 'disputed'": lambda v, p, m: v[1]["dispute"].update(note="Setup disputed (c1 pH)."),
+        "quote_source": lambda v, p, m: v[0].update(quote_source="ocr"),
+        "quote_column belongs to a table-cell quote": lambda v, p, m: v[0].update(quote="a 0.01", quote_column="k"),
+        "merged_ids must be": lambda v, p, m: v[0].update(merged_ids="X001:kn.9"),
     }
     for expect, mutate in cases.items():
         values, papers, meta = _dataset()

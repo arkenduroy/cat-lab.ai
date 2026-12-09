@@ -295,10 +295,16 @@ def _check_list_of_str(where: str, x) -> list[str]:
     return errs
 
 
+# the site labels arbitration flags "under review"; a note that still says "disputed" contradicts its own badge
+_OLD_FLAG_WORD = re.compile(r"(?i)\bdisputed\b")
+
+
 def _check_dispute(where: str, d, scoped: bool) -> list[str]:
     if not isinstance(d, dict):
         return [f"{where}: dispute must be an object"]
     errs = _unknown(where, d, VALUE_DISPUTE_KEYS if scoped else PAPER_DISPUTE_KEYS)
+    if isinstance(d.get("note"), str) and _OLD_FLAG_WORD.search(d["note"]):
+        errs.append(f"{where}: dispute note says 'disputed'; the site calls these flags 'under review'")
     if d.get("class") not in DISPUTE_CLASSES:
         errs.append(f"{where}: dispute class {d.get('class')!r} not one of {sorted(DISPUTE_CLASSES)}")
     if not isinstance(d.get("note"), str) or not d["note"].strip():
