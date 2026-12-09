@@ -24,7 +24,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Assemble the public files only
         run: |
           set -euo pipefail
@@ -36,9 +36,9 @@ jobs:
           for f in $(find _site -name '*.html'); do grep -q 'name="robots" content="noindex, nofollow"' "$f"; done
           grep -q 'Disallow: /' _site/robots.txt
           find _site -type f | sort
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
