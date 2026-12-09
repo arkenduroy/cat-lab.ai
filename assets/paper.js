@@ -45,9 +45,9 @@
     return Object.keys(seen).length;
   }
 
-  // "N values · M disputed" from the paper's own counts until values.json is in, then from its values.
+  // "N values · M under review" from the paper's own counts until values.json is in, then from its values.
   function countText(nValues, nDisputed, hasDoi) {
-    return nValues + (nValues === 1 ? ' value' : ' values') + (nDisputed ? ' · ' + nDisputed + ' disputed' : '')
+    return nValues + (nValues === 1 ? ' value' : ' values') + (nDisputed ? ' · ' + nDisputed + ' under review' : '')
       + (hasDoi ? ' · the full text is not served here; follow the DOI to read the paper.'
         : ' · the full text is not served here.');
   }
@@ -89,9 +89,9 @@
     var disputes = Array.isArray(paper.disputes) ? paper.disputes : [];
     if (!disputes.length) return null;
     return h('section', { class: 'panel', 'aria-labelledby': 'flags-h' }, [
-      h('h2', { id: 'flags-h', text: 'Flags on this paper’s categories' }),
-      h('p', { class: 'muted small', text: 'Arbitration flags on categorical fields (not on a number). '
-        + 'The knowledge base’s entries above are shown unchanged.' }),
+      h('h2', { id: 'flags-h', text: 'Under review: this paper’s categories' }),
+      h('p', { class: 'muted small', text: '“Under review” flags from arbitration on categorical fields (not on a '
+        + 'number); the review batch is pending. The knowledge base’s entries above are shown unchanged.' }),
       h('ul', { class: 'disputes' }, disputes.map(function (d) {
         return h('li', null, [
           U.disputeBadgeEl(d), ' ', h('code', { text: d.field || '?' }), ' — ',

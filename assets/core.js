@@ -278,6 +278,24 @@
   }
 
   // Why there is no quote (the export's quote_status), pointing at the page to check.
+  // How a served quote was found, when not in the running text of the page (the export's quote_source): '' for an
+  // ordinary quote.
+  function quoteSourceText(v) {
+    switch (v.quote_source) {
+      case 'table':
+        return 'table cell' + (isBlank(v.quote_column) ? '' : ', column “' + clipWords(v.quote_column) + '”')
+          + ' (row as printed; | between cells)';
+      case 'row':
+        return 'table row as printed (| between cells)';
+      case 'caption':
+        return 'figure caption';
+      case 'format':
+        return 'the number printed in another form (e.g. 1,600 · 1.6 × 10³ · rounded)';
+      default:
+        return '';
+    }
+  }
+
   function noQuoteText(v) {
     var pl = pageLabel(v);
     var at = pl ? pl : 'the page in the paper';
@@ -313,9 +331,9 @@
   // {cls, label, title, setup} for a value's or a paper's dispute record; null when there is none.
   function disputeBadge(d) {
     if (!d || typeof d !== 'object') return null;
-    var info = DISPUTE_CLASSES[d.class] || { cls: 'dispute-warn', short: 'disputed', rank: 2 };
+    var info = DISPUTE_CLASSES[d.class] || { cls: 'dispute-warn', short: 'under review', rank: 2 };
     var setup = isSetupScope(d);
-    var label = (setup ? 'setup disputed' : 'disputed') + ' · ' + info.short;
+    var label = (setup ? 'setup under review' : 'under review') + ' · ' + info.short;
     var title = clipWords(d.note) || label;
     return { cls: info.cls, label: label, title: title, setup: setup, rank: info.rank };
   }
@@ -732,8 +750,8 @@
     page: 'Page of the paper the number is printed on; p.S… is a page of the supporting information.',
     figure_table: 'Figure or table the number was read from, when it is not only in the text.',
     provenance: 'Reported: measured in this paper. Cited: the paper attributes the number to another work.',
-    dispute: 'Flag from blinded arbitration between two independent extractions; the value shown is the knowledge '
-      + 'base’s, unchanged.',
+    dispute: 'Under review: blinded arbitration between two independent extractions flagged this value; the review '
+      + 'batch is pending, and the value shown is the knowledge base’s, unchanged.',
     quote: 'Expand for a verbatim quote of at most 25 words from the cited page, and every recorded condition.',
     source: 'Link to the paper by its DOI; the full text is not served here.',
     run: 'The paper’s own label for the run, and its operating conditions.'
@@ -801,8 +819,8 @@
 
   var CSV_COLUMNS = [
     'id', 'doi', 'doi_url', 'first_author', 'year', 'journal', 'anode', 'dopant', 'pollutant', 'probe', 'field',
-    'quantity', 'value', 'value_min', 'value_max', 'value_text', 'unit', 'page', 'figure', 'table', 'provenance',
-    'disputed', 'dispute_class', 'cid', 'j_mA_cm2', 'E_V', 'E_ref', 'cell_voltage_V', 'pH', 'temperature_C', 'c0_mg_L',
+    'quantity', 'value', 'value_min', 'value_max', 'value_text', 'unit', 'qualifier', 'page', 'figure', 'table',
+    'provenance', 'under_review', 'review_class', 'cid', 'j_mA_cm2', 'E_V', 'E_ref', 'cell_voltage_V', 'pH', 'temperature_C', 'c0_mg_L',
     'electrolyte', 'supporting_ion', 'cell_mode', 'context'
   ];
   var PLAIN_NUMBER = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
@@ -828,9 +846,9 @@
       anode: textCell(v.anode), dopant: textCell(listText(v.dopant)), pollutant: textCell(v.pollutant),
       probe: textCell(v.probe), field: textCell(v.field), quantity: textCell(v.quantity), value: numCell(v.value),
       value_min: numCell(v.value_min), value_max: numCell(v.value_max), value_text: textCell(v.value_text),
-      unit: textCell(v.unit), page: csvPage(v), figure: textCell(v.figure), table: textCell(v.table),
-      provenance: textCell(v.provenance), disputed: v.disputed === true ? 'true' : 'false',
-      dispute_class: v.dispute && typeof v.dispute === 'object' ? textCell(v.dispute.class) : '',
+      unit: textCell(v.unit), qualifier: textCell(v.qualifier), page: csvPage(v), figure: textCell(v.figure),
+      table: textCell(v.table), provenance: textCell(v.provenance), under_review: v.disputed === true ? 'true' : 'false',
+      review_class: v.dispute && typeof v.dispute === 'object' ? textCell(v.dispute.class) : '',
       cid: textCell(c.cid), j_mA_cm2: fmtNum(c.j_mA_cm2), E_V: fmtNum(c.E_V), E_ref: textCell(c.E_ref),
       cell_voltage_V: fmtNum(c.cell_voltage_V), pH: fmtNum(c.pH), temperature_C: fmtNum(c.temperature_C),
       c0_mg_L: fmtNum(c.c0_mg_L), electrolyte: textCell(c.electrolyte), supporting_ion: textCell(c.supporting_ion),
@@ -866,7 +884,7 @@
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   }
 
-  // catlab-values-<filters>-<YYYY-MM-DD>.csv, e.g. catlab-values-k_obs_min-1_disputed-2026-12-08.csv; "all" without
+  // catlab-values-<filters>-<YYYY-MM-DD>.csv, e.g. catlab-values-k_obs_min-1_under-review-2026-12-09.csv; "all" without
   // filters.
   function csvFilename(state, date) {
     var s = state || DEFAULT_STATE;
@@ -879,7 +897,7 @@
     }
     if (s.q && s.q.trim()) parts.push('q-' + slug(s.q, 30));
     if (s.prov) parts.push(s.prov);
-    if (s.disputed) parts.push('disputed');
+    if (s.disputed) parts.push('under-review');
     if (s.adjacent === false) parts.push('core');
     var filters = parts.filter(Boolean).join('_').slice(0, 80).replace(/[-_]+$/, '') || 'all';
     return 'catlab-values-' + filters + '-' + ymd(date instanceof Date && !isNaN(date) ? date : new Date()) + '.csv';
@@ -925,7 +943,7 @@
     anodeText: anodeText, runLabel: runLabel, listText: listText, anodeElements: anodeElements, dopantText: dopantText,
     anodeDetail: anodeDetail, compactConditions: compactConditions, conditionList: conditionList,
     quotePageLabel: quotePageLabel, noQuoteText: noQuoteText,
-    pollutantInfo: pollutantInfo, isSetupScope: isSetupScope, disputeBadge: disputeBadge,
+    pollutantInfo: pollutantInfo, isSetupScope: isSetupScope, disputeBadge: disputeBadge, quoteSourceText: quoteSourceText,
     indexPapers: indexPapers, prepare: prepare, filterRows: filterRows, summarize: summarize,
     distinctCounts: distinctCounts, sortRows: sortRows, encodeState: encodeState, decodeState: decodeState,
     groupByCondition: groupByCondition, filterPapers: filterPapers, sortPapers: sortPapers,

@@ -22,7 +22,8 @@
       + 'last.',
     type: 'Research paper, review, or context paper; “adjacent” papers sit next to the core scope.',
     values: 'Number of values extracted from the paper.',
-    disputed: 'Arbitration flags: on values, and on the paper’s categories.',
+    disputed: '“Under review” flags from arbitration (the review batch is pending): on values, and on the paper’s '
+      + 'categories.',
     source: 'Link to the paper by its DOI; the full text is not served here.'
   };
   var COLS = [
@@ -114,7 +115,7 @@
       ]),
       h('td', { class: 'c-num' }, p.n_values > 0 ? String(p.n_values) : h('span', { class: 'muted', text: '0' })),
       h('td', { class: 'c-num' }, flags || paperFlags ? [
-        flags ? h('span', { title: 'values with a dispute flag', text: flags + ' on values' }) : null,
+        flags ? h('span', { title: 'values under review', text: flags + ' on values' }) : null,
         flags && paperFlags ? h('br') : null,
         paperFlags ? h('span', { class: 'muted', title: 'flags on the paper’s categories',
           text: paperFlags + ' on categories' }) : null

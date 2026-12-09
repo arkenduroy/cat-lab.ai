@@ -191,9 +191,9 @@ test('dispute badge class by arbitration outcome; setup disputes say so', () => 
   assert.equal(b('UNRESOLVED').cls, 'dispute-warn');
   assert.equal(b('PROBABLE production-right').cls, 'dispute-mild');
   assert.equal(b('SOMETHING NEW').cls, 'dispute-warn');
-  assert.match(b('UNRESOLVED', 'condition').label, /^setup disputed/);
-  assert.match(b('UNRESOLVED', 'record').label, /^setup disputed/);
-  assert.match(b('UNRESOLVED', 'value').label, /^disputed/);
+  assert.match(b('UNRESOLVED', 'condition').label, /^setup under review/);
+  assert.match(b('UNRESOLVED', 'record').label, /^setup under review/);
+  assert.match(b('UNRESOLVED', 'value').label, /^under review/);
   assert.equal(b('UNRESOLVED').title, 'n');
   assert.equal(C.disputeBadge(null), null);
   assert.equal(C.disputeBadge({ class: 'UNRESOLVED', note: Array(40).fill('w').join(' ') }).title.split(' ').length, 25);
@@ -450,11 +450,12 @@ test('CSV: BOM, CRLF, header of the contract columns, no quote and no dispute no
   assert.ok(text.endsWith('\r\n'));
   const rows = parseCsv(text.slice(1));
   assert.deepEqual(rows[0], C.CSV_COLUMNS);
-  assert.equal(C.CSV_COLUMNS.length, 35);
+  assert.equal(C.CSV_COLUMNS.length, 36);
+  assert.ok(C.CSV_COLUMNS.includes('qualifier') && C.CSV_COLUMNS.includes('under_review'));
   assert.ok(!C.CSV_COLUMNS.includes('quote') && !C.CSV_COLUMNS.includes('dispute_note'));
   assert.ok(!text.includes('SECRET-QUOTE') && !text.includes('SECRET-NOTE'));
   assert.equal(rows.length, 4);
-  assert.ok(rows.every((r) => r.length === 35));
+  assert.ok(rows.every((r) => r.length === 36));
   const rec = Object.fromEntries(C.CSV_COLUMNS.map((k, i) => [k, rows[1][i]]));
   assert.equal(rec.id, 'A:1');
   assert.equal(rec.doi_url, 'https://doi.org/10.5555/a.1');
@@ -462,8 +463,8 @@ test('CSV: BOM, CRLF, header of the contract columns, no quote and no dispute no
   assert.equal(rec.unit, 'min-1');
   assert.equal(rec.page, '3');
   assert.equal(rec.figure, 'Fig. 2');
-  assert.equal(rec.disputed, 'true');
-  assert.equal(rec.dispute_class, 'UNRESOLVED');
+  assert.equal(rec.under_review, 'true');
+  assert.equal(rec.review_class, 'UNRESOLVED');
   assert.equal(rec.j_mA_cm2, '10–50');
   assert.equal(rec.E_V, '2.5');
   assert.equal(rec.E_ref, 'SCE');
@@ -512,7 +513,7 @@ test('CSV file name names the filters and the date', () => {
   const d = new Date(2026, 11, 8);
   assert.equal(C.csvFilename(C.DEFAULT_STATE, d), 'catlab-values-all-2026-12-08.csv');
   assert.equal(C.csvFilename({ ...C.DEFAULT_STATE, field: 'k_obs_min-1', disputed: true }, d),
-    'catlab-values-k_obs_min-1_disputed-2026-12-08.csv');
+    'catlab-values-k_obs_min-1_under-review-2026-12-08.csv');
   assert.equal(C.csvFilename({ ...C.DEFAULT_STATE, anode: 'SnO2-Sb', pollutant: 'probe:DMPO', q: 'Na2SO4 µM',
     prov: 'cited', adjacent: false }, d), 'catlab-values-sno2-sb_probe-dmpo_q-na2so4-um_cited_core-2026-12-08.csv');
   assert.equal(C.csvFilename({ ...C.DEFAULT_STATE, anode: C.NONE, pollutant: C.PROBE_ANY }, d),
@@ -658,4 +659,15 @@ test('column explanations open inside the viewport at phone width, never cut off
     const p = C.placeTip({ left: x, top: 300, bottom: 315 }, box, view);
     assert.ok(p.left >= 8 && p.left + box.width <= view.width - 8, `x=${x}`);
   }
+});
+
+test('quote source labels and qualifier in the CSV', () => {
+  assert.equal(C.quoteSourceText({ quote_source: null }), '');
+  assert.match(C.quoteSourceText({ quote_source: 'table', quote_column: '[HO•] (× 10–14 M)' }),
+    /^table cell, column “\[HO•\] \(× 10–14 M\)”/);
+  assert.match(C.quoteSourceText({ quote_source: 'row' }), /^table row/);
+  assert.match(C.quoteSourceText({ quote_source: 'format' }), /another form/);
+  const rec = C.csvRecord({ ...base, id: 'Q:1', doc_id: 'Q', unit: '%', qualifier: 'decrease', value: 36 });
+  assert.equal(rec.unit, '%');
+  assert.equal(rec.qualifier, 'decrease');
 });

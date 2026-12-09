@@ -38,7 +38,7 @@
       files: no server, no accounts, no model calls.</p>
     <p class="small muted snapshot-line pending" id="snapshot-line">This snapshot: <span data-meta="n_values">…</span> values from
       <span data-meta="n_papers">…</span> papers (<span data-meta="n_papers_with_values">…</span> with values),
-      <span data-meta="n_disputed">…</span> of them disputed<span id="disputed-split"> (<span
+      <span data-meta="n_disputed">…</span> of them under review<span id="disputed-split"> (<span
       data-meta="n_disputed_value_scope">…</span> on the number, <span data-meta="n_disputed_setup_scope">…</span> on
       the run’s setup)</span>; generated <span data-meta="generated_at">…</span> from
       vault commit <code data-meta="vault_commit">…</code>, ontology v<span data-meta="ontology_version">…</span>.
@@ -67,6 +67,15 @@
     and, where the number was located on that page, a verbatim quote of at most 25 words — unless a nearby quote of
     the same paper is already served: quotes are kept at least 25 words apart and at most 75 quoted words per page, so
     they can never be pieced together into longer text.</p>
+  <p>A number not found in the running text gets a second search, in this order: the cells of a table on that page
+    (the quote is the cell’s row, with its column header, cells separated by “|”), the figure captions, the number in
+    another printed form (thousands separators, scientific notation the text layer flattened, rounding), and the table
+    row as printed. These quotes obey the same 25-word and spacing rules and are labelled with where they came from
+    when you expand a row.</p>
+  <p>When the paper’s unit cell held more than a unit, the unit column keeps only the unit and the rest becomes a
+    <em>qualifier</em> (“36 % decrease” → unit %, qualifier “decrease”; “6.2 pKa” → no unit, qualifier “pKa”); ratios
+    such as “5x higher” have no unit. One number that a paper cites to two references is listed once, with both
+    references.</p>
 
   <h2>Cross-check</h2>
   <p>The figures in this section and the next are from the October 2026 cross-check and arbitration run. An
@@ -75,24 +84,30 @@
     the knowledge base on 89.1 % of the fields both filled (95 % interval 87.7–90.5 %, both runs). Qwen agreed with
     itself on 96.7 % (95.9–97.4 %).</p>
 
-  <h2 id="disputes">Arbitration and dispute badges</h2>
+  <h2 id="disputes">Arbitration and “under review” flags</h2>
+  <p class="panel"><strong>The review batch is pending:</strong> every flag below is queued for the owner’s review and
+    none has yet been applied to the notes, so each flagged value is marked “under review” and shown as first
+    extracted.</p>
   <p>516 disagreements (455 conflicts Qwen repeated in both runs, and 61 knowledge-base statements the Qwen verifier
     rejected in both runs) were each judged blind by two arbiters, Qwen3.5-397B and an isolated Claude Sonnet agent.
     Each saw the field definition, the relevant page text and page images, and the two candidates in random order
     without their source. A third arbiter (Claude Opus) judged the 173 left unresolved. 17 items were excluded as
     cross-check artefacts before the flags were queued, so the flag batch itself lists no exclusions.</p>
   <ul>
-    <li><span class="badge dispute-strong">competing reading favoured</span> PROBABLE Qwen-right: the arbiters agree
+    <li><span class="badge dispute-strong">under review · competing reading favoured</span> PROBABLE Qwen-right: the
+      arbiters agree
       with the competing reading. Treat the value shown with the most caution.</li>
-    <li><span class="badge dispute-warn">unresolved</span> UNRESOLVED: the arbiters did not settle it.</li>
-    <li><span class="badge dispute-mild">KB reading favoured</span> PROBABLE production-right: the arbiters agree with
+    <li><span class="badge dispute-warn">under review · unresolved</span> UNRESOLVED: the arbiters did not settle
+      it.</li>
+    <li><span class="badge dispute-mild">under review · KB reading favoured</span> PROBABLE production-right: the
+      arbiters agree with
       the knowledge base. This is weaker evidence than the reverse, because the Claude arbiters share a model family
       with the extractor.</li>
-    <li>A badge that begins “setup disputed”, such as <span class="badge dispute-strong">setup disputed · competing
-      reading favoured</span>, keeps its class colour: the flag is on the run’s conditions or record, not on the number
-      itself.</li>
+    <li>A badge that begins “setup under review”, such as <span class="badge dispute-strong">setup under review ·
+      competing reading favoured</span>, keeps its class colour: the flag is on the run’s conditions or record, not on
+      the number itself.</li>
   </ul>
-  <p>Every arbitrated value carries a badge and a one-line note; the value shown is always the knowledge base’s,
+  <p>Every value under review carries a badge and a one-line note; the value shown is always the knowledge base’s,
     unchanged, never silently corrected. The flags come from the batch <code data-meta="flag_batch.name">…</code>
     (<span data-meta="flag_batch.status">…</span>; <span data-meta="flag_batch.n_pending">…</span> pending flags).</p>
 
@@ -103,8 +118,9 @@
 
   <section class="panel known" id="known-issues" aria-labelledby="known-h">
     <h2 id="known-h">Known issues</h2>
-    <p>An automatic quality pass over the exported values counts the problems below. It changes nothing: the values
-      are served as extracted, and the report lists the worst examples of each kind.</p>
+    <p>An automatic quality pass over the exported values counts the problems below, and the report lists the worst
+      examples of each kind. The first pass’s unit and duplicate findings are fixed in the export (unit cells split
+      into unit and qualifier; numbers cited to two references listed once); no number was changed.</p>
     <p class="muted" id="qa-loading">Loading the QA summary…</p>
     <ul class="issues" id="qa-list" hidden></ul>
     <p class="small muted" id="qa-meta" hidden></p>

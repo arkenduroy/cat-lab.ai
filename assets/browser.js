@@ -127,7 +127,7 @@
     U.append(els.count, [
       'Showing ', h('strong', { text: fmt(s.values) }), ' of ' + fmt(allSummary.values) + ' values from ',
       h('strong', { text: fmt(s.papers) }), s.papers === 1 ? ' paper' : ' papers',
-      s.disputed ? ' · ' + fmt(s.disputed) + ' disputed (' + fmt(s.disputedValue) + ' on the number, '
+      s.disputed ? ' · ' + fmt(s.disputed) + ' under review (' + fmt(s.disputedValue) + ' on the number, '
         + fmt(s.disputedSetup) + ' on the run’s setup)' : ''
     ]);
     var shown = table.setRows(filtered, state.page, state.size);
@@ -174,7 +174,7 @@
     if (meta.ontology_version) bits.push('ontology v' + meta.ontology_version);
     var fb = meta.flag_batch || {};
     if (fb.name) {
-      bits.push('dispute badges from arbitration batch ' + fb.name + (fb.status ? ' (' + fb.status + ')' : ''));
+      bits.push('“under review” flags from arbitration batch ' + fb.name + (fb.status ? ' (' + fb.status + ')' : ''));
     }
     // Every paper, including those without values, is reachable from the paper list.
     U.append(els.meta, [bits.join(' · '), bits.length ? ' · ' : '',

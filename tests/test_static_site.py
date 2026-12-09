@@ -690,7 +690,7 @@ def test_home_has_the_purpose_counts_search_and_entry_points():
                                  "pollutants.")
     for key in ("papers", "values", "fields", "disputed"):
         assert f'data-count="{key}"' in html, key
-    assert ">disputed values<" in html
+    assert ">values under review<" in html
     form = re.search(r"<form\b([^>]*)>(.*?)</form>", html, flags=re.S)
     assert 'action="browse/"' in form.group(1) and 'method="get"' in form.group(1)
     assert re.search(r'<input id="home-q" name="q" type="search"', form.group(2))
@@ -720,7 +720,7 @@ def test_methods_page_states_the_status_and_the_serving_rule():
         assert f'data-meta="{key}"' in html, key
     prose = re.search(r'<h2>Scope</h2>(.*)<section class="panel known"', html, flags=re.S).group(1)
     words = len(re.sub(r"<[^>]+>", " ", prose).split())
-    assert 300 <= words <= 650, words
+    assert 300 <= words <= 850, words
 
 
 def test_methods_page_has_known_issues_from_qa_json():

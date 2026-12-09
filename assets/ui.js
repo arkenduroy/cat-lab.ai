@@ -559,7 +559,9 @@
     var box = h('div', { class: 'detail-box' });
     var ql = C.quotePageLabel(v);
     if (v.quote) {
-      append(box, h('blockquote', { class: 'quote' }, [
+      var qs = C.quoteSourceText(v);
+      if (qs) append(box, h('p', { class: 'sub quote-source', text: 'Quote from a ' + qs + ':' }));
+      append(box, h('blockquote', { class: 'quote' + (qs ? ' quote-' + v.quote_source : '') }, [
         '“' + C.clipWords(v.quote) + '”',
         h('span', { class: 'cite' }, [ql ? ' ' + ql : '', C.figTable(v) ? ' · ' + C.figTable(v) : ''])
       ]));
@@ -574,7 +576,7 @@
         h('div', { class: 'sub', text: 'Arbitration: ' + (v.dispute.class || 'unknown') + (v.dispute.item
           ? ' · item ' + v.dispute.item : '') + ' · scope: ' + (v.dispute.scope || 'value')
           + (b.setup ? ' (the flag is on the run’s setup, not the number)' : '')
-          + '. The value shown is the knowledge base’s, unchanged.' })
+          + '. The review batch is pending; the value shown is the knowledge base’s, unchanged.' })
       ]));
     }
     var dl = h('dl', { class: 'kv' });
@@ -584,6 +586,7 @@
     }
     row('quantity', v.quantity);
     row('field', v.field + (v.unit ? ' · ' + v.unit : ''), C.fieldHelp(v.field, meta).description);
+    row('qualifier', v.qualifier, C.columnHelp('qualifier', meta) || null);
     var bound = C.boundInfo(v);
     if (bound) row(bound.label, bound.text);
     row('run', C.runLabel(v));

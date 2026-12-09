@@ -73,6 +73,9 @@ PAPER_DISPUTE_SCOPES = {"paper", "value", "condition", "record"}
 PROVENANCE = {"reported", "cited"}
 PAPER_TYPES = {"paper", "review", "context"}
 QUOTE_STATUS = {"withheld", "not_located", "no_text"}    # why quote is null: page budget / not found / no text layer
+# where a quote was found when not in the running text (the engine's recovery routes): a table cell with its row and
+# column header, a figure caption, the number in another printed form, a table row as printed
+QUOTE_SOURCES = {"table", "caption", "format", "row"}
 
 VALUE_KEYS = (
     "id", "doc_id", "doi", "first_author", "year", "journal", "anode", "dopant", "architecture",
@@ -84,10 +87,14 @@ VALUE_OPTIONAL = (
     "quote_status",     # why quote is null (QUOTE_STATUS)
     "run_label",        # the paper's own label for the run or condition; never an electrode
     "anode_label",      # the same, under its name in older exports
+    "qualifier",        # what the number is of when the paper's unit cell held more than a unit ('decrease', 'pKa')
+    "quote_source",     # QUOTE_SOURCES: how a quote outside the running text was found
+    "quote_column",     # the column header of a table-cell quote (verbatim)
+    "merged_ids",       # ids of records merged into this one (one number cited to several references)
 )
 VALUE_STR_OR_NULL = (
     "doi", "first_author", "journal", "anode", "anode_label", "run_label", "architecture", "substrate", "pollutant",
-    "probe", "quantity", "unit", "page_label", "figure", "table", "quote",
+    "probe", "quantity", "unit", "page_label", "figure", "table", "quote", "qualifier", "quote_column",
 )
 COND_NUMERIC = ("j_mA_cm2", "E_V", "cell_voltage_V", "pH", "temperature_C", "c0_mg_L")   # number, [min, max] or null
 COND_STR = ("cid", "E_ref", "electrolyte", "supporting_ion", "cell_mode", "ctx", "section", "cited_ref", "cited_id")
@@ -110,12 +117,13 @@ META_INT_EXTRAS = (
     "n_paper_disputes_setup", "n_paper_disputes_paper_level", "n_values_reported", "n_values_cited",
     "n_values_with_quote", "n_quote_withheld", "n_quote_not_located", "n_quote_no_text",
 )
+META_COUNT_MAPS = ("n_quote_by_source",)    # {source: count}: prose (running text) and the QUOTE_SOURCES
 META_STR_EXTRAS = ("contract_version", "serving_rule")
 # Older exports only (now in the engine's local build report); accepted, never required, never read by the pages.
 META_OTHER_EXTRAS = ("excluded_notes", "build", "private_terms")    # private_terms: {n_terms, template_unchanged}
 # Descriptions from the engine's ontology.yaml for the site's tooltips; optional (the site has short fallbacks).
 META_COLUMNS = ("paper", "anode", "pollutant", "field", "value", "unit", "conditions", "page", "figure_table",
-                "provenance", "dispute", "quote")                    # meta.columns: column key → one sentence
+                "provenance", "dispute", "quote", "qualifier")       # meta.columns: column key → one sentence
 META_CONDITION_FIELDS = ("j_mA_cm2", "E_V", "E_ref", "cell_voltage_V", "pH", "temperature_C", "c0_mg_L",
                          "supporting_ion", "cell_mode", "electrolyte")  # condition_fields: key → {unit, description}
 META_DESC_EXTRAS = ("columns", "condition_fields")
@@ -345,6 +353,16 @@ def check_value(i: int, v, fields: set[str]) -> list[str]:
             errs.append(f"{where}: quote_status {status!r} not one of {sorted(QUOTE_STATUS)}")
         if v["quote"] is not None:
             errs.append(f"{where}: quote_status is only for a value without a quote")
+    src = v.get("quote_source")
+    if src is not None and (src not in QUOTE_SOURCES or not isinstance(v["quote"], str)):
+        errs.append(f"{where}: quote_source {src!r} must be one of {sorted(QUOTE_SOURCES)} and come with a quote")
+    if v.get("quote_column") is not None and src != "table":
+        errs.append(f"{where}: quote_column belongs to a table-cell quote only")
+    if isinstance(v["quote"], str) and isinstance(v.get("quote_column"), str) and (
+            n := quote_word_estimate(v["quote_column"] + " " + v["quote"])) > MAX_WORDS:
+        errs.append(f"{where}: quote and its column header together about {n} words (max {MAX_WORDS})")
+    if "merged_ids" in v and _check_list_of_str("merged_ids", v["merged_ids"]):
+        errs.append(f"{where}: merged_ids must be a short list of value ids")
     if isinstance(v["quote"], str) and (n := quote_word_estimate(v["quote"])) > MAX_WORDS:
         errs.append(f"{where}: quote of about {n} words (max {MAX_WORDS}; letter runs over {SPACELESS_RUN} characters "
                     f"are words whose spaces the text layer lost): {v['quote'][:60]!r}")
@@ -540,7 +558,7 @@ def check_meta(meta) -> list[str]:
         return ["meta.json: must be an object"]
     errs = [f"meta.json: missing key {k!r}" for k in META_KEYS if k not in meta]
     errs += _unknown("meta.json", meta, set(META_KEYS) | set(META_INT_EXTRAS) | set(META_STR_EXTRAS)
-                     | set(META_OTHER_EXTRAS) | set(META_DESC_EXTRAS))
+                     | set(META_OTHER_EXTRAS) | set(META_DESC_EXTRAS) | set(META_COUNT_MAPS))
     errs += _check_descriptions(meta)
     for k in ("generated_at", "generator", "ontology_version", "disclaimer", *META_STR_EXTRAS):
         if k in meta and not isinstance(meta[k], str):
@@ -559,6 +577,10 @@ def check_meta(meta) -> list[str]:
         for k, f in fields.items():
             if isinstance(f.get("unit"), str) and (why := unit_problem(f["unit"])):
                 errs.append(f"meta.json: fields.{k}.unit {f['unit']!r} looks cut from a sentence ({why})")
+    for k in META_COUNT_MAPS:
+        if k in meta and not (isinstance(meta[k], dict) and all(_is_int(n) for n in meta[k].values())
+                              and set(meta[k]) <= QUOTE_SOURCES | {"prose"}):
+            errs.append(f"meta.json: {k} must map quote sources to integers")
     vpf = meta.get("values_per_field")
     if "values_per_field" in meta and not (isinstance(vpf, dict) and all(_is_int(n) for n in vpf.values())):
         errs.append("meta.json: values_per_field must map field keys to integers")
@@ -571,7 +593,8 @@ def check_meta(meta) -> list[str]:
 
 
 def _quote_tokens(q: str) -> tuple[str, ...]:
-    return tuple(_ZW.sub(" ", q).replace("…", " ").replace("...", " ").lower().split())
+    """A quote's words, lower case; ellipses and the ' | ' between the cells of a table-row quote are not words."""
+    return tuple(t for t in _ZW.sub(" ", q).replace("…", " ").replace("...", " ").lower().split() if t != "|")
 
 
 def _overlap_in_doc(quotes: dict[tuple, list[str]]) -> tuple[int, list[str]]:

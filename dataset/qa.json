@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-08T00:13:52Z",
+ "generated_at": "2026-12-09T13:32:04Z",
  "generator": "catlab-kb-engine eval/export/qa_report.py",
  "report": "/site/qa/REPORT.md",
- "snapshot": "2026-12-08T00:13:52Z",
+ "snapshot": "2026-12-09T00:00:00Z",
  "categories": [
   {
    "key": "duplicates",
-   "label": "Duplicate values (same paper, field, value and conditions)",
-   "count": 7
+   "label": "Duplicate values (same paper, field, value, unit, page, provenance and conditions)",
+   "count": 0
   },
   {
    "key": "no_page",
@@ -17,7 +17,7 @@
   {
    "key": "unit_not_normalised",
    "label": "Units that fail normalisation",
-   "count": 165
+   "count": 0
   },
   {
    "key": "sparse_fields",
