@@ -1,0 +1,44 @@
+# Deploy cat-lab.ai from an explicit allow-list of public files (GitHub Pages "GitHub Actions" source).
+# Everything else in this repository (catlab_site/, api/, data/, lab/, tools/, tests/, reports, configs) is not
+# published. The custom domain and HTTPS are Pages settings; CNAME is copied for reference.
+name: Deploy the public site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the public files only
+        run: |
+          set -euo pipefail
+          mkdir _site
+          cp index.html robots.txt CNAME .nojekyll _site/
+          for d in assets browse papers paper methods dataset site; do cp -R "$d" "_site/$d"; done
+          # the site's own checks: every page keeps noindex, nothing private is published
+          test -z "$(find _site -name '*.py' -o -name '*.env*' -o -name 'kb.json')"
+          for f in $(find _site -name '*.html'); do grep -q 'name="robots" content="noindex, nofollow"' "$f"; done
+          grep -q 'Disallow: /' _site/robots.txt
+          find _site -type f | sort
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

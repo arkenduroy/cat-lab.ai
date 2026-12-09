@@ -1,6 +1,6 @@
 # Data QA report — Cat Lab knowledge-base snapshot
 
-Snapshot 2026-12-09T00:00:00Z (vault 3e5ac48): 138 papers, 3194 values, 1680 quotes. Generated 2026-12-09 14:09 UTC by `catlab-kb-engine/eval/export/qa_report.py`. Read-only: nothing in the knowledge base was changed.
+Snapshot 2026-12-09T00:00:00Z (vault 3e5ac48): 138 papers, 3194 values, 1688 quotes. Generated 2026-12-09 14:59 UTC by `catlab-kb-engine/eval/export/qa_report.py`. Read-only: nothing in the knowledge base was changed.
 
 | check | count |
 |---|---|

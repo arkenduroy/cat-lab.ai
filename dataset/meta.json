@@ -15,13 +15,13 @@
  "n_paper_disputes_paper_level": 151,
  "n_values_reported": 2791,
  "n_values_cited": 403,
- "n_values_with_quote": 1680,
- "n_quote_withheld": 1026,
+ "n_values_with_quote": 1688,
+ "n_quote_withheld": 1018,
  "n_quote_not_located": 488,
  "n_quote_no_text": 0,
  "n_quote_by_source": {
   "format": 9,
-  "prose": 1669,
+  "prose": 1677,
   "row": 1,
   "table": 1
  },
