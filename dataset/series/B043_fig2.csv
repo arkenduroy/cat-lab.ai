@@ -1,8 +1,8 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
 B043,3,fig2,,"Ti/PbO2, Cl-=0, i=8 mA cm-2",1.2513,0.99567,x: min; y: –,raster,0.0044,,0.0,1.0
-B043,3,fig2,,"Ti/PbO2, Cl-=0, i=8 mA cm-2",31.726,0.91683,x: min; y: –,raster,0.0022,,32.0,0.919
-B043,3,fig2,,"Ti/PbO2, Cl-=0, i=8 mA cm-2",51.166,0.92922,x: min; y: –,raster,0.0058,,51.0,0.935
-B043,3,fig2,,"Ti/PbO2, Cl-=0, i=8 mA cm-2",86.127,0.77704,x: min; y: –,raster,0.0020,,86.0,0.779
+B043,3,fig2,,"Ti/PbO2, Cl-=0, i=8 mA cm-2",31.96,0.9122,x: min; y: –,raster,0.0068,,32.0,0.919
+B043,3,fig2,,"Ti/PbO2, Cl-=0, i=8 mA cm-2",51.1,0.92888,x: min; y: –,raster,0.0062,,51.0,0.935
+B043,3,fig2,,"Ti/PbO2, Cl-=0, i=8 mA cm-2",85.704,0.77792,x: min; y: –,raster,0.0011,,86.0,0.779
 B043,3,fig2,,"Ti/PbO2, Cl-=0, i=8 mA cm-2",150.91,0.64518,x: min; y: –,raster,0.0008,,151.0,0.646
 B043,3,fig2,,"Ti/PbO2, Cl-=0, i=8 mA cm-2",230.98,0.48458,x: min; y: –,raster,0.0016,,231.0,0.483
 B043,3,fig2,,"Ti/PbO2, Cl-=0, i=8 mA cm-2",310.24,0.36119,x: min; y: –,raster,0.0005,,310.0,0.361
@@ -22,21 +22,21 @@ B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=8 mA cm-2",51.703,0.8776,x: min; y: –,r
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=8 mA cm-2",76.504,0.77775,x: min; y: –,raster,0.0010,,76.0,0.777
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=8 mA cm-2",130.74,0.59916,x: min; y: –,raster,0.0005,,131.0,0.599
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=8 mA cm-2",186.53,0.40213,x: min; y: –,raster,0.0011,,186.0,0.401
-B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=8 mA cm-2",241.44,0.31179,x: min; y: –,raster,0.0018,,241.0,0.31
+B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=8 mA cm-2",242.8,0.31667,x: min; y: –,raster,0.0067,,241.0,0.31
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=8 mA cm-2",270.08,0.21999,x: min; y: –,raster,0.0040,,270.0,0.216
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=8 mA cm-2",349.76,0.11609,x: min; y: –,raster,0.0021,,350.0,0.114
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=8 mA cm-2",470.65,0.064692,x: min; y: –,raster,0.0027,,471.0,0.062
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=16 mA cm-2",2.0977,0.98554,x: min; y: –,raster,0.0145,,0.0,1.0
-B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=16 mA cm-2",31.513,0.90423,x: min; y: –,raster,0.0010,,32.0,0.904
+B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=16 mA cm-2",31.482,0.90514,x: min; y: –,raster,0.0012,,32.0,0.904
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=16 mA cm-2",65.928,0.64809,x: min; y: –,raster,0.0009,,66.0,0.649
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=16 mA cm-2",92.384,0.5491,x: min; y: –,raster,0.0012,,93.0,0.549
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=16 mA cm-2",120.13,0.49569,x: min; y: –,raster,0.0007,,120.0,0.495
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=16 mA cm-2",180.65,0.34556,x: min; y: –,raster,0.0016,,181.0,0.344
-B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=16 mA cm-2",260.34,0.26585,x: min; y: –,raster,0.0029,,260.0,0.263
+B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=16 mA cm-2",260.34,0.26748,x: min; y: –,raster,0.0045,,260.0,0.263
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=16 mA cm-2",350.14,0.20183,x: min; y: –,raster,0.0018,,350.0,0.2
 B043,3,fig2,,"Ti/PbO2, Cl-=1 g dm-3, i=16 mA cm-2",460.6,0.13218,x: min; y: –,raster,0.0032,,461.0,0.129
 B043,3,fig2,,"Ti/SnO2, Cl-=0, i=16 mA cm-2",1.058,0.99572,x: min; y: –,raster,0.0043,,0.0,1.0
-B043,3,fig2,,"Ti/SnO2, Cl-=0, i=16 mA cm-2",22.046,0.78206,x: min; y: –,raster,0.0019,,22.0,0.784
+B043,3,fig2,,"Ti/SnO2, Cl-=0, i=16 mA cm-2",22.53,0.78154,x: min; y: –,raster,0.0025,,22.0,0.784
 B043,3,fig2,,"Ti/SnO2, Cl-=0, i=16 mA cm-2",40.661,0.44828,x: min; y: –,raster,0.0013,,40.0,0.448
 B043,3,fig2,,"Ti/SnO2, Cl-=0, i=16 mA cm-2",79.977,0.3517,x: min; y: –,raster,0.0007,,80.0,0.351
 B043,3,fig2,,"Ti/SnO2, Cl-=0, i=16 mA cm-2",119.67,0.18601,x: min; y: –,raster,0.0010,,120.0,0.185

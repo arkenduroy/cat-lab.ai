@@ -1,13 +1,13 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
-N022,4,fig3,a,2 mAcm-2,121.4,0.98775,x: mAh; y: –,raster,0.0016,,120,0.986
+N022,4,fig3,a,2 mAcm-2,121.16,0.98749,x: mAh; y: –,raster,0.0014,,120,0.986
 N022,4,fig3,a,2 mAcm-2,468.03,0.92091,x: mAh; y: –,raster,0.0008,,469,0.92
 N022,4,fig3,a,2 mAcm-2,702.26,0.87705,x: mAh; y: –,raster,0.0010,,705,0.876
 N022,4,fig3,a,2 mAcm-2,935.39,0.81407,x: mAh; y: –,raster,0.0010,,937,0.813
 N022,4,fig3,a,2 mAcm-2,1170.9,0.71783,x: mAh; y: –,raster,0.0008,,1169,0.717
-N022,4,fig3,a,4 mAcm-2,-3.8969,1.0017,x: mAh; y: –,raster,0.0016,,0,1.0
+N022,4,fig3,a,4 mAcm-2,-1.9058,1.0011,x: mAh; y: –,raster,0.0010,,0,1.0
 N022,4,fig3,a,4 mAcm-2,231.04,0.95047,x: mAh; y: –,raster,0.0014,,236,0.951
 N022,4,fig3,a,4 mAcm-2,465.75,0.88313,x: mAh; y: –,raster,0.0026,,469,0.886
-N022,4,fig3,a,4 mAcm-2,943.87,0.7533,x: mAh; y: –,raster,0.0021,,937,0.751
+N022,4,fig3,a,4 mAcm-2,940.16,0.75289,x: mAh; y: –,raster,0.0017,,937,0.751
 N022,4,fig3,a,4 mAcm-2,1403.8,0.60307,x: mAh; y: –,raster,0.0006,,1406,0.603
 N022,4,fig3,a,4 mAcm-2,1871.7,0.45795,x: mAh; y: –,raster,0.0009,,1870,0.457
 N022,4,fig3,a,4 mAcm-2,2340.2,0.33203,x: mAh; y: –,raster,0.0018,,2339,0.33

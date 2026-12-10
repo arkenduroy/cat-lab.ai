@@ -1,8 +1,8 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
-N031,9,fig6,b,PbO2,0.010289,246.09,x: h; y: mg L-1,raster,0.0040,,0,245
+N031,9,fig6,b,PbO2,0.0043572,246.04,x: h; y: mg L-1,raster,0.0038,,0,245
 N031,9,fig6,b,PbO2,0.51631,212.81,x: h; y: mg L-1,raster,0.0066,,0.5,211
-N031,9,fig6,b,PbO2,1.0159,192.73,x: h; y: mg L-1,raster,0.0046,,1,193
-N031,9,fig6,b,PbO2,1.5023,167.18,x: h; y: mg L-1,raster,0.0079,,1.5,165
+N031,9,fig6,b,PbO2,1.0131,192.31,x: h; y: mg L-1,raster,0.0037,,1,193
+N031,9,fig6,b,PbO2,1.4971,167.01,x: h; y: mg L-1,raster,0.0073,,1.5,165
 N031,9,fig6,b,PbO2,1.9994,150.71,x: h; y: mg L-1,raster,0.0011,,2,151
 N031,9,fig6,b,PbO2,2.4952,131.63,x: h; y: mg L-1,raster,0.0014,,2.5,132
 N031,9,fig6,b,PbO2,2.9991,114.55,x: h; y: mg L-1,raster,0.0016,,3,115
@@ -10,19 +10,19 @@ N031,9,fig6,b,BDD,-0.0016737,242.65,x: h; y: mg L-1,raster,0.0086,hidden behind 
 N031,9,fig6,b,BDD,0.50041,194.2,x: h; y: mg L-1,raster,0.0029,,0.5,195
 N031,9,fig6,b,BDD,0.99459,168.53,x: h; y: mg L-1,raster,0.0017,,1,169
 N031,9,fig6,b,BDD,1.4977,122.1,x: h; y: mg L-1,raster,0.0033,,1.5,123
-N031,9,fig6,b,BDD,1.9985,102.53,x: h; y: mg L-1,raster,0.0019,,2,102
+N031,9,fig6,b,BDD,2.0006,101.7,x: h; y: mg L-1,raster,0.0011,,2,102
 N031,9,fig6,b,BDD,2.4973,82.192,x: h; y: mg L-1,raster,0.0008,,2.5,82
 N031,9,fig6,b,BDD,2.9905,62.44,x: h; y: mg L-1,raster,0.0027,,3,62
-N031,9,fig6,b,TiO2 film,0.017336,248.68,x: h; y: mg L-1,raster,0.0134,hidden behind another marker (the reader's note),0,245
-N031,9,fig6,b,TiO2 film,0.48338,223.72,x: h; y: mg L-1,raster,0.0048,,0.5,224
+N031,9,fig6,b,TiO2 film,0.016414,249.0,x: h; y: mg L-1,raster,0.0146,hidden behind another marker (the reader's note),0,245
+N031,9,fig6,b,TiO2 film,0.48465,223.64,x: h; y: mg L-1,raster,0.0044,,0.5,224
 N031,9,fig6,b,TiO2 film,0.98076,202.38,x: h; y: mg L-1,raster,0.0055,,1,202
-N031,9,fig6,b,TiO2 film,1.4871,184.57,x: h; y: mg L-1,raster,0.0037,,1.5,185
+N031,9,fig6,b,TiO2 film,1.4866,184.42,x: h; y: mg L-1,raster,0.0038,,1.5,185
 N031,9,fig6,b,TiO2 film,1.9942,164.48,x: h; y: mg L-1,raster,0.0055,,2,166
 N031,9,fig6,b,TiO2 film,2.4859,153.91,x: h; y: mg L-1,raster,0.0040,,2.5,155
 N031,9,fig6,b,TiO2 film,2.982,145.17,x: h; y: mg L-1,raster,0.0052,,3,146
 N031,9,fig6,b,TiO2 NP,0.0036714,248.94,x: h; y: mg L-1,raster,0.0143,hidden behind another marker (the reader's note),0,245
-N031,9,fig6,b,TiO2 NP,0.49791,206.79,x: h; y: mg L-1,raster,0.0065,,0.5,205
-N031,9,fig6,b,TiO2 NP,1.0,183.81,x: h; y: mg L-1,raster,0.0029,,1,183
+N031,9,fig6,b,TiO2 NP,0.50024,206.6,x: h; y: mg L-1,raster,0.0058,,0.5,205
+N031,9,fig6,b,TiO2 NP,1.0007,184.22,x: h; y: mg L-1,raster,0.0044,,1,183
 N031,9,fig6,b,TiO2 NP,1.5024,165.94,x: h; y: mg L-1,raster,0.0007,,1.5,166
 N031,9,fig6,b,TiO2 NP,1.9942,132.77,x: h; y: mg L-1,raster,0.0017,,2,133
 N031,9,fig6,b,TiO2 NP,2.4945,116.74,x: h; y: mg L-1,raster,0.0046,,2.5,118
@@ -54,26 +54,26 @@ N031,9,fig6,e,COD removal efficiency,17,69.721,x: –; y: %,raster,0.0023,,17,69
 N031,9,fig6,e,COD removal efficiency,18,67.331,x: –; y: %,raster,0.0034,,18,67
 N031,9,fig6,e,COD removal efficiency,19,66.003,x: –; y: %,raster,0.0051,,19,65.5
 N031,9,fig6,e,COD removal efficiency,20,63.612,x: –; y: %,raster,0.0032,,20,63.3
-N031,9,fig6,e,luminescence intensity,1,0.73705,x: –; y: –,raster,0.0030,,1,0.74
-N031,9,fig6,e,luminescence intensity,2,0.7158,x: –; y: –,raster,0.0043,,2,0.72
-N031,9,fig6,e,luminescence intensity,3,0.76892,x: –; y: –,raster,0.0091,,3,0.76
-N031,9,fig6,e,luminescence intensity,4,0.72643,x: –; y: –,raster,0.0036,,4,0.73
-N031,9,fig6,e,luminescence intensity,5,0.70518,x: –; y: –,raster,0.0053,,5,0.7
-N031,9,fig6,e,luminescence intensity,6,0.75033,x: –; y: –,raster,0.0105,,6,0.74
-N031,9,fig6,e,luminescence intensity,7,0.74236,x: –; y: –,raster,0.0126,,7,0.73
-N031,9,fig6,e,luminescence intensity,8,0.67065,x: –; y: –,raster,0.0095,,8,0.68
-N031,9,fig6,e,luminescence intensity,9,0.70252,x: –; y: –,raster,0.0128,,9,0.69
-N031,9,fig6,e,luminescence intensity,10,0.70518,x: –; y: –,raster,0.0049,,10,0.71
-N031,9,fig6,e,luminescence intensity,11,0.6919,x: –; y: –,raster,0.0019,,11,0.69
-N031,9,fig6,e,luminescence intensity,12,0.67862,x: –; y: –,raster,0.0088,,12,0.67
-N031,9,fig6,e,luminescence intensity,13,0.61753,x: –; y: –,raster,0.0025,,13,0.62
-N031,9,fig6,e,luminescence intensity,14,0.63347,x: –; y: –,raster,0.0067,,14,0.64
-N031,9,fig6,e,luminescence intensity,15,0.64675,x: –; y: –,raster,0.0069,,15,0.64
-N031,9,fig6,e,luminescence intensity,16,0.63081,x: –; y: –,raster,0.0110,,16,0.62
-N031,9,fig6,e,luminescence intensity,17,0.64143,x: –; y: –,raster,0.0117,,17,0.63
-N031,9,fig6,e,luminescence intensity,18,0.59628,x: –; y: –,raster,0.0038,,18,0.6
-N031,9,fig6,e,luminescence intensity,19,0.583,x: –; y: –,raster,0.0133,,19,0.57
-N031,9,fig6,e,luminescence intensity,20,0.56972,x: –; y: –,raster,0.0099,,20,0.56
+N031,9,fig6,e,luminescence intensity,1,0.74369,x: –; y: –,raster,0.0038,,1,0.74
+N031,9,fig6,e,luminescence intensity,2,0.72525,x: –; y: –,raster,0.0054,,2,0.72
+N031,9,fig6,e,luminescence intensity,3,0.75963,x: –; y: –,raster,0.0004,,3,0.76
+N031,9,fig6,e,luminescence intensity,4,0.73558,x: –; y: –,raster,0.0057,,4,0.73
+N031,9,fig6,e,luminescence intensity,5,0.70146,x: –; y: –,raster,0.0015,,5,0.7
+N031,9,fig6,e,luminescence intensity,6,0.74077,x: –; y: –,raster,0.0008,,6,0.74
+N031,9,fig6,e,luminescence intensity,7,0.7316,x: –; y: –,raster,0.0016,,7,0.73
+N031,9,fig6,e,luminescence intensity,8,0.68127,x: –; y: –,raster,0.0013,,8,0.68
+N031,9,fig6,e,luminescence intensity,9,0.69323,x: –; y: –,raster,0.0033,,9,0.69
+N031,9,fig6,e,luminescence intensity,10,0.71698,x: –; y: –,raster,0.0071,,10,0.71
+N031,9,fig6,e,luminescence intensity,11,0.68806,x: –; y: –,raster,0.0020,,11,0.69
+N031,9,fig6,e,luminescence intensity,12,0.66667,x: –; y: –,raster,0.0034,,12,0.67
+N031,9,fig6,e,luminescence intensity,13,0.62417,x: –; y: –,raster,0.0043,,13,0.62
+N031,9,fig6,e,luminescence intensity,14,0.64409,x: –; y: –,raster,0.0042,,14,0.64
+N031,9,fig6,e,luminescence intensity,15,0.63612,x: –; y: –,raster,0.0040,,15,0.64
+N031,9,fig6,e,luminescence intensity,16,0.62137,x: –; y: –,raster,0.0014,,16,0.62
+N031,9,fig6,e,luminescence intensity,17,0.63081,x: –; y: –,raster,0.0008,,17,0.63
+N031,9,fig6,e,luminescence intensity,18,0.60823,x: –; y: –,raster,0.0084,,18,0.6
+N031,9,fig6,e,luminescence intensity,19,0.57105,x: –; y: –,raster,0.0011,,19,0.57
+N031,9,fig6,e,luminescence intensity,20,0.56042,x: –; y: –,raster,0.0004,,20,0.56
 N031,9,fig6,g,COD (continuous flow),0.013234,241.5,x: h; y: mg L-1,raster,0.0018,,0.0,242
 N031,9,fig6,g,COD (continuous flow),0.53954,119.68,x: h; y: mg L-1,raster,0.0084,,0.5,122
 N031,9,fig6,g,COD (continuous flow),1.0091,93.664,x: h; y: mg L-1,raster,0.0024,,1.0,93

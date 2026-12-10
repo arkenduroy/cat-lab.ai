@@ -1,6 +1,6 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
 N006,8,fig7,a,Formate,0,1,x: min; y: –,reading,,not measured: hidden behind another marker,0,1
-N006,8,fig7,a,Formate,30.214,0.66111,x: min; y: –,raster,0.0081,,30,0.67
+N006,8,fig7,a,Formate,30.174,0.66181,x: min; y: –,raster,0.0075,,30,0.67
 N006,8,fig7,a,Formate,60.052,0.40145,x: min; y: –,raster,0.0013,,60,0.4
 N006,8,fig7,a,Formate,89.957,0.22068,x: min; y: –,raster,0.0006,,90,0.22
 N006,8,fig7,a,Formate,120.0,0.098977,x: min; y: –,raster,0.0009,,120,0.1
@@ -27,7 +27,7 @@ N006,8,fig7,b,Phenol,60.011,0.87837,x: min; y: –,raster,0.0015,,60,0.88
 N006,8,fig7,b,Phenol,89.978,0.80405,x: min; y: –,raster,0.0009,,90,0.805
 N006,8,fig7,b,Phenol,119.86,0.65778,x: min; y: –,raster,0.0066,hidden behind another marker (the reader's note),120,0.665
 N006,8,fig7,b,Methyl orange,0,1,x: min; y: –,reading,,not measured: hidden behind another marker,0,1
-N006,8,fig7,b,Methyl orange,29.406,0.87576,x: min; y: –,raster,0.0046,,30,0.877
+N006,8,fig7,b,Methyl orange,29.804,0.87664,x: min; y: –,raster,0.0015,,30,0.877
 N006,8,fig7,b,Methyl orange,59.957,0.79225,x: min; y: –,raster,0.0007,,60,0.793
 N006,8,fig7,b,Methyl orange,89.982,0.70396,x: min; y: –,raster,0.0009,,90,0.705
 N006,8,fig7,b,Methyl orange,119.96,0.67893,x: min; y: –,raster,0.0008,,120,0.678

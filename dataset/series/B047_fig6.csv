@@ -27,8 +27,8 @@ B047,6,fig6,,"TP, initial COD 3060 mg/L",9.9613,33.793,x: min; y: %,vector,0.001
 B047,6,fig6,,"TP, initial COD 3060 mg/L",15.025,33.793,x: min; y: %,vector,0.0010,,15,34
 B047,6,fig6,,"TP, initial COD 3060 mg/L",19.991,33.793,x: min; y: %,vector,0.0010,,20,34
 B047,6,fig6,,"TP, initial COD 3060 mg/L",29.92,47.174,x: min; y: %,vector,0.0009,,30,47
-B047,6,fig6,,"TP, initial COD 3060 mg/L",45.123,46.596,x: min; y: %,raster,0.0020,,45,47
-B047,6,fig6,,"TP, initial COD 3060 mg/L",59.752,47.819,x: min; y: %,raster,0.0041,,60,47
+B047,6,fig6,,"TP, initial COD 3060 mg/L",44.294,47.476,x: min; y: %,raster,0.0029,,45,47
+B047,6,fig6,,"TP, initial COD 3060 mg/L",59.536,48.009,x: min; y: %,raster,0.0050,,60,47
 B047,6,fig6,,"TP, initial COD 3060 mg/L",89.894,47.229,x: min; y: %,raster,0.0011,,90,47
 B047,6,fig6,,"TP, initial COD 3060 mg/L",119.73,47.174,x: min; y: %,vector,0.0011,,120,47
 B047,6,fig6,,"TP, initial COD 3060 mg/L",149.63,47.174,x: min; y: %,vector,0.0015,,150,47

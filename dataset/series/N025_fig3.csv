@@ -54,18 +54,18 @@ N025,4,fig3,b,Low η,14.92,49.427,x: °C; y: mV per decade current density,readi
 N025,4,fig3,b,Low η,24.97,45.521,x: °C; y: mV per decade current density,reading,,not measured: no mark found at the reader's position,24.97,45.521
 N025,4,fig3,b,Low η,34.95,49.427,x: °C; y: mV per decade current density,reading,,not measured: no mark found at the reader's position,34.95,49.427
 N025,4,fig3,b,Low η,45.01,54.635,x: °C; y: mV per decade current density,reading,,not measured: no mark found at the reader's position,45.01,54.635
-N025,4,fig3,c,data,13.101,0.26013,x: kJ mol-1; y: –,raster,0.0020,,13.05,0.25
-N025,4,fig3,c,data,14.099,0.47277,x: kJ mol-1; y: –,raster,0.0019,,14.09,0.484
-N025,4,fig3,c,data,14.895,0.5288,x: kJ mol-1; y: –,raster,0.0004,,14.9,0.531
+N025,4,fig3,c,data,13.137,0.26978,x: kJ mol-1; y: –,raster,0.0033,,13.05,0.25
+N025,4,fig3,c,data,14.113,0.47048,x: kJ mol-1; y: –,raster,0.0023,,14.09,0.484
+N025,4,fig3,c,data,14.742,0.48064,x: kJ mol-1; y: –,raster,0.0084,,14.9,0.531
 N025,4,fig3,c,data,17.052,1.0688,x: kJ mol-1; y: –,raster,0.0015,,17.03,1.078
 N025,4,fig3,c,data,22.907,2.225,x: kJ mol-1; y: –,raster,0.0010,,22.92,2.219
-N025,4,fig3,c,data,15.286,3.2739,x: kJ mol-1; y: –,raster,0.0021,,15.34,3.266
-N025,4,fig3,c,data,16.411,3.3214,x: kJ mol-1; y: –,raster,0.0012,,16.38,3.328
-N025,4,fig3,c,data,17.882,3.404,x: kJ mol-1; y: –,raster,0.0030,,17.9,3.422
-N025,4,fig3,c,data,19.219,3.4625,x: kJ mol-1; y: –,raster,0.0016,,19.21,3.453
-N025,4,fig3,c,data,21.86,3.676,x: kJ mol-1; y: –,raster,0.0020,,21.88,3.688
-N025,4,fig3,c,data,23.421,3.6906,x: kJ mol-1; y: –,raster,0.0021,,23.41,3.703
-N025,4,fig3,c,data,25.841,3.801,x: kJ mol-1; y: –,raster,0.0018,,25.86,3.812
-N025,4,fig3,c,data,26.98,3.7216,x: kJ mol-1; y: –,raster,0.0021,,27.0,3.734
-N025,4,fig3,c,data,25.866,3.2371,x: kJ mol-1; y: –,raster,0.0005,,25.86,3.234
-N025,4,fig3,c,data,27.089,3.1639,x: kJ mol-1; y: –,raster,0.0013,,27.11,3.156
+N025,4,fig3,c,data,15.296,3.2715,x: kJ mol-1; y: –,raster,0.0017,,15.34,3.266
+N025,4,fig3,c,data,16.43,3.3183,x: kJ mol-1; y: –,raster,0.0019,,16.38,3.328
+N025,4,fig3,c,data,17.877,3.4001,x: kJ mol-1; y: –,raster,0.0036,,17.9,3.422
+N025,4,fig3,c,data,19.235,3.4659,x: kJ mol-1; y: –,raster,0.0022,,19.21,3.453
+N025,4,fig3,c,data,21.844,3.6714,x: kJ mol-1; y: –,raster,0.0028,,21.88,3.688
+N025,4,fig3,c,data,23.429,3.6814,x: kJ mol-1; y: –,raster,0.0036,,23.41,3.703
+N025,4,fig3,c,data,25.842,3.7902,x: kJ mol-1; y: –,raster,0.0036,,25.86,3.812
+N025,4,fig3,c,data,26.952,3.7152,x: kJ mol-1; y: –,raster,0.0031,,27.0,3.734
+N025,4,fig3,c,data,25.867,3.2433,x: kJ mol-1; y: –,raster,0.0016,,25.86,3.234
+N025,4,fig3,c,data,27.064,3.1718,x: kJ mol-1; y: –,raster,0.0026,,27.11,3.156

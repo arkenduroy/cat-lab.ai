@@ -25,8 +25,8 @@ B028,6,fig7,inset,2 mM,6.7142,0.1398,x: Ah dm-3; y: –,raster,0.0022,,6.75,0.14
 B028,6,fig7,inset,2 mM,8.2257,0.072017,x: Ah dm-3; y: –,raster,0.0059,,8.25,0.065
 B028,6,fig7,inset,2 mM,9.7184,0.05699,x: Ah dm-3; y: –,raster,0.0025,,9.75,0.06
 B028,6,fig7,inset,2 mM,11.233,0.037173,x: Ah dm-3; y: –,raster,0.0024,,11.25,0.04
-B028,6,fig7,inset,2 mM,12.762,0.029452,x: Ah dm-3; y: –,raster,0.0008,,12.75,0.03
-B028,6,fig7,inset,2 mM,14.259,0.016558,x: Ah dm-3; y: –,raster,0.0029,,14.25,0.02
+B028,6,fig7,inset,2 mM,12.813,0.028995,x: Ah dm-3; y: –,raster,0.0039,,12.75,0.03
+B028,6,fig7,inset,2 mM,14.258,0.016218,x: Ah dm-3; y: –,raster,0.0032,,14.25,0.02
 B028,6,fig7,,9 mM,0.022768,88.937,x: Ah dm-3; y: mol O2 m-3,raster,0.0014,,0,89
 B028,6,fig7,,9 mM,2.0194,70.411,x: Ah dm-3; y: mol O2 m-3,raster,0.0012,,2,70.5
 B028,6,fig7,,9 mM,4.0161,51.808,x: Ah dm-3; y: mol O2 m-3,raster,0.0010,,4,51.8
@@ -35,7 +35,7 @@ B028,6,fig7,,9 mM,7.9872,21.607,x: Ah dm-3; y: mol O2 m-3,raster,0.0011,,8,21.5
 B028,6,fig7,,9 mM,9.9882,13.132,x: Ah dm-3; y: mol O2 m-3,raster,0.0013,,10,13
 B028,6,fig7,,9 mM,11.999,7.7302,x: Ah dm-3; y: mol O2 m-3,raster,0.0007,,12,7.8
 B028,6,fig7,,9 mM,14.012,4.259,x: Ah dm-3; y: mol O2 m-3,raster,0.0008,,14,4.2
-B028,6,fig7,,9 mM,15.783,2.2147,x: Ah dm-3; y: mol O2 m-3,raster,0.0029,,15.75,2.5
+B028,6,fig7,,9 mM,15.79,2.1615,x: Ah dm-3; y: mol O2 m-3,raster,0.0034,,15.75,2.5
 B028,6,fig7,,5 mM,0.10562,49.846,x: Ah dm-3; y: mol O2 m-3,raster,0.0085,,0,50.7
 B028,6,fig7,,5 mM,1.5408,36.179,x: Ah dm-3; y: mol O2 m-3,raster,0.0025,,1.5,36
 B028,6,fig7,,5 mM,3.0286,24.908,x: Ah dm-3; y: mol O2 m-3,raster,0.0041,,3,24.5
@@ -52,7 +52,7 @@ B028,6,fig7,,2 mM,3.0088,12.735,x: Ah dm-3; y: mol O2 m-3,raster,0.0006,,3,12.7
 B028,6,fig7,,2 mM,4.4991,8.7367,x: Ah dm-3; y: mol O2 m-3,raster,0.0004,,4.5,8.7
 B028,6,fig7,,2 mM,5.9848,6.3105,x: Ah dm-3; y: mol O2 m-3,raster,0.0009,,6,6.3
 B028,6,fig7,,2 mM,7.4861,4.3521,x: Ah dm-3; y: mol O2 m-3,raster,0.0009,,7.5,4.4
-B028,6,fig7,,2 mM,8.9976,3.5931,x: Ah dm-3; y: mol O2 m-3,raster,0.0019,,9,3.4
-B028,6,fig7,,2 mM,10.495,2.5055,x: Ah dm-3; y: mol O2 m-3,raster,0.0021,,10.5,2.3
-B028,6,fig7,,2 mM,11.998,1.7896,x: Ah dm-3; y: mol O2 m-3,raster,0.0009,,12,1.7
-B028,6,fig7,,2 mM,15.008,0.71727,x: Ah dm-3; y: mol O2 m-3,raster,0.0018,,15,0.9
+B028,6,fig7,,2 mM,9.0453,4.0937,x: Ah dm-3; y: mol O2 m-3,raster,0.0069,,9,3.4
+B028,6,fig7,,2 mM,10.493,2.8297,x: Ah dm-3; y: mol O2 m-3,raster,0.0053,,10.5,2.3
+B028,6,fig7,,2 mM,11.999,1.8418,x: Ah dm-3; y: mol O2 m-3,raster,0.0014,,12,1.7
+B028,6,fig7,,2 mM,15.004,0.6477,x: Ah dm-3; y: mol O2 m-3,raster,0.0025,,15,0.9

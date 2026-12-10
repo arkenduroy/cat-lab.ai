@@ -1,8 +1,8 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
 N006,7,fig6,a,-0.6 V,0,1.0,x: min; y: –,reading,,not measured: no mark found at the reader's position,0,1.0
 N006,7,fig6,a,-0.6 V,29.947,0.84009,x: min; y: –,raster,0.0004,,30,0.84
-N006,7,fig6,a,-0.6 V,59.894,0.66697,x: min; y: –,raster,0.0009,,60,0.668
-N006,7,fig6,a,-0.6 V,89.545,0.52163,x: min; y: –,raster,0.0035,,90,0.52
+N006,7,fig6,a,-0.6 V,59.973,0.66726,x: min; y: –,raster,0.0007,,60,0.668
+N006,7,fig6,a,-0.6 V,89.914,0.51973,x: min; y: –,raster,0.0007,,90,0.52
 N006,7,fig6,a,-0.6 V,119.88,0.39205,x: min; y: –,raster,0.0009,,120,0.392
 N006,7,fig6,a,-0.8 V,0.36923,0.99651,x: min; y: –,raster,0.0032,,0,1.0
 N006,7,fig6,a,-0.8 V,30.008,0.78115,x: min; y: –,raster,0.0017,,30,0.783
@@ -17,7 +17,7 @@ N006,7,fig6,a,-1.0 V,119.88,0.17248,x: min; y: –,raster,0.0010,,120,0.173
 N006,7,fig6,b,-1.0 V,29.861,46.397,x: min; y: kWh mol-1 formate,raster,0.0011,,30,46.4
 N006,7,fig6,b,-1.0 V,59.982,37.253,x: min; y: kWh mol-1 formate,raster,0.0009,,60,37.2
 N006,7,fig6,b,-1.0 V,89.961,40.255,x: min; y: kWh mol-1 formate,raster,0.0009,,90,40.2
-N006,7,fig6,b,-1.0 V,119.59,36.679,x: min; y: kWh mol-1 formate,raster,0.0031,,120,36.5
+N006,7,fig6,b,-1.0 V,119.92,36.651,x: min; y: kWh mol-1 formate,raster,0.0025,,120,36.5
 N006,7,fig6,b,-0.8 V,29.911,26.815,x: min; y: kWh mol-1 formate,raster,0.0007,,30,26.8
 N006,7,fig6,b,-0.8 V,59.978,25.029,x: min; y: kWh mol-1 formate,raster,0.0005,,60,25.0
 N006,7,fig6,b,-0.8 V,89.965,27.606,x: min; y: kWh mol-1 formate,raster,0.0018,,90,27.5

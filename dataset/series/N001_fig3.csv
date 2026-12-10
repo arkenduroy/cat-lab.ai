@@ -17,7 +17,7 @@ N001,6,fig3,d,Cu/ATO,12.001,1.4148e-10,x: min; y: M s,raster,0.0030,,12,1.39e-10
 N001,6,fig3,d,Cu/ATO,14.989,1.8021e-10,x: min; y: M s,raster,0.0015,,15,1.79e-10
 N001,6,fig3,d,Cu/ATO,18.0,2.0116e-10,x: min; y: M s,raster,0.0014,,18,2e-10
 N001,6,fig3,d,ATO,0,0,x: min; y: M s,reading,,not measured: no mark found at the reader's position,0,0
-N001,6,fig3,d,ATO,3.0217,3.2866e-11,x: min; y: M s,raster,0.0014,,3,3.4e-11
+N001,6,fig3,d,ATO,3.0229,3.3021e-11,x: min; y: M s,raster,0.0012,,3,3.4e-11
 N001,6,fig3,d,ATO,6.0005,5.5395e-11,x: min; y: M s,raster,0.0017,,6,5.4e-11
 N001,6,fig3,d,ATO,8.9874,6.895e-11,x: min; y: M s,raster,0.0006,,9,6.9e-11
 N001,6,fig3,d,ATO,11.995,8.5915e-11,x: min; y: M s,raster,0.0011,,12,8.5e-11
@@ -25,11 +25,11 @@ N001,6,fig3,d,ATO,14.997,1.0697e-10,x: min; y: M s,raster,0.0024,,15,1.05e-10
 N001,6,fig3,d,ATO,18.001,1.2548e-10,x: min; y: M s,raster,0.0006,,18,1.25e-10
 N001,6,fig3,d,Co/ATO,0.50356,5.0998e-12,x: min; y: M s,raster,0.0252,,0,0
 N001,6,fig3,d,Co/ATO,2.9858,-2.9818e-12,x: min; y: M s,raster,0.0036,,3,0.0
-N001,6,fig3,d,Co/ATO,6.0692,1.6029e-12,x: min; y: M s,raster,0.0035,,6,4e-12
-N001,6,fig3,d,Co/ATO,9.0799,3.8875e-12,x: min; y: M s,raster,0.0040,,9,6e-12
-N001,6,fig3,d,Co/ATO,12.099,9.8679e-12,x: min; y: M s,raster,0.0050,,12,1.2e-11
-N001,6,fig3,d,Co/ATO,15.114,1.3029e-11,x: min; y: M s,raster,0.0057,,15,1.4e-11
-N001,6,fig3,d,Co/ATO,18.088,1.6818e-11,x: min; y: M s,raster,0.0044,,18,1.8e-11
+N001,6,fig3,d,Co/ATO,6.0645,1.0242e-12,x: min; y: M s,raster,0.0036,,6,4e-12
+N001,6,fig3,d,Co/ATO,9.078,4.2339e-12,x: min; y: M s,raster,0.0039,,9,6e-12
+N001,6,fig3,d,Co/ATO,12.09,9.4399e-12,x: min; y: M s,raster,0.0045,,12,1.2e-11
+N001,6,fig3,d,Co/ATO,15.106,1.2805e-11,x: min; y: M s,raster,0.0053,,15,1.4e-11
+N001,6,fig3,d,Co/ATO,18.076,1.6717e-11,x: min; y: M s,raster,0.0038,,18,1.8e-11
 N001,6,fig3,e,Ni/ATO,2.9842,9.071e-13,x: min; y: M,raster,0.0009,,3,9.07e-13
 N001,6,fig3,e,Ni/ATO,5.9832,7.1458e-13,x: min; y: M,raster,0.0030,,6,7.11e-13
 N001,6,fig3,e,Ni/ATO,9.0017,6.9119e-13,x: min; y: M,raster,0.0027,,9,6.88e-13
@@ -70,8 +70,8 @@ N001,6,fig3,i,Ni70/ATO,3.0276,4.0073e-13,x: min; y: M,raster,0.0026,,3,3.98e-13
 N001,6,fig3,i,Ni70/ATO,6.0163,3.7325e-13,x: min; y: M,raster,0.0060,,6,3.67e-13
 N001,6,fig3,i,Ni70/ATO,9.0242,4.3339e-13,x: min; y: M,raster,0.0042,,9,4.29e-13
 N001,6,fig3,i,Ni70/ATO,12.0,4.241e-13,x: min; y: M,raster,0.0106,,12,4.13e-13
-N001,6,fig3,i,Ni70/ATO,15.016,3.7606e-13,x: min; y: M,raster,0.0010,,15,3.77e-13
-N001,6,fig3,i,Ni70/ATO,17.986,3.4031e-13,x: min; y: M,raster,0.0035,,18,3.44e-13
+N001,6,fig3,i,Ni70/ATO,15.036,3.7244e-13,x: min; y: M,raster,0.0043,,15,3.77e-13
+N001,6,fig3,i,Ni70/ATO,17.973,3.3665e-13,x: min; y: M,raster,0.0070,,18,3.44e-13
 N001,6,fig3,i,Ni10/ATO,3.0041,1.2588e-13,x: min; y: M,raster,0.0027,,3,1.23e-13
 N001,6,fig3,i,Ni10/ATO,6.0003,1.4147e-13,x: min; y: M,raster,0.0024,,6,1.39e-13
 N001,6,fig3,i,Ni10/ATO,8.9968,1.5813e-13,x: min; y: M,raster,0.0039,,9,1.54e-13

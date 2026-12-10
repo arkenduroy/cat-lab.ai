@@ -6,31 +6,31 @@ N035,7,fig6,a,Electro-Fenton,9.8492,0.34876,x: min; y: –,raster,0.0156,,10,0.3
 N035,7,fig6,a,Electro-Fenton,19.974,0.11649,x: min; y: –,raster,0.0012,,20,0.115
 N035,7,fig6,a,Electro-Fenton,29.971,0.049323,x: min; y: –,raster,0.0006,,30,0.05
 N035,7,fig6,a,Electro-Fenton,39.985,0.015732,x: min; y: –,raster,0.0006,,40,0.015
-N035,7,fig6,a,Without Fe2+,0.22723,0.99509,x: min; y: –,raster,0.0045,,0,1
+N035,7,fig6,a,Without Fe2+,0.19201,0.99631,x: min; y: –,raster,0.0038,,0,1
 N035,7,fig6,a,Without Fe2+,3.0265,0.97469,x: min; y: –,raster,0.0039,,3,0.97
 N035,7,fig6,a,Without Fe2+,6.4314,0.93145,x: min; y: –,raster,0.0286,,5,0.94
-N035,7,fig6,a,Without Fe2+,10.254,0.89611,x: min; y: –,raster,0.0051,,10,0.9
-N035,7,fig6,a,Without Fe2+,19.938,0.88542,x: min; y: –,raster,0.0038,,20,0.89
-N035,7,fig6,a,Without Fe2+,30.162,0.87008,x: min; y: –,raster,0.0041,,30,0.875
-N035,7,fig6,a,Without Fe2+,40.069,0.83727,x: min; y: –,raster,0.0023,,40,0.84
+N035,7,fig6,a,Without Fe2+,10.082,0.89818,x: min; y: –,raster,0.0016,,10,0.9
+N035,7,fig6,a,Without Fe2+,19.166,0.86769,x: min; y: –,raster,0.0186,,20,0.89
+N035,7,fig6,a,Without Fe2+,30.096,0.86964,x: min; y: –,raster,0.0045,,30,0.875
+N035,7,fig6,a,Without Fe2+,39.998,0.83681,x: min; y: –,raster,0.0027,,40,0.84
 N035,7,fig6,a,Without cathode catalyst,3.0265,0.90612,x: min; y: –,raster,0.0116,,3,0.92
-N035,7,fig6,a,Without cathode catalyst,5.022,0.90141,x: min; y: –,raster,0.0072,,5,0.91
-N035,7,fig6,a,Without cathode catalyst,10.454,0.87076,x: min; y: –,raster,0.0091,,10,0.87
-N035,7,fig6,a,Without cathode catalyst,20.439,0.84696,x: min; y: –,raster,0.0088,,20,0.85
-N035,7,fig6,a,Without cathode catalyst,30.059,0.81658,x: min; y: –,raster,0.0029,,30,0.82
-N035,7,fig6,a,Without cathode catalyst,39.968,0.7942,x: min; y: –,raster,0.0007,,40,0.795
-N035,7,fig6,a,Without Current,3.0731,0.95719,x: min; y: –,raster,0.0107,,3,0.97
-N035,7,fig6,a,Without Current,5.1072,0.965,x: min; y: –,raster,0.0021,,5,0.965
-N035,7,fig6,a,Without Current,10.142,0.96051,x: min; y: –,raster,0.0046,,10,0.955
+N035,7,fig6,a,Without cathode catalyst,5.0871,0.90303,x: min; y: –,raster,0.0058,,5,0.91
+N035,7,fig6,a,Without cathode catalyst,10.127,0.86968,x: min; y: –,raster,0.0025,,10,0.87
+N035,7,fig6,a,Without cathode catalyst,20.052,0.84794,x: min; y: –,raster,0.0017,,20,0.85
+N035,7,fig6,a,Without cathode catalyst,29.968,0.81838,x: min; y: –,raster,0.0014,,30,0.82
+N035,7,fig6,a,Without cathode catalyst,39.985,0.7943,x: min; y: –,raster,0.0006,,40,0.795
+N035,7,fig6,a,Without Current,3.0401,0.95039,x: min; y: –,raster,0.0164,,3,0.97
+N035,7,fig6,a,Without Current,5.1125,0.9652,x: min; y: –,raster,0.0023,,5,0.965
+N035,7,fig6,a,Without Current,10.1,0.95763,x: min; y: –,raster,0.0022,,10,0.955
 N035,7,fig6,a,Without Current,20.033,0.95046,x: min; y: –,raster,0.0007,,20,0.95
 N035,7,fig6,a,Without Current,29.976,0.94592,x: min; y: –,raster,0.0017,,30,0.948
 N035,7,fig6,a,Without Current,39.975,0.93511,x: min; y: –,raster,0.0016,,40,0.937
-N035,7,fig6,a,Without O2(Ar alternative),3.2313,0.97737,x: min; y: –,raster,0.0061,,3,0.97
-N035,7,fig6,a,Without O2(Ar alternative),5.0147,0.93885,x: min; y: –,raster,0.0010,,5,0.94
+N035,7,fig6,a,Without O2(Ar alternative),3.171,0.97667,x: min; y: –,raster,0.0056,,3,0.97
+N035,7,fig6,a,Without O2(Ar alternative),5.0238,0.93901,x: min; y: –,raster,0.0008,,5,0.94
 N035,7,fig6,a,Without O2(Ar alternative),10.019,0.9039,x: min; y: –,raster,0.0033,,10,0.9
 N035,7,fig6,a,Without O2(Ar alternative),19.957,0.80396,x: min; y: –,raster,0.0009,,20,0.805
 N035,7,fig6,a,Without O2(Ar alternative),29.963,0.70358,x: min; y: –,raster,0.0012,,30,0.705
-N035,7,fig6,a,Without O2(Ar alternative),40.044,0.63068,x: min; y: –,raster,0.0036,,40,0.635
+N035,7,fig6,a,Without O2(Ar alternative),40.046,0.63134,x: min; y: –,raster,0.0031,,40,0.635
 N035,7,fig6,b,Degradation,3.02,98.515,x: –; y: %,raster,0.0025,,3,98.5
 N035,7,fig6,b,Degradation,5.0086,97.344,x: –; y: %,raster,0.0031,,5,97
 N035,7,fig6,b,Degradation,6.9971,94.71,x: –; y: %,raster,0.0019,,7,94.5
@@ -39,8 +39,8 @@ N035,7,fig6,c,Steady-state concentration,BP-Co,4.691,x: –; y: 10^-11 M,raster,
 N035,7,fig6,c,Steady-state concentration,BP,2.945,x: –; y: 10^-11 M,raster,0.0009,,BP,2.95
 N035,7,fig6,d,Concentration,0.0010162,4.1794,x: h; y: mg L-1,raster,0.0059,,0,4.15
 N035,7,fig6,d,Concentration,2.0071,1.0122,x: h; y: mg L-1,raster,0.0024,,2,1.0
-N035,7,fig6,d,TOC removal,0.02128,0.51546,x: h; y: %,raster,0.0053,,0,0
-N035,7,fig6,d,TOC removal,2,78,x: h; y: %,reading,,not measured: no mark found at the reader's position,2,78
+N035,7,fig6,d,TOC removal,0.0071834,0.035417,x: h; y: %,raster,0.0018,,0,0
+N035,7,fig6,d,TOC removal,1.9989,77.953,x: h; y: %,raster,0.0005,,2,78
 N035,7,fig6,e,Kobs,0.5,0.098711,x: mA cm-2; y: min-1,raster,0.0024,,0.5,0.099
 N035,7,fig6,e,Kobs,1,0.095929,x: mA cm-2; y: min-1,raster,0.0002,,1,0.0959
 N035,7,fig6,e,Kobs,2,0.096644,x: mA cm-2; y: min-1,raster,0.0004,,2,0.0966

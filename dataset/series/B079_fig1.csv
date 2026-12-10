@@ -1,16 +1,16 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
-B079,3,fig1,a,Blank Electrolyte,0.20435,0.042622,x: V vs SHE; y: mA,raster,0.0107,,0.2,0.0
-B079,3,fig1,a,Blank Electrolyte,0.60435,0.082085,x: V vs SHE; y: mA,raster,0.0080,,0.6,0.05
-B079,3,fig1,a,Blank Electrolyte,1.0043,0.10182,x: V vs SHE; y: mA,raster,0.0014,,1.0,0.1
-B079,3,fig1,a,Blank Electrolyte,1.5043,0.21626,x: V vs SHE; y: mA,raster,0.0159,,1.5,0.28
-B079,3,fig1,a,Blank Electrolyte,1.7565,0.38595,x: V vs SHE; y: mA,raster,0.0140,,1.75,0.33
+B079,3,fig1,a,Blank Electrolyte,0.21532,0.034997,x: V vs SHE; y: mA,raster,0.0087,,0.2,0.0
+B079,3,fig1,a,Blank Electrolyte,0.58478,0.086031,x: V vs SHE; y: mA,raster,0.0090,,0.6,0.05
+B079,3,fig1,a,Blank Electrolyte,1.0762,0.10462,x: V vs SHE; y: mA,raster,0.0254,,1.0,0.1
+B079,3,fig1,a,Blank Electrolyte,1.5457,0.21884,x: V vs SHE; y: mA,raster,0.0153,,1.5,0.28
+B079,3,fig1,a,Blank Electrolyte,1.7341,0.35397,x: V vs SHE; y: mA,raster,0.0060,,1.75,0.33
 B079,3,fig1,a,Blank Electrolyte,1.9,0.25,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,1.9,0.25
 B079,3,fig1,a,Blank Electrolyte,2.0,0.32,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,2.0,0.32
 B079,3,fig1,a,Blank Electrolyte,2.1,0.42,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,2.1,0.42
 B079,3,fig1,a,Blank Electrolyte,2.2,0.62,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,2.2,0.62
 B079,3,fig1,a,Blank Electrolyte,2.3,1.37,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,2.3,1.37
-B079,3,fig1,a,Blank Electrolyte,2.3391,2.2013,x: V vs SHE; y: mA,raster,0.0103,,2.35,2.16
-B079,3,fig1,a,Blank Electrolyte,2.387,3.3299,x: V vs SHE; y: mA,raster,0.0450,"reading and measurement differ by 4.5 % of the axis range: read (2.4, 3.15), measured (2.387, 3.33)",2.4,3.15
+B079,3,fig1,a,Blank Electrolyte,2.35,2.16,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,2.35,2.16
+B079,3,fig1,a,Blank Electrolyte,2.4,3.15,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,2.4,3.15
 B079,3,fig1,a,5 mM COU,0.20435,0.13733,x: V vs SHE; y: mA,raster,0.0032,,0.2,0.15
 B079,3,fig1,a,5 mM COU,0.60435,0.15312,x: V vs SHE; y: mA,raster,0.0014,,0.6,0.15
 B079,3,fig1,a,5 mM COU,1.0174,0.15312,x: V vs SHE; y: mA,raster,0.0058,,1.0,0.15
@@ -23,15 +23,15 @@ B079,3,fig1,a,5 mM COU,2.3,2.08,x: V vs SHE; y: mA,reading,,not measured: no mar
 B079,3,fig1,a,5 mM COU,2.4043,2.9077,x: V vs SHE; y: mA,raster,0.0106,,2.4,2.95
 B079,3,fig1,a,8 mM COU,0.2,0.03,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,0.2,0.03
 B079,3,fig1,a,8 mM COU,0.6,0.07,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,0.6,0.07
-B079,3,fig1,a,8 mM COU,1.0043,0.042622,x: V vs SHE; y: mA,raster,0.0143,,1.0,0.1
-B079,3,fig1,a,8 mM COU,1.5043,0.25178,x: V vs SHE; y: mA,raster,0.0014,,1.5,0.25
+B079,3,fig1,a,8 mM COU,1.0,0.1,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,1.0,0.1
+B079,3,fig1,a,8 mM COU,1.5,0.25,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,1.5,0.25
 B079,3,fig1,a,8 mM COU,1.75,0.33,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,1.75,0.33
-B079,3,fig1,a,8 mM COU,1.8261,1.12,x: V vs SHE; y: mA,raster,0.0325,"reading and measurement differ by 3.2 % of the axis range: read (1.8, 1.25), measured (1.826, 1.12)",1.8,1.25
-B079,3,fig1,a,8 mM COU,1.8957,1.3094,x: V vs SHE; y: mA,raster,0.0251,,1.9,1.41
-B079,3,fig1,a,8 mM COU,2.0043,1.4791,x: V vs SHE; y: mA,raster,0.0027,,2.0,1.49
-B079,3,fig1,a,8 mM COU,2.2043,2.0316,x: V vs SHE; y: mA,raster,0.0254,,2.2,1.93
-B079,3,fig1,a,8 mM COU,2.3043,2.588,x: V vs SHE; y: mA,raster,0.0220,,2.3,2.5
-B079,3,fig1,a,8 mM COU,2.4,3.4049,x: V vs SHE; y: mA,raster,0.0337,"reading and measurement differ by 3.4 % of the axis range: read (2.4, 3.27), measured (2.4, 3.405)",2.4,3.27
+B079,3,fig1,a,8 mM COU,1.8,1.25,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,1.8,1.25
+B079,3,fig1,a,8 mM COU,1.9326,1.3962,x: V vs SHE; y: mA,raster,0.0109,,1.9,1.41
+B079,3,fig1,a,8 mM COU,2.0073,1.4821,x: V vs SHE; y: mA,raster,0.0024,,2.0,1.49
+B079,3,fig1,a,8 mM COU,2.1817,1.9514,x: V vs SHE; y: mA,raster,0.0061,,2.2,1.93
+B079,3,fig1,a,8 mM COU,2.2865,2.5117,x: V vs SHE; y: mA,raster,0.0045,,2.3,2.5
+B079,3,fig1,a,8 mM COU,2.3788,3.1915,x: V vs SHE; y: mA,raster,0.0196,,2.4,3.27
 B079,3,fig1,a,10 mM COU,0.20435,0.042622,x: V vs SHE; y: mA,raster,0.0107,,0.2,0.0
 B079,3,fig1,a,10 mM COU,0.60435,0.082085,x: V vs SHE; y: mA,raster,0.0055,,0.6,0.06
 B079,3,fig1,a,10 mM COU,1.0043,0.10182,x: V vs SHE; y: mA,raster,0.0014,,1.0,0.1
@@ -46,30 +46,30 @@ B079,3,fig1,a,10 mM COU,2.4043,3.5351,x: V vs SHE; y: mA,raster,0.0087,,2.4,3.57
 B079,3,fig1,b,peak current,5.0074,1.1082,x: mM; y: mA,raster,0.0012,,5,1.11
 B079,3,fig1,b,peak current,8.0077,1.4895,x: mM; y: mA,raster,0.0011,,8,1.49
 B079,3,fig1,b,peak current,10.006,1.7964,x: mM; y: mA,raster,0.0024,,10,1.8
-B079,3,fig1,c,0.125 uM p-CBA,0.064293,0.0036401,x: V vs SHE; y: mA,raster,0.0214,,0.0,0.0
-B079,3,fig1,c,0.125 uM p-CBA,0.54184,-0.0127,x: V vs SHE; y: mA,raster,0.0315,"reading and measurement differ by 3.2 % of the axis range: read (0.5, 0), measured (0.5418, -0.0127) — the reader's own position agrees with …",0.5,0.0
-B079,3,fig1,c,0.125 uM p-CBA,0.93465,0.0034194,x: V vs SHE; y: mA,raster,0.0218,,1.0,-0.005
-B079,3,fig1,c,0.125 uM p-CBA,1.5347,0.008225,x: V vs SHE; y: mA,raster,0.0204,,1.5,0.0
-B079,3,fig1,c,0.125 uM p-CBA,1.9545,-0.0069964,x: V vs SHE; y: mA,raster,0.0182,,1.9,-0.005
-B079,3,fig1,c,0.125 uM p-CBA,2.0473,-0.0011192,x: V vs SHE; y: mA,raster,0.0028,,2.05,0.0
-B079,3,fig1,c,0.125 uM p-CBA,2.0942,0.0093482,x: V vs SHE; y: mA,raster,0.0019,,2.1,0.01
-B079,3,fig1,c,0.125 uM p-CBA,2.1907,0.03589,x: V vs SHE; y: mA,raster,0.0031,,2.2,0.035
-B079,3,fig1,c,0.125 uM p-CBA,2.3033,0.042742,x: V vs SHE; y: mA,raster,0.0056,,2.3,0.045
-B079,3,fig1,c,0.125 uM p-CBA,2.4025,0.034926,x: V vs SHE; y: mA,raster,0.0126,,2.4,0.04
-B079,3,fig1,c,0.25 uM p-CBA,-0.0021778,0.0018143,x: V vs SHE; y: mA,raster,0.0045,,0.0,0.0
+B079,3,fig1,c,0.125 uM p-CBA,0.0,0.0,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,0.0,0.0
+B079,3,fig1,c,0.125 uM p-CBA,0.43924,-0.0015261,x: V vs SHE; y: mA,raster,0.0203,,0.5,0.0
+B079,3,fig1,c,0.125 uM p-CBA,0.94291,-0.0006407,x: V vs SHE; y: mA,raster,0.0190,,1.0,-0.005
+B079,3,fig1,c,0.125 uM p-CBA,1.5,0.0,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,1.5,0.0
+B079,3,fig1,c,0.125 uM p-CBA,1.9,-0.005,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,1.9,-0.005
+B079,3,fig1,c,0.125 uM p-CBA,2.05,0.0,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,2.05,0.0
+B079,3,fig1,c,0.125 uM p-CBA,2.1,0.01,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,2.1,0.01
+B079,3,fig1,c,0.125 uM p-CBA,2.2226,0.028195,x: V vs SHE; y: mA,raster,0.0169,,2.2,0.035
+B079,3,fig1,c,0.125 uM p-CBA,2.3,0.045,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,2.3,0.045
+B079,3,fig1,c,0.125 uM p-CBA,2.4,0.04,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,2.4,0.04
+B079,3,fig1,c,0.25 uM p-CBA,-0.0026992,0.0024453,x: V vs SHE; y: mA,raster,0.0061,,0.0,0.0
 B079,3,fig1,c,0.25 uM p-CBA,0.46436,-0.016905,x: V vs SHE; y: mA,raster,0.0119,,0.5,-0.015
-B079,3,fig1,c,0.25 uM p-CBA,0.96963,-0.020503,x: V vs SHE; y: mA,raster,0.0137,,1.0,-0.015
+B079,3,fig1,c,0.25 uM p-CBA,0.97201,-0.020302,x: V vs SHE; y: mA,raster,0.0132,,1.0,-0.015
 B079,3,fig1,c,0.25 uM p-CBA,1.5191,-0.015155,x: V vs SHE; y: mA,raster,0.0064,,1.5,-0.015
-B079,3,fig1,c,0.25 uM p-CBA,1.8945,-0.011001,x: V vs SHE; y: mA,raster,0.0025,,1.9,-0.01
-B079,3,fig1,c,0.25 uM p-CBA,2.0806,0.024307,x: V vs SHE; y: mA,raster,0.0141,,2.05,0.03
+B079,3,fig1,c,0.25 uM p-CBA,1.8788,-0.014732,x: V vs SHE; y: mA,raster,0.0118,,1.9,-0.01
+B079,3,fig1,c,0.25 uM p-CBA,2.0827,0.025312,x: V vs SHE; y: mA,raster,0.0116,,2.05,0.03
 B079,3,fig1,c,0.25 uM p-CBA,2.1641,0.074603,x: V vs SHE; y: mA,raster,0.0114,,2.15,0.07
-B079,3,fig1,c,0.25 uM p-CBA,2.2107,0.1055,x: V vs SHE; y: mA,raster,0.0112,,2.2,0.11
-B079,3,fig1,c,0.25 uM p-CBA,2.2991,0.10293,x: V vs SHE; y: mA,raster,0.0051,,2.3,0.105
-B079,3,fig1,c,0.25 uM p-CBA,2.362,0.084096,x: V vs SHE; y: mA,raster,0.0127,,2.4,0.08
-B079,3,fig1,c,0.5 uM p-CBA,0.0038078,-0.0047112,x: V vs SHE; y: mA,raster,0.0117,,0.0,0.0
-B079,3,fig1,c,0.5 uM p-CBA,0.30225,0.0020034,x: V vs SHE; y: mA,raster,0.0074,,0.3,0.005
+B079,3,fig1,c,0.25 uM p-CBA,2.218,0.10457,x: V vs SHE; y: mA,raster,0.0135,,2.2,0.11
+B079,3,fig1,c,0.25 uM p-CBA,2.2942,0.10278,x: V vs SHE; y: mA,raster,0.0055,,2.3,0.105
+B079,3,fig1,c,0.25 uM p-CBA,2.4,0.08,x: V vs SHE; y: mA,reading,,not measured: no mark found at the reader's position,2.4,0.08
+B079,3,fig1,c,0.5 uM p-CBA,0.0039803,-0.0047981,x: V vs SHE; y: mA,raster,0.0119,,0.0,0.0
+B079,3,fig1,c,0.5 uM p-CBA,0.30116,0.0013435,x: V vs SHE; y: mA,raster,0.0091,,0.3,0.005
 B079,3,fig1,c,0.5 uM p-CBA,0.99645,-0.016107,x: V vs SHE; y: mA,raster,0.0152,,1.0,-0.01
-B079,3,fig1,c,0.5 uM p-CBA,1.4996,-0.0014992,x: V vs SHE; y: mA,raster,0.0161,,1.5,0.005
+B079,3,fig1,c,0.5 uM p-CBA,1.505,-0.0021033,x: V vs SHE; y: mA,raster,0.0176,,1.5,0.005
 B079,3,fig1,c,0.5 uM p-CBA,1.9101,-0.0023371,x: V vs SHE; y: mA,raster,0.0058,,1.9,0.0
 B079,3,fig1,c,0.5 uM p-CBA,2.0775,0.039331,x: V vs SHE; y: mA,raster,0.0075,,2.1,0.04
 B079,3,fig1,c,0.5 uM p-CBA,2.1224,0.1145,x: V vs SHE; y: mA,raster,0.0360,"reading and measurement differ by 3.6 % of the axis range: read (2.15, 0.1), measured (2.122, 0.1145)",2.15,0.1

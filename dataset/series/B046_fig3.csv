@@ -1,6 +1,6 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
-B046,4,fig3,,"310 mA cm-2, 8 C",0.25043,85.629,x: min; y: mg L-1,raster,0.0037,,0,86
-B046,4,fig3,,"310 mA cm-2, 8 C",10.192,74.31,x: min; y: mg L-1,raster,0.0261,,5.5,76.5
+B046,4,fig3,,"310 mA cm-2, 8 C",0.27616,85.582,x: min; y: mg L-1,raster,0.0042,,0,86
+B046,4,fig3,,"310 mA cm-2, 8 C",5.0523,76.734,x: min; y: mg L-1,raster,0.0025,,5.5,76.5
 B046,4,fig3,,"310 mA cm-2, 8 C",10.192,74.31,x: min; y: mg L-1,raster,0.0031,,10,74
 B046,4,fig3,,"310 mA cm-2, 8 C",15.171,68.936,x: min; y: mg L-1,raster,0.0009,,15,69
 B046,4,fig3,,"310 mA cm-2, 8 C",20.199,61.199,x: min; y: mg L-1,raster,0.0020,,20,61

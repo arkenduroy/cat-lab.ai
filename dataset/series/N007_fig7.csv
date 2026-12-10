@@ -8,7 +8,7 @@ N007,8,fig7,c_lower,Effluent flux,719.41,98.238,x: min; y: %,raster,0.0009,,717,
 N007,8,fig7,c_lower,Effluent flux,840.6,97.462,x: min; y: %,raster,0.0034,,837,97.6
 N007,8,fig7,c_lower,Effluent flux,960.14,97.897,x: min; y: %,raster,0.0024,,957,97.8
 N007,8,fig7,c_lower,Effluent flux,1079.5,94.912,x: min; y: %,raster,0.0028,,1077,94.8
-N007,8,fig7,c_lower,Effluent flux,1199.7,90.894,x: min; y: %,raster,0.0023,,1197,90.8
+N007,8,fig7,c_lower,Effluent flux,1197,90.8,x: min; y: %,reading,,not measured: no mark found at the reader's position,1197,90.8
 N007,8,fig7,c_lower,Effluent flux,1320.3,91.744,x: min; y: %,raster,0.0036,,1317,91.6
 N007,8,fig7,c_lower,Effluent flux,1439.9,91.22,x: min; y: %,raster,0.0030,,1438,91.1
 N007,8,fig7,c_lower,Effluent flux,1559.5,90.161,x: min; y: %,raster,0.0015,,1558,90.1
@@ -19,21 +19,21 @@ N007,8,fig7,c_lower,Effluent flux,2041.1,84.553,x: min; y: %,raster,0.0013,,2038
 N007,8,fig7,c_lower,Effluent flux,2160.5,83.801,x: min; y: %,raster,0.0025,,2158,83.7
 N007,8,fig7,c_lower,Effluent flux,2280.1,84.175,x: min; y: %,raster,0.0006,,2278,84.2
 N007,8,fig7,c_lower,Effluent flux,2401.0,83.993,x: min; y: %,raster,0.0007,,2398,84.0
-N007,8,fig7,c_lower,Effluent flux,2520.4,86.792,x: min; y: %,raster,0.0005,,2518,86.8
+N007,8,fig7,c_lower,Effluent flux,2518,86.8,x: min; y: %,reading,,not measured: no mark found at the reader's position,2518,86.8
 N007,8,fig7,c_lower,Effluent flux,2640.3,85.278,x: min; y: %,raster,0.0055,,2638,85.5
-N007,8,fig7,c_lower,Effluent flux,2760.6,86.81,x: min; y: %,raster,0.0004,,2759,86.8
+N007,8,fig7,c_lower,Effluent flux,2759,86.8,x: min; y: %,reading,,not measured: no mark found at the reader's position,2759,86.8
 N007,8,fig7,c_lower,Effluent flux,2881.0,88.161,x: min; y: %,raster,0.0035,,2879,88.3
 N007,8,fig7,c_lower,Effluent flux,3000.6,88.282,x: min; y: %,raster,0.0005,,2999,88.3
-N007,8,fig7,c_lower,Effluent flux,3121.1,86.394,x: min; y: %,raster,0.0005,,3119,86.4
-N007,8,fig7,c_lower,Effluent flux,3240.6,86.805,x: min; y: %,raster,0.0003,,3239,86.8
+N007,8,fig7,c_lower,Effluent flux,3119,86.4,x: min; y: %,reading,,not measured: no mark found at the reader's position,3119,86.4
+N007,8,fig7,c_lower,Effluent flux,3239,86.8,x: min; y: %,reading,,not measured: no mark found at the reader's position,3239,86.8
 N007,8,fig7,c_lower,Effluent flux,3360.8,86.31,x: min; y: %,raster,0.0022,,3359,86.4
 N007,8,fig7,c_lower,Effluent flux,3480.6,88.365,x: min; y: %,raster,0.0016,,3479,88.3
 N007,8,fig7,c_lower,Effluent flux,3601.5,85.996,x: min; y: %,raster,0.0076,,3599,86.3
-N007,8,fig7,c_lower,Effluent flux,3721.3,87.303,x: min; y: %,raster,0.0005,,3719,87.3
-N007,8,fig7,c_lower,Effluent flux,3841.7,87.295,x: min; y: %,raster,0.0006,,3839,87.3
+N007,8,fig7,c_lower,Effluent flux,3719,87.3,x: min; y: %,reading,,not measured: no mark found at the reader's position,3719,87.3
+N007,8,fig7,c_lower,Effluent flux,3839,87.3,x: min; y: %,reading,,not measured: no mark found at the reader's position,3839,87.3
 N007,8,fig7,c_lower,Effluent flux,3960.1,86.445,x: min; y: %,raster,0.0014,,3959,86.5
 N007,8,fig7,c_lower,Effluent flux,4081.5,86.062,x: min; y: %,raster,0.0010,,4079,86.1
-N007,8,fig7,c_lower,Effluent flux,4201.6,87.821,x: min; y: %,raster,0.0005,,4200,87.8
+N007,8,fig7,c_lower,Effluent flux,4200,87.8,x: min; y: %,reading,,not measured: no mark found at the reader's position,4200,87.8
 N007,8,fig7,c_lower,Effluent flux,4320.6,87.306,x: min; y: %,raster,0.0002,,4320,87.3
 N007,8,fig7,c_lower,Effluent concentration,120.0,5.8451e-05,x: min; y: µM,vector,0.0007,,117,0.0
 N007,8,fig7,c_lower,Effluent concentration,240.14,5.8451e-05,x: min; y: µM,vector,0.0007,,237,0.0

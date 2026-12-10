@@ -3,31 +3,31 @@ N025,5,fig4,a,Fe-purified KOH,3.42,-1.915,x: kJ mol-1; y: mA cm-2,raster,0.0077,
 N025,5,fig4,a,Fe-purified KOH,16.519,0.23259,x: kJ mol-1; y: mA cm-2,raster,0.0011,,16.48,0.22
 N025,5,fig4,a,Fe-purified KOH,22.675,1.2682,x: kJ mol-1; y: mA cm-2,raster,0.0011,,22.62,1.28
 N025,5,fig4,a,Fe-purified KOH,29.796,2.6179,x: kJ mol-1; y: mA cm-2,raster,0.0011,,29.81,2.63
-N025,5,fig4,a,Fe-purified KOH,34.84,3.6342,x: kJ mol-1; y: mA cm-2,raster,0.0014,,34.83,3.65
-N025,5,fig4,a,Fe-purified KOH,35.559,3.9007,x: kJ mol-1; y: mA cm-2,raster,0.0007,,35.51,3.9
-N025,5,fig4,a,Fe-purified KOH,36.929,4.2399,x: kJ mol-1; y: mA cm-2,raster,0.0009,,36.93,4.25
-N025,5,fig4,a,Fe-purified KOH,38.088,4.5428,x: kJ mol-1; y: mA cm-2,raster,0.0005,,38.05,4.54
+N025,5,fig4,a,Fe-purified KOH,34.83,3.65,x: kJ mol-1; y: mA cm-2,reading,,not measured: no mark found at the reader's position,34.83,3.65
+N025,5,fig4,a,Fe-purified KOH,35.236,3.7789,x: kJ mol-1; y: mA cm-2,raster,0.0110,,35.51,3.9
+N025,5,fig4,a,Fe-purified KOH,36.957,4.2491,x: kJ mol-1; y: mA cm-2,raster,0.0004,,36.93,4.25
+N025,5,fig4,a,Fe-purified KOH,38.083,4.5426,x: kJ mol-1; y: mA cm-2,raster,0.0005,,38.05,4.54
 N025,5,fig4,a,Fe-purified KOH,39.221,4.8996,x: kJ mol-1; y: mA cm-2,raster,0.0018,,39.18,4.88
 N025,5,fig4,a,Fe-purified KOH,41.136,5.4024,x: kJ mol-1; y: mA cm-2,raster,0.0012,,41.05,5.39
 N025,5,fig4,a,Fe-purified KOH,39.505,6.0288,x: kJ mol-1; y: mA cm-2,raster,0.0017,,39.4,6.01
 N025,5,fig4,a,Fe-purified KOH,41.338,6.1713,x: kJ mol-1; y: mA cm-2,raster,0.0047,,41.2,6.12
-N025,5,fig4,a,Fe-purified KOH,41.338,6.1713,x: kJ mol-1; y: mA cm-2,raster,0.0129,,42.17,6.03
-N025,5,fig4,a,Fe-purified KOH,42.483,5.6958,x: kJ mol-1; y: mA cm-2,raster,0.0214,,42.32,5.93
-N025,5,fig4,a,Fe-purified KOH,42.483,5.6958,x: kJ mol-1; y: mA cm-2,raster,0.0104,,42.4,5.81
+N025,5,fig4,a,Fe-purified KOH,42.17,6.03,x: kJ mol-1; y: mA cm-2,reading,,not measured: no mark found at the reader's position,42.17,6.03
+N025,5,fig4,a,Fe-purified KOH,42.291,6.015,x: kJ mol-1; y: mA cm-2,raster,0.0078,,42.32,5.93
+N025,5,fig4,a,Fe-purified KOH,42.458,5.8227,x: kJ mol-1; y: mA cm-2,raster,0.0012,,42.4,5.81
 N025,5,fig4,a,KOH,11.515,-0.96657,x: kJ mol-1; y: mA cm-2,raster,0.0052,,11.46,-0.91
 N025,5,fig4,a,KOH,15.864,-0.1889,x: kJ mol-1; y: mA cm-2,raster,0.0026,,15.81,-0.16
 N025,5,fig4,a,KOH,18.119,0.09115,x: kJ mol-1; y: mA cm-2,raster,0.0054,,18.05,0.15
 N025,5,fig4,a,KOH,20.955,0.90161,x: kJ mol-1; y: mA cm-2,raster,0.0017,,20.9,0.92
-N025,5,fig4,a,KOH,20.978,1.7445,x: kJ mol-1; y: mA cm-2,raster,0.0087,,21.05,1.84
-N025,5,fig4,a,KOH,14.01,2.1457,x: kJ mol-1; y: mA cm-2,raster,0.0013,,13.93,2.16
-N025,5,fig4,a,KOH,16.181,2.27,x: kJ mol-1; y: mA cm-2,raster,0.0018,,16.1,2.29
-N025,5,fig4,a,KOH,17.237,2.1985,x: kJ mol-1; y: mA cm-2,raster,0.0020,,17.3,2.22
+N025,5,fig4,a,KOH,21.05,1.84,x: kJ mol-1; y: mA cm-2,reading,,not measured: no mark found at the reader's position,21.05,1.84
+N025,5,fig4,a,KOH,14.015,2.1463,x: kJ mol-1; y: mA cm-2,raster,0.0012,,13.93,2.16
+N025,5,fig4,a,KOH,16.469,2.2436,x: kJ mol-1; y: mA cm-2,raster,0.0053,,16.1,2.29
+N025,5,fig4,a,KOH,17.226,2.1985,x: kJ mol-1; y: mA cm-2,raster,0.0020,,17.3,2.22
 N025,5,fig4,a,KOH,19.87,2.365,x: kJ mol-1; y: mA cm-2,raster,0.0023,,19.78,2.39
-N025,5,fig4,a,KOH,21.46,2.3518,x: kJ mol-1; y: mA cm-2,raster,0.0026,,21.5,2.38
+N025,5,fig4,a,KOH,21.304,2.2876,x: kJ mol-1; y: mA cm-2,raster,0.0084,,21.5,2.38
 N025,5,fig4,a,KOH,21.411,2.1214,x: kJ mol-1; y: mA cm-2,raster,0.0009,,21.35,2.12
 N025,5,fig4,a,KOH,20.978,1.7445,x: kJ mol-1; y: mA cm-2,raster,0.0060,,20.97,1.81
-N025,5,fig4,a,KOH,25.499,2.271,x: kJ mol-1; y: mA cm-2,raster,0.0017,,25.39,2.29
-N025,5,fig4,a,KOH,26.923,2.2268,x: kJ mol-1; y: mA cm-2,raster,0.0021,,27.04,2.25
+N025,5,fig4,a,KOH,25.497,2.2741,x: kJ mol-1; y: mA cm-2,raster,0.0015,,25.39,2.29
+N025,5,fig4,a,KOH,26.902,2.2277,x: kJ mol-1; y: mA cm-2,raster,0.0020,,27.04,2.25
 N025,5,fig4,b,Room temperature,15.281,3.2774,x: kJ mol-1; y: mA cm-2,raster,0.0012,,15.28,3.27
 N025,5,fig4,b,Room temperature,16.368,3.3186,x: kJ mol-1; y: mA cm-2,raster,0.0014,,16.4,3.31
 N025,5,fig4,b,Room temperature,17.824,3.4223,x: kJ mol-1; y: mA cm-2,raster,0.0005,,17.84,3.42
@@ -35,7 +35,7 @@ N025,5,fig4,b,Room temperature,19.166,3.4525,x: kJ mol-1; y: mA cm-2,raster,0.00
 N025,5,fig4,b,Room temperature,21.852,3.695,x: kJ mol-1; y: mA cm-2,raster,0.0042,,21.81,3.67
 N025,5,fig4,b,Room temperature,23.37,3.7028,x: kJ mol-1; y: mA cm-2,raster,0.0010,,23.34,3.7
 N025,5,fig4,b,Room temperature,25.754,3.8171,x: kJ mol-1; y: mA cm-2,raster,0.0012,,25.78,3.81
-N025,5,fig4,b,Room temperature,27.261,3.724,x: kJ mol-1; y: mA cm-2,raster,0.0090,,26.99,3.73
+N025,5,fig4,b,Room temperature,26.624,3.716,x: kJ mol-1; y: mA cm-2,raster,0.0122,,26.99,3.73
 N025,5,fig4,b,Room temperature,25.8,3.2244,x: kJ mol-1; y: mA cm-2,raster,0.0020,,25.74,3.22
 N025,5,fig4,b,Room temperature,27.053,3.1616,x: kJ mol-1; y: mA cm-2,raster,0.0021,,26.99,3.16
 N025,5,fig4,b,Room temperature,22.878,2.2282,x: kJ mol-1; y: mA cm-2,raster,0.0006,,22.86,2.23
@@ -54,17 +54,17 @@ N025,5,fig4,b,450 C,29.567,3.5173,x: kJ mol-1; y: mA cm-2,raster,0.0038,,29.52,3
 N025,5,fig4,b,450 C,28.329,3.1615,x: kJ mol-1; y: mA cm-2,raster,0.0052,,28.4,3.13
 N025,5,fig4,b,450 C,27.426,2.7962,x: kJ mol-1; y: mA cm-2,raster,0.0027,,27.47,2.78
 N025,5,fig4,b,450 C,22.962,1.6396,x: kJ mol-1; y: mA cm-2,raster,0.0099,,23.02,1.58
-N025,5,fig4,b,550 C,8.4098,0.532,x: kJ mol-1; y: mA cm-2,raster,0.0017,,8.46,0.53
-N025,5,fig4,b,550 C,12.271,0.988,x: kJ mol-1; y: mA cm-2,raster,0.0013,,12.3,0.98
-N025,5,fig4,b,550 C,16.133,1.444,x: kJ mol-1; y: mA cm-2,raster,0.0007,,16.14,1.44
-N025,5,fig4,b,550 C,18.353,1.62,x: kJ mol-1; y: mA cm-2,raster,0.0001,,18.35,1.62
-N025,5,fig4,b,550 C,19.705,1.636,x: kJ mol-1; y: mA cm-2,raster,0.0010,,19.7,1.63
+N025,5,fig4,b,550 C,8.4417,0.53585,x: kJ mol-1; y: mA cm-2,raster,0.0010,,8.46,0.53
+N025,5,fig4,b,550 C,12.271,0.992,x: kJ mol-1; y: mA cm-2,raster,0.0020,,12.3,0.98
+N025,5,fig4,b,550 C,16.16,1.4505,x: kJ mol-1; y: mA cm-2,raster,0.0018,,16.14,1.44
+N025,5,fig4,b,550 C,18.367,1.6149,x: kJ mol-1; y: mA cm-2,raster,0.0009,,18.35,1.62
+N025,5,fig4,b,550 C,19.706,1.6478,x: kJ mol-1; y: mA cm-2,raster,0.0030,,19.7,1.63
 N025,5,fig4,b,550 C,20.447,1.558,x: kJ mol-1; y: mA cm-2,raster,0.0053,,20.43,1.59
 N025,5,fig4,b,550 C,25.29,2.3524,x: kJ mol-1; y: mA cm-2,raster,0.0037,,25.23,2.33
 N025,5,fig4,b,550 C,26.905,2.2579,x: kJ mol-1; y: mA cm-2,raster,0.0113,,26.8,2.19
-N025,5,fig4,b,550 C,26.905,2.2579,x: kJ mol-1; y: mA cm-2,raster,0.0082,,27.15,2.25
-N025,5,fig4,b,550 C,19.792,0.7945,x: kJ mol-1; y: mA cm-2,raster,0.0074,,19.7,0.75
-N025,5,fig4,b,550 C,21.7,1.236,x: kJ mol-1; y: mA cm-2,raster,0.0143,hidden behind another marker (the reader's note),21.71,1.15
+N025,5,fig4,b,550 C,26.204,2.3114,x: kJ mol-1; y: mA cm-2,raster,0.0316,"reading and measurement differ by 3.2 % of the axis range: read (27.15, 2.25), measured (26.2, 2.311)",27.15,2.25
+N025,5,fig4,b,550 C,19.852,0.82704,x: kJ mol-1; y: mA cm-2,raster,0.0128,,19.7,0.75
+N025,5,fig4,b,550 C,21.316,1.0868,x: kJ mol-1; y: mA cm-2,raster,0.0131,hidden behind another marker (the reader's note),21.71,1.15
 N025,5,fig4,b,800 C,30.791,3.5987,x: kJ mol-1; y: mA cm-2,raster,0.0017,,30.74,3.6
 N025,5,fig4,b,800 C,28.156,3.6496,x: kJ mol-1; y: mA cm-2,raster,0.0015,,28.11,3.65
 N025,5,fig4,b,800 C,29.665,3.287,x: kJ mol-1; y: mA cm-2,raster,0.0028,,29.58,3.28

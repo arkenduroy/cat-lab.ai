@@ -4,16 +4,16 @@ B046,5,fig8,,ethylaminoparathion,5.1668,1.2037,x: min; y: mg L-1,raster,0.0010,,
 B046,5,fig8,,ethylaminoparathion,10.344,0.48351,x: min; y: mg L-1,raster,0.0019,,10,0.48
 B046,5,fig8,,ethylaminoparathion,15.306,0.13655,x: min; y: mg L-1,raster,0.0018,,15,0.13
 B046,5,fig8,,ethylaminoparathion,20.243,0.022732,x: min; y: mg L-1,raster,0.0034,,20,0.01
-B046,5,fig8,,ethylaminoparathion,30.152,0.014284,x: min; y: mg L-1,raster,0.0012,hidden behind another marker (the reader's note),30,0.01
-B046,5,fig8,,ethylaminoparathion,45.132,0.014646,x: min; y: mg L-1,raster,0.0013,hidden behind another marker (the reader's note),45,0.01
-B046,5,fig8,,ethylaminoparathion,60.135,0.014174,x: min; y: mg L-1,raster,0.0011,hidden behind another marker (the reader's note),60,0.01
-B046,5,fig8,,ethylaminoparathion,90.244,0.014109,x: min; y: mg L-1,raster,0.0014,hidden behind another marker (the reader's note),90,0.01
-B046,5,fig8,,ethylaminoparathion,120.09,0.014109,x: min; y: mg L-1,raster,0.0011,hidden behind another marker (the reader's note),120,0.01
-B046,5,fig8,,ethylaminoparathion,150.12,0.015163,x: min; y: mg L-1,raster,0.0014,hidden behind another marker (the reader's note),150,0.01
-B046,5,fig8,,ethylaminoparathion,180.14,0.014206,x: min; y: mg L-1,raster,0.0011,hidden behind another marker (the reader's note),180,0.01
+B046,5,fig8,,ethylaminoparathion,29.841,0.014434,x: min; y: mg L-1,raster,0.0012,hidden behind another marker (the reader's note),30,0.01
+B046,5,fig8,,ethylaminoparathion,44.886,0.01325,x: min; y: mg L-1,raster,0.0009,hidden behind another marker (the reader's note),45,0.01
+B046,5,fig8,,ethylaminoparathion,59.88,0.013026,x: min; y: mg L-1,raster,0.0008,hidden behind another marker (the reader's note),60,0.01
+B046,5,fig8,,ethylaminoparathion,90.049,0.01404,x: min; y: mg L-1,raster,0.0011,hidden behind another marker (the reader's note),90,0.01
+B046,5,fig8,,ethylaminoparathion,119.88,0.013771,x: min; y: mg L-1,raster,0.0010,hidden behind another marker (the reader's note),120,0.01
+B046,5,fig8,,ethylaminoparathion,150.06,0.035044,x: min; y: mg L-1,raster,0.0068,hidden behind another marker (the reader's note),150,0.01
+B046,5,fig8,,ethylaminoparathion,179.55,0.015206,x: min; y: mg L-1,raster,0.0025,hidden behind another marker (the reader's note),180,0.01
 B046,5,fig8,,paraoxon,-5.3807,0.017111,x: min; y: mg L-1,raster,0.0299,,0,0.02
 B046,5,fig8,,paraoxon,4.9746,0.2602,x: min; y: mg L-1,raster,0.0028,,5,0.25
-B046,5,fig8,,paraoxon,10.208,0.48351,x: min; y: mg L-1,raster,0.0012,,10,0.48
+B046,5,fig8,,paraoxon,10.791,0.4841,x: min; y: mg L-1,raster,0.0044,,10,0.48
 B046,5,fig8,,paraoxon,15.019,0.64709,x: min; y: mg L-1,raster,0.0008,,15,0.65
 B046,5,fig8,,paraoxon,20.0,0.80292,x: min; y: mg L-1,raster,0.0008,,20,0.8
 B046,5,fig8,,paraoxon,30.152,0.95273,x: min; y: mg L-1,raster,0.0034,,30,0.94
@@ -21,29 +21,29 @@ B046,5,fig8,,paraoxon,44.772,0.96121,x: min; y: mg L-1,raster,0.0030,,45,0.95
 B046,5,fig8,,paraoxon,60.0,0.83401,x: min; y: mg L-1,raster,0.0038,,60,0.82
 B046,5,fig8,,paraoxon,89.949,0.69268,x: min; y: mg L-1,raster,0.0034,,90,0.68
 B046,5,fig8,,paraoxon,119.9,0.40719,x: min; y: mg L-1,raster,0.0019,,120,0.4
-B046,5,fig8,,paraoxon,149.67,0.076949,x: min; y: mg L-1,raster,0.0035,,150,0.09
-B046,5,fig8,,paraoxon,180.14,0.021595,x: min; y: mg L-1,raster,0.0008,,180,0.02
+B046,5,fig8,,paraoxon,149.66,0.075589,x: min; y: mg L-1,raster,0.0039,,150,0.09
+B046,5,fig8,,paraoxon,180.18,0.020578,x: min; y: mg L-1,raster,0.0010,,180,0.02
 B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",0.20305,3.0986,x: min; y: mg L-1,raster,0.0011,,0,3.1
-B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",5.0023,2.2005,x: min; y: mg L-1,raster,0.0001,,5,2.2
+B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",4.9012,2.2029,x: min; y: mg L-1,raster,0.0008,,5,2.2
 B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",10.146,1.2998,x: min; y: mg L-1,raster,0.0008,,10,1.3
-B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",14.959,0.59478,x: min; y: mg L-1,raster,0.0013,,15,0.59
+B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",14.968,0.59423,x: min; y: mg L-1,raster,0.0011,,15,0.59
 B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",19.906,0.13756,x: min; y: mg L-1,raster,0.0007,,20,0.14
-B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",30.024,0.014003,x: min; y: mg L-1,raster,0.0011,,30,0.01
-B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",44.925,0.014164,x: min; y: mg L-1,raster,0.0011,,45,0.01
-B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",59.885,0.013898,x: min; y: mg L-1,raster,0.0011,,60,0.01
-B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",90.107,0.014204,x: min; y: mg L-1,raster,0.0011,,90,0.01
-B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",119.95,0.013936,x: min; y: mg L-1,raster,0.0011,,120,0.01
-B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",150.01,0.021009,x: min; y: mg L-1,raster,0.0030,,150,0.01
-B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",179.9,0.016033,x: min; y: mg L-1,raster,0.0016,,180,0.01
+B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",30.024,0.013854,x: min; y: mg L-1,raster,0.0010,,30,0.01
+B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",44.891,0.013825,x: min; y: mg L-1,raster,0.0010,,45,0.01
+B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",59.885,0.013602,x: min; y: mg L-1,raster,0.0010,,60,0.01
+B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",90.097,0.014682,x: min; y: mg L-1,raster,0.0013,,90,0.01
+B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",119.93,0.014449,x: min; y: mg L-1,raster,0.0012,,120,0.01
+B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",150.22,0.038836,x: min; y: mg L-1,raster,0.0078,,150,0.01
+B046,5,fig8,,"O,O,S-trimethyl-dithiophosphoric acid",179.86,0.015008,x: min; y: mg L-1,raster,0.0014,,180,0.01
 B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",0.10152,1.2891,x: min; y: mg L-1,raster,0.0029,,0,1.3
-B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",5.5286,0.82799,x: min; y: mg L-1,raster,0.0032,,5,0.84
-B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",10.205,0.472,x: min; y: mg L-1,raster,0.0011,,10,0.47
-B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",15.478,0.20405,x: min; y: mg L-1,raster,0.0027,,15,0.2
-B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",20.203,0.053857,x: min; y: mg L-1,raster,0.0011,,20,0.05
-B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",30.152,0.014284,x: min; y: mg L-1,raster,0.0012,hidden behind another marker (the reader's note),30,0.01
-B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",45.178,0.014284,x: min; y: mg L-1,raster,0.0012,hidden behind another marker (the reader's note),45,0.01
-B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",60.203,0.014284,x: min; y: mg L-1,raster,0.0012,hidden behind another marker (the reader's note),60,0.01
-B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",90.254,0.014284,x: min; y: mg L-1,raster,0.0014,hidden behind another marker (the reader's note),90,0.01
-B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",120.1,0.014284,x: min; y: mg L-1,raster,0.0012,hidden behind another marker (the reader's note),120,0.01
-B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",150.15,0.014284,x: min; y: mg L-1,raster,0.0012,hidden behind another marker (the reader's note),150,0.01
-B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",180.2,0.014284,x: min; y: mg L-1,raster,0.0012,hidden behind another marker (the reader's note),180,0.01
+B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",6.1929,0.74639,x: min; y: mg L-1,raster,0.0253,,5,0.84
+B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",11.421,0.48029,x: min; y: mg L-1,raster,0.0079,,10,0.47
+B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",16.322,0.2037,x: min; y: mg L-1,raster,0.0073,,15,0.2
+B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",20.666,0.059116,x: min; y: mg L-1,raster,0.0037,,20,0.05
+B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",29.717,0.014789,x: min; y: mg L-1,raster,0.0016,hidden behind another marker (the reader's note),30,0.01
+B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",44.92,0.012919,x: min; y: mg L-1,raster,0.0008,hidden behind another marker (the reader's note),45,0.01
+B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",59.887,0.012638,x: min; y: mg L-1,raster,0.0007,hidden behind another marker (the reader's note),60,0.01
+B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",90.03,0.013658,x: min; y: mg L-1,raster,0.0010,hidden behind another marker (the reader's note),90,0.01
+B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",119.87,0.013427,x: min; y: mg L-1,raster,0.0009,hidden behind another marker (the reader's note),120,0.01
+B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",150.16,0.037909,x: min; y: mg L-1,raster,0.0075,hidden behind another marker (the reader's note),150,0.01
+B046,5,fig8,,"O,O-diethyl-S-methyl-dithiophosphoric acid",179.39,0.01516,x: min; y: mg L-1,raster,0.0034,hidden behind another marker (the reader's note),180,0.01

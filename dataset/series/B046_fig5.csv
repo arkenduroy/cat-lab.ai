@@ -1,5 +1,5 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
-B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",0.4306,83.384,x: min; y: mg L-1,raster,0.0028,,0,83.1
+B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",0.43613,83.383,x: min; y: mg L-1,raster,0.0028,,0,83.1
 B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",5.1901,70.782,x: min; y: mg L-1,raster,0.0038,,5,70.4
 B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",10.239,60.739,x: min; y: mg L-1,raster,0.0034,,10,60.4
 B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",15.19,56.444,x: min; y: mg L-1,raster,0.0054,,15,55.9
@@ -11,7 +11,7 @@ B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",120.12,10.024,x: min; y: mg L-1,raster,0.0
 B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",150.02,10.039,x: min; y: mg L-1,raster,0.0054,,150,9.5
 B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",180.26,10.071,x: min; y: mg L-1,raster,0.0057,,180,9.5
 B046,4,fig5,,"2.0% NaCl, 637 mA cm-2",-4.6393,90.647,x: min; y: mg L-1,raster,0.0257,,0,92.8
-B046,4,fig5,,"2.0% NaCl, 637 mA cm-2",9.8651,48.123,x: min; y: mg L-1,raster,0.0052,,10,47.6
+B046,4,fig5,,"2.0% NaCl, 637 mA cm-2",9.7842,48.228,x: min; y: mg L-1,raster,0.0063,,10,47.6
 B046,4,fig5,,"2.0% NaCl, 637 mA cm-2",20.107,23.235,x: min; y: mg L-1,raster,0.0054,,20,22.7
 B046,4,fig5,,"2.0% NaCl, 637 mA cm-2",45.019,10.11,x: min; y: mg L-1,raster,0.0061,,45,9.5
 B046,4,fig5,,"2.0% NaCl, 637 mA cm-2",59.968,10.111,x: min; y: mg L-1,raster,0.0061,,60,9.5

@@ -23,20 +23,20 @@ B079,4,fig3,a,COU (replicate 2),360.4,0.82206,x: min; y: –,raster,0.0010,,360,
 B079,4,fig3,a,7-OH COU,0.50268,-5.5977e-07,x: min; y: mM,raster,0.0013,,0,0.0
 B079,4,fig3,a,7-OH COU,30.365,5.5203e-05,x: min; y: mM,raster,0.0009,,30,5.5e-05
 B079,4,fig3,a,7-OH COU,30.365,2.0046e-05,x: min; y: mM,raster,0.0009,,30,2e-05
-B079,4,fig3,a,7-OH COU,60.641,8.464e-05,x: min; y: mM,raster,0.0107,,60,9e-05
-B079,4,fig3,a,7-OH COU,60.641,8.464e-05,x: min; y: mM,raster,0.0093,,60,8e-05
+B079,4,fig3,a,7-OH COU,60.488,8.9806e-05,x: min; y: mM,raster,0.0012,,60,9e-05
+B079,4,fig3,a,7-OH COU,60.488,7.9762e-05,x: min; y: mM,raster,0.0012,,60,8e-05
 B079,4,fig3,a,7-OH COU,90.479,0.00015635,x: min; y: mM,raster,0.0027,,90,0.000155
 B079,4,fig3,a,7-OH COU,90.479,0.00013312,x: min; y: mM,raster,0.0038,,90,0.000135
-B079,4,fig3,a,7-OH COU,120.75,0.00018006,x: min; y: mM,raster,0.0199,,120,0.00019
-B079,4,fig3,a,7-OH COU,120.75,0.00018006,x: min; y: mM,raster,0.0101,,120,0.000175
-B079,4,fig3,a,7-OH COU,150.59,0.000224,x: min; y: mM,raster,0.0020,,150,0.000225
-B079,4,fig3,a,7-OH COU,150.59,0.0002065,x: min; y: mM,raster,0.0030,,150,0.000205
+B079,4,fig3,a,7-OH COU,120.75,0.00018774,x: min; y: mM,raster,0.0045,,120,0.00019
+B079,4,fig3,a,7-OH COU,120.75,0.00017393,x: min; y: mM,raster,0.0021,,120,0.000175
+B079,4,fig3,a,7-OH COU,150.59,0.00022427,x: min; y: mM,raster,0.0015,,150,0.000225
+B079,4,fig3,a,7-OH COU,150.59,0.00020634,x: min; y: mM,raster,0.0027,,150,0.000205
 B079,4,fig3,a,7-OH COU,180.43,0.00024103,x: min; y: mM,raster,0.0021,,180,0.00024
 B079,4,fig3,a,7-OH COU,210.29,0.00027693,x: min; y: mM,raster,0.0021,,210,0.000278
 B079,4,fig3,a,7-OH COU,240.52,0.00033015,x: min; y: mM,raster,0.0043,,240,0.000328
 B079,4,fig3,a,7-OH COU,240.54,0.00030396,x: min; y: mM,raster,0.0019,,240,0.000303
 B079,4,fig3,a,7-OH COU,300.38,0.00037428,x: min; y: mM,raster,0.0114,,300,0.00038
-B079,4,fig3,a,7-OH COU,300.38,0.00037428,x: min; y: mM,raster,0.0186,,300,0.000365
+B079,4,fig3,a,7-OH COU,300,0.000365,x: min; y: mM,reading,,not measured: no mark found at the reader's position,300,0.000365
 B079,4,fig3,a,7-OH COU,360.33,0.00045134,x: min; y: mM,raster,0.0027,,360,0.00045
 B079,4,fig3,a,7-OH COU,360.33,0.00041877,x: min; y: mM,raster,0.0025,,360,0.00042
 B079,4,fig3,b,COU (replicate 1),0.053267,0.99943,x: min; y: –,raster,0.0011,,0,1
@@ -93,9 +93,9 @@ B079,4,fig3,c,COU (replicate 2),360.21,0.71135,x: min; y: –,raster,0.0007,,360
 B079,4,fig3,c,7-OH COU,0.58838,-6.3269e-07,x: min; y: mM,raster,0.0015,,0,0.0
 B079,4,fig3,c,7-OH COU,30.426,9.4165e-05,x: min; y: mM,raster,0.0011,,30,9.4e-05
 B079,4,fig3,c,7-OH COU,60.675,0.00015314,x: min; y: mM,raster,0.0017,,60,0.000154
-B079,4,fig3,c,7-OH COU,60.675,0.00015314,x: min; y: mM,raster,0.0088,,60,0.000147
+B079,4,fig3,c,7-OH COU,60,0.000147,x: min; y: mM,reading,,not measured: no mark found at the reader's position,60,0.000147
 B079,4,fig3,c,7-OH COU,90.487,0.00019768,x: min; y: mM,raster,0.0176,,90,0.00021
-B079,4,fig3,c,7-OH COU,90.487,0.00019768,x: min; y: mM,raster,0.0224,,90,0.000182
+B079,4,fig3,c,7-OH COU,90,0.000182,x: min; y: mM,reading,,not measured: no mark found at the reader's position,90,0.000182
 B079,4,fig3,c,7-OH COU,120.69,0.00030755,x: min; y: mM,raster,0.0017,,120,0.000308
 B079,4,fig3,c,7-OH COU,120.74,0.00022225,x: min; y: mM,raster,0.0025,,120,0.000224
 B079,4,fig3,c,7-OH COU,150.55,0.00031592,x: min; y: mM,raster,0.0014,,150,0.000315
@@ -107,7 +107,7 @@ B079,4,fig3,c,7-OH COU,210.17,0.000359,x: min; y: mM,raster,0.0014,,210,0.000358
 B079,4,fig3,c,7-OH COU,240.25,0.0004385,x: min; y: mM,raster,0.0036,,240,0.000441
 B079,4,fig3,c,7-OH COU,240.32,0.00041423,x: min; y: mM,raster,0.0025,,240,0.000416
 B079,4,fig3,c,7-OH COU,300.44,0.00051449,x: min; y: mM,raster,0.0011,,300,0.000514
-B079,4,fig3,c,7-OH COU,300.44,0.00051449,x: min; y: mM,raster,0.0050,,300,0.000518
+B079,4,fig3,c,7-OH COU,300,0.000518,x: min; y: mM,reading,,not measured: no mark found at the reader's position,300,0.000518
 B079,4,fig3,c,7-OH COU,360.1,0.00058467,x: min; y: mM,raster,0.0005,,360,0.000585
 B079,4,fig3,d,ln(rate constant) with error bars,0.0032454,-11.391,x: K^-1; y: –,raster,0.0053,,0.003247,-11.395
 B079,4,fig3,d,ln(rate constant) with error bars,0.0033545,-11.528,x: K^-1; y: –,raster,0.0021,,0.003355,-11.53

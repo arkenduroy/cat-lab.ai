@@ -6,7 +6,7 @@ B063,4,fig3,inset,8.86 mM BA,7.5174,0.64456,x: Ah dm-3; y: –,raster,0.0052,,7.
 B063,4,fig3,inset,8.86 mM BA,10.943,0.34189,x: Ah dm-3; y: –,raster,0.0023,,11.0,0.34
 B063,4,fig3,inset,8.86 mM BA,16.486,0.13531,x: Ah dm-3; y: –,raster,0.0050,,16.5,0.13
 B063,4,fig3,inset,8.86 mM BA,22.649,0.050942,x: Ah dm-3; y: –,raster,0.0199,,22.7,0.03
-B063,4,fig3,inset,4.76 mM BA,1.7508,1.042,x: Ah dm-3; y: –,raster,0.0020,,1.8,1.04
+B063,4,fig3,inset,4.76 mM BA,1.7188,1.023,x: Ah dm-3; y: –,raster,0.0161,,1.8,1.04
 B063,4,fig3,inset,4.76 mM BA,3.6664,0.61606,x: Ah dm-3; y: –,raster,0.0037,,3.6,0.62
 B063,4,fig3,inset,4.76 mM BA,5.993,0.42643,x: Ah dm-3; y: –,raster,0.0061,,6.1,0.42
 B063,4,fig3,inset,4.76 mM BA,9.9509,0.18296,x: Ah dm-3; y: –,raster,0.0028,,10.0,0.18
@@ -14,7 +14,7 @@ B063,4,fig3,inset,2.11 mM BA,0.62784,0.31411,x: Ah dm-3; y: –,raster,0.0134,,0
 B063,4,fig3,inset,2.11 mM BA,2.0138,0.41435,x: Ah dm-3; y: –,raster,0.0041,,2.1,0.41
 B063,4,fig3,inset,2.11 mM BA,4.2197,0.19303,x: Ah dm-3; y: –,raster,0.0029,,4.2,0.19
 B063,4,fig3,inset,2.11 mM BA,8.2221,0.097801,x: Ah dm-3; y: –,raster,0.0074,,8.3,0.09
-B063,4,fig3,,8.86 mM BA,1.3051,2133.1,x: Ah dm-3; y: mg dm-3,raster,0.0014,,1.3,2129
+B063,4,fig3,,8.86 mM BA,1.3,2129,x: Ah dm-3; y: mg dm-3,reading,,not measured: no mark found at the reader's position,1.3,2129
 B063,4,fig3,,8.86 mM BA,2.6939,1713.4,x: Ah dm-3; y: mg dm-3,raster,0.0042,,2.8,1714
 B063,4,fig3,,8.86 mM BA,5.3334,1099.0,x: Ah dm-3; y: mg dm-3,raster,0.0028,,5.4,1107
 B063,4,fig3,,8.86 mM BA,7.6182,653.27,x: Ah dm-3; y: mg dm-3,raster,0.0033,,7.7,657

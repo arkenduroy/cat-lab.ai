@@ -2,7 +2,7 @@ doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_r
 B020,4,fig5,,BDD filled triangle,0.14837,0.9948,x: -; y: -,raster,0.0063,,0.148,1.003
 B020,4,fig5,,BDD filled triangle,0.44249,0.9841,x: -; y: -,raster,0.0069,,0.444,0.993
 B020,4,fig5,,BDD filled triangle,0.68462,0.92737,x: -; y: -,raster,0.0059,,0.685,0.935
-B020,4,fig5,,BDD filled triangle,0.83895,1.0227,x: -; y: -,raster,0.0033,,0.839,1.027
+B020,4,fig5,,BDD filled triangle,0.83892,1.0228,x: -; y: -,raster,0.0032,,0.839,1.027
 B020,4,fig5,,BDD filled circle,0.16403,0.99995,x: -; y: -,raster,0.0023,,0.165,1.003
 B020,4,fig5,,BDD filled circle,0.47483,0.95446,x: -; y: -,raster,0.0027,,0.475,0.958
 B020,4,fig5,,BDD filled circle,0.71762,0.93347,x: -; y: -,raster,0.0014,,0.719,0.935
@@ -40,4 +40,4 @@ B020,4,fig5,,PbO2 open diamond,0.39867,0.36017,x: -; y: -,raster,0.0029,,0.399,0
 B020,4,fig5,,PbO2 open diamond,0.56599,0.23058,x: -; y: -,raster,0.0019,,0.566,0.233
 B020,4,fig5,,PbO2 open diamond,0.71279,0.12119,x: -; y: -,raster,0.0037,,0.714,0.126
 B020,4,fig5,,PbO2 open diamond,0.83087,0.14496,x: -; y: -,raster,0.0001,,0.831,0.145
-B020,4,fig5,,PbO2 open diamond,0.89587,0.092509,x: -; y: -,raster,0.0027,,0.896,0.096
+B020,4,fig5,,PbO2 open diamond,0.89867,0.094042,x: -; y: -,raster,0.0027,,0.896,0.096

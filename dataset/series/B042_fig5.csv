@@ -1,27 +1,27 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
-B042,4,fig5,,Ti/Co/SnO2-Sb2O5 + AC,0.24289,0.9988,x: min; y: –,raster,0.0037,hidden behind another marker (the reader's note),0,1.0
+B042,4,fig5,,Ti/Co/SnO2-Sb2O5 + AC,0.33136,0.99706,x: min; y: –,raster,0.0051,hidden behind another marker (the reader's note),0,1.0
 B042,4,fig5,,Ti/Co/SnO2-Sb2O5 + AC,9.9733,0.6781,x: min; y: –,raster,0.0004,,10,0.678
 B042,4,fig5,,Ti/Co/SnO2-Sb2O5 + AC,20.056,0.41493,x: min; y: –,raster,0.0027,,20,0.412
 B042,4,fig5,,Ti/Co/SnO2-Sb2O5 + AC,29.996,0.30263,x: min; y: –,raster,0.0024,,30,0.3
 B042,4,fig5,,Ti/Co/SnO2-Sb2O5 + AC,39.978,0.21575,x: min; y: –,raster,0.0025,,40,0.213
 B042,4,fig5,,Ti/Co/SnO2-Sb2O5 + AC,49.986,0.1738,x: min; y: –,raster,0.0025,,50,0.171
 B042,4,fig5,,Ti/Co/SnO2-Sb2O5 + AC,59.929,0.13725,x: min; y: –,raster,0.0030,,60,0.134
-B042,4,fig5,,AC,0.2436,0.99874,x: min; y: –,raster,0.0038,hidden behind another marker (the reader's note),0,1.0
+B042,4,fig5,,AC,0.33048,0.99747,x: min; y: –,raster,0.0051,hidden behind another marker (the reader's note),0,1.0
 B042,4,fig5,,AC,9.9051,0.75222,x: min; y: –,raster,0.0016,,10,0.754
 B042,4,fig5,,AC,20.045,0.52882,x: min; y: –,raster,0.0026,,20,0.526
 B042,4,fig5,,AC,29.978,0.42178,x: min; y: –,raster,0.0025,,30,0.419
 B042,4,fig5,,AC,39.958,0.33977,x: min; y: –,raster,0.0016,,40,0.338
 B042,4,fig5,,AC,49.995,0.29873,x: min; y: –,raster,0.0025,,50,0.296
 B042,4,fig5,,AC,59.962,0.26808,x: min; y: –,raster,0.0010,,60,0.267
-B042,4,fig5,,Ti/Co/SnO2-Sb2O5,0.24432,0.99938,x: min; y: –,raster,0.0038,hidden behind another marker (the reader's note),0,1.0
-B042,4,fig5,,Ti/Co/SnO2-Sb2O5,9.9736,0.8308,x: min; y: –,raster,0.0004,,10,0.831
+B042,4,fig5,,Ti/Co/SnO2-Sb2O5,0.32253,0.99869,x: min; y: –,raster,0.0050,hidden behind another marker (the reader's note),0,1.0
+B042,4,fig5,,Ti/Co/SnO2-Sb2O5,9.9857,0.83105,x: min; y: –,raster,0.0002,,10,0.831
 B042,4,fig5,,Ti/Co/SnO2-Sb2O5,19.986,0.73016,x: min; y: –,raster,0.0002,,20,0.73
 B042,4,fig5,,Ti/Co/SnO2-Sb2O5,29.96,0.65695,x: min; y: –,raster,0.0009,,30,0.656
 B042,4,fig5,,Ti/Co/SnO2-Sb2O5,39.934,0.61028,x: min; y: –,raster,0.0021,,40,0.608
 B042,4,fig5,,Ti/Co/SnO2-Sb2O5,50.029,0.57184,x: min; y: –,raster,0.0020,,50,0.574
 B042,4,fig5,,Ti/Co/SnO2-Sb2O5,59.963,0.5453,x: min; y: –,raster,0.0030,,60,0.542
-B042,4,fig5,,AC (only adsorption reaction),0.24552,0.99937,x: min; y: –,raster,0.0038,hidden behind another marker (the reader's note),0,1.0
-B042,4,fig5,,AC (only adsorption reaction),9.8185,0.86403,x: min; y: –,raster,0.0037,,10,0.86
+B042,4,fig5,,AC (only adsorption reaction),0.3247,0.99868,x: min; y: –,raster,0.0050,hidden behind another marker (the reader's note),0,1.0
+B042,4,fig5,,AC (only adsorption reaction),9.807,0.86438,x: min; y: –,raster,0.0040,,10,0.86
 B042,4,fig5,,AC (only adsorption reaction),19.986,0.83266,x: min; y: –,raster,0.0033,,20,0.829
 B042,4,fig5,,AC (only adsorption reaction),29.92,0.80978,x: min; y: –,raster,0.0025,,30,0.807
 B042,4,fig5,,AC (only adsorption reaction),39.974,0.79514,x: min; y: –,raster,0.0010,,40,0.794

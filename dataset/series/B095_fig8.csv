@@ -1,30 +1,30 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
-B095,12,fig8,a,NiO*,1.2023,6.0101,x: V_RHE; y: –,raster,0.0067,hidden behind another marker (the reader's note),1.2,6.0
+B095,12,fig8,a,NiO*,1.2022,6.0095,x: V_RHE; y: –,raster,0.0063,hidden behind another marker (the reader's note),1.2,6.0
 B095,12,fig8,a,NiO*,1.2982,5.8971,x: V_RHE; y: –,raster,0.0035,,1.3,5.9
 B095,12,fig8,a,NiO*,1.4,5.9074,x: V_RHE; y: –,raster,0.0049,,1.4,5.9
-B095,12,fig8,a,NiO*,1.4496,5.7801,x: V_RHE; y: –,raster,0.0067,,1.45,5.77
+B095,12,fig8,a,NiO*,1.4499,5.7858,x: V_RHE; y: –,raster,0.0106,,1.45,5.77
 B095,12,fig8,a,NiO*,1.4985,5.787,x: V_RHE; y: –,raster,0.0113,,1.5,5.77
 B095,12,fig8,a,NiO*,1.5499,5.5909,x: V_RHE; y: –,raster,0.0139,,1.55,5.57
-B095,12,fig8,a,NiO*,1.6573,5.5811,x: V_RHE; y: –,raster,0.9050,"reading and measurement differ by 90.5 % of the axis range: read (1.2, 5.57), measured (1.657, 5.581) — the reader's own position agrees with …",1.2,5.57
-B095,12,fig8,a,Ni90Fe10Oy,1.1995,6.0248,x: V_RHE; y: –,raster,0.0165,hidden behind another marker (the reader's note),1.2,6.0
+B095,12,fig8,a,NiO*,1.6567,5.5851,x: V_RHE; y: –,raster,0.9039,"reading and measurement differ by 90.4 % of the axis range: read (1.2, 5.57), measured (1.657, 5.585) — the reader's own position agrees with …",1.2,5.57
+B095,12,fig8,a,Ni90Fe10Oy,1.1995,6.015,x: V_RHE; y: –,raster,0.0100,hidden behind another marker (the reader's note),1.2,6.0
 B095,12,fig8,a,Ni90Fe10Oy,1.2999,6.0023,x: V_RHE; y: –,raster,0.0016,,1.3,6.0
 B095,12,fig8,a,Ni90Fe10Oy,1.4,6.0007,x: V_RHE; y: –,raster,0.0005,,1.4,6.0
 B095,12,fig8,a,Ni90Fe10Oy,1.4501,5.9856,x: V_RHE; y: –,raster,0.0104,,1.45,5.97
 B095,12,fig8,a,Ni90Fe10Oy,1.5001,5.9862,x: V_RHE; y: –,raster,0.0108,,1.5,5.97
-B095,12,fig8,a,Ni90Fe10Oy,1.6003,5.9878,x: V_RHE; y: –,raster,0.0119,,1.6,5.97
+B095,12,fig8,a,Ni90Fe10Oy,1.6003,5.9887,x: V_RHE; y: –,raster,0.0125,,1.6,5.97
 B095,12,fig8,a,Ni90Fe10Oy,1.657,5.9831,x: V_RHE; y: –,raster,0.9044,"reading and measurement differ by 90.4 % of the axis range: read (1.2, 5.97), measured (1.657, 5.983) — the reader's own position agrees with …",1.2,5.97
-B095,12,fig8,a,Ni70Fe30Oy,1.1997,6.0019,x: V_RHE; y: –,raster,0.0013,hidden behind another marker (the reader's note),1.2,6.0
-B095,12,fig8,a,Ni70Fe30Oy,1.4,5.7987,x: V_RHE; y: –,raster,0.0009,,1.4,5.8
+B095,12,fig8,a,Ni70Fe30Oy,1.1997,6.0023,x: V_RHE; y: –,raster,0.0015,hidden behind another marker (the reader's note),1.2,6.0
+B095,12,fig8,a,Ni70Fe30Oy,1.4,5.7966,x: V_RHE; y: –,raster,0.0023,,1.4,5.8
 B095,12,fig8,a,Ni70Fe30Oy,1.4199,5.904,x: V_RHE; y: –,raster,0.0027,,1.42,5.9
 B095,12,fig8,a,Ni70Fe30Oy,1.4399,5.8868,x: V_RHE; y: –,raster,0.0021,,1.44,5.89
 B095,12,fig8,a,Ni70Fe30Oy,1.46,6.0829,x: V_RHE; y: –,raster,0.0019,,1.46,6.08
-B095,12,fig8,a,Ni70Fe30Oy,1.5002,5.981,x: V_RHE; y: –,raster,0.0060,,1.5,5.99
+B095,12,fig8,a,Ni70Fe30Oy,1.5002,5.9806,x: V_RHE; y: –,raster,0.0063,,1.5,5.99
 B095,12,fig8,a,Ni70Fe30Oy,1.5203,5.9866,x: V_RHE; y: –,raster,0.0023,,1.52,5.99
 B095,12,fig8,a,Ni70Fe30Oy,1.5402,6.0829,x: V_RHE; y: –,raster,0.0019,,1.54,6.08
-B095,12,fig8,a,Ni70Fe30Oy,1.5603,5.9854,x: V_RHE; y: –,raster,0.0030,,1.56,5.99
-B095,12,fig8,a,Ni70Fe30Oy,1.5798,5.9851,x: V_RHE; y: –,raster,0.0033,,1.58,5.99
+B095,12,fig8,a,Ni70Fe30Oy,1.5603,5.9851,x: V_RHE; y: –,raster,0.0033,,1.56,5.99
+B095,12,fig8,a,Ni70Fe30Oy,1.5798,5.9843,x: V_RHE; y: –,raster,0.0038,,1.58,5.99
 B095,12,fig8,a,Ni70Fe30Oy,1.6003,5.9814,x: V_RHE; y: –,raster,0.0076,,1.6,5.97
-B095,12,fig8,a,Ni70Fe30Oy,1.657,5.9821,x: V_RHE; y: –,raster,0.9045,"reading and measurement differ by 90.5 % of the axis range: read (1.2, 5.97), measured (1.657, 5.982) — the reader's own position agrees with …",1.2,5.97
+B095,12,fig8,a,Ni70Fe30Oy,1.6571,5.9834,x: V_RHE; y: –,raster,0.9046,"reading and measurement differ by 90.5 % of the axis range: read (1.2, 5.97), measured (1.657, 5.983) — the reader's own position agrees with …",1.2,5.97
 B095,12,fig8,b,NiO*,1.1998,2.0712,x: V_RHE; y: Å,raster,0.0115,,1.2,2.0709
 B095,12,fig8,b,NiO*,1.2999,2.071,x: V_RHE; y: Å,raster,0.0047,,1.3,2.0709
 B095,12,fig8,b,NiO*,1.4001,2.0702,x: V_RHE; y: Å,raster,0.0139,,1.4,2.0699
@@ -32,12 +32,12 @@ B095,12,fig8,b,NiO*,1.45,2.0699,x: V_RHE; y: Å,raster,0.0037,,1.45,2.0698
 B095,12,fig8,b,NiO*,1.5,2.0699,x: V_RHE; y: Å,raster,0.0053,,1.5,2.0698
 B095,12,fig8,b,NiO*,1.55,2.0699,x: V_RHE; y: Å,raster,0.0026,,1.55,2.0698
 B095,12,fig8,b,NiO*,1.6567,2.07,x: V_RHE; y: Å,raster,0.9032,"reading and measurement differ by 90.3 % of the axis range: read (1.2, 2.07), measured (1.657, 2.07) — the reader's own position agrees with …",1.2,2.0698
-B095,12,fig8,b,Ni90Fe10Oy,1.2016,2.0761,x: V_RHE; y: Å,raster,0.0065,,1.2,2.0759
-B095,12,fig8,b,Ni90Fe10Oy,1.3004,2.076,x: V_RHE; y: Å,raster,0.0030,,1.3,2.0759
-B095,12,fig8,b,Ni90Fe10Oy,1.4014,2.0761,x: V_RHE; y: Å,raster,0.0076,,1.4,2.0759
-B095,12,fig8,b,Ni90Fe10Oy,1.4505,2.0748,x: V_RHE; y: Å,raster,0.0049,,1.45,2.0747
+B095,12,fig8,b,Ni90Fe10Oy,1.2,2.0759,x: V_RHE; y: Å,raster,0.0019,,1.2,2.0759
+B095,12,fig8,b,Ni90Fe10Oy,1.3001,2.0759,x: V_RHE; y: Å,raster,0.0010,,1.3,2.0759
+B095,12,fig8,b,Ni90Fe10Oy,1.4001,2.076,x: V_RHE; y: Å,raster,0.0023,,1.4,2.0759
+B095,12,fig8,b,Ni90Fe10Oy,1.4501,2.0748,x: V_RHE; y: Å,raster,0.0027,,1.45,2.0747
 B095,12,fig8,b,Ni90Fe10Oy,1.4985,2.0757,x: V_RHE; y: Å,raster,0.0029,,1.5,2.0757
-B095,12,fig8,b,Ni90Fe10Oy,1.6001,2.0757,x: V_RHE; y: Å,raster,0.0058,,1.6,2.0756
+B095,12,fig8,b,Ni90Fe10Oy,1.6001,2.0758,x: V_RHE; y: Å,raster,0.0063,,1.6,2.0756
 B095,12,fig8,b,Ni90Fe10Oy,1.6586,2.0757,x: V_RHE; y: Å,raster,0.9070,"reading and measurement differ by 90.7 % of the axis range: read (1.2, 2.076), measured (1.659, 2.076) — the reader's own position agrees with …",1.2,2.0756
 B095,12,fig8,b,Ni70Fe30Oy,1.2001,2.0699,x: V_RHE; y: Å,raster,0.0080,,1.2,2.0701
 B095,12,fig8,b,Ni70Fe30Oy,1.4001,2.0689,x: V_RHE; y: Å,raster,0.0103,,1.4,2.0692
@@ -51,17 +51,17 @@ B095,12,fig8,b,Ni70Fe30Oy,1.5601,2.0688,x: V_RHE; y: Å,raster,0.0109,,1.56,2.06
 B095,12,fig8,b,Ni70Fe30Oy,1.58,2.0688,x: V_RHE; y: Å,raster,0.0109,,1.58,2.0691
 B095,12,fig8,b,Ni70Fe30Oy,1.6001,2.0679,x: V_RHE; y: Å,raster,0.0002,,1.6,2.0679
 B095,12,fig8,b,Ni70Fe30Oy,1.6569,2.0688,x: V_RHE; y: Å,raster,0.9037,"reading and measurement differ by 90.4 % of the axis range: read (1.2, 2.069), measured (1.657, 2.069) — the reader's own position agrees with …",1.2,2.0691
-B095,12,fig8,c,NiO*,1.2,0.00634,x: V_RHE; y: Å^2,reading,,not measured: no mark found at the reader's position,1.2,0.00634
-B095,12,fig8,c,NiO*,1.3,0.00624,x: V_RHE; y: Å^2,reading,,not measured: no mark found at the reader's position,1.3,0.00624
+B095,12,fig8,c,NiO*,1.2004,0.0064112,x: V_RHE; y: Å^2,raster,0.0135,,1.2,0.00634
+B095,12,fig8,c,NiO*,1.2994,0.0063027,x: V_RHE; y: Å^2,raster,0.0119,,1.3,0.00624
 B095,12,fig8,c,NiO*,1.4015,0.0064705,x: V_RHE; y: Å^2,raster,0.0058,,1.4,0.00644
-B095,12,fig8,c,NiO*,1.4491,0.0071108,x: V_RHE; y: Å^2,raster,0.0055,,1.45,0.00714
-B095,12,fig8,c,NiO*,1.4985,0.007702,x: V_RHE; y: Å^2,raster,0.0034,,1.5,0.00772
-B095,12,fig8,c,NiO*,1.5495,0.007899,x: V_RHE; y: Å^2,raster,0.0021,,1.55,0.00791
-B095,12,fig8,c,NiO*,1.6583,0.0073941,x: V_RHE; y: Å^2,raster,0.9073,"reading and measurement differ by 90.7 % of the axis range: read (1.2, 0.0074), measured (1.658, 0.007394) — the reader's own position agrees with …",1.2,0.0074
-B095,12,fig8,c,Ni90Fe10Oy,1.1994,0.0061326,x: V_RHE; y: Å^2,raster,0.0165,,1.2,0.00622
-B095,12,fig8,c,Ni90Fe10Oy,1.3,0.0060764,x: V_RHE; y: Å^2,raster,0.0083,,1.3,0.00612
-B095,12,fig8,c,Ni90Fe10Oy,1.401,0.0061067,x: V_RHE; y: Å^2,raster,0.0214,,1.4,0.00622
-B095,12,fig8,c,Ni90Fe10Oy,1.45,0.0061749,x: V_RHE; y: Å^2,raster,0.0085,,1.45,0.00622
+B095,12,fig8,c,NiO*,1.4496,0.0071108,x: V_RHE; y: Å^2,raster,0.0055,,1.45,0.00714
+B095,12,fig8,c,NiO*,1.4985,0.0076896,x: V_RHE; y: Å^2,raster,0.0057,,1.5,0.00772
+B095,12,fig8,c,NiO*,1.55,0.007899,x: V_RHE; y: Å^2,raster,0.0021,,1.55,0.00791
+B095,12,fig8,c,NiO*,1.6577,0.0074094,x: V_RHE; y: Å^2,raster,0.9061,"reading and measurement differ by 90.6 % of the axis range: read (1.2, 0.0074), measured (1.658, 0.007409) — the reader's own position agrees with …",1.2,0.0074
+B095,12,fig8,c,Ni90Fe10Oy,1.1993,0.0061412,x: V_RHE; y: Å^2,raster,0.0149,,1.2,0.00622
+B095,12,fig8,c,Ni90Fe10Oy,1.3,0.0060554,x: V_RHE; y: Å^2,raster,0.0122,,1.3,0.00612
+B095,12,fig8,c,Ni90Fe10Oy,1.4005,0.0061032,x: V_RHE; y: Å^2,raster,0.0221,,1.4,0.00622
+B095,12,fig8,c,Ni90Fe10Oy,1.4501,0.0061856,x: V_RHE; y: Å^2,raster,0.0065,,1.45,0.00622
 B095,12,fig8,c,Ni90Fe10Oy,1.5019,0.0060764,x: V_RHE; y: Å^2,raster,0.0083,,1.5,0.00612
 B095,12,fig8,c,Ni90Fe10Oy,1.6018,0.0060887,x: V_RHE; y: Å^2,raster,0.0059,,1.6,0.00612
 B095,12,fig8,c,Ni90Fe10Oy,1.6586,0.0060764,x: V_RHE; y: Å^2,raster,0.9078,"reading and measurement differ by 90.8 % of the axis range: read (1.2, 0.0061), measured (1.659, 0.006076) — the reader's own position agrees with …",1.2,0.0061

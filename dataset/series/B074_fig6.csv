@@ -6,16 +6,16 @@ B074,9,fig6,a,CVact in X M KOH,-0.3006,1.8166,x: log(M); y: log(A g-1),raster,0.
 B074,9,fig6,a,CVact in 0.1 M KOH,-1.6023,1.2037,x: log(M); y: log(A g-1),raster,0.0025,,-1.6,1.2
 B074,9,fig6,a,CVact in 0.1 M KOH,-1.3021,1.3074,x: log(M); y: log(A g-1),raster,0.0017,,-1.3,1.31
 B074,9,fig6,a,CVact in 0.1 M KOH,-1.0005,1.4386,x: log(M); y: log(A g-1),raster,0.0009,,-1.0,1.44
-B074,9,fig6,b,KOH,-0.46661,1.5002,x: log(A g-1); y: V,raster,0.0024,,-0.46,1.5
+B074,9,fig6,b,KOH,-0.46628,1.5002,x: log(A g-1); y: V,raster,0.0023,,-0.46,1.5
 B074,9,fig6,b,KOH,-0.012459,1.5197,x: log(A g-1); y: V,raster,0.0015,,-0.01,1.52
-B074,9,fig6,b,KOH,0.43251,1.5378,x: log(A g-1); y: V,raster,0.0109,,0.44,1.54
+B074,9,fig6,b,KOH,0.43117,1.5379,x: log(A g-1); y: V,raster,0.0107,,0.44,1.54
 B074,9,fig6,b,KOH,0.81493,1.5542,x: log(A g-1); y: V,raster,0.0210,,0.82,1.55
 B074,9,fig6,b,KOH,1.1188,1.5668,x: log(A g-1); y: V,raster,0.0161,,1.12,1.57
 B074,9,fig6,b,KOH,1.3526,1.5788,x: log(A g-1); y: V,raster,0.0059,,1.35,1.58
-B074,9,fig6,b,KOH,1.5311,1.588,x: log(A g-1); y: V,raster,0.0101,,1.52,1.59
+B074,9,fig6,b,KOH,1.5314,1.5879,x: log(A g-1); y: V,raster,0.0103,,1.52,1.59
 B074,9,fig6,b,KOH,1.6703,1.5957,x: log(A g-1); y: V,raster,0.0213,,1.66,1.6
-B074,9,fig6,b,KOH,1.7819,1.6026,x: log(A g-1); y: V,raster,0.0128,,1.78,1.6
-B074,9,fig6,b,KOH,1.8746,1.6089,x: log(A g-1); y: V,raster,0.0056,,1.87,1.61
+B074,9,fig6,b,KOH,1.7815,1.6026,x: log(A g-1); y: V,raster,0.0128,,1.78,1.6
+B074,9,fig6,b,KOH,1.875,1.6089,x: log(A g-1); y: V,raster,0.0055,,1.87,1.61
 B074,9,fig6,b,TMAOH,-0.49926,1.5085,x: log(A g-1); y: V,raster,0.0077,,-0.48,1.51
 B074,9,fig6,b,TMAOH,-0.16941,1.5272,x: log(A g-1); y: V,raster,0.0140,,-0.16,1.53
 B074,9,fig6,b,TMAOH,0.13706,1.5442,x: log(A g-1); y: V,raster,0.0208,,0.15,1.54

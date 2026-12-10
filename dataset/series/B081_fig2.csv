@@ -1,5 +1,5 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
-B081,4,fig2,a,Detuned transition,-0.10214,2.8778,x: G; y: GHz,vector,0.0020,,0,2.87
+B081,4,fig2,a,Detuned transition,0.65044,2.8753,x: G; y: GHz,vector,0.0013,,0,2.87
 B081,4,fig2,a,Detuned transition,56.777,3.0412,x: G; y: GHz,vector,0.0028,,56,3.03
 B081,4,fig2,a,Detuned transition,112.07,3.2005,x: G; y: GHz,vector,0.0026,,113,3.19
 B081,4,fig2,a,Detuned transition,169.09,3.3636,x: G; y: GHz,vector,0.0034,,169,3.35
@@ -28,11 +28,11 @@ B081,4,fig2,a,Spin-5/2,143.18,0.65789,x: G; y: GHz,vector,0.0005,,143,0.66
 B081,4,fig2,a,Spin-5/2,284.87,1.0639,x: G; y: GHz,vector,0.0015,,286,1.07
 B081,4,fig2,a,Spin-5/2,428.29,1.4755,x: G; y: GHz,vector,0.0011,,429,1.48
 B081,4,fig2,a,Spin-5/2,571.71,1.887,x: G; y: GHz,vector,0.0007,,571,1.89
-B081,4,fig2,a,Spin-5/2,715.13,2.2979,x: G; y: GHz,vector,0.0011,,714,2.3
+B081,4,fig2,a,Spin-5/2,715.13,2.2986,x: G; y: GHz,vector,0.0011,,714,2.3
 B081,4,fig2,a,Spin-5/2,856.82,2.7053,x: G; y: GHz,vector,0.0012,,857,2.71
 B081,4,fig2,a,Spin-5/2,1000.2,3.116,x: G; y: GHz,vector,0.0010,,1000,3.12
-B081,4,fig2,a,Spin-5/2,-0.094886,-0.0019736,x: G; y: GHz,vector,0.0019,,-2,0.0
-B081,4,fig2,a,Spin-5/2,141.45,0.40544,x: G; y: GHz,vector,0.0011,,141,0.41
+B081,4,fig2,a,Spin-5/2,-0.10214,-0.0019736,x: G; y: GHz,vector,0.0019,,-2,0.0
+B081,4,fig2,a,Spin-5/2,141.45,0.4056,x: G; y: GHz,vector,0.0011,,141,0.41
 B081,4,fig2,a,Spin-5/2,284.87,0.81696,x: G; y: GHz,vector,0.0009,,284,0.82
 B081,4,fig2,a,Spin-5/2,428.29,1.2281,x: G; y: GHz,vector,0.0005,,428,1.23
 B081,4,fig2,a,Spin-5/2,569.98,1.6348,x: G; y: GHz,vector,0.0013,,571,1.64
@@ -47,7 +47,7 @@ B081,4,fig2,a,Spin-5/2,608.0,1.4966,x: G; y: GHz,vector,0.0008,,608,1.5
 B081,4,fig2,a,Spin-5/2,739.32,1.8735,x: G; y: GHz,vector,0.0016,,738,1.88
 B081,4,fig2,a,Spin-5/2,868.92,2.245,x: G; y: GHz,vector,0.0037,,869,2.26
 B081,4,fig2,a,Spin-5/2,1000.2,2.6217,x: G; y: GHz,vector,0.0021,,1000,2.63
-B081,4,fig2,a,Spin-5/2,171.72,-0.0032897,x: G; y: GHz,vector,0.0027,,169,0.0
+B081,4,fig2,a,Spin-5/2,169.09,0.0070438,x: G; y: GHz,vector,0.0018,,169,0.0
 B081,4,fig2,a,Spin-5/2,288.32,0.33227,x: G; y: GHz,vector,0.0019,,288,0.34
 B081,4,fig2,a,Spin-5/2,405.83,0.66969,x: G; y: GHz,vector,0.0026,,407,0.68
 B081,4,fig2,a,Spin-5/2,525.06,1.0114,x: G; y: GHz,vector,0.0021,,525,1.02
@@ -68,7 +68,7 @@ B081,4,fig2,c,Detuned transition,224.39,3.5082,x: G; y: GHz,vector,0.0029,,225,3
 B081,4,fig2,c,Detuned transition,281.41,3.6712,x: G; y: GHz,vector,0.0022,,281,3.68
 B081,4,fig2,c,Detuned transition,336.71,3.8294,x: G; y: GHz,vector,0.0026,,338,3.84
 B081,4,fig2,c,Detuned transition,393.73,3.9916,x: G; y: GHz,vector,0.0021,,394,4.0
-B081,4,fig2,c,NV spin,-0.24612,2.8609,x: G; y: GHz,vector,0.0023,,0,2.87
+B081,4,fig2,c,NV spin,-0.24612,2.8669,x: G; y: GHz,vector,0.0008,,0,2.87
 B081,4,fig2,c,NV spin,143.18,2.4513,x: G; y: GHz,vector,0.0022,,143,2.46
 B081,4,fig2,c,NV spin,284.87,2.0461,x: G; y: GHz,vector,0.0011,,286,2.05
 B081,4,fig2,c,NV spin,428.29,1.6362,x: G; y: GHz,vector,0.0009,,429,1.64

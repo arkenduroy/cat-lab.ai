@@ -1,13 +1,13 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
-B079,5,fig4,,COU,1.6402,59.425,x: V/SHE; y: kJ mol-1,raster,0.0096,,1.638,60.0
-B079,5,fig4,,COU,1.6662,53.122,x: V/SHE; y: kJ mol-1,raster,0.0020,,1.664,53.0
-B079,5,fig4,,COU,1.6956,44.395,x: V/SHE; y: kJ mol-1,raster,0.0134,,1.693,45.2
-B079,5,fig4,,COU,1.7217,42.294,x: V/SHE; y: kJ mol-1,raster,0.0383,"reading and measurement differ by 3.8 % of the axis range: read (1.72, 40), measured (1.722, 42.29)",1.72,40.0
-B079,5,fig4,,COU,1.7771,31.143,x: V/SHE; y: kJ mol-1,raster,0.0191,,1.775,30.0
-B079,5,fig4,,COU,1.8618,20.153,x: V/SHE; y: kJ mol-1,raster,0.0042,,1.861,19.9
-B079,5,fig4,,COU,1.9596,8.1935,x: V/SHE; y: kJ mol-1,raster,0.0285,,1.959,9.9
-B079,5,fig4,,COU,2.0313,3.0218,x: V/SHE; y: kJ mol-1,raster,0.0330,"reading and measurement differ by 3.3 % of the axis range: read (2.031, 5), measured (2.031, 3.022)",2.031,5.0
-B079,5,fig4,,COU,2.136,0.0,x: V/SHE; y: kJ mol-1,reading,,not measured: no mark found at the reader's position,2.136,0.0
+B079,5,fig4,,COU,1.645,59.804,x: V/SHE; y: kJ mol-1,raster,0.0035,,1.638,60.0
+B079,5,fig4,,COU,1.6747,52.994,x: V/SHE; y: kJ mol-1,raster,0.0053,,1.664,53.0
+B079,5,fig4,,COU,1.7059,44.845,x: V/SHE; y: kJ mol-1,raster,0.0065,,1.693,45.2
+B079,5,fig4,,COU,1.7358,40.255,x: V/SHE; y: kJ mol-1,raster,0.0079,,1.72,40.0
+B079,5,fig4,,COU,1.7917,29.522,x: V/SHE; y: kJ mol-1,raster,0.0084,,1.775,30.0
+B079,5,fig4,,COU,1.8597,19.418,x: V/SHE; y: kJ mol-1,raster,0.0080,,1.861,19.9
+B079,5,fig4,,COU,1.9468,9.5036,x: V/SHE; y: kJ mol-1,raster,0.0066,,1.959,9.9
+B079,5,fig4,,COU,2.0123,4.0797,x: V/SHE; y: kJ mol-1,raster,0.0153,,2.031,5.0
+B079,5,fig4,,COU,2.1152,0.26284,x: V/SHE; y: kJ mol-1,raster,0.0104,,2.136,0.0
 B079,5,fig4,,p-CBA,1.9694,58.698,x: V/SHE; y: kJ mol-1,raster,0.0217,,1.969,60.0
 B079,5,fig4,,p-CBA,2.0509,47.789,x: V/SHE; y: kJ mol-1,raster,0.0385,"reading and measurement differ by 3.9 % of the axis range: read (2.051, 50.1), measured (2.051, 47.79)",2.051,50.1
 B079,5,fig4,,p-CBA,2.1193,37.688,x: V/SHE; y: kJ mol-1,raster,0.0386,"reading and measurement differ by 3.9 % of the axis range: read (2.12, 40), measured (2.119, 37.69)",2.12,40.0

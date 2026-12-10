@@ -24,11 +24,11 @@ B049,9,fig7,a,free chlorine,240.77,1942.7,x: minutes; y: mg/l,raster,0.0021,,240
 B049,9,fig7,a,free chlorine,270.91,1960.9,x: minutes; y: mg/l,raster,0.0025,,270,1960
 B049,9,fig7,a,free chlorine,301.02,1960.9,x: minutes; y: mg/l,raster,0.0028,,300,1965
 B049,9,fig7,a,free chlorine,331.91,1937.5,x: minutes; y: mg/l,raster,0.0065,,330,1970
-B049,9,fig7,a,free chlorine,361.7,1974.2,x: minutes; y: mg/l,raster,0.0047,,360,1970
+B049,9,fig7,a,free chlorine,361.72,1978.8,x: minutes; y: mg/l,raster,0.0047,,360,1970
 B049,9,fig7,a,hypochlorides,-1.0942,25.733,x: minutes; y: mg/l,raster,0.0051,,0,0
-B049,9,fig7,a,hypochlorides,28.811,67.24,x: minutes; y: mg/l,raster,0.0065,,30,100
+B049,9,fig7,a,hypochlorides,28.774,62.716,x: minutes; y: mg/l,raster,0.0075,,30,100
 B049,9,fig7,a,hypochlorides,59.161,144.71,x: minutes; y: mg/l,raster,0.0071,,60,180
-B049,9,fig7,a,hypochlorides,89.254,160.68,x: minutes; y: mg/l,raster,0.0069,,90,195
+B049,9,fig7,a,hypochlorides,89.321,157.32,x: minutes; y: mg/l,raster,0.0075,,90,195
 B049,9,fig7,a,hypochlorides,119.15,202.19,x: minutes; y: mg/l,raster,0.0023,,120,200
 B049,9,fig7,a,hypochlorides,149.46,196.1,x: minutes; y: mg/l,raster,0.0018,,150,205
 B049,9,fig7,a,hypochlorides,179.97,196.1,x: minutes; y: mg/l,raster,0.0018,,180,205
@@ -80,10 +80,10 @@ B049,9,fig7,b,chlorides,359.32,3741.3,x: minutes; y: mg/l,raster,0.0019,,360,374
 B049,9,fig7,b,free chlorine,-1.6166,12.644,x: minutes; y: mg/l,raster,0.0045,,0,0
 B049,9,fig7,b,free chlorine,29.726,638.97,x: minutes; y: mg/l,raster,0.0018,,30,630
 B049,9,fig7,b,free chlorine,57.524,702.64,x: minutes; y: mg/l,raster,0.0068,,60,700
-B049,9,fig7,b,free chlorine,88.67,719.14,x: minutes; y: mg/l,raster,0.0037,,90,710
-B049,9,fig7,b,free chlorine,119.15,759.8,x: minutes; y: mg/l,raster,0.0080,,120,720
+B049,9,fig7,b,free chlorine,88.497,710.7,x: minutes; y: mg/l,raster,0.0042,,90,710
+B049,9,fig7,b,free chlorine,119.13,756.83,x: minutes; y: mg/l,raster,0.0074,,120,720
 B049,9,fig7,b,free chlorine,149.38,763.27,x: minutes; y: mg/l,raster,0.0067,,150,730
-B049,9,fig7,b,free chlorine,178.92,767.01,x: minutes; y: mg/l,raster,0.0074,,180,730
+B049,9,fig7,b,free chlorine,178.62,768.79,x: minutes; y: mg/l,raster,0.0078,,180,730
 B049,9,fig7,b,free chlorine,208.5,735.08,x: minutes; y: mg/l,raster,0.0041,,210,730
 B049,9,fig7,b,free chlorine,238.9,735.08,x: minutes; y: mg/l,raster,0.0030,,240,730
 B049,9,fig7,b,free chlorine,269.08,747.8,x: minutes; y: mg/l,raster,0.0025,,270,740
@@ -140,9 +140,9 @@ B049,9,fig7,c,chlorides,209.67,2896.0,x: minutes; y: mg/l,raster,0.0009,,210,290
 B049,9,fig7,c,chlorides,239.94,2796.0,x: minutes; y: mg/l,raster,0.0008,,240,2800
 B049,9,fig7,c,chlorides,270.12,2596.6,x: minutes; y: mg/l,raster,0.0007,,270,2600
 B049,9,fig7,c,chlorides,300.48,2499.5,x: minutes; y: mg/l,raster,0.0013,,300,2500
-B049,9,fig7,c,chlorides,330.58,2383.4,x: minutes; y: mg/l,raster,0.0033,,330,2400
-B049,9,fig7,c,chlorides,360.39,2388.5,x: minutes; y: mg/l,raster,0.0023,,360,2400
-B049,9,fig7,c,free chlorine,-0.85384,9.3338,x: minutes; y: mg/l,raster,0.0024,,0,0
+B049,9,fig7,c,chlorides,330.58,2378.8,x: minutes; y: mg/l,raster,0.0042,,330,2400
+B049,9,fig7,c,chlorides,360.34,2385.2,x: minutes; y: mg/l,raster,0.0029,,360,2400
+B049,9,fig7,c,free chlorine,-0.85744,4.3178,x: minutes; y: mg/l,raster,0.0024,,0,0
 B049,9,fig7,c,free chlorine,29.451,183.7,x: minutes; y: mg/l,raster,0.0052,,30,210
 B049,9,fig7,c,free chlorine,59.328,216.11,x: minutes; y: mg/l,raster,0.0068,,60,250
 B049,9,fig7,c,free chlorine,89.599,216.11,x: minutes; y: mg/l,raster,0.0068,,90,250
@@ -155,10 +155,10 @@ B049,9,fig7,c,free chlorine,270.24,550.1,x: minutes; y: mg/l,raster,0.0020,,270,
 B049,9,fig7,c,free chlorine,300.32,572.26,x: minutes; y: mg/l,raster,0.0009,,300,570
 B049,9,fig7,c,free chlorine,330.58,593.81,x: minutes; y: mg/l,raster,0.0016,,330,590
 B049,9,fig7,c,free chlorine,360.66,593.81,x: minutes; y: mg/l,raster,0.0018,,360,590
-B049,9,fig7,c,hypochlorides,-0.8403,5.263,x: minutes; y: mg/l,raster,0.0023,,0,0
-B049,9,fig7,c,hypochlorides,29.307,693.61,x: minutes; y: mg/l,raster,0.0027,,30,680
-B049,9,fig7,c,hypochlorides,59.328,761.27,x: minutes; y: mg/l,raster,0.0042,,60,740
-B049,9,fig7,c,hypochlorides,88.853,741.57,x: minutes; y: mg/l,raster,0.0032,,90,740
+B049,9,fig7,c,hypochlorides,-0.81892,3.6779,x: minutes; y: mg/l,raster,0.0023,,0,0
+B049,9,fig7,c,hypochlorides,28.982,738.37,x: minutes; y: mg/l,raster,0.0116,,30,680
+B049,9,fig7,c,hypochlorides,58.987,807.89,x: minutes; y: mg/l,raster,0.0135,,60,740
+B049,9,fig7,c,hypochlorides,88.757,742.58,x: minutes; y: mg/l,raster,0.0034,,90,740
 B049,9,fig7,c,hypochlorides,118.69,885.24,x: minutes; y: mg/l,raster,0.0036,,120,890
 B049,9,fig7,c,hypochlorides,149.16,1176.7,x: minutes; y: mg/l,raster,0.0023,,150,1180
 B049,9,fig7,c,hypochlorides,179.23,1336.9,x: minutes; y: mg/l,raster,0.0021,,180,1330
@@ -202,40 +202,40 @@ B049,9,fig7,d,chlorides,122.69,3446.7,x: minutes; y: mg/l,raster,0.0075,,120,345
 B049,9,fig7,d,chlorides,152.51,3101.6,x: minutes; y: mg/l,raster,0.0070,,150,3100
 B049,9,fig7,d,chlorides,182.81,2899.2,x: minutes; y: mg/l,raster,0.0078,,180,2900
 B049,9,fig7,d,chlorides,212.52,2652.9,x: minutes; y: mg/l,raster,0.0070,,210,2650
-B049,9,fig7,d,chlorides,243.02,2472.8,x: minutes; y: mg/l,raster,0.0084,,240,2480
-B049,9,fig7,d,chlorides,272.47,2305.3,x: minutes; y: mg/l,raster,0.0069,,270,2300
+B049,9,fig7,d,chlorides,243.05,2469.3,x: minutes; y: mg/l,raster,0.0085,,240,2480
+B049,9,fig7,d,chlorides,270,2300,x: minutes; y: mg/l,reading,,not measured: no mark found at the reader's position,270,2300
 B049,9,fig7,d,chlorides,302.21,2150.2,x: minutes; y: mg/l,raster,0.0061,,300,2120
 B049,9,fig7,d,chlorides,332.57,1948.4,x: minutes; y: mg/l,raster,0.0071,,330,1940
 B049,9,fig7,d,chlorides,362.56,1792.6,x: minutes; y: mg/l,raster,0.0071,,360,1790
 B049,9,fig7,d,free chlorine,2.7842,2.5901,x: minutes; y: mg/l,raster,0.0077,,0,0
 B049,9,fig7,d,free chlorine,32.881,9.3429,x: minutes; y: mg/l,raster,0.0080,,30,0
-B049,9,fig7,d,free chlorine,62.525,12.808,x: minutes; y: mg/l,raster,0.0070,,60,0
-B049,9,fig7,d,free chlorine,92.68,17.82,x: minutes; y: mg/l,raster,0.0074,,90,10
+B049,9,fig7,d,free chlorine,62.593,12.765,x: minutes; y: mg/l,raster,0.0072,,60,0
+B049,9,fig7,d,free chlorine,92.679,22.501,x: minutes; y: mg/l,raster,0.0074,,90,10
 B049,9,fig7,d,free chlorine,122.23,35.67,x: minutes; y: mg/l,raster,0.0062,,120,20
-B049,9,fig7,d,free chlorine,152.6,52.916,x: minutes; y: mg/l,raster,0.0072,,150,20
-B049,9,fig7,d,free chlorine,182.38,68.594,x: minutes; y: mg/l,raster,0.0066,,180,40
+B049,9,fig7,d,free chlorine,152.49,57.096,x: minutes; y: mg/l,raster,0.0074,,150,20
+B049,9,fig7,d,free chlorine,182.35,70.654,x: minutes; y: mg/l,raster,0.0065,,180,40
 B049,9,fig7,d,free chlorine,212.67,36.354,x: minutes; y: mg/l,raster,0.0074,,210,40
 B049,9,fig7,d,free chlorine,242.77,49.86,x: minutes; y: mg/l,raster,0.0077,,240,50
 B049,9,fig7,d,free chlorine,272.67,49.86,x: minutes; y: mg/l,raster,0.0074,,270,50
 B049,9,fig7,d,free chlorine,302.76,49.86,x: minutes; y: mg/l,raster,0.0077,,300,50
-B049,9,fig7,d,free chlorine,332.66,58.792,x: minutes; y: mg/l,raster,0.0074,,330,60
-B049,9,fig7,d,free chlorine,362.53,62.664,x: minutes; y: mg/l,raster,0.0070,,360,70
+B049,9,fig7,d,free chlorine,332.66,62.804,x: minutes; y: mg/l,raster,0.0074,,330,60
+B049,9,fig7,d,free chlorine,362.53,62.645,x: minutes; y: mg/l,raster,0.0070,,360,70
 B049,9,fig7,d,hypochlorides,2.7842,2.5901,x: minutes; y: mg/l,raster,0.0077,,0,0
 B049,9,fig7,d,hypochlorides,32.881,468.53,x: minutes; y: mg/l,raster,0.0080,,30,470
 B049,9,fig7,d,hypochlorides,62.978,718.39,x: minutes; y: mg/l,raster,0.0083,,60,720
-B049,9,fig7,d,hypochlorides,92.878,1140.2,x: minutes; y: mg/l,raster,0.0080,,90,1160
-B049,9,fig7,d,hypochlorides,122.61,1280.3,x: minutes; y: mg/l,raster,0.0073,,120,1300
-B049,9,fig7,d,hypochlorides,152.92,1610.3,x: minutes; y: mg/l,raster,0.0081,,150,1650
-B049,9,fig7,d,hypochlorides,183.03,1809.3,x: minutes; y: mg/l,raster,0.0084,,180,1840
-B049,9,fig7,d,hypochlorides,212.97,2053.2,x: minutes; y: mg/l,raster,0.0093,,210,2100
+B049,9,fig7,d,hypochlorides,92.917,1144.9,x: minutes; y: mg/l,raster,0.0081,,90,1160
+B049,9,fig7,d,hypochlorides,122.62,1279.4,x: minutes; y: mg/l,raster,0.0073,,120,1300
+B049,9,fig7,d,hypochlorides,152.8,1606.0,x: minutes; y: mg/l,raster,0.0088,,150,1650
+B049,9,fig7,d,hypochlorides,183.02,1809.2,x: minutes; y: mg/l,raster,0.0084,,180,1840
+B049,9,fig7,d,hypochlorides,212.95,2050.7,x: minutes; y: mg/l,raster,0.0098,,210,2100
 B049,9,fig7,d,hypochlorides,243.48,2247.2,x: minutes; y: mg/l,raster,0.0097,,240,2260
-B049,9,fig7,d,hypochlorides,272.66,2383.5,x: minutes; y: mg/l,raster,0.0093,,270,2430
+B049,9,fig7,d,hypochlorides,272.49,2373.2,x: minutes; y: mg/l,raster,0.0114,,270,2430
 B049,9,fig7,d,hypochlorides,302.57,2602.4,x: minutes; y: mg/l,raster,0.0071,,300,2610
 B049,9,fig7,d,hypochlorides,332.46,2771.2,x: minutes; y: mg/l,raster,0.0068,,330,2790
 B049,9,fig7,d,hypochlorides,362.36,2919.8,x: minutes; y: mg/l,raster,0.0066,,360,2930
 B049,9,fig7,d,other oxidants,2.3882,90.376,x: minutes; y: mg/l,raster,0.0181,,0,0
-B049,9,fig7,d,other oxidants,32.624,490.81,x: minutes; y: mg/l,raster,0.0073,,30,490
-B049,9,fig7,d,other oxidants,62.582,711.63,x: minutes; y: mg/l,raster,0.0072,,60,700
+B049,9,fig7,d,other oxidants,30,490,x: minutes; y: mg/l,reading,,not measured: no mark found at the reader's position,30,490
+B049,9,fig7,d,other oxidants,60,700,x: minutes; y: mg/l,reading,,not measured: no mark found at the reader's position,60,700
 B049,9,fig7,d,other oxidants,92.679,1111.1,x: minutes; y: mg/l,raster,0.0074,,90,1100
 B049,9,fig7,d,other oxidants,122.51,1233.7,x: minutes; y: mg/l,raster,0.0070,,120,1220
 B049,9,fig7,d,other oxidants,152.58,1516.8,x: minutes; y: mg/l,raster,0.0072,,150,1500

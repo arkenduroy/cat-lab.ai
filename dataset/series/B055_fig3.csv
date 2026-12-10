@@ -28,7 +28,7 @@ B055,4,fig3,a,TiO2,3.4996,15.574,x: V vs. RHE; y: %,raster,0.0009,,3.5,15.5
 B055,4,fig3,a,TiO2,3.6998,13.659,x: V vs. RHE; y: %,raster,0.0005,,3.7,13.7
 B055,4,fig3,a,TiO2,3.8997,12.961,x: V vs. RHE; y: %,raster,0.0005,,3.9,13
 B055,4,fig3,a,TiO2,4.0817,10.293,x: V vs. RHE; y: %,raster,0.0083,,4.1,10
-B055,4,fig3,b,WO3,1.9135,0.0029091,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0061,,1.9,0
+B055,4,fig3,b,WO3,1.9133,0.001649,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0061,,1.9,0
 B055,4,fig3,b,WO3,2.1024,0.047576,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0011,,2.1,0.05
 B055,4,fig3,b,WO3,2.3016,0.16935,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0007,,2.3,0.17
 B055,4,fig3,b,WO3,2.5028,0.34332,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0013,,2.5,0.35

@@ -2,7 +2,7 @@ doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_r
 N006,4,fig3,a,adsorption,0,1,x: min; y: –,reading,,not measured: no mark found at the reader's position,0,1
 N006,4,fig3,a,adsorption,29.922,0.99863,x: min; y: –,raster,0.0012,,30,1.0
 N006,4,fig3,a,adsorption,59.952,0.99541,x: min; y: –,raster,0.0042,,60,1.0
-N006,4,fig3,a,adsorption,89.729,0.97993,x: min; y: –,raster,0.0036,,90,0.976
+N006,4,fig3,a,adsorption,89.924,0.9791,x: min; y: –,raster,0.0028,,90,0.976
 N006,4,fig3,a,adsorption,119.95,0.97431,x: min; y: –,raster,0.0015,,120,0.976
 N006,4,fig3,a,H*/GDE (N2),0,1,x: min; y: –,reading,,not measured: no mark found at the reader's position,0,1
 N006,4,fig3,a,H*/GDE (N2),30,0.97,x: min; y: –,reading,,not measured: no mark found at the reader's position,30,0.97
@@ -10,7 +10,7 @@ N006,4,fig3,a,H*/GDE (N2),59.184,0.972,x: min; y: –,raster,0.0064,,60,0.965
 N006,4,fig3,a,H*/GDE (N2),90.006,0.93972,x: min; y: –,raster,0.0094,,90,0.95
 N006,4,fig3,a,H*/GDE (N2),119.95,0.93945,x: min; y: –,raster,0.0040,,120,0.935
 N006,4,fig3,a,H*,0,1,x: min; y: –,reading,,not measured: no mark found at the reader's position,0,1
-N006,4,fig3,a,H*,29.963,0.96905,x: min; y: –,raster,0.0009,,30,0.97
+N006,4,fig3,a,H*,29.994,0.96776,x: min; y: –,raster,0.0020,,30,0.97
 N006,4,fig3,a,H*,60.036,0.95596,x: min; y: –,raster,0.0009,,60,0.955
 N006,4,fig3,a,H*,89.946,0.9578,x: min; y: –,raster,0.0020,,90,0.96
 N006,4,fig3,a,H*,119.95,0.90826,x: min; y: –,raster,0.0016,,120,0.91

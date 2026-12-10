@@ -1,9 +1,9 @@
 doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
 B092,6,fig4,a,Commercial Co(OH)2,0.4721,0.7386,x: –; y: –,raster,0.0018,,0.473,0.739
 B092,6,fig4,a,CrCo2O4,0.6218,0.69767,x: –; y: –,raster,0.0059,,0.619,0.699
-B092,6,fig4,a,x=0.1,0.74014,0.69055,x: –; y: –,raster,0.0020,hidden behind another marker (the reader's note),0.74,0.691
+B092,6,fig4,a,x=0.1,0.74,0.691,x: –; y: –,reading,,not measured: hidden behind another marker,0.74,0.691
 B092,6,fig4,a,Co-CeO2,0.76728,0.69129,x: –; y: –,raster,0.0069,hidden behind another marker (the reader's note),0.75,0.69
-B092,6,fig4,a,x=0.33,0.96289,0.64356,x: –; y: –,raster,0.0020,,0.962,0.644
+B092,6,fig4,a,x=0.33,0.962,0.644,x: –; y: –,reading,,not measured: no mark found at the reader's position,0.962,0.644
 B092,6,fig4,a,x=0.5,1.1086,0.63462,x: –; y: –,raster,0.0110,,1.081,0.636
 B092,6,fig4,a,x=0.67,1.1526,0.63054,x: –; y: –,raster,0.0138,,1.187,0.628
 B092,6,fig4,a,Reconstructed CoO,1.4859,0.61514,x: –; y: –,raster,0.0038,,1.484,0.616

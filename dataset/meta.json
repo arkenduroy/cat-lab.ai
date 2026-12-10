@@ -6,10 +6,10 @@
  "contract_version": "1.0",
  "n_papers": 138,
  "n_papers_with_values": 103,
- "n_values": 3950,
- "n_disputed": 786,
+ "n_values": 3946,
+ "n_disputed": 787,
  "n_disputed_value_scope": 139,
- "n_disputed_setup_scope": 647,
+ "n_disputed_setup_scope": 648,
  "n_paper_disputes_listed": 342,
  "n_paper_disputes_setup": 197,
  "n_paper_disputes_paper_level": 145,
@@ -26,12 +26,12 @@
   "table": 1
  },
  "values_per_field": {
-  "other": 3000,
+  "other": 2995,
   "pollutant_removal_pct": 242,
   "k_obs_min-1": 137,
   "tafel_slope_mV_dec": 85,
   "COD_removal_pct": 79,
-  "TOC_removal_pct": 64,
+  "TOC_removal_pct": 65,
   "energy_kWh_kgCOD": 46,
   "faradaic_efficiency_pct": 46,
   "cell_voltage_V": 45,
@@ -194,6 +194,6 @@
  },
  "serving_rule": "Values with units and conditions, page/figure/table references, DOI links, verbatim quotes of at most 25 words. No full text, abstracts, PDFs or page images.",
  "disclaimer": "Reference extractions, cross-checked by a second model and arbitrated; not yet fully hand-validated.",
- "n_values_digitised": 756,
+ "n_values_digitised": 752,
  "n_figures_digitised": 208
 }

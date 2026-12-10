@@ -53,7 +53,7 @@ B090,8,fig5,c,"Ni, clean KOH",0.0,0.22577,x: days; y: ppm,raster,0.0019,,0,0.22
 B090,8,fig5,c,"Ni, clean KOH",0.99621,1.7836,x: days; y: ppm,raster,0.0011,,1,1.78
 B090,8,fig5,c,"Ni, clean KOH",2.0,0.44113,x: days; y: ppm,raster,0.0004,,2,0.44
 B090,8,fig5,c,"Ni, clean KOH",4.9962,0.63855,x: days; y: ppm,raster,0.0028,,5,0.63
-B090,8,fig5,c,"Ni, clean KOH",5.9929,0.21309,x: days; y: ppm,raster,0.0139,,6,0.17
+B090,8,fig5,c,"Ni, clean KOH",5.9919,0.21282,x: days; y: ppm,raster,0.0138,,6,0.17
 B090,8,fig5,c,"Ni, Fe KOH",-0.0011017,0.13907,x: days; y: ppm,raster,0.0029,,0,0.13
 B090,8,fig5,c,"Ni, Fe KOH",0.99621,0.41242,x: days; y: ppm,raster,0.0010,,1,0.41
 B090,8,fig5,c,"Ni, Fe KOH",2.0,1.0047,x: days; y: ppm,raster,0.0015,,2,1.0
