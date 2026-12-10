@@ -1,5 +1,6 @@
-"""The static site (/, /browse/, /papers/, /paper/, /methods/, assets/, dataset/; /site/* redirects): data contract and
-serving rule, local-only scripts, CSP, no HTML injection."""
+"""The static site (/, /browse/, /papers/, /paper/, /figure/, /methods/, assets/, dataset/; /site/* redirects): data
+contract and serving rule (digitised values, figures.json and series/ included), local-only scripts, CSP, no HTML
+injection, no page image in git or in the deploy."""
 from __future__ import annotations
 
 import copy
@@ -20,12 +21,13 @@ BROWSE = "browse/index.html"
 PAPER = "paper/index.html"
 PAPERS = "papers/index.html"
 METHODS = "methods/index.html"
-PAGES = (HOME, BROWSE, PAPER, PAPERS, METHODS)
+FIGURE = "figure/index.html"
+PAGES = (HOME, BROWSE, PAPER, PAPERS, METHODS, FIGURE)
 # The first site version's pages, now redirects that keep the query string and hash.
 REDIRECTS = {"site/index.html": "/browse/", "site/paper.html": "/paper/", "site/papers.html": "/papers/",
              "site/methods.html": "/methods/"}
 ASSETS = ("core.js", "ui.js", "browser.js", "paper.js", "papers.js", "methods.js", "home.js", "redirect.js",
-          "style.css")
+          "figure.js", "style.css")
 CSP_DIRECTIVES = ("default-src 'self'", "script-src 'self'", "connect-src 'self'", "img-src 'self' data:",
                   "style-src 'self' https://fonts.googleapis.com", "font-src https://fonts.gstatic.com",
                   "object-src 'none'", "base-uri 'self'", "form-action 'self'")
@@ -402,7 +404,8 @@ def test_validator_rejects_contract_breaks():
         "dispute class": lambda v, p, m: v[1]["dispute"].update({"class": "MAYBE"}),
         "dispute scope": lambda v, p, m: v[1]["dispute"].update(scope="paper"),
         "neither a meta.fields key": lambda v, p, m: v[0].update(field="made_up"),
-        "provenance": lambda v, p, m: v[0].update(provenance="digitized"),
+        "provenance 'guessed' not one of": lambda v, p, m: v[0].update(provenance="guessed"),
+        "provenance 'digitized' needs a 'digitised' object": lambda v, p, m: v[0].update(provenance="digitized"),
         "n_values": lambda v, p, m: m.update(n_values=99),
         "page must be an integer": lambda v, p, m: v[0].update(page="5"),
         "value must be a finite number": lambda v, p, m: v[0].update(value="0.01"),
@@ -600,6 +603,487 @@ def test_sync_default_destination_is_dataset():
     assert sync.DEST == REPO / "dataset"
 
 
+# ---------- digitised values, figures.json and series/ ----------
+
+CSV_HEAD = "doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read"
+
+
+def _digitised_value(**kw):
+    """A well-formed digitised value: read off Fig. 10 of X001, no quote, under review."""
+    v = _value(
+        id="X001:digitised.fig10.run.c7", anode="PbO2", field="k_obs_min-1", value=59.32, value_text="59.32",
+        unit="mg", page=5, page_label=None, figure="Fig. 10", quote=None, quote_status="figure",
+        provenance="digitized", conditions={"cid": "c7", "ctx": "Fig. 10, series 'PbO2', last point"},
+        digitised={"figure_id": "X001_fig10", "panel": "", "series": "PbO2",
+                   "where": "Fig. 10, series 'PbO2', last point (Charge = 12.57 Ah)", "method": "raster",
+                   "residual": 0.0044, "plotted": 59.32414247628439, "derivation": None, "estimate": None,
+                   "printed": None, "status": "under review"})
+    v.update(kw)
+    return v
+
+
+def _figure(**kw):
+    f = {
+        "id": "X001_fig10", "doc_id": "X001", "figure": "Fig. 10", "page": 5, "source": "scanned",
+        "status": "succeeded", "points": 4, "accepted": 2, "flagged": 1, "reading_only": 1, "reason": None,
+        "panels": [{
+            "panel": "", "kind": "line",
+            "x": {"title": "Charge", "unit": "Ah", "scale": "linear", "range": [0, 15], "how": "tick marks"},
+            "y": {"title": "TOC", "unit": "mg", "scale": "linear", "range": [0, 120], "how": "tick marks"},
+            "y2": None,
+            "series": [
+                {"label": "SnO2", "axis": "y", "method": "raster",
+                 "points": [[0.08, 110.1, 0.0054, 0], [3.59, 13.8, 0.031, 1]]},
+                {"label": "PbO2", "axis": "y", "method": "raster",
+                 "points": [[0.06, 117.6, 0.0046, 0], [12.57, 59.3, None, 2]]},
+            ],
+        }],
+        "proposals": [{
+            "id": "X001:digitised.fig10.run.c7", "what": "end of the PbO2 curve", "value": 59.32, "unit": "mg",
+            "field": "other", "quantity": "TOC at Charge = 12.57 Ah",
+            "where": "Fig. 10, series 'PbO2', last point (Charge = 12.57 Ah)", "method": "raster",
+            "status": "accepted", "reasons": [], "estimate": None, "printed": None, "derivation": None,
+        }, {
+            "id": None, "what": "end of the SnO2 curve", "value": 13.8, "unit": "mg", "field": "other",
+            "quantity": None, "where": None, "method": "raster", "status": "review",
+            "reasons": ["reading and measurement differ by 3.1 % of the axis range: read (3.6, 14), measured (3.59, "
+                        "13.8) — the reader's own position agrees with the measurement: the value read is the odd one"],
+            "estimate": 14, "printed": None, "derivation": None,
+        }],
+        "csv": "series/X001_fig10.csv",
+    }
+    f.update(kw)
+    return f
+
+
+def _series_csv(doc="X001"):
+    rows = [CSV_HEAD,
+            f"{doc},5,fig10,,SnO2,0.08,110.1,x: Ah; y: mg,raster,0.0054,,0,110",
+            f"{doc},5,fig10,,SnO2,3.59,13.8,x: Ah; y: mg,raster,0.031,reading and measurement differ,3.6,14"]
+    return ("\n".join(rows) + "\n").encode("utf-8")
+
+
+def _digitised_dataset():
+    """(values, papers, meta, figures, series): the plain export plus one digitised value and its figure."""
+    values, papers, meta = _dataset()
+    values.append(_digitised_value())
+    papers[0]["n_values"] = 3
+    meta.update(n_values=3, n_values_digitised=1, n_figures_digitised=1)
+    figures = {"generated_at": meta["generated_at"], "figures": [_figure()]}
+    return values, papers, meta, figures, {"X001_fig10.csv": _series_csv()}
+
+
+def _dig_errors(values, papers, meta, figures, series):
+    return sync.validate(values, papers, meta, None, figures, series)[0]
+
+
+def _write_digitised(dirpath: Path, values, papers, meta, figures, series) -> Path:
+    _write(dirpath, values, papers, meta)
+    if figures is not None:
+        (dirpath / "figures.json").write_text(json.dumps(figures, ensure_ascii=False), encoding="utf-8")
+    if series:
+        (dirpath / "series").mkdir()
+        for name, raw in series.items():
+            (dirpath / "series" / name).write_bytes(raw)
+    return dirpath
+
+
+def test_validator_accepts_a_well_formed_digitised_value_with_its_figure():
+    assert sync.validate(*_digitised_dataset()[:3], None, *_digitised_dataset()[3:]) == ([], [])
+    values, papers, meta, figures, series = _digitised_dataset()
+    assert _dig_errors(values, papers, meta, figures, None) == []      # the caller did not read series/
+
+
+def test_provenance_is_reported_cited_or_digitized_with_its_object():
+    values, papers, meta = _dataset()
+    values[0]["provenance"] = "guessed"                                # an unknown word
+    assert any("provenance 'guessed' not one of" in e for e in _errors(values, papers, meta))
+    values, papers, meta = _dataset()
+    values[0]["provenance"] = "digitised"                              # the label is not the data token
+    assert any("provenance 'digitised' not one of" in e for e in _errors(values, papers, meta))
+    values, papers, meta = _dataset()
+    values[0]["provenance"] = "digitized"                              # the token without its object
+    errs = _errors(values, papers, meta)
+    assert any("needs a 'digitised' object" in e for e in errs), errs
+    values, papers, meta, figures, series = _digitised_dataset()
+    values[0]["digitised"] = dict(values[2]["digitised"])              # the object on a reported value
+    errs = _dig_errors(values, papers, meta, figures, series)
+    assert any("belongs to a value of provenance 'digitized' only" in e for e in errs), errs
+    values[0]["digitised"] = None                                      # the key alone is refused too
+    assert any("belongs to a value of provenance 'digitized' only" in e
+               for e in _dig_errors(values, papers, meta, figures, series))
+
+
+def test_a_digitised_value_has_no_quote_a_figure_a_page_and_no_dispute():
+    cases = {
+        "a digitised value has no quote": lambda v: v.update(quote="k reached 0.01 min-1", quote_status=None),
+        "needs quote_status 'figure'": lambda v: v.update(quote_status="withheld"),
+        "needs quote_status 'figure' ": lambda v: v.pop("quote_status"),
+        "needs its figure": lambda v: v.update(figure=None),
+        "needs its figure ": lambda v: v.update(figure="  "),
+        "needs the page of its figure": lambda v: v.update(page=None),
+        "is not 'disputed'": lambda v: v.update(disputed=True, dispute={
+            "class": "UNRESOLVED", "note": "arbiters split", "item": "ARB9", "scope": "value"}),
+        "digitised: missing key 'where'": lambda v: v["digitised"].pop("where"),
+        "digitised.where must say where": lambda v: v["digitised"].update(where=""),
+        "digitised.method 'ocr' not one of": lambda v: v["digitised"].update(method="ocr"),
+        "digitised.status must be 'under review'": lambda v: v["digitised"].update(status="accepted"),
+        "digitised.residual must be a finite number or null": lambda v: v["digitised"].update(residual="0.4 %"),
+        "digitised.plotted must be a finite number or null": lambda v: v["digitised"].update(plotted=float("nan")),
+        "digitised.derivation must be a string or null": lambda v: v["digitised"].update(derivation=3),
+        "is not in the data contract": lambda v: v["digitised"].update(snap="whole"),
+        "is not a figure id": lambda v: v["digitised"].update(figure_id="../figures"),
+        "looks like a path or link to an image": lambda v: v["digitised"].update(where="see snaps/X001/whole.png"),
+        "string of 26 words": lambda v: v["digitised"].update(where=" ".join(["w"] * 26)),
+        "is not a figure of figures.json": lambda v: v["digitised"].update(figure_id="X001_fig11"),
+    }
+    for expect, mutate in cases.items():
+        values, papers, meta, figures, series = _digitised_dataset()
+        mutate(values[2])
+        errs = _dig_errors(values, papers, meta, figures, series)
+        assert any(expect.strip() in e for e in errs), (expect, errs)
+    # quote_status "figure" says "read off a figure": never on a reported or cited value
+    values, papers, meta, figures, series = _digitised_dataset()
+    values[1]["quote_status"] = "figure"
+    assert any("quote_status 'figure' is only for a digitised value" in e
+               for e in _dig_errors(values, papers, meta, figures, series))
+
+
+def test_digitised_values_come_with_figures_json_and_today_s_exports_have_neither():
+    assert _errors(*_dataset()) == []                                   # no figures.json, no digitised value
+    values, papers, meta, figures, series = _digitised_dataset()
+    errs = sync.validate(values, papers, meta)[0]                       # the values without their figures
+    assert any("digitised value(s)" in e and "no figures.json" in e for e in errs), errs
+    assert any("n_figures_digitised 1 but the export has no figures.json" in e for e in errs), errs
+    values, papers, meta = _dataset()
+    assert any("series/: 1 file(s) but the export has no figures.json" in e
+               for e in sync.validate(values, papers, meta, None, None, {"X001_fig10.csv": _series_csv()})[0])
+    values, papers, meta, figures, series = _digitised_dataset()
+    meta["n_values_digitised"] = 5
+    assert any("n_values_digitised 5 but values.json has 1" in e
+               for e in _dig_errors(values, papers, meta, figures, series))
+    values, papers, meta, figures, series = _digitised_dataset()
+    meta["n_figures_digitised"] = "1"
+    assert any("n_figures_digitised must be an integer" in e
+               for e in _dig_errors(values, papers, meta, figures, series))
+    values, papers, meta, figures, series = _digitised_dataset()
+    figures["figures"][0]["doc_id"] = "X002"
+    papers.append(dict(papers[0], doc_id="X002", n_values=0, n_disputed=0, disputes=[]))
+    meta["n_papers"] = 2
+    series["X001_fig10.csv"] = _series_csv("X002")
+    assert any("belongs to 'X002', not to the value's paper 'X001'" in e
+               for e in _dig_errors(values, papers, meta, figures, series))
+
+
+def test_figures_json_is_validated():
+    values, papers, meta, _figures, series = _digitised_dataset()
+    assert any("figures.json: must be an object" in e for e in _dig_errors(values, papers, meta, [], series))
+    cases = {
+        "missing key 'generated_at'": lambda F: F.pop("generated_at"),
+        "figures must be a list": lambda F: F.update(figures={}),
+        "key 'page_dump' is not in the data contract": lambda F: F.update(page_dump="x"),
+        "duplicate figure id 'X001_fig10'": lambda F: F["figures"].append(_figure(proposals=[])),
+        "id must be letters and digits": lambda F: F["figures"][0].update(id="X001/fig10"),
+        "id must be letters and digits ": lambda F: F["figures"][0].update(id="x" * 65),
+        "csv must be 'series/X001_fig10.csv'": lambda F: F["figures"][0].update(csv="series/other.csv"),
+        "csv must be 'series/X001_fig10.csv' ": lambda F: F["figures"][0].update(csv="/tmp/X001_fig10.csv"),
+        "doc_id 'NOPE' has no record in papers.json": lambda F: F["figures"][0].update(doc_id="NOPE"),
+        "figure must be the figure's label": lambda F: F["figures"][0].update(figure=""),
+        "page must be an integer or null": lambda F: F["figures"][0].update(page="5"),
+        "source 'photo' not one of": lambda F: F["figures"][0].update(source="photo"),
+        "status 'done' not one of": lambda F: F["figures"][0].update(status="done"),
+        "accepted must be a non-negative integer": lambda F: F["figures"][0].update(accepted=-1),
+        "reason must be a string or null": lambda F: F["figures"][0].update(reason=["x"]),
+        "missing key 'proposals'": lambda F: F["figures"][0].pop("proposals"),
+        "key 'box_px' is not in the data contract": lambda F: F["figures"][0]["panels"][0].update(box_px=[1, 2, 3, 4]),
+        "missing key 'y2'": lambda F: F["figures"][0]["panels"][0].pop("y2"),
+        "scale 'symlog' not one of": lambda F: F["figures"][0]["panels"][0]["x"].update(scale="symlog"),
+        "range must be [number, number] or null": lambda F: F["figures"][0]["panels"][0]["y"].update(range=[0]),
+        "the range of a log axis must be positive": lambda F: F["figures"][0]["panels"][0]["y"].update(
+            scale="log", range=[0, 100]),
+        "key 'ticks' is not in the data contract": lambda F: F["figures"][0]["panels"][0]["x"].update(ticks=[]),
+        ".x.title: string of 26 words": lambda F: F["figures"][0]["panels"][0]["x"].update(title=" ".join(["w"] * 26)),
+        "series[0].label: string of 26 words": lambda F: F["figures"][0]["panels"][0]["series"][0].update(
+            label=" ".join(["w"] * 26)),
+        "axis 'y2' but the panel has no y2 axis": lambda F: F["figures"][0]["panels"][0]["series"][0].update(axis="y2"),
+        "axis 'x' not one of": lambda F: F["figures"][0]["panels"][0]["series"][0].update(axis="x"),
+        "method 'guess' not one of": lambda F: F["figures"][0]["panels"][0]["series"][0].update(method="guess"),
+        "key 'color' is not in the data contract": lambda F: F["figures"][0]["panels"][0]["series"][0].update(
+            color="#000"),
+        "must be [x, y, residual, code]": lambda F: F["figures"][0]["panels"][0]["series"][0]["points"].append([1, 2]),
+        "code 3 not one of": lambda F: F["figures"][0]["panels"][0]["series"][0]["points"].append([1, 2, None, 3]),
+        "y must be a finite number": lambda F: F["figures"][0]["panels"][0]["series"][0]["points"].append(
+            [1, None, None, 0]),
+        "x must be a number or a category string": lambda F: F["figures"][0]["panels"][0]["series"][0][
+            "points"].append([None, 2, None, 0]),
+        "but the x axis is not a category axis": lambda F: F["figures"][0]["panels"][0]["series"][0][
+            "points"].append(["O pH 7.4", 2, None, 0]),
+        "residual must be a finite number or null": lambda F: F["figures"][0]["panels"][0]["series"][0][
+            "points"].append([1, 2, "1 %", 0]),
+        "what must say what is proposed": lambda F: F["figures"][0]["proposals"][0].update(what=""),
+        "proposals[0].what: string of 26 words": lambda F: F["figures"][0]["proposals"][0].update(
+            what=" ".join(["w"] * 26)),
+        "proposals[0].quantity: string of 26 words": lambda F: F["figures"][0]["proposals"][0].update(
+            quantity=" ".join(["w"] * 26)),
+        "proposals[0].where: string of 26 words": lambda F: F["figures"][0]["proposals"][0].update(
+            where=" ".join(["w"] * 26)),
+        "value must be a finite number or null": lambda F: F["figures"][0]["proposals"][0].update(value="59.32"),
+        "reasons must be a list of strings": lambda F: F["figures"][0]["proposals"][0].update(reasons="none"),
+        "status must be a short string": lambda F: F["figures"][0]["proposals"][0].update(status=""),
+        "key 'measured' is not in the data contract": lambda F: F["figures"][0]["proposals"][0].update(measured=59.3),
+        "is not a value of values.json": lambda F: F["figures"][0]["proposals"][0].update(id="X001:nope"),
+        "is not a digitised value of this figure": lambda F: F["figures"][0]["proposals"][0].update(id="X001:kn.1"),
+        "string of 401 characters (max 400)": lambda F: F["figures"][0].update(reason="x" * 401),
+        "vault-internal remark": lambda F: F["figures"][0].update(reason="not plotted, see Limitations"),
+    }
+    for expect, mutate in cases.items():
+        values, papers, meta, figures, series = _digitised_dataset()
+        mutate(figures)
+        errs = _dig_errors(values, papers, meta, figures, series)
+        assert any(expect.strip() in e for e in errs), (expect, errs)
+    # the digitiser's own sentences (reason, reasons, how, derivation) may run past 25 words, never past 400 characters
+    values, papers, meta, figures, series = _digitised_dataset()
+    figures["figures"][0]["reason"] = " ".join(["word"] * 60)
+    figures["figures"][0]["proposals"][1]["derivation"] = " ".join(["w"] * 30)
+    assert _dig_errors(values, papers, meta, figures, series) == []
+    # a category axis names its points; a linear axis without a printed range is fine
+    values, papers, meta, figures, series = _digitised_dataset()
+    panel = figures["figures"][0]["panels"][0]
+    panel["x"].update(scale="category", range=None)
+    panel["series"][0]["points"] = [["O pH 7.4", 0.0078, 0.01, 0], [1.0, 0.04, None, 2]]
+    panel["y"]["range"] = None
+    assert _dig_errors(values, papers, meta, figures, series) == []
+
+
+@pytest.mark.parametrize("key", ["pdf", "page_image", "page_text", "abstract", "snap_pdf", "chunks", "text", "html"])
+def test_figures_json_refuses_keys_named_like_full_text_or_page_images(key):
+    for where in ("figure", "panel", "axis", "series", "proposal"):
+        values, papers, meta, figures, series = _digitised_dataset()
+        fig = figures["figures"][0]
+        target = {"figure": fig, "panel": fig["panels"][0], "axis": fig["panels"][0]["x"],
+                  "series": fig["panels"][0]["series"][0], "proposal": fig["proposals"][0]}[where]
+        target[key] = "short"
+        errs = _dig_errors(values, papers, meta, figures, series)
+        assert any(f"key {key!r} is not allowed" in e for e in errs), (where, key, errs)
+        assert any("is not in the data contract" in e for e in errs), (where, key)
+
+
+@pytest.mark.parametrize("text", [
+    "whole.png", "snaps/B086_fig10/whole.grid.png", "/figure/snaps/B086_fig10/whole.png", "fig10.JPG", "plot.jpeg",
+    "crop.webp", "anim.gif", "eval/digitize/raw/snaps/x", "paper.pdf", "B086.PDF, page 5", "scan.tiff",
+    "data:image/png;base64,iVBORw0KGgo=", "https://example.org/fig10", "www.example.org/fig10", "file:///tmp/x",
+])
+def test_figures_json_refuses_anything_that_looks_like_an_image_a_pdf_or_a_link(text):
+    spots = {
+        "reason": lambda f: f.update(reason=text),
+        "figure label": lambda f: f.update(figure=text),
+        "axis how": lambda f: f["panels"][0]["x"].update(how=text),
+        "series label": lambda f: f["panels"][0]["series"][0].update(label=text),
+        "category": lambda f: (f["panels"][0]["x"].update(scale="category", range=None),
+                               f["panels"][0]["series"][0]["points"].append([text, 1, None, 0])),
+        "proposal where": lambda f: f["proposals"][0].update(where=text),
+        "reasons": lambda f: f["proposals"][1]["reasons"].append(text),
+    }
+    for name, mutate in spots.items():
+        values, papers, meta, figures, series = _digitised_dataset()
+        mutate(figures["figures"][0])
+        errs = _dig_errors(values, papers, meta, figures, series)
+        assert any("looks like a path or link to an image or a PDF" in e or "is a link; figures.json carries none" in e
+                   for e in errs), (name, text, errs)
+
+
+def test_strings_about_figures_that_are_not_image_paths_pass():
+    for text in ("Fig. 10, series 'PbO2', last point (Charge = 12.57 Ah)", "ratio 1:2 // not a link", "pngs",
+                 "pH 7.4 e.g. in 0.5 M Na2SO4", "snapshot of the run", "c(H2O2) / mmol dm-3"):
+        values, papers, meta, figures, series = _digitised_dataset()
+        figures["figures"][0]["proposals"][0]["where"] = text
+        figures["figures"][0]["panels"][0]["series"][0]["label"] = text
+        assert _dig_errors(values, papers, meta, figures, series) == [], text
+
+
+def test_series_csv_files_are_validated():
+    def errs_for(series):
+        values, papers, meta, figures, _series = _digitised_dataset()
+        return _dig_errors(values, papers, meta, figures, series)
+
+    good = _series_csv()
+    assert errs_for({"X001_fig10.csv": good}) == []
+    assert errs_for({"X001_fig10.csv": b"\xef\xbb\xbf" + good}) == []                 # a byte-order mark is fine
+    assert any("series/X001_fig10.csv: missing" in e for e in errs_for({}))
+    extra = errs_for({"X001_fig10.csv": good, "X001_fig11.csv": good})
+    assert any("series/X001_fig11.csv: no figure of figures.json names this file" in e for e in extra), extra
+    for name in ("whole.png", "X001_fig10.png", ".DS_Store", "notes.txt"):
+        assert any(f"series/{name}: no figure of figures.json names this file" in e
+                   for e in errs_for({"X001_fig10.csv": good, name: b"\x89PNG\r\n"})), name
+    head = CSV_HEAD.encode()
+    long = (" ".join(["w"] * 26)).encode()
+    cases = {
+        "the header must be doc_id,page,figure": good.replace(b"review_flag,", b""),
+        "the header must be doc_id,page,figure ": good.replace(b"doc_id,page", b"page,doc_id"),
+        "the header must be doc_id,page,figure  ": b"",
+        "not UTF-8 text": b"\xff\xfe" + good,
+        "not a text file": good + b"\x00\x00",
+        "row 2 has 12 cells (the header has 13)": head + b"\nX001,5,fig10,,SnO2,0.08,110.1,x: Ah,raster,0.0054,,0\n",
+        "doc_id 'X002' is not the figure's paper 'X001'": _series_csv("X002"),
+        "row 2, series: a cell of 26 words": good.replace(b"SnO2,0.08", long + b",0.08"),
+        "row 2, review_flag: a cell of 26 words": good.replace(b"0.0054,,0", b"0.0054," + long + b",0"),
+        "row 2, units: a cell of 1 words, 401 characters": good.replace(b"x: Ah; y: mg,raster,0.0054", b"x" * 401
+                                                                         + b",raster,0.0054"),
+        "'.png' looks like a path or link": good.replace(b"SnO2,0.08", b"X001_fig10.png,0.08"),
+        "snaps/' looks like a path or link": good.replace(b"SnO2,0.08", b"raw/snaps/X001_fig10,0.08"),
+        "'https://' looks like a path or link": good.replace(b"0.0054,,0", b"0.0054,https://example.org/x,0"),
+    }
+    for expect, raw in cases.items():
+        errs = errs_for({"X001_fig10.csv": raw})
+        assert any(expect.strip() in e for e in errs), (expect, errs)
+
+
+def test_sync_copies_figures_and_series_and_removes_what_is_no_longer_exported(tmp_path, capsys):
+    values, papers, meta, figures, series = _digitised_dataset()
+    src = _write_digitised(tmp_path / "src", values, papers, meta, figures, series)
+    (src / "READY").write_bytes(b"")                                   # the exporter's marker: never copied
+    dest = tmp_path / "dest"
+    assert sync.main([str(src), "--dest", str(dest)]) == 0
+    out = capsys.readouterr().out
+    assert "digitised: 1 values (under review) from 1 figures in 1 papers; 1 series CSV files" in out
+    assert "figures.json and 1 files of series/" in out
+    assert sorted(p.name for p in dest.iterdir()) == ["figures.json", "meta.json", "papers.json", "qa.json", "series",
+                                                      "values.json"]
+    assert [p.name for p in (dest / "series").iterdir()] == ["X001_fig10.csv"]
+    assert (dest / "series" / "X001_fig10.csv").read_bytes() == series["X001_fig10.csv"]
+    assert (dest / "figures.json").read_bytes() == (src / "figures.json").read_bytes()
+    assert sync.validate_dir(dest)[0] == []                            # what was copied passes the check in place
+    assert sync.main(["--check", str(dest)]) == 0
+
+    # the next export digitised another figure instead: the old series file is gone with it
+    values, papers, meta, figures, series = _digitised_dataset()
+    values[2]["id"] = "X001:digitised.fig11.run.c7"
+    values[2]["figure"] = "Fig. 11"
+    values[2]["digitised"]["figure_id"] = "X001_fig11"
+    figures["figures"][0].update(id="X001_fig11", figure="Fig. 11", csv="series/X001_fig11.csv")
+    figures["figures"][0]["proposals"][0]["id"] = "X001:digitised.fig11.run.c7"
+    src2 = _write_digitised(tmp_path / "src2", values, papers, meta, figures, {"X001_fig11.csv": _series_csv()})
+    assert sync.main([str(src2), "--dest", str(dest)]) == 0
+    assert [p.name for p in (dest / "series").iterdir()] == ["X001_fig11.csv"]
+    assert not [p for p in dest.iterdir() if p.name.startswith(".")]   # no temporary file or folder left behind
+
+    # an export without figures.json (today's): figures.json and series/ leave dataset/ with it
+    src3 = _write(tmp_path / "src3", *_dataset())
+    assert sync.main([str(src3), "--dest", str(dest)]) == 0
+    assert "dataset/figures.json and dataset/series/ are removed" in capsys.readouterr().out
+    assert sorted(p.name for p in dest.iterdir()) == sorted((*sync.FILES, "qa.json"))
+    assert sync.validate_dir(dest)[0] == []
+
+
+def test_sync_refuses_an_export_with_a_page_image_and_copies_nothing(tmp_path, capsys):
+    values, papers, meta, figures, series = _digitised_dataset()
+    bad = dict(series, **{"whole.png": b"\x89PNG\r\n\x1a\n"})
+    src = _write_digitised(tmp_path / "src", values, papers, meta, figures, bad)
+    dest = tmp_path / "dest"
+    assert sync.main([str(src), "--dest", str(dest)]) == 1
+    assert not dest.exists()
+    assert "series/whole.png: no figure of figures.json names this file" in capsys.readouterr().err
+    # a folder or a link inside series/ is refused before anything is read through it
+    src2 = _write_digitised(tmp_path / "src2", values, papers, meta, figures, series)
+    (src2 / "series" / "snaps").mkdir()
+    (src2 / "series" / "snaps" / "whole.png").write_bytes(b"\x89PNG")
+    assert sync.main([str(src2), "--dest", str(dest)]) == 1 and not dest.exists()
+    assert "only plain CSV files belong in series/" in capsys.readouterr().err
+    src3 = _write_digitised(tmp_path / "src3", values, papers, meta, figures, series)
+    (src3 / "series" / "link.csv").symlink_to(src3 / "values.json")
+    assert sync.main([str(src3), "--dest", str(dest)]) == 1 and not dest.exists()
+    # a stale series/ beside an export without figures.json is refused too (in dataset/ it would be served)
+    src4 = _write(tmp_path / "src4", *_dataset())
+    (src4 / "series").mkdir()
+    (src4 / "series" / "X001_fig10.csv").write_bytes(_series_csv())
+    errors, _w, _d = sync.validate_dir(src4)
+    assert any("but the export has no figures.json" in e for e in errors)
+
+
+def test_figures_and_series_in_dataset_are_what_the_contract_allows():
+    """What is committed under dataset/: no file but the contract's, and under series/ nothing but CSV."""
+    series_dir = DATA / "series"
+    if not (DATA / "figures.json").exists():
+        assert not series_dir.exists(), "dataset/series/ without dataset/figures.json"
+        return
+    figs = json.loads((DATA / "figures.json").read_text(encoding="utf-8"))["figures"]
+    assert sorted(p.name for p in series_dir.iterdir()) == sorted(f"{f['id']}.csv" for f in figs)
+
+
+def test_page_images_stay_out_of_git_and_out_of_the_deploy():
+    lines = (REPO / ".gitignore").read_text(encoding="utf-8").split()
+    assert "figure/snaps/" in lines
+    if shutil.which("git") is not None and (REPO / ".git").exists():
+        r = subprocess.run(["git", "check-ignore", "-q", "figure/snaps/B086_fig10/whole.png"], cwd=REPO,
+                           capture_output=True)
+        assert r.returncode == 0, "figure/snaps/ must be git-ignored"
+        tracked = subprocess.run(["git", "ls-files", "figure", "dataset"], cwd=REPO, capture_output=True, text=True)
+        images = [f for f in tracked.stdout.split("\n")
+                  if re.search(r"\.(png|jpe?g|gif|webp|svg|bmp|tiff?|pdf)$", f, flags=re.I)]
+        assert not images, f"page images tracked in git: {images[:5]}"
+    workflow = (REPO / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+    assert re.search(r"for d in assets browse papers paper methods figure dataset site; do cp -R", workflow)
+    assert "rm -rf _site/figure/snaps" in workflow
+    guard = re.search(r'test -z "\$\(find _site/figure -type f \\\((.*?)\\\)\)"', workflow)
+    assert guard, "the deploy must fail when an image or PDF sits under _site/figure"
+    for ext in ("png", "jpg", "jpeg", "gif", "webp", "pdf"):
+        assert f"-iname '*.{ext}'" in guard.group(1), ext
+    assert workflow.index("rm -rf _site/figure/snaps") < workflow.index(guard.group(0)) \
+        < workflow.index("actions/upload-pages-artifact")
+    assert "find _site/dataset/series ! -type d ! -name '*.csv'" in workflow
+    # the figure page asks for a review copy on a local address only, and shows it only once it has loaded
+    js = (ASSETS_DIR / "figure.js").read_text(encoding="utf-8")
+    assert "C.isLocalHost(window.location.hostname)" in js
+    assert "img.addEventListener('load'" in js and "img.addEventListener('error'" in js
+    assert "class: 'panel snap', hidden: true" in js
+    assert "Local review copy of the paper’s figure — not part of the published site." in js
+    assert js.count("figureSnapSrc") == 1 and "whole.png" not in js       # one place, through the id check in core.js
+    core = (ASSETS_DIR / "core.js").read_text(encoding="utf-8")
+    assert "isFigureId(id) ? '/figure/snaps/' + id + '/whole.png' : null" in core
+    assert not (REPO / "figure" / "snaps").exists() or not subprocess.run(
+        ["git", "ls-files", "figure/snaps"], cwd=REPO, capture_output=True, text=True).stdout.strip()
+
+
+def test_digitised_badge_filter_and_details_are_in_the_pages():
+    html = _html(BROWSE)
+    assert '<option value="digitized">Digitised (read off a figure; under review)</option>' in html
+    assert '<span class="badge digitised">digitised</span>' in html
+    css = (ASSETS_DIR / "style.css").read_text(encoding="utf-8")
+    assert "--digitised:#60a5fa" in css and ".badge.digitised{" in css and "color:var(--digitised)" in css
+    core = (ASSETS_DIR / "core.js").read_text(encoding="utf-8")
+    assert "var PROVENANCES = ['reported', 'cited', DIGITIZED];" in core and "var DIGITIZED = 'digitized';" in core
+    assert "title: 'Read off a figure by the digitiser, not printed in the paper; under review'" in core
+    assert "'Read off the figure: there is no sentence to quote.'" in core
+    ui = (ASSETS_DIR / "ui.js").read_text(encoding="utf-8")
+    assert ui.count("provenanceBadgeEl(v)") >= 4                     # the column, the narrow layouts, the details
+    assert "C.digitisedRows(v)" in ui and "C.figureHref(v.digitised.figure_id)" in ui and "text: 'Figure page'" in ui
+    assert "row('provenance', pb ? pb.detail : v.provenance)" in ui
+    paper = (ASSETS_DIR / "paper.js").read_text(encoding="utf-8")
+    assert "text: 'Digitised figures'" in paper and "U.loadFigures(data.meta)" in paper
+    assert "C.figuresOfPaper(figures, paper.doc_id)" in paper and "C.figureHref(f.id)" in paper
+
+
+def test_figure_page_replots_from_the_numbers_and_serves_no_figure():
+    html = _html(FIGURE)
+    assert '<main id="figure" tabindex="-1">' in html and "<img" not in html and "<svg" not in html
+    assert _scripts(html) == ["/assets/core.js", "/assets/ui.js", "/assets/figure.js"]
+    js = (ASSETS_DIR / "figure.js").read_text(encoding="utf-8")
+    assert "document.createElementNS(SVG_NS, tag)" in js             # the plot is built with DOM calls
+    assert "'The figure itself is not served here: open the paper'" in js and "', page ' + fig.page" in js
+    for needle in ("C.panelCharts(panel)", "C.axisDomain(", "C.axisTicks(", "C.categoryList(", "C.seriesStyle(",
+                   "class: 'pt-flag'", "' reading'", "class: 'plot-legend'", "text: 'Download CSV'",
+                   "C.figureCsvHref(fig)", "C.valueHref(pr.id)", "C.groupFiguresByPaper(figures, papers)",
+                   "C.findFigure(figures, window.location.search)", "U.loadFigures()", "text: 'residual'",
+                   "'Values proposed from this figure'",
+                   "This snapshot of the knowledge base has no digitised figures."):
+        assert needle in js, needle
+    assert "values.json" not in js                                    # the page needs figures.json and papers.json only
+    css = (ASSETS_DIR / "style.css").read_text(encoding="utf-8")
+    for needle in ("svg .pt{fill:var(--c)", "svg .pt.reading{fill:var(--plot-bg)", "svg .pt-flag{fill:none",
+                   ".c0{--c:var(--s1)}", ".c7{--c:var(--s8)}", "--plot-bg:#0f1620"):
+        assert needle in css, needle
+
+
 # ---------- the pages and scripts ----------
 
 def _scripts(html: str) -> list[str]:
@@ -654,7 +1138,7 @@ def test_pages_never_link_the_old_addresses(page):
             continue
         assert not href.startswith(("site/", "/site/", "../", "data/")) or href.startswith("/site/qa/"), (page, href)
         assert not href.endswith(".html"), (page, href)
-    for name in ("core.js", "ui.js", "browser.js", "paper.js", "papers.js", "methods.js", "home.js"):
+    for name in ("core.js", "ui.js", "browser.js", "paper.js", "papers.js", "methods.js", "home.js", "figure.js"):
         src = (ASSETS_DIR / name).read_text(encoding="utf-8")
         assert not re.search(r"['\"](?:\.\./|site/|data/|paper\.html|papers\.html|methods\.html)", src), name
 
@@ -684,7 +1168,11 @@ def test_assets_exist_and_never_parse_html():
             src = path.read_text(encoding="utf-8")
             hits = banned.findall(src)
             assert not hits, f"{name}: {hits}"
+            # the SVG namespace is a name passed to createElementNS, not an address that is ever fetched
+            src = src.replace("var SVG_NS = 'http://www.w3.org/2000/svg';", "")
             assert not re.search(r"https?://(?!doi\.org/|kb\.cat-lab\.ai/|localhost)", src), f"{name}: remote URL"
+            assert not re.search(r"setAttribute\(\s*['\"]style|\.cssText|['\"]?style['\"]?\s*:", src), \
+                f"{name}: inline style (blocked by the CSP; use a class)"
 
 
 def test_home_has_the_purpose_counts_search_and_entry_points():
@@ -785,7 +1273,7 @@ def test_methods_states_the_trust_level():
 def test_readme_documents_the_new_paths():
     readme = (REPO / "README.md").read_text(encoding="utf-8")
     for needle in ("python tools/sync_site_data.py", "dataset/", "/browse/", "/paper/?doi=", "/papers/", "/methods/",
-                   "python3 -m http.server"):
+                   "python3 -m http.server", "/figure/?id=", "figures.json", "figure/snaps/", "digitised"):
         assert needle in readme, needle
     assert "site/data" not in readme.replace("catlab-kb-engine/site/data", "")   # the engine's export dir is fine
 

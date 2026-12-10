@@ -30,7 +30,13 @@ jobs:
           set -euo pipefail
           mkdir _site
           cp index.html robots.txt CNAME .nojekyll _site/
-          for d in assets browse papers paper methods dataset site; do cp -R "$d" "_site/$d"; done
+          for d in assets browse papers paper methods figure dataset site; do cp -R "$d" "_site/$d"; done
+          # No page image is ever published: a snap is a copy of a paper's figure. The review copies live in
+          # figure/snaps/ (git-ignored); drop the folder if it is there anyway, then fail on any image or PDF under
+          # figure/, and on anything but the figures' CSV files under dataset/series/.
+          rm -rf _site/figure/snaps
+          test -z "$(find _site/figure -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.gif' -o -iname '*.webp' -o -iname '*.pdf' \))"
+          if [ -d _site/dataset/series ]; then test -z "$(find _site/dataset/series ! -type d ! -name '*.csv')"; fi
           # the site's own checks: every page keeps noindex, nothing private is published
           test -z "$(find _site -name '*.py' -o -name '*.env*' -o -name 'kb.json')"
           for f in $(find _site -name '*.html'); do grep -q 'name="robots" content="noindex, nofollow"' "$f"; done

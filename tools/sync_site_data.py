@@ -16,15 +16,25 @@ the qa.json labels are held to the remarks about a note; a file name there is a 
 sentence, qa.json describes this export (its snapshot and counts match meta.json), and the quotes of one paper do not
 overlap so that, joined, they rebuild more than 25 consecutive words of the paper. Prints the counts. Standard library
 only.
+
+Digitised values (provenance "digitized": read off a figure by the digitiser, under review) come with two more things in
+SRC_DIR: figures.json (every digitised figure: its axes, series, points and proposals) and series/<figure id>.csv (the
+points as a table). They are validated and copied in the same step; series files that are no longer in the export are
+removed. An export without figures.json may hold no digitised value, and dataset/figures.json and dataset/series/ are
+then removed. No image is ever copied: a string that looks like a path or link to an image or a PDF is refused, and
+series/ may hold nothing but the CSV files the figures name.
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
+import io
 import json
 import math
 import os
 import re
+import shutil
 import sys
 import tempfile
 from collections import Counter, defaultdict
@@ -34,7 +44,11 @@ REPO = Path(__file__).resolve().parent.parent
 DEST = REPO / "dataset"
 DEFAULT_SRC = REPO.parent / "catlab-kb-engine" / "site" / "data"
 FILES = ("values.json", "papers.json", "meta.json")
-OPTIONAL_FILES = ("qa.json",)   # the QA summary for the Methods page's "Known issues"; the site works without it
+# qa.json: the QA summary for the Methods page's "Known issues"; figures.json: the digitised figures (with series/).
+# The site works without either.
+OPTIONAL_FILES = ("qa.json", "figures.json")
+FIGURES_FILE = "figures.json"
+SERIES_DIR = "series"           # series/<figure id>.csv, one per figure of figures.json
 MAX_WORDS = 25
 MAX_CHARS = 400           # per string: a "word" without spaces (lost spacing in a PDF text layer) cannot be a page
 MAX_KEY_CHARS = 64
@@ -46,6 +60,13 @@ MAX_AUTHOR_CHARS = 60
 MAX_AUTHOR_WORDS = 6      # per name ("de la Torre García M J")
 MAX_AUTHORS_WORDS = 300   # all names of one paper together
 MAX_QA_CATEGORIES = 30
+MAX_FIGURES = 5000
+MAX_PANELS = 40           # per figure
+MAX_SERIES = 60           # per panel
+MAX_POINTS = 5000         # per series
+MAX_PROPOSALS = 300       # per figure
+MAX_REASONS = 20          # per proposal
+MAX_CSV_ROWS = 50000      # per series file
 OVERLAP_EDGE = 6          # two quotes are pieces of one passage when one ends with (at least) the other's first 6 words
 SPACELESS_RUN = 20        # a run of more than 20 letters in a quote is several words whose spaces the text layer lost
 LETTERS_PER_WORD = 8      # … counted as one word per 8 letters (rounded up)
@@ -70,12 +91,43 @@ _BRACKETS = {"(": ")", "[": "]", "{": "}"}
 DISPUTE_CLASSES = {"PROBABLE production-right", "PROBABLE Qwen-right", "UNRESOLVED"}
 DISPUTE_SCOPES = {"value", "condition", "record"}
 PAPER_DISPUTE_SCOPES = {"paper", "value", "condition", "record"}
-PROVENANCE = {"reported", "cited"}
+PROVENANCE = {"reported", "cited", "digitized"}
+DIGITIZED = "digitized"         # the data token (the contract's spelling); the pages label it "digitised"
 PAPER_TYPES = {"paper", "review", "context"}
 QUOTE_STATUS = {"withheld", "not_located", "no_text"}    # why quote is null: page budget / not found / no text layer
 # where a quote was found when not in the running text (the engine's recovery routes): a table cell with its row and
 # column header, a figure caption, the number in another printed form, a table row as printed
 QUOTE_SOURCES = {"table", "caption", "format", "row"}
+QUOTE_STATUS_FIGURE = "figure"  # a digitised value's quote_status: read off a figure, there is no sentence to quote
+
+# A digitised value's extra object: where on the figure it was read, how, and what the reader and the paper say.
+DIGITISED_KEYS = ("figure_id", "panel", "series", "where", "method", "residual", "plotted", "derivation", "estimate",
+                  "printed", "status")
+DIGITISE_METHODS = {"vector", "raster", "reading"}
+DIGITISED_STATUS = "under review"       # until the owner confirms
+FIGURE_KEYS = ("id", "doc_id", "figure", "page", "source", "status", "points", "accepted", "flagged", "reading_only",
+               "reason", "panels", "proposals", "csv")
+FIGURE_SOURCES = {"vector", "raster", "scanned"}
+FIGURE_STATUS = {"succeeded", "flagged", "failed"}
+FIGURE_COUNTS = ("points", "accepted", "flagged", "reading_only")
+PANEL_KEYS = ("panel", "kind", "x", "y", "y2", "series")
+AXIS_KEYS = ("title", "unit", "scale", "range", "how")
+AXIS_SCALES = {"linear", "log", "category"}
+SERIES_KEYS = ("label", "axis", "method", "points")
+SERIES_AXES = {"y", "y2"}
+POINT_CODES = (0, 1, 2)                 # accepted · flagged (the measurement is given) · reading only (not measured)
+PROPOSAL_KEYS = ("id", "what", "value", "unit", "field", "quantity", "where", "method", "status", "reasons",
+                 "estimate", "printed", "derivation")
+SERIES_CSV_HEADER = ("doc_id", "page", "figure", "panel", "series", "x", "y", "units", "method", "residual",
+                     "review_flag", "x_read", "y_read")
+# A figure id is part of an address (/figure/?id=…) and of a file name (series/<id>.csv): letters, digits, _ and -.
+_FIGURE_ID = re.compile(r"[A-Za-z0-9]+(?:[_-][A-Za-z0-9]+)*")
+MAX_FIGURE_ID_CHARS = 64
+# No page image leaves the engine: a snap is a copy of the paper's figure. A string naming an image or PDF file, an
+# embedded image, or the engine's snap folder is refused wherever it stands.
+_IMAGE_REF = re.compile(r"(?i)\.(?:png|jpe?g|gif|webp|svg|bmp|tiff?|pdf)(?![a-z0-9])|\bdata:(?:image/|application/pdf)|"
+                        r"(?:^|[/\\])snaps?[/\\]")
+_LINK = re.compile(r"(?i)\b[a-z][a-z0-9+.-]*://|\bwww\.")
 
 VALUE_KEYS = (
     "id", "doc_id", "doi", "first_author", "year", "journal", "anode", "dopant", "architecture",
@@ -84,13 +136,14 @@ VALUE_KEYS = (
 )
 VALUE_OPTIONAL = (
     "quote_page",       # the page the quote was found on, when the value spans two pages
-    "quote_status",     # why quote is null (QUOTE_STATUS)
+    "quote_status",     # why quote is null (QUOTE_STATUS; "figure" on a digitised value)
     "run_label",        # the paper's own label for the run or condition; never an electrode
     "anode_label",      # the same, under its name in older exports
     "qualifier",        # what the number is of when the paper's unit cell held more than a unit ('decrease', 'pKa')
     "quote_source",     # QUOTE_SOURCES: how a quote outside the running text was found
     "quote_column",     # the column header of a table-cell quote (verbatim)
     "merged_ids",       # ids of records merged into this one (one number cited to several references)
+    "digitised",        # provenance "digitized" only: DIGITISED_KEYS
 )
 VALUE_STR_OR_NULL = (
     "doi", "first_author", "journal", "anode", "anode_label", "run_label", "architecture", "substrate", "pollutant",
@@ -116,6 +169,7 @@ META_INT_EXTRAS = (
     "vault_notes_uncommitted", "n_disputed_value_scope", "n_disputed_setup_scope", "n_paper_disputes_listed",
     "n_paper_disputes_setup", "n_paper_disputes_paper_level", "n_values_reported", "n_values_cited",
     "n_values_with_quote", "n_quote_withheld", "n_quote_not_located", "n_quote_no_text",
+    "n_values_digitised", "n_figures_digitised",
 )
 META_COUNT_MAPS = ("n_quote_by_source",)    # {source: count}: prose (running text) and the QUOTE_SOURCES
 META_STR_EXTRAS = ("contract_version", "serving_rule")
@@ -340,6 +394,48 @@ def _check_conditions(where: str, c) -> list[str]:
     return errs
 
 
+def _figure_id_ok(x) -> bool:
+    return isinstance(x, str) and len(x) <= MAX_FIGURE_ID_CHARS and _FIGURE_ID.fullmatch(x) is not None
+
+
+def _check_digitised_value(where: str, v: dict) -> list[str]:
+    """A value read off a figure (provenance "digitized"): its 'digitised' object, and what the record itself must
+    then say: no quote (quote_status "figure"), its figure and page, not disputed (its review status is
+    digitised.status, "under review" until the owner confirms)."""
+    d = v.get("digitised")
+    if not isinstance(d, dict):
+        return [f"{where}: provenance {DIGITIZED!r} needs a 'digitised' object ({', '.join(DIGITISED_KEYS)})"]
+    errs = [f"{where}: digitised: missing key {k!r}" for k in DIGITISED_KEYS if k not in d]
+    errs += _unknown(f"{where} digitised", d, DIGITISED_KEYS)
+    if not _figure_id_ok(d.get("figure_id")):
+        errs.append(f"{where}: digitised.figure_id {d.get('figure_id')!r} is not a figure id (letters, digits, _ "
+                    f"and -)")
+    errs += [f"{where}: digitised.{k} must be a string or null"
+             for k in ("panel", "series", "derivation") if not _str_or_none(d.get(k))]
+    if not (isinstance(d.get("where"), str) and d["where"].strip()):
+        errs.append(f"{where}: digitised.where must say where on the figure the value was read")
+    if d.get("method") not in DIGITISE_METHODS:
+        errs.append(f"{where}: digitised.method {d.get('method')!r} not one of {sorted(DIGITISE_METHODS)}")
+    errs += [f"{where}: digitised.{k} must be a finite number or null"
+             for k in ("residual", "plotted", "estimate", "printed") if d.get(k) is not None and not _is_num(d[k])]
+    if d.get("status") != DIGITISED_STATUS:
+        errs.append(f"{where}: digitised.status must be {DIGITISED_STATUS!r}, not {d.get('status')!r}")
+    for path, _key, text in walk(d, f"{where} digitised"):
+        if text is not None and (m := _IMAGE_REF.search(text) or _LINK.search(text)):
+            errs.append(f"{path}: {m.group(0)!r} looks like a path or link to an image or a PDF (never served)")
+    if v["quote"] is not None:
+        errs.append(f"{where}: a digitised value has no quote (it was read off a figure)")
+    if v.get("quote_status") != QUOTE_STATUS_FIGURE:
+        errs.append(f"{where}: a digitised value needs quote_status {QUOTE_STATUS_FIGURE!r}")
+    if not (isinstance(v["figure"], str) and v["figure"].strip()):
+        errs.append(f"{where}: a digitised value needs its figure")
+    if not _is_int(v.get("page")):
+        errs.append(f"{where}: a digitised value needs the page of its figure")
+    if v["disputed"] is not False:
+        errs.append(f"{where}: a digitised value is not 'disputed' (its review status is digitised.status)")
+    return errs
+
+
 def check_value(i: int, v, fields: set[str]) -> list[str]:
     if not isinstance(v, dict):
         return [f"values.json[{i}]: not an object"]
@@ -353,12 +449,21 @@ def check_value(i: int, v, fields: set[str]) -> list[str]:
     if not isinstance(v["doc_id"], str) or not v["doc_id"]:
         errs.append(f"{where}: doc_id must be a non-empty string")
     errs += [f"{where}: {k} must be a string or null" for k in VALUE_STR_OR_NULL if not _str_or_none(v.get(k))]
+    digitized = v["provenance"] == DIGITIZED
     status = v.get("quote_status")
     if status is not None:
-        if status not in QUOTE_STATUS:
+        if status == QUOTE_STATUS_FIGURE:
+            if not digitized:
+                errs.append(f"{where}: quote_status {QUOTE_STATUS_FIGURE!r} is only for a digitised value")
+        elif status not in QUOTE_STATUS:
             errs.append(f"{where}: quote_status {status!r} not one of {sorted(QUOTE_STATUS)}")
         if v["quote"] is not None:
             errs.append(f"{where}: quote_status is only for a value without a quote")
+    if digitized:
+        errs += _check_digitised_value(where, v)
+    elif "digitised" in v:
+        errs.append(f"{where}: a 'digitised' object belongs to a value of provenance {DIGITIZED!r} only "
+                    f"(this one is {v['provenance']!r})")
     src = v.get("quote_source")
     if src is not None and (src not in QUOTE_SOURCES or not isinstance(v["quote"], str)):
         errs.append(f"{where}: quote_source {src!r} must be one of {sorted(QUOTE_SOURCES)} and come with a quote")
@@ -598,6 +703,346 @@ def check_meta(meta) -> list[str]:
     return errs
 
 
+def _words_ok(where: str, s) -> list[str]:
+    """A string taken from the figure (an axis title, a legend entry, a category) is at most 25 words."""
+    if isinstance(s, str) and (n := word_count(s)) > MAX_WORDS:
+        return [f"{where}: string of {n} words (max {MAX_WORDS}): {s[:60]!r}…"]
+    return []
+
+
+def check_figure_strings(name: str, obj) -> list[str]:
+    """Every key and string of figures.json: no key named like full text, no string over 400 characters, none that
+    looks like a path or link to an image or a PDF, and no link at all (the pages build the DOI link themselves).
+    The 25-word cap on what was taken from the figure is applied field by field (check_figure)."""
+    errors = []
+    for path, key, s in walk(obj, name):
+        if key is not None:
+            key = str(key)
+            if key_forbidden(key):
+                errors.append(f"{path}: key {key!r} is not allowed (no full text, abstracts, PDFs or page text)")
+            if len(key) > MAX_KEY_CHARS:
+                errors.append(f"{path}: key of {len(key)} characters is too long: {key[:40]!r}…")
+        if s is not None:
+            if len(s) > MAX_CHARS:
+                errors.append(f"{path}: string of {len(s)} characters (max {MAX_CHARS}): {s[:40]!r}…")
+            if m := _IMAGE_REF.search(s):
+                errors.append(f"{path}: {m.group(0)!r} looks like a path or link to an image or a PDF (never served): "
+                              f"{s[:60]!r}")
+            elif m := _LINK.search(s):
+                errors.append(f"{path}: {m.group(0)!r} is a link; figures.json carries none: {s[:60]!r}")
+    return errors
+
+
+def _check_axis(where: str, a, required: bool) -> list[str]:
+    if a is None and not required:
+        return []
+    if not isinstance(a, dict):
+        return [f"{where} must be an axis object ({', '.join(AXIS_KEYS)})" + ("" if required else " or null")]
+    errs = [f"{where}: missing key {k!r}" for k in AXIS_KEYS if k not in a]
+    errs += _unknown(where, a, AXIS_KEYS)
+    errs += [f"{where}: {k} must be a string or null" for k in ("title", "unit", "how") if not _str_or_none(a.get(k))]
+    errs += _words_ok(f"{where}.title", a.get("title")) + _words_ok(f"{where}.unit", a.get("unit"))
+    if a.get("scale") not in AXIS_SCALES:
+        errs.append(f"{where}: scale {a.get('scale')!r} not one of {sorted(AXIS_SCALES)}")
+    rng = a.get("range")
+    if rng is not None and not (isinstance(rng, list) and len(rng) == 2 and all(_is_num(x) for x in rng)):
+        errs.append(f"{where}: range must be [number, number] or null")
+    elif rng is not None and a.get("scale") == "log" and min(rng) <= 0:
+        errs.append(f"{where}: the range of a log axis must be positive")
+    return errs
+
+
+def _check_point(where: str, pt, x_scale) -> str | None:
+    if not (isinstance(pt, list) and len(pt) == 4):
+        return f"{where} must be [x, y, residual, code]"
+    x, y, residual, code = pt
+    if isinstance(x, str):
+        if not x.strip() or word_count(x) > MAX_WORDS:
+            return f"{where}: x must be a number or a category of at most {MAX_WORDS} words"
+        if x_scale != "category":
+            return f"{where}: x is the category {x[:30]!r} but the x axis is not a category axis"
+    elif not _is_num(x):
+        return f"{where}: x must be a number or a category string"
+    if not _is_num(y):
+        return f"{where}: y must be a finite number"
+    if residual is not None and not _is_num(residual):
+        return f"{where}: residual must be a finite number or null"
+    if not (_is_int(code) and code in POINT_CODES):
+        return f"{where}: code {code!r} not one of {list(POINT_CODES)} (accepted, flagged, reading only)"
+    return None
+
+
+def _check_panel(where: str, p) -> list[str]:
+    if not isinstance(p, dict):
+        return [f"{where}: not an object"]
+    errs = [f"{where}: missing key {k!r}" for k in PANEL_KEYS if k not in p]
+    if errs:
+        return errs
+    errs = _unknown(where, p, PANEL_KEYS)
+    for k in ("panel", "kind"):
+        if not _str_or_none(p[k]):
+            errs.append(f"{where}: {k} must be a string or null")
+        errs += _words_ok(f"{where}.{k}", p[k])
+    errs += _check_axis(f"{where}.x", p["x"], True) + _check_axis(f"{where}.y", p["y"], True)
+    errs += _check_axis(f"{where}.y2", p["y2"], False)
+    x_scale = p["x"].get("scale") if isinstance(p["x"], dict) else None
+    if not isinstance(p["series"], list):
+        return errs + [f"{where}: series must be a list"]
+    if len(p["series"]) > MAX_SERIES:
+        errs.append(f"{where}: {len(p['series'])} series (max {MAX_SERIES})")
+    for j, s in enumerate(p["series"]):
+        sw = f"{where}.series[{j}]"
+        if not isinstance(s, dict):
+            errs.append(f"{sw}: not an object")
+            continue
+        missing = [f"{sw}: missing key {k!r}" for k in SERIES_KEYS if k not in s]
+        if missing:
+            errs += missing
+            continue
+        errs += _unknown(sw, s, SERIES_KEYS)
+        if not isinstance(s["label"], str):
+            errs.append(f"{sw}: label must be a string")
+        errs += _words_ok(f"{sw}.label", s["label"])
+        if s["axis"] not in SERIES_AXES:
+            errs.append(f"{sw}: axis {s['axis']!r} not one of {sorted(SERIES_AXES)}")
+        elif s["axis"] == "y2" and p["y2"] is None:
+            errs.append(f"{sw}: axis 'y2' but the panel has no y2 axis")
+        if s["method"] not in DIGITISE_METHODS:
+            errs.append(f"{sw}: method {s['method']!r} not one of {sorted(DIGITISE_METHODS)}")
+        if not isinstance(s["points"], list):
+            errs.append(f"{sw}: points must be a list")
+            continue
+        if len(s["points"]) > MAX_POINTS:
+            errs.append(f"{sw}: {len(s['points'])} points (max {MAX_POINTS})")
+        for k, pt in enumerate(s["points"]):
+            if why := _check_point(f"{sw}.points[{k}]", pt, x_scale):
+                errs.append(why)
+                break                       # one per series is enough to refuse the export
+    return errs
+
+
+def _check_proposal(where: str, pr) -> list[str]:
+    if not isinstance(pr, dict):
+        return [f"{where}: not an object"]
+    errs = [f"{where}: missing key {k!r}" for k in PROPOSAL_KEYS if k not in pr]
+    if errs:
+        return errs
+    errs = _unknown(where, pr, PROPOSAL_KEYS)
+    if pr["id"] is not None and not (isinstance(pr["id"], str) and pr["id"]):
+        errs.append(f"{where}: id must be a value id or null")
+    if not (isinstance(pr["what"], str) and pr["what"].strip()):
+        errs.append(f"{where}: what must say what is proposed")
+    for k in ("unit", "field", "quantity", "where", "derivation"):
+        if not _str_or_none(pr[k]):
+            errs.append(f"{where}: {k} must be a string or null")
+    for k in ("what", "quantity", "where", "unit", "field"):          # taken from the figure or naming a part of it
+        errs += _words_ok(f"{where}.{k}", pr[k])
+    for k in ("value", "estimate", "printed"):
+        if pr[k] is not None and not _is_num(pr[k]):
+            errs.append(f"{where}: {k} must be a finite number or null")
+    if pr["method"] is not None and pr["method"] not in DIGITISE_METHODS:
+        errs.append(f"{where}: method {pr['method']!r} not one of {sorted(DIGITISE_METHODS)} or null")
+    if not (isinstance(pr["status"], str) and pr["status"].strip() and word_count(pr["status"]) <= 6):
+        errs.append(f"{where}: status must be a short string")
+    if not (isinstance(pr["reasons"], list) and all(isinstance(r, str) for r in pr["reasons"])):
+        errs.append(f"{where}: reasons must be a list of strings")
+    elif len(pr["reasons"]) > MAX_REASONS:
+        errs.append(f"{where}: {len(pr['reasons'])} reasons (max {MAX_REASONS})")
+    return errs
+
+
+def check_figure(i: int, f, doc_ids) -> list[str]:
+    if not isinstance(f, dict):
+        return [f"figures.json: figures[{i}]: not an object"]
+    where = f"figures.json: figures[{i}] ({f.get('id')!r})"
+    errs = [f"{where}: missing key {k!r}" for k in FIGURE_KEYS if k not in f]
+    if errs:
+        return errs
+    errs = _unknown(where, f, FIGURE_KEYS)
+    if not _figure_id_ok(f["id"]):
+        errs.append(f"{where}: id must be letters and digits joined by _ or - (at most {MAX_FIGURE_ID_CHARS} "
+                    f"characters): it is part of an address and of a file name")
+    elif f["csv"] != f"{SERIES_DIR}/{f['id']}.csv":
+        errs.append(f"{where}: csv must be '{SERIES_DIR}/{f['id']}.csv', not {f['csv']!r}")
+    if not (isinstance(f["doc_id"], str) and f["doc_id"] in doc_ids):
+        errs.append(f"{where}: doc_id {f['doc_id']!r} has no record in papers.json")
+    if not (isinstance(f["figure"], str) and f["figure"].strip()):
+        errs.append(f"{where}: figure must be the figure's label, e.g. 'Fig. 10'")
+    errs += _words_ok(f"{where}.figure", f["figure"])
+    if f["page"] is not None and not _is_int(f["page"]):
+        errs.append(f"{where}: page must be an integer or null")
+    if f["source"] not in FIGURE_SOURCES:
+        errs.append(f"{where}: source {f['source']!r} not one of {sorted(FIGURE_SOURCES)}")
+    if f["status"] not in FIGURE_STATUS:
+        errs.append(f"{where}: status {f['status']!r} not one of {sorted(FIGURE_STATUS)}")
+    errs += [f"{where}: {k} must be a non-negative integer"
+             for k in FIGURE_COUNTS if not (_is_int(f[k]) and f[k] >= 0)]
+    if not _str_or_none(f["reason"]):
+        errs.append(f"{where}: reason must be a string or null")
+    if not isinstance(f["panels"], list):
+        errs.append(f"{where}: panels must be a list")
+    else:
+        if len(f["panels"]) > MAX_PANELS:
+            errs.append(f"{where}: {len(f['panels'])} panels (max {MAX_PANELS})")
+        for j, p in enumerate(f["panels"]):
+            errs += _check_panel(f"{where}.panels[{j}]", p)
+    if not isinstance(f["proposals"], list):
+        errs.append(f"{where}: proposals must be a list")
+    else:
+        if len(f["proposals"]) > MAX_PROPOSALS:
+            errs.append(f"{where}: {len(f['proposals'])} proposals (max {MAX_PROPOSALS})")
+        for j, pr in enumerate(f["proposals"]):
+            errs += _check_proposal(f"{where}.proposals[{j}]", pr)
+    return errs
+
+
+def figure_list(figures) -> list[dict]:
+    """The figure records of a parsed figures.json ([] when it is not shaped as one)."""
+    if isinstance(figures, dict) and isinstance(figures.get("figures"), list):
+        return [f for f in figures["figures"] if isinstance(f, dict)]
+    return []
+
+
+def check_figures(figures, doc_ids) -> list[str]:
+    """figures.json: {generated_at, figures: [...]}, every figure of a known paper, ids unique."""
+    if not isinstance(figures, dict):
+        return ["figures.json: must be an object"]
+    errs = [f"figures.json: missing key {k!r}" for k in ("generated_at", "figures") if k not in figures]
+    errs += _unknown("figures.json", figures, ("generated_at", "figures"))
+    if "generated_at" in figures and not isinstance(figures["generated_at"], str):
+        errs.append("figures.json: generated_at must be a string")
+    figs = figures.get("figures")
+    if "figures" in figures and not isinstance(figs, list):
+        errs.append("figures.json: figures must be a list")
+    elif isinstance(figs, list):
+        if len(figs) > MAX_FIGURES:
+            errs.append(f"figures.json: {len(figs)} figures (max {MAX_FIGURES})")
+        for i, f in enumerate(figs):
+            errs += check_figure(i, f, doc_ids)
+        ids = Counter(f["id"] for f in figs if isinstance(f, dict) and isinstance(f.get("id"), str))
+        errs += [f"figures.json: duplicate figure id {i!r} ({n}×)" for i, n in ids.items() if n > 1]
+    errs += check_figure_strings("figures.json", figures)
+    errs += check_vault_remarks("figures.json", figures)
+    return errs
+
+
+def check_series_csv(name: str, raw: bytes, fig: dict | None = None) -> list[str]:
+    """One series/<figure id>.csv: UTF-8, the contract's header, 13 cells a row, no cell longer than a served string,
+    nothing that looks like a path or link to an image or a PDF, and the figure's own doc_id in every row."""
+    where = f"{SERIES_DIR}/{name}"
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return [f"{where}: not UTF-8 text"]
+    if "\x00" in text:
+        return [f"{where}: not a text file"]
+    try:
+        rows = [r for r in csv.reader(io.StringIO(text.removeprefix("\ufeff"), newline="")) if r]
+    except csv.Error as e:
+        return [f"{where}: not a CSV file ({e})"]
+    if not rows or tuple(rows[0]) != SERIES_CSV_HEADER:
+        return [f"{where}: the header must be {','.join(SERIES_CSV_HEADER)}"]
+    errs = []
+    if len(rows) - 1 > MAX_CSV_ROWS:
+        errs.append(f"{where}: {len(rows) - 1} rows (max {MAX_CSV_ROWS})")
+    doc = fig.get("doc_id") if isinstance(fig, dict) else None
+    for n, row in enumerate(rows[1:], start=2):
+        if len(errs) >= 5:
+            break
+        if len(row) != len(SERIES_CSV_HEADER):
+            errs.append(f"{where}: row {n} has {len(row)} cells (the header has {len(SERIES_CSV_HEADER)})")
+            continue
+        for col, cell in zip(SERIES_CSV_HEADER, row, strict=True):
+            if len(cell) > MAX_CHARS or word_count(cell) > MAX_WORDS:
+                errs.append(f"{where}: row {n}, {col}: a cell of {word_count(cell)} words, {len(cell)} characters "
+                            f"(max {MAX_WORDS} words, {MAX_CHARS} characters)")
+            if m := _IMAGE_REF.search(cell) or _LINK.search(cell):
+                errs.append(f"{where}: row {n}, {col}: {m.group(0)!r} looks like a path or link (never served)")
+        if doc is not None and row[0] != doc:
+            errs.append(f"{where}: row {n}: doc_id {row[0]!r} is not the figure's paper {doc!r}")
+    return errs
+
+
+def check_series(figures, series: dict[str, bytes]) -> list[str]:
+    """series/ holds exactly one CSV per figure of figures.json, named <figure id>.csv, and nothing else."""
+    errors = []
+    wanted = {f"{f['id']}.csv": f for f in figure_list(figures) if _figure_id_ok(f.get("id"))}
+    for name in sorted(set(series) - set(wanted)):
+        errors.append(f"{SERIES_DIR}/{name}: no figure of figures.json names this file; {SERIES_DIR}/ may hold only "
+                      f"the figures' CSV files (delete it or re-export)")
+    for name, fig in sorted(wanted.items()):
+        if name not in series:
+            errors.append(f"{SERIES_DIR}/{name}: missing (figure {fig['id']!r} names it)")
+        else:
+            errors += check_series_csv(name, series[name], fig)
+    return errors
+
+
+def check_digitised(values, meta, figures, series) -> tuple[list[str], list[str]]:
+    """(errors, warnings) for what ties the digitised values, figures.json and series/ together. figures: the parsed
+    figures.json or None when the export has none; series: {file name: bytes} of series/, or None when the caller did
+    not read it (then the CSV files are not checked)."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    digitised = [v for v in values if isinstance(v, dict) and v.get("provenance") == DIGITIZED]
+    n_figs_meta = meta.get("n_figures_digitised") if isinstance(meta, dict) else None
+    n_vals_meta = meta.get("n_values_digitised") if isinstance(meta, dict) else None
+    if _is_int(n_vals_meta) and n_vals_meta != len(digitised):
+        errors.append(f"meta.json: n_values_digitised {n_vals_meta} but values.json has {len(digitised)} digitised "
+                      f"values")
+    if figures is None:
+        if digitised:
+            errors.append(f"values.json: {len(digitised)} digitised value(s) (e.g. {digitised[0].get('id')!r}) but the "
+                          f"export has no figures.json; digitised values come with their figures")
+        if _is_int(n_figs_meta) and n_figs_meta > 0:
+            errors.append(f"meta.json: n_figures_digitised {n_figs_meta} but the export has no figures.json")
+        if series:
+            errors.append(f"{SERIES_DIR}/: {len(series)} file(s) but the export has no figures.json (delete the "
+                          f"folder or re-export with the digitised figures)")
+        return errors, warnings
+    figs = figure_list(figures)
+    by_id = {f["id"]: f for f in figs if isinstance(f.get("id"), str)}
+    for v in digitised:
+        d = v.get("digitised")
+        fid = d.get("figure_id") if isinstance(d, dict) else None
+        if not isinstance(fid, str):
+            continue                        # check_value has said so
+        if fid not in by_id:
+            errors.append(f"values.json ({v.get('id')!r}): digitised.figure_id {fid!r} is not a figure of figures.json")
+        elif by_id[fid].get("doc_id") != v.get("doc_id"):
+            errors.append(f"values.json ({v.get('id')!r}): figure {fid!r} belongs to {by_id[fid].get('doc_id')!r}, "
+                          f"not to the value's paper {v.get('doc_id')!r}")
+    value_by_id = {v["id"]: v for v in values if isinstance(v, dict) and isinstance(v.get("id"), str)}
+    for f in figs:
+        for j, pr in enumerate(f["proposals"] if isinstance(f.get("proposals"), list) else []):
+            pid = pr.get("id") if isinstance(pr, dict) else None
+            if not isinstance(pid, str):
+                continue
+            v = value_by_id.get(pid)
+            d = v.get("digitised") if v else None
+            if v is None:
+                errors.append(f"figures.json ({f.get('id')!r}): proposals[{j}].id {pid!r} is not a value of "
+                              f"values.json")
+            elif v.get("provenance") != DIGITIZED or not isinstance(d, dict) or d.get("figure_id") != f.get("id"):
+                errors.append(f"figures.json ({f.get('id')!r}): proposals[{j}].id {pid!r} is not a digitised value of "
+                              f"this figure")
+    if _is_int(n_figs_meta) and n_figs_meta != len(figs):
+        warnings.append(f"meta.json: n_figures_digitised {n_figs_meta}, figures.json has {len(figs)} figures")
+    odd = []
+    for f in figs:
+        pts = [pt for p in (f.get("panels") if isinstance(f.get("panels"), list) else []) if isinstance(p, dict)
+               for s in (p.get("series") if isinstance(p.get("series"), list) else []) if isinstance(s, dict)
+               for pt in (s.get("points") if isinstance(s.get("points"), list) else [])]
+        if _is_int(f.get("points")) and f["points"] != len(pts):
+            odd.append(str(f.get("id")))
+    if odd:
+        warnings.append(f"figures.json: {len(odd)} figure(s) whose 'points' count is not the number of points in their "
+                        f"panels (e.g. {odd[0]})")
+    if series is not None:
+        errors += check_series(figures, series)
+    return errors, warnings
+
+
 def _quote_tokens(q: str) -> tuple[str, ...]:
     """A quote's words, lower case; ellipses and the ' | ' between the cells of a table-row quote are not words."""
     return tuple(t for t in _ZW.sub(" ", q).replace("…", " ").replace("...", " ").lower().split() if t != "|")
@@ -669,9 +1114,10 @@ def check_quote_overlap(values) -> list[str]:
     return errors
 
 
-def validate(values, papers, meta, qa=None) -> tuple[list[str], list[str]]:
-    """(errors, warnings) for one export (qa: the parsed qa.json, or None when there is none). Any error means the
-    export must not be served."""
+def validate(values, papers, meta, qa=None, figures=None, series=None) -> tuple[list[str], list[str]]:
+    """(errors, warnings) for one export (qa: the parsed qa.json, or None when there is none; figures: the parsed
+    figures.json, or None when the export has no digitised figures; series: {file name: bytes} of series/, or None when
+    the caller did not read it). Any error means the export must not be served."""
     errors: list[str] = []
     warnings: list[str] = []
     if not isinstance(values, list):
@@ -698,6 +1144,11 @@ def validate(values, papers, meta, qa=None) -> tuple[list[str], list[str]]:
     errors += check_quote_overlap(values)
 
     doc_ids = Counter(p.get("doc_id") for p in papers if isinstance(p, dict))
+    if figures is not None:
+        errors += check_figures(figures, doc_ids)
+    dig_errors, dig_warnings = check_digitised(values, meta, figures, series)
+    errors += dig_errors
+    warnings += dig_warnings
     errors += [f"papers.json: duplicate doc_id {d!r}" for d, n in doc_ids.items() if n > 1]
     ids = Counter(v.get("id") for v in values if isinstance(v, dict))
     errors += [f"values.json: duplicate id {i!r} ({n}×)" for i, n in ids.items() if n > 1]
@@ -726,6 +1177,7 @@ def counts(values, papers) -> dict:
         "values": len(values),
         "disputed": sum(1 for v in values if v.get("disputed") is True),
         "cited": sum(1 for v in values if v.get("provenance") == "cited"),
+        "digitised": sum(1 for v in values if v.get("provenance") == DIGITIZED),
         "with_quote": sum(1 for v in values if v.get("quote")),
         "quote_status": dict(Counter(v["quote_status"] for v in values if v.get("quote_status")).most_common()),
         "paper_level_disputes": sum(len(p.get("disputes") or []) for p in papers),
@@ -746,6 +1198,24 @@ def read_dir(src: Path) -> tuple[dict[str, bytes], list[str]]:
         if (src / name).is_file():
             raw[name] = (src / name).read_bytes()
     return raw, errors
+
+
+def read_series(src: Path) -> tuple[dict[str, bytes], list[str]]:
+    """({file name: bytes}, errors) for src/series/, each file read exactly once; {} when there is no such folder.
+    Anything that is not a plain file (a folder, a link) is an error: nothing is followed out of the export."""
+    folder = src / SERIES_DIR
+    out: dict[str, bytes] = {}
+    errors: list[str] = []
+    if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
+        return out, [f"{folder}: must be a plain folder"]
+    if not folder.is_dir():
+        return out, errors
+    for path in sorted(folder.iterdir()):
+        if path.is_symlink() or not path.is_file():
+            errors.append(f"{path}: only plain CSV files belong in {SERIES_DIR}/")
+            continue
+        out[path.name] = path.read_bytes()
+    return out, errors
 
 
 def parse_all(raw: dict[str, bytes], src: Path) -> tuple[dict, list[str]]:
@@ -770,30 +1240,67 @@ def validate_dir(src: Path) -> tuple[list[str], list[str], dict]:
     data, errors = load_dir(src)
     if errors:
         return errors, [], data
-    errs, warns = validate(data["values.json"], data["papers.json"], data["meta.json"], data.get("qa.json"))
+    series, errors = read_series(src)
+    if errors:
+        return errors, [], data
+    errs, warns = validate(data["values.json"], data["papers.json"], data["meta.json"], data.get("qa.json"),
+                           data.get(FIGURES_FILE), series)
     return errs, warns, data
 
 
-def copy_into(raw: dict[str, bytes], dest: Path) -> None:
-    """Write exactly the validated bytes into dest: every file to a temporary file first, then atomic renames."""
+def copy_into(raw: dict[str, bytes], dest: Path, series: dict[str, bytes] | None = None) -> None:
+    """Write exactly the validated bytes into dest: every file to a temporary file first, then atomic renames.
+
+    figures.json and series/ go together. With figures.json in raw, the series files (series: {file name: bytes}) are
+    written to a temporary folder that then replaces dest/series whole, so a series file that is no longer in the
+    export is gone. Without it, dest/figures.json and dest/series are removed: an export without digitised figures
+    never leaves another export's figures beside its values."""
     dest.mkdir(parents=True, exist_ok=True)
     names = [n for n in (*FILES, *OPTIONAL_FILES) if n in raw]
+    with_figures = FIGURES_FILE in raw
+    series = dict(series or {}) if with_figures else {}
     tmps: dict[str, str] = {}
+    tmp_dirs: list[str] = []
     try:
         for name in names:
             fd, tmp = tempfile.mkstemp(prefix=f".{name}.", dir=dest)
             tmps[name] = tmp
             with os.fdopen(fd, "wb") as out:
                 out.write(raw[name])
+        new_series = None
+        if with_figures:
+            new_series = tempfile.mkdtemp(prefix=f".{SERIES_DIR}.", dir=dest)
+            tmp_dirs.append(new_series)
+            os.chmod(new_series, 0o755)
+            for name, data in series.items():
+                if Path(name).name != name or name in (".", ".."):
+                    raise RuntimeError(f"{name!r} is not a plain file name")
+                (Path(new_series) / name).write_bytes(data)
         for name in names:
             os.replace(tmps.pop(name), dest / name)
+        live = dest / SERIES_DIR
+        if live.is_symlink() or live.is_file():
+            live.unlink()
+        elif live.is_dir():
+            old = tempfile.mkdtemp(prefix=f".{SERIES_DIR}-old.", dir=dest)
+            tmp_dirs.append(old)
+            os.replace(live, Path(old) / SERIES_DIR)
+        if new_series is not None:
+            os.replace(new_series, live)
+        else:
+            (dest / FIGURES_FILE).unlink(missing_ok=True)
     finally:
         for tmp in tmps.values():
             if os.path.exists(tmp):
                 os.unlink(tmp)
+        for tmp in tmp_dirs:
+            shutil.rmtree(tmp, ignore_errors=True)
     for name in names:
         if hashlib.sha256((dest / name).read_bytes()).digest() != hashlib.sha256(raw[name]).digest():
             raise RuntimeError(f"{dest / name} changed while it was being written")
+    for name, data in series.items():
+        if (dest / SERIES_DIR / name).read_bytes() != data:
+            raise RuntimeError(f"{dest / SERIES_DIR / name} changed while it was being written")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -805,6 +1312,8 @@ def main(argv: list[str] | None = None) -> int:
     src, dest = Path(args.src).resolve(), Path(args.dest).resolve()
 
     raw, errors = read_dir(src)          # the only read: what is validated below is what gets copied
+    series, series_errors = read_series(src)
+    errors += series_errors
     data: dict = {}
     warnings: list[str] = []
     stub = False
@@ -817,7 +1326,8 @@ def main(argv: list[str] | None = None) -> int:
         data["qa.json"] = parse_json(raw["qa.json"])
         stub = True
     if not errors:
-        errors, warnings = validate(data["values.json"], data["papers.json"], data["meta.json"], data.get("qa.json"))
+        errors, warnings = validate(data["values.json"], data["papers.json"], data["meta.json"], data.get("qa.json"),
+                                    data.get(FIGURES_FILE), series)
     for w in warnings:
         print(f"warning: {w}", file=sys.stderr)
     if errors:
@@ -834,6 +1344,13 @@ def main(argv: list[str] | None = None) -> int:
           f"{c['paper_level_disputes']} paper-level flags")
     if c["quote_status"]:
         print("values without a quote: " + ", ".join(f"{n} {k}" for k, n in c["quote_status"].items()))
+    figs = figure_list(data.get(FIGURES_FILE))
+    if FIGURES_FILE in data:
+        print(f"digitised: {c['digitised']} values (under review) from {len(figs)} figures in "
+              f"{len({f.get('doc_id') for f in figs})} papers; {len(series)} series CSV files")
+    else:
+        print("digitised: none in this export (no figures.json)"
+              + ("" if args.check or src == dest else "; dataset/figures.json and dataset/series/ are removed"))
     qa = data.get("qa.json")
     if stub:
         print("qa.json: none in this export; " + ("a sync writes a stub" if args.check or src == dest
@@ -849,8 +1366,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.check or src == dest:
         print("checked only; nothing copied.")
         return 0
-    copy_into(raw, dest)
-    print(f"copied {', '.join(n for n in (*FILES, *OPTIONAL_FILES) if n in raw)} → {dest} "
+    copy_into(raw, dest, series)
+    print(f"copied {', '.join(n for n in (*FILES, *OPTIONAL_FILES) if n in raw)}"
+          + (f" and {len(series)} files of {SERIES_DIR}/" if FIGURES_FILE in raw else "") + f" → {dest} "
           f"(exactly the bytes validated above{'; qa.json is the stub' if stub else ''})")
     return 0
 

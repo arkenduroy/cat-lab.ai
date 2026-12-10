@@ -10,8 +10,10 @@ browse/             the data browser                         https://cat-lab.ai/
 papers/             the paper list                           https://cat-lab.ai/papers/
 paper/              one page per paper                       https://cat-lab.ai/paper/?doi=<DOI> (or ?id=<doc_id>)
 methods/            methods, trust level, known issues       https://cat-lab.ai/methods/
+figure/             one page per digitised figure, and their list   https://cat-lab.ai/figure/?id=<figure id>
 assets/             the pages' CSS and JavaScript (no build step, no third-party scripts)
-dataset/            the data they read: values.json, papers.json, meta.json and qa.json (the QA summary, or a stub)
+dataset/            the data they read: values.json, papers.json, meta.json and qa.json (the QA summary, or a stub);
+                    with digitised figures also figures.json and series/<figure id>.csv
 site/               redirects from the first version's addresses (/site/, /site/paper.html?doi=…, …), keeping the
                     query string and hash; site/qa/ holds the QA report and screenshots
 tools/sync_site_data.py  validates the engine's site export and copies it into dataset/
@@ -40,6 +42,7 @@ A public, read-only snapshot of the knowledge base, served by GitHub Pages from 
 | `/papers/` | every paper, sortable by year, anode, number of values, author, title and journal, with filters in the URL |
 | `/paper/?doi=<DOI>` | one paper (also `?id=<doc_id>`): authors, journal, anodes, pollutants, flags, and its values grouped by field |
 | `/methods/` | how the values were made and how far to trust them, plus "Known issues" from `dataset/qa.json` |
+| `/figure/?id=<figure id>` | one digitised figure, re-plotted from its numbers (see "Digitised values and figure pages"); `/figure/` lists them by paper |
 | `/site/…` | the first version's addresses, now redirects that keep the query and hash (`/site/paper.html?doi=…` → `/paper/?doi=…`) |
 
 Plain HTML, CSS and JavaScript: no build step, no server, no accounts, no model calls, no analytics, no third-party
@@ -50,7 +53,7 @@ optional keys `papers[].authors`, `meta.columns`, `meta.condition_fields` and th
 when present, and the pages fall back to short built-in texts when they are not.
 
 ```bash
-python tools/sync_site_data.py ../catlab-kb-engine/site/data   # validate, then copy values/papers/meta(/qa).json → dataset/
+python tools/sync_site_data.py ../catlab-kb-engine/site/data   # validate, then copy values/papers/meta(/qa/figures).json (and series/) → dataset/
 python tools/sync_site_data.py --check dataset                  # validate what is already there
 python3 -m http.server 8765 --bind 127.0.0.1                    # in the repo root, then open http://127.0.0.1:8765/
 pytest && ruff check . && node --test tests/js/
@@ -79,6 +82,46 @@ page breaks). Commit `dataset/*.json` with the pages; once merged to `main`, Git
 <https://cat-lab.ai/>. The serving rule above applies unchanged, also to the CSV download (values, units, conditions,
 page / figure / table and DOI; never quotes). Values are reference extractions, cross-checked and arbitrated but not
 yet fully hand-validated; disputed values carry their flag and note.
+
+### Digitised values and figure pages
+
+The engine's digitiser reads points off the papers' figures. When its export is made with `--digitised`, three things
+arrive together and the sync tool validates and copies them in one step:
+
+- **values.json** gains values of provenance `digitized` (the data token; the pages say "digitised"): read off a
+  figure by the digitiser, not printed in the paper, **under review** until the owner confirms them. They have no
+  quote (`quote_status: "figure"`), always a figure and a page, and a `digitised` object (figure id, panel, series,
+  where on the figure, method `vector | raster | reading`, residual, plotted value, arithmetic, the reader's estimate,
+  the printed number). The browser shows them with a blue "digitised" badge, filters them with
+  `/browse/?prov=digitized`, and their details say where on the figure the number was read and link its figure page.
+  The CSV download carries `digitized` in its provenance column.
+- **figures.json**: every digitised figure with its axes, series, points (`[x, y, residual, code]`, code 0 accepted,
+  1 flagged, 2 reading only) and the values proposed from it.
+- **series/<figure id>.csv**: the same points as a table, one file per figure; a file that is no longer exported is
+  removed from `dataset/series/` by the sync.
+
+`/figure/?id=<figure id>` (e.g. `/figure/?id=B086_fig10`) shows the paper, how the figure was digitised, a re-plot
+drawn in the page from the numbers (inline SVG; one chart per y axis; accepted points filled, flagged points ringed,
+reading-only points hollow), a table per series, the CSV link and the proposals; `/figure/` lists all figures by
+paper, and a paper's page lists its own under "Digitised figures". `/browse/?q=id:<value id>` shows one value.
+
+**No figure of a paper is ever served.** The figure page says where to find it (DOI and page). The sync tool refuses
+any string in `figures.json`, in a digitised value or in a series file that looks like a path or link to an image or
+a PDF, any key named like one, and anything in `series/` that is not a CSV a figure names; an export without
+`figures.json` may hold no digitised value, and `dataset/figures.json` and `dataset/series/` are then removed. For
+**local review only**, the figure page also shows the paper's own figure when a copy sits at
+`figure/snaps/<figure id>/whole.png` and the page is opened on this machine or a private network. `figure/snaps/` is
+git-ignored (also in `.git/info/exclude`), the deploy workflow deletes it from the published folder and then fails if
+any image or PDF is left under `figure/`: snaps are local only. To review with them:
+
+```bash
+for id in $(python3 -c "import json; print(' '.join(f['id'] for f in json.load(open('dataset/figures.json'))['figures']))"); do
+  mkdir -p "figure/snaps/$id" && cp "../catlab-digitize/eval/digitize/raw/snaps/$id/whole.png" "figure/snaps/$id/"
+done
+git status --short figure/      # must list nothing
+```
+
+Screenshots that are committed under `site/qa/` are published with the site: take them without the snaps.
 
 **Publishing.** Work on a branch (e.g. `site/kb-v2`), push it with `git push -u origin <branch>` (it must track its
 own remote branch, not `main`), then open a pull request to `main`. Merging publishes the site at

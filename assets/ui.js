@@ -56,6 +56,16 @@
       });
   }
 
+  // The digitised figures of dataset/figures.json as a list; [] when the snapshot has none. Never rejects: the
+  // figures are an addition to a page, not its content. With meta given, the file is requested only when meta.json
+  // counts digitised figures (snapshots without them have no such file).
+  function loadFigures(meta) {
+    if (meta && !(Number.isInteger(meta.n_figures_digitised) && meta.n_figures_digitised > 0)) {
+      return Promise.resolve([]);
+    }
+    return fetchJson('/dataset/figures.json').then(C.figureList, function () { return []; });
+  }
+
   // Shown when the data cannot be fetched (phase 'load') or the page fails while drawing it (phase 'render').
   function dataError(container, err, phase) {
     clear(container);
@@ -92,6 +102,12 @@
   }
 
   function badge(text, cls, title) { return h('span', { class: 'badge ' + (cls || ''), title: title || null, text: text }); }
+
+  // The badge of a cited or digitised value; null for a reported one.
+  function provenanceBadgeEl(v) {
+    var b = C.provenanceBadge(v);
+    return b ? badge(b.label, b.cls, b.title) : null;
+  }
 
   function disputeBadgeEl(d) {
     var b = C.disputeBadge(d);
@@ -422,6 +438,7 @@
     var cls = ['vrow'];
     if (v.disputed === true) cls.push('disputed');
     if (v.provenance === 'cited') cls.push('cited');
+    if (C.isDigitised(v)) cls.push('digitised');
     var tr = h('tr', { class: cls.join(' ') });
     var detail = h('tr', { class: 'detail', id: detailId, hidden: !isOpen });
     var btn = null;
@@ -488,9 +505,11 @@
           if (self.opts.locInValue) {
             append(td, h('div', { class: 'sub loc-narrow' }, [
               [C.pageLabel(v) || 'no page', C.figTable(v)].filter(Boolean).join(' · '), ' · ',
-              v.provenance === 'cited' ? badge('cited', 'cited', 'Attributed by the paper to another work')
-                : h('span', { text: v.provenance || '—' })
+              provenanceBadgeEl(v) || h('span', { text: v.provenance || '—' })
             ]));
+          } else if (C.provenanceBadge(v)) {
+            // The browser hides its provenance column on narrow screens: a cited or digitised value says so here.
+            append(td, h('div', { class: 'prov-narrow' }, provenanceBadgeEl(v)));
           }
           break;
         }
@@ -523,8 +542,7 @@
           td.textContent = C.figTable(v) || '—';
           break;
         case 'prov':
-          if (v.provenance === 'cited') append(td, badge('cited', 'cited', 'Attributed by the paper to another work'));
-          else append(td, h('span', { class: 'muted', text: v.provenance || '—' }));
+          append(td, provenanceBadgeEl(v) || h('span', { class: 'muted', text: v.provenance || '—' }));
           break;
         case 'source':
           append(td, doiLink(v.doi));
@@ -568,6 +586,20 @@
     } else {
       append(box, h('p', { class: 'muted small no-quote', text: C.noQuoteText(v) }));
     }
+    // A digitised value: where on the figure it was read and how, in place of a quote, and the way to its figure page.
+    var dig = C.digitisedRows(v);
+    if (dig.length) {
+      var figHref = C.figureHref(v.digitised.figure_id);
+      append(box, h('div', { class: 'digitised-detail' }, [
+        provenanceBadgeEl(v),
+        h('span', { class: 'note', text: ' Read off ' + (v.figure ? C.clipWords(v.figure, 6) : 'a figure')
+          + ' by the digitiser, not printed in the paper; under review until the owner confirms it.' }),
+        h('dl', { class: 'kv' }, dig.map(function (pair) {
+          return [h('dt', { text: pair[0] }), h('dd', { text: pair[1] })];
+        })),
+        figHref ? h('p', { class: 'fig-link' }, h('a', { href: figHref, text: 'Figure page' })) : null
+      ]));
+    }
     if (v.dispute) {
       var b = C.disputeBadge(v.dispute);
       append(box, h('div', { class: 'dispute-detail ' + b.cls }, [
@@ -594,7 +626,8 @@
     row('context', c.ctx);
     C.conditionList(c).forEach(function (pair) { row(pair[0], pair[1], C.conditionHelp(pair[2], meta).description); });
     row('figure / table', C.figTable(v));
-    row('provenance', v.provenance === 'cited' ? 'cited (attributed by the paper to another work)' : v.provenance);
+    var pb = C.provenanceBadge(v);
+    row('provenance', pb ? pb.detail : v.provenance);
     row('paper', h('span', null, [
       h('a', { href: C.paperHref(v) }, [v.first_author || v.doc_id, v.year ? ' ' + v.year : '']),
       v.journal ? ', ' + v.journal : '',
@@ -606,8 +639,9 @@
   };
 
   window.CatLabUI = {
-    h: h, append: append, clear: clear, fetchJson: fetchJson, loadData: loadData, dataError: dataError, badge: badge,
-    disputeBadgeEl: disputeBadgeEl, doiLink: doiLink, downloadText: downloadText, infoTip: infoTip,
+    h: h, append: append, clear: clear, fetchJson: fetchJson, loadData: loadData, loadFigures: loadFigures,
+    dataError: dataError, badge: badge, disputeBadgeEl: disputeBadgeEl, provenanceBadgeEl: provenanceBadgeEl,
+    doiLink: doiLink, downloadText: downloadText, infoTip: infoTip,
     ValueTable: ValueTable, COLUMNS: COLUMNS
   };
 })();

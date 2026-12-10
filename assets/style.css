@@ -7,7 +7,11 @@
 @font-face{font-family:"Inter Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600;size-adjust:101.6%;ascent-override:95.35%;descent-override:23.77%;line-gap-override:0%}
 @font-face{font-family:"Inter Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:700;size-adjust:102.53%;ascent-override:94.48%;descent-override:23.55%;line-gap-override:0%}
 :root{--bg:#0b0f14;--text:#e6edf3;--muted:#8b98a8;--accent:#2dd4bf;--accent2:#0f766e;--line:#233040;--panel:#121923;--panel2:#18222e;
-  --strong:#f87171;--warn:#f59e0b;--mild:#93c5fd;--cited:#a78bfa;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  --strong:#f87171;--warn:#f59e0b;--mild:#93c5fd;--cited:#a78bfa;--digitised:#60a5fa;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* the re-plots on the figure pages: surface, grid, frame, and eight series colours in a fixed order (checked for
+     colour-vision separation and 3:1 contrast on this surface); a series past the eighth changes its marker */
+  --plot-bg:#0f1620;--plot-grid:#1b2633;--plot-axis:#3a4a5d;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}
 *{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:4.75rem}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 Inter,"Inter Fallback",system-ui,sans-serif;background:var(--bg);overflow-x:hidden;display:flex;flex-direction:column}
@@ -34,7 +38,7 @@ main.narrow{max-width:820px}
 footer.site{position:relative;z-index:1;color:var(--muted);font-size:.8rem;text-align:center;padding:1.5rem;border-top:1px solid var(--line)}
 footer.site a{color:var(--muted);text-decoration:underline}
 /* links inside running text are underlined, not told apart by colour alone */
-.notice a,.prose a:not(.btn),#downloads a,.detail-box a,.crumbs a,.legend a,.byline a,.panel.warn a{text-decoration:underline}
+.notice a,.prose a:not(.btn),#downloads a,.detail-box a,.crumbs a,.legend a,.byline a,.panel.warn a,.not-served a,.fig-links a,.fig-paper a{text-decoration:underline}
 
 /* type */
 h1{font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.15;letter-spacing:-.02em;margin:.4rem 0 .6rem;font-weight:700}
@@ -111,6 +115,7 @@ table.values .ind{opacity:.7}
 table.values tr.vrow:hover td{background:rgba(45,212,191,.04)}
 table.values tr.disputed td{background:rgba(245,158,11,.045)}
 table.values tr.cited td.c-value .val{color:#c4b5fd}
+table.values tr.digitised td.c-value .val{color:#93c5fd}
 table.values td.c-toggle{width:2.2rem;padding-right:0}
 button.expand{width:1.7rem;height:1.7rem;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:600 1rem/1 var(--mono);cursor:pointer}
 button.expand:hover{border-color:var(--accent)}button.expand[aria-expanded=true]{border-color:var(--accent2);color:var(--accent)}
@@ -129,6 +134,9 @@ blockquote.quote,.dispute-detail,dl.kv dd{overflow-wrap:anywhere}
 .dispute-detail{padding:.55rem .8rem;border-radius:8px;border:1px solid var(--line);background:rgba(245,158,11,.06)}
 .dispute-detail.dispute-strong{border-color:rgba(248,113,113,.6);background:rgba(248,113,113,.07)}
 .dispute-detail.dispute-mild{border-color:rgba(147,197,253,.45);background:rgba(147,197,253,.05)}
+/* a digitised value's details: where on the figure, how, and the way to its figure page */
+.digitised-detail{padding:.55rem .8rem;border-radius:8px;border:1px solid rgba(96,165,250,.45);background:rgba(96,165,250,.06);overflow-wrap:anywhere}
+.digitised-detail dl.kv{margin-top:.45rem}.digitised-detail .fig-link{margin:.45rem 0 0;font-weight:600}
 dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1rem;margin:0;font-size:.85rem}
 dl.kv dt{color:var(--muted)}dl.kv dd{margin:0}
 .more{display:flex;gap:.8rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:1rem}
@@ -139,6 +147,7 @@ dl.kv dt{color:var(--muted)}dl.kv dd{margin:0}
 .badge.dispute-warn{border-color:var(--warn);color:#fcd34d;background:rgba(245,158,11,.1)}
 .badge.dispute-mild{border-color:rgba(147,197,253,.55);color:var(--mild);background:transparent;font-weight:500}
 .badge.cited{border-color:rgba(167,139,250,.5);color:var(--cited);font-weight:500}
+.badge.digitised{border-color:rgba(96,165,250,.55);color:var(--digitised);font-weight:500}
 .badge.tag{font-weight:500;font-size:.66rem;padding:.02rem .42rem}.badge.probe{color:#7dd3fc;border-color:rgba(125,211,252,.45)}
 .badge.head{color:var(--accent);border-color:rgba(45,212,191,.5)}
 .pill.tag{color:#fcd34d;border-color:rgba(245,158,11,.5)}
@@ -146,8 +155,8 @@ dl.kv dt{color:var(--muted)}dl.kv dd{margin:0}
 
 /* paper page */
 /* the page and the paper list hold a screen's height while the data loads: the footer never jumps down */
-main#paper,#p-table{min-height:calc(100vh - 3rem)}
-.loc-narrow{display:none}
+main#paper,main#figure,#p-table{min-height:calc(100vh - 3rem)}
+.loc-narrow,.prov-narrow{display:none}
 .paper-head h1{font-size:clamp(1.3rem,2.6vw,1.8rem)}
 .byline{margin:.2rem 0 .8rem}
 .facets{display:flex;flex-direction:column;gap:.35rem;margin:.4rem 0 .6rem}.facet{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem}
@@ -161,6 +170,63 @@ ul.disputes{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:
 .field-index a:hover{border-color:var(--accent);text-decoration:none}
 .group h3{font-size:1.05rem}.group .field-key{margin:.1rem 0 .2rem}
 .group{scroll-margin-top:4.5rem}
+
+ul.fig-links{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;padding:0;margin:.5rem 0 0}
+ul.fig-links a{font-weight:600}
+
+/* figure pages (/figure/): one digitised figure re-plotted from its numbers, and the list of them */
+.figure-head h2{margin-top:1.1rem}.figure-head .fig-paper{margin:.1rem 0 .2rem;color:#c9d4e0}
+.not-served{margin:.7rem 0 0;padding:.5rem .8rem;border-left:3px solid var(--accent2);background:var(--panel2);border-radius:0 8px 8px 0}
+figure.snap{margin:0 0 1rem;border-style:dashed;border-color:var(--warn)}
+figure.snap figcaption{color:#fcd34d;font-size:.84rem;margin-bottom:.6rem}
+figure.snap img{display:block;max-width:100%;height:auto;background:#fff;border-radius:6px}
+.plot-panel .chart{margin-top:1rem}.plot-title{font-size:.95rem;font-weight:500;margin:0 0 .5rem;overflow-wrap:anywhere}
+.plot-box{max-width:760px}
+svg.plot{display:block;width:100%;height:auto;background:var(--plot-bg);border:1px solid var(--line);border-radius:10px;touch-action:pan-y}
+svg.plot text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+svg.plot .axis-title{fill:#c9d4e0;font-size:12px}
+svg .t-mid{text-anchor:middle}svg .t-end{text-anchor:end}
+svg.plot .grid{stroke:var(--plot-grid);stroke-width:1}
+svg.plot .frame{fill:none;stroke:var(--plot-axis);stroke-width:1}
+svg.plot .tickmark{stroke:var(--plot-axis);stroke-width:1}
+/* series colours: the mark carries the colour, text never does */
+.c0{--c:var(--s1)}.c1{--c:var(--s2)}.c2{--c:var(--s3)}.c3{--c:var(--s4)}.c4{--c:var(--s5)}.c5{--c:var(--s6)}.c6{--c:var(--s7)}.c7{--c:var(--s8)}.cn{--c:#c9d4e0}
+svg .ln{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg .bar{stroke:var(--c);stroke-width:5;opacity:.5}svg .bar.reading{stroke:var(--muted)}
+/* accepted: filled, with a ring of the surface colour where marks overlap; reading only: hollow and grey;
+   flagged: the filled mark inside an amber ring */
+svg .pt{fill:var(--c);stroke:var(--plot-bg);stroke-width:1.5}
+svg .pt.reading{fill:var(--plot-bg);stroke:var(--muted)}
+svg .pt-flag{fill:none;stroke:var(--warn);stroke-width:1.5}
+svg .pt-hover{fill:none;stroke:var(--text);stroke-width:1.5;pointer-events:none}
+svg.key{width:18px;height:18px;flex:none;vertical-align:-4px}
+ul.plot-legend{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;padding:0;margin:.6rem 0 0;font-size:.84rem;color:#c9d4e0;max-width:760px}
+ul.plot-legend li{display:flex;align-items:center;gap:.3rem;min-width:0;overflow-wrap:anywhere}
+ul.plot-legend.flags{color:var(--muted);font-size:.8rem;margin-top:.35rem}
+.plot-tip{display:flex;flex-direction:column;gap:.1rem;pointer-events:none;max-width:min(16rem,calc(100vw - 1rem))}
+.plot-tip .tip-value{font-size:.95rem;font-family:var(--mono)}.plot-tip .tip-line{display:block}
+.tables-title{margin:1.4rem 0 .6rem}
+.series-tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(23rem,1fr));gap:.7rem;align-items:start}
+details.series-table{border:1px solid var(--line);border-radius:10px;background:rgba(15,22,32,.7);min-width:0}
+details.series-table summary{cursor:pointer;padding:.45rem .7rem;font-size:.88rem;overflow-wrap:anywhere}
+details.series-table .series-name{font-weight:600;margin-left:.2rem}
+.pts-wrap{overflow-x:auto;border-top:1px solid var(--line)}
+table.pts{width:100%;border-collapse:collapse;font-size:.8rem}
+table.pts th,table.pts td{text-align:left;padding:.25rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+table.pts td.flag{white-space:nowrap}
+table.pts tr:last-child td{border-bottom:0}
+table.pts th{color:var(--muted);font-weight:600;font-size:.72rem}
+table.pts td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.pts tr.flagged td.flag{color:#fcd34d}table.pts tr.reading td{color:var(--muted)}
+.fig-download{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap}
+table.values.props{min-width:860px}table.values.figs{min-width:560px}
+table.props td.c-what{min-width:11rem;max-width:18rem}table.props td.c-where{min-width:11rem;max-width:20rem;color:#c9d4e0}
+table.props td.c-reasons{min-width:12rem;max-width:24rem;color:#c9d4e0}
+ul.reasons{margin:0;padding-left:1rem}
+.fig-count{margin:0 0 .6rem}.fig-count strong{color:var(--accent)}
+table.figs tr.fig-group th{background:#0f1620;font-weight:600;padding-top:.75rem;overflow-wrap:anywhere}
+table.figs tr.fig-group th .muted{font-weight:400;font-size:.8rem}
+table.figs td.mono{font-size:.8rem;color:#c9d4e0}table.figs td{vertical-align:baseline}
 
 /* papers list */
 table.values.papers{min-width:880px}
@@ -212,6 +278,7 @@ ul.issues li{display:flex;gap:.7rem;align-items:baseline}
   /* Paper, anode, pollutant, field, value, page and DOI fit with modest scrolling; conditions, figure / table and
      provenance stay in each row's expanded details */
   #table table.values .c-cond,#table table.values .c-fig,#table table.values .c-prov{display:none}
+  #table .prov-narrow{display:block}
   /* paper pages: page, figure / table and provenance move under the value, so a row shows them without swiping */
   .group table.values .c-page,.group table.values .c-fig,.group table.values .c-prov{display:none}
   .group .loc-narrow{display:block}.group td.c-run{min-width:6rem}
@@ -226,4 +293,7 @@ ul.issues li{display:flex;gap:.7rem;align-items:baseline}
   table.values thead th button.sort,table.values thead th .th-label{white-space:normal}
   td.c-field{min-width:6.5rem;max-width:9rem}td.c-value{min-width:5.5rem;max-width:8rem}
   td.c-field .sub.mono{display:none}td.c-value .val{overflow-wrap:anywhere}
-  td.c-anode{max-width:7rem}td.c-pollutant{max-width:7rem}td.c-paper{white-space:normal;min-width:5.5rem}}
+  td.c-anode{max-width:7rem}td.c-pollutant{max-width:7rem}td.c-paper{white-space:normal;min-width:5.5rem}
+  table.values.props{min-width:640px}table.values.figs{min-width:0}
+  .series-tables{grid-template-columns:minmax(0,1fr)}table.pts{font-size:.74rem}
+  table.pts th,table.pts td{padding:.22rem .3rem}details.series-table summary{padding:.45rem .5rem}}
