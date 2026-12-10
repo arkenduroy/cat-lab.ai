@@ -1,0 +1,51 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B039,7,fig4,a,0.01M,21.171,9.9664,x: min; y: %,raster,0.0073,,20,9.6
+B039,7,fig4,a,0.01M,40.984,15.397,x: min; y: %,raster,0.0062,,40,15.5
+B039,7,fig4,a,0.01M,60.066,21.043,x: min; y: %,raster,0.0086,,60,21.9
+B039,7,fig4,a,0.01M,90.944,29.867,x: min; y: %,raster,0.0059,,90,30.0
+B039,7,fig4,a,0.01M,120.81,39.562,x: min; y: %,raster,0.0050,,120,39.6
+B039,7,fig4,a,0.05M,20.675,16.858,x: min; y: %,raster,0.0042,,20,17.2
+B039,7,fig4,a,0.05M,40.039,26.279,x: min; y: %,raster,0.0012,,40,26.4
+B039,7,fig4,a,0.05M,60.054,36.396,x: min; y: %,raster,0.0020,,60,36.2
+B039,7,fig4,a,0.05M,90.041,51.146,x: min; y: %,raster,0.0055,,90,50.6
+B039,7,fig4,a,0.05M,120.0,58.151,x: min; y: %,raster,0.0075,,120,57.4
+B039,7,fig4,a,0.1M,20.053,21.972,x: min; y: %,raster,0.0027,,20,21.7
+B039,7,fig4,a,0.1M,40.005,31.662,x: min; y: %,raster,0.0036,,40,31.3
+B039,7,fig4,a,0.1M,60.007,43.915,x: min; y: %,raster,0.0032,,60,43.6
+B039,7,fig4,a,0.1M,89.956,57.549,x: min; y: %,raster,0.0075,,90,56.8
+B039,7,fig4,a,0.1M,119.93,65.43,x: min; y: %,raster,0.0053,,120,64.9
+B039,7,fig4,a,0.2M,19.957,14.08,x: min; y: %,raster,0.0028,,20,13.8
+B039,7,fig4,a,0.2M,39.872,24.959,x: min; y: %,raster,0.0066,,40,24.3
+B039,7,fig4,a,0.2M,59.995,31.92,x: min; y: %,raster,0.0022,,60,31.7
+B039,7,fig4,a,0.2M,89.986,45.504,x: min; y: %,raster,0.0040,,90,45.1
+B039,7,fig4,a,0.2M,120.0,52.635,x: min; y: %,raster,0.0053,,120,52.1
+B039,7,fig4,a,0.4M,20.031,7.5034,x: min; y: %,raster,0.0010,,20,7.4
+B039,7,fig4,a,0.4M,40.04,11.597,x: min; y: %,raster,0.0010,,40,11.5
+B039,7,fig4,a,0.4M,59.952,18.241,x: min; y: %,raster,0.0014,,60,18.1
+B039,7,fig4,a,0.4M,89.975,25.884,x: min; y: %,raster,0.0018,,90,25.7
+B039,7,fig4,a,0.4M,120.01,35.093,x: min; y: %,raster,0.0039,,120,34.7
+B039,7,fig4,b,20 mA cm-2,20.269,28.834,x: min; y: %,raster,0.0021,,20,29.0
+B039,7,fig4,b,20 mA cm-2,40.451,52.804,x: min; y: %,raster,0.0050,,40,53.4
+B039,7,fig4,b,20 mA cm-2,60.348,62.846,x: min; y: %,raster,0.0030,,60,63.2
+B039,7,fig4,b,20 mA cm-2,90.408,75.084,x: min; y: %,raster,0.0031,,90,75.2
+B039,7,fig4,b,20 mA cm-2,120.37,84.875,x: min; y: %,raster,0.0029,,120,85.0
+B039,7,fig4,b,30 mA cm-2,19.981,35.659,x: min; y: %,raster,0.0013,,20,35.5
+B039,7,fig4,b,30 mA cm-2,39.972,58.235,x: min; y: %,raster,0.0011,,40,58.1
+B039,7,fig4,b,30 mA cm-2,59.947,71.274,x: min; y: %,raster,0.0023,,60,71.0
+B039,7,fig4,b,30 mA cm-2,90.0,83.553,x: min; y: %,raster,0.0004,,90,83.5
+B039,7,fig4,b,30 mA cm-2,119.97,90.102,x: min; y: %,raster,0.0017,,120,89.9
+B039,7,fig4,b,40 mA cm-2,19.478,44.196,x: min; y: %,raster,0.0100,,20,45.4
+B039,7,fig4,b,40 mA cm-2,40.287,66.663,x: min; y: %,raster,0.0103,,40,67.9
+B039,7,fig4,b,40 mA cm-2,60,81.9,x: min; y: %,reading,,not measured: no mark found at the reader's position,60,81.9
+B039,7,fig4,b,40 mA cm-2,90,94.3,x: min; y: %,reading,,not measured: no mark found at the reader's position,90,94.3
+B039,7,fig4,b,40 mA cm-2,120,98.5,x: min; y: %,reading,,not measured: no mark found at the reader's position,120,98.5
+B039,7,fig4,b,50 mA cm-2,20,44.8,x: min; y: %,reading,,not measured: no mark found at the reader's position,20,44.8
+B039,7,fig4,b,50 mA cm-2,40.381,68.039,x: min; y: %,raster,0.0055,,40,68.7
+B039,7,fig4,b,50 mA cm-2,59.984,80.383,x: min; y: %,raster,0.0060,,60,81.1
+B039,7,fig4,b,50 mA cm-2,90.411,93.493,x: min; y: %,raster,0.0051,,90,94.1
+B039,7,fig4,b,50 mA cm-2,120,98.7,x: min; y: %,reading,,not measured: no mark found at the reader's position,120,98.7
+B039,7,fig4,b,60 mA cm-2,20.054,46.345,x: min; y: %,raster,0.0020,,20,46.1
+B039,7,fig4,b,60 mA cm-2,39.968,71.006,x: min; y: %,raster,0.0002,,40,71.0
+B039,7,fig4,b,60 mA cm-2,59.965,84.201,x: min; y: %,raster,0.0017,,60,84.0
+B039,7,fig4,b,60 mA cm-2,90.063,95.761,x: min; y: %,raster,0.0013,,90,95.6
+B039,7,fig4,b,60 mA cm-2,120.02,99.378,x: min; y: %,raster,0.0007,,120,99.3

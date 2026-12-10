@@ -1,0 +1,22 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B042,5,fig7,,filled square (Ti/Co/SnO2-Sb2O5 + AC),0.23449,0.88185,x: min; y: –,raster,0.0058,,0,0.876
+B042,5,fig7,,filled square (Ti/Co/SnO2-Sb2O5 + AC),10.002,0.72527,x: min; y: –,raster,0.0013,,10,0.724
+B042,5,fig7,,filled square (Ti/Co/SnO2-Sb2O5 + AC),19.974,0.29372,x: min; y: –,raster,0.0053,,20,0.299
+B042,5,fig7,,filled square (Ti/Co/SnO2-Sb2O5 + AC),29.996,0.23057,x: min; y: –,raster,0.0064,,30,0.237
+B042,5,fig7,,filled square (Ti/Co/SnO2-Sb2O5 + AC),40.003,0.10944,x: min; y: –,raster,0.0014,,40,0.108
+B042,5,fig7,,filled square (Ti/Co/SnO2-Sb2O5 + AC),49.934,0.099308,x: min; y: –,raster,0.0013,,50,0.098
+B042,5,fig7,,filled square (Ti/Co/SnO2-Sb2O5 + AC),59.997,0.0055346,x: min; y: –,raster,0.0035,hidden behind another marker (the reader's note),60,0.002
+B042,5,fig7,,filled circle,0.2489,0.67088,x: min; y: –,raster,0.0038,,0,0.668
+B042,5,fig7,,filled circle,9.9986,0.62282,x: min; y: –,raster,0.0018,,10,0.621
+B042,5,fig7,,filled circle,19.952,0.28726,x: min; y: –,raster,0.0013,,20,0.286
+B042,5,fig7,,filled circle,29.909,0.2221,x: min; y: –,raster,0.0014,,30,0.221
+B042,5,fig7,,filled circle,40.003,0.10944,x: min; y: –,raster,0.0034,,40,0.106
+B042,5,fig7,,filled circle,49.888,0.092771,x: min; y: –,raster,0.0017,,50,0.092
+B042,5,fig7,,filled circle,59.997,0.0055346,x: min; y: –,raster,0.0035,hidden behind another marker (the reader's note),60,0.002
+B042,5,fig7,,filled triangle,0.29606,0.47113,x: min; y: –,raster,0.0046,,0,0.471
+B042,5,fig7,,filled triangle,10.006,0.27827,x: min; y: –,raster,0.0003,,10,0.278
+B042,5,fig7,,filled triangle,19.992,0.20146,x: min; y: –,raster,0.0025,,20,0.199
+B042,5,fig7,,filled triangle,29.977,0.13036,x: min; y: –,raster,0.0016,,30,0.132
+B042,5,fig7,,filled triangle,40.003,0.10993,x: min; y: –,raster,0.0069,,40,0.103
+B042,5,fig7,,filled triangle,49.887,0.078124,x: min; y: –,raster,0.0017,,50,0.077
+B042,5,fig7,,filled triangle,60.014,0.0061491,x: min; y: –,raster,0.0041,,60,0.002

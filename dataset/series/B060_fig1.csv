@@ -1,0 +1,16 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B060,2,fig1,,(a) new SnO2 anode,0.085604,1.0385,x: h; y: V (SCE),raster,0.0055,,0.05,1.033
+B060,2,fig1,,(a) new SnO2 anode,0.30361,1.3514,x: h; y: V (SCE),raster,0.0017,,0.29,1.35
+B060,2,fig1,,(a) new SnO2 anode,0.49561,1.6,x: h; y: V (SCE),raster,0.0020,,0.48,1.598
+B060,2,fig1,,(a) new SnO2 anode,0.95841,1.8502,x: h; y: V (SCE),raster,0.0032,,0.95,1.847
+B060,2,fig1,,(a) new SnO2 anode,1.9232,1.9024,x: h; y: V (SCE),raster,0.0024,,1.91,1.9
+B060,2,fig1,,(a) new SnO2 anode,2.9797,1.9037,x: h; y: V (SCE),raster,0.0036,,2.97,1.9
+B060,2,fig1,,(b) pretreated SnO2 anode,0.085604,1.0385,x: h; y: V (SCE),raster,0.0055,,0.05,1.033
+B060,2,fig1,,(b) pretreated SnO2 anode,0.51703,1.0965,x: h; y: V (SCE),raster,0.0035,,0.52,1.1
+B060,2,fig1,,(b) pretreated SnO2 anode,1.0067,1.2008,x: h; y: V (SCE),raster,0.0021,,0.99,1.201
+B060,2,fig1,,(b) pretreated SnO2 anode,1.9554,1.3694,x: h; y: V (SCE),raster,0.0019,,1.94,1.37
+B060,2,fig1,,(b) pretreated SnO2 anode,2.999,1.5493,x: h; y: V (SCE),raster,0.0014,,3.01,1.55
+B060,2,fig1,,(b) pretreated SnO2 anode,3.9762,1.7242,x: h; y: V (SCE),raster,0.0031,,3.99,1.721
+B060,2,fig1,,(b) pretreated SnO2 anode,4.9401,1.853,x: h; y: V (SCE),raster,0.0013,,4.93,1.852
+B060,2,fig1,,(b) pretreated SnO2 anode,5.9714,1.9065,x: h; y: V (SCE),raster,0.0048,,6.01,1.904
+B060,2,fig1,,(b) pretreated SnO2 anode,6.9701,1.914,x: h; y: V (SCE),raster,0.0040,,7.0,1.91

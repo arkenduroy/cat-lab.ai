@@ -1,0 +1,15 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",0.13929,5.4062,x: hour; y: V,raster,0.0028,,0.0,5.4
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",2.4789,5.4987,x: hour; y: V,raster,0.0008,,2.44,5.5
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",6.8238,5.4903,x: hour; y: V,raster,0.0009,,6.78,5.49
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",13.508,5.4903,x: hour; y: V,raster,0.0008,,13.47,5.49
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",20.193,5.4903,x: hour; y: V,raster,0.0009,,20.15,5.49
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",26.877,5.4903,x: hour; y: V,raster,0.0007,,26.84,5.49
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",29.885,5.4903,x: hour; y: V,raster,0.0007,,29.85,5.49
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",31.891,5.5155,x: hour; y: V,raster,0.0010,,31.85,5.52
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",35.233,5.5744,x: hour; y: V,raster,0.0010,,35.19,5.57
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",39.912,5.5912,x: hour; y: V,raster,0.0020,,39.87,5.6
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",41.917,5.6417,x: hour; y: V,raster,0.0041,,41.88,5.66
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",45.26,5.7174,x: hour; y: V,raster,0.0008,,45.22,5.72
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",48.602,5.8099,x: hour; y: V,raster,0.0008,,48.56,5.81
+B031,9,fig6,,"Ni0.6Co0.4-oxide/Ti, 1000 mg/L MB, 20 mA/cm2",49.872,5.8772,x: hour; y: V,raster,0.0051,,50.0,5.9

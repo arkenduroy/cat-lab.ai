@@ -1,0 +1,71 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B090,8,fig5,a,clean KOH,0.76087,1.9011,x: h; y: V,raster,0.0053,,0,1.9
+B090,8,fig5,a,clean KOH,4.6739,1.9518,x: h; y: V,raster,0.0196,,5,1.94
+B090,8,fig5,a,clean KOH,11.196,1.9684,x: h; y: V,raster,0.0057,,12,1.965
+B090,8,fig5,a,clean KOH,15.978,1.9751,x: h; y: V,raster,0.0071,,17,1.975
+B090,8,fig5,a,clean KOH,19.891,1.9779,x: h; y: V,raster,0.0118,,21,1.985
+B090,8,fig5,a,clean KOH,30.863,1.9974,x: h; y: V,raster,0.0146,,33,2.0
+B090,8,fig5,a,clean KOH,39.934,2.0035,x: h; y: V,raster,0.0142,,42,2.004
+B090,8,fig5,a,clean KOH,43.031,1.9957,x: h; y: V,raster,0.0071,,44,2.0
+B090,8,fig5,a,clean KOH,54.227,2.0152,x: h; y: V,raster,0.0065,,55,2.015
+B090,8,fig5,a,clean KOH,72.212,2.0336,x: h; y: V,raster,0.0066,,73,2.034
+B090,8,fig5,a,clean KOH,90.143,2.043,x: h; y: V,raster,0.0072,,91,2.044
+B090,8,fig5,a,clean KOH,110.32,2.0514,x: h; y: V,raster,0.0045,,111,2.05
+B090,8,fig5,a,clean KOH,117.2,2.0285,x: h; y: V,raster,0.0041,,117,2.031
+B090,8,fig5,a,clean KOH,129.82,2.0391,x: h; y: V,raster,0.0078,,131,2.039
+B090,8,fig5,a,Fe KOH,0.76087,1.7041,x: h; y: V,raster,0.0053,,0,1.705
+B090,8,fig5,a,Fe KOH,4.6739,1.6963,x: h; y: V,raster,0.0023,,5,1.696
+B090,8,fig5,a,Fe KOH,15.978,1.6997,x: h; y: V,raster,0.0071,,17,1.699
+B090,8,fig5,a,Fe KOH,19.891,1.7036,x: h; y: V,raster,0.0077,,21,1.702
+B090,8,fig5,a,Fe KOH,39.712,1.713,x: h; y: V,raster,0.0157,,42,1.713
+B090,8,fig5,a,Fe KOH,43.031,1.7024,x: h; y: V,raster,0.0066,,44,1.705
+B090,8,fig5,a,Fe KOH,63.219,1.7169,x: h; y: V,raster,0.0103,,62,1.722
+B090,8,fig5,a,Fe KOH,90.143,1.7258,x: h; y: V,raster,0.0072,,91,1.729
+B090,8,fig5,a,Fe KOH,111.47,1.7297,x: h; y: V,raster,0.0097,,110,1.73
+B090,8,fig5,a,Fe KOH,114.91,1.7136,x: h; y: V,raster,0.0126,,113,1.71
+B090,8,fig5,a,Fe KOH,124.08,1.7219,x: h; y: V,raster,0.0061,,125,1.721
+B090,8,fig5,a,Fe KOH,134.17,1.7269,x: h; y: V,raster,0.0055,,135,1.726
+B090,8,fig5,b,clean KOH,0.76419,1.8094,x: h; y: V_RHE,raster,0.0114,,0,1.803
+B090,8,fig5,b,clean KOH,3.3843,1.8437,x: h; y: V_RHE,raster,0.0066,,3,1.84
+B090,8,fig5,b,clean KOH,7.7511,1.8557,x: h; y: V_RHE,raster,0.0052,,7,1.855
+B090,8,fig5,b,clean KOH,16.266,1.8666,x: h; y: V_RHE,raster,0.0051,,17,1.867
+B090,8,fig5,b,clean KOH,19.76,1.8681,x: h; y: V_RHE,raster,0.0051,,20,1.871
+B090,8,fig5,b,clean KOH,38.616,1.8837,x: h; y: V_RHE,raster,0.0094,,40,1.886
+B090,8,fig5,b,clean KOH,43.973,1.8738,x: h; y: V_RHE,raster,0.0015,,44,1.873
+B090,8,fig5,b,clean KOH,51.523,1.8801,x: h; y: V_RHE,raster,0.0125,,53,1.879
+B090,8,fig5,b,clean KOH,69.534,1.9024,x: h; y: V_RHE,raster,0.0132,,69,1.895
+B090,8,fig5,b,clean KOH,87.411,1.9092,x: h; y: V_RHE,raster,0.0128,,88,1.902
+B090,8,fig5,b,clean KOH,96.339,1.9102,x: h; y: V_RHE,raster,0.0057,,97,1.907
+B090,8,fig5,b,clean KOH,111.41,1.9149,x: h; y: V_RHE,raster,0.0105,,113,1.915
+B090,8,fig5,b,clean KOH,116.01,1.8853,x: h; y: V_RHE,raster,0.0131,,118,1.883
+B090,8,fig5,b,clean KOH,129.84,1.8957,x: h; y: V_RHE,raster,0.0076,,131,1.895
+B090,8,fig5,b,Fe KOH,0.76419,1.5122,x: h; y: V_RHE,raster,0.0053,,0,1.511
+B090,8,fig5,b,Fe KOH,16.485,1.506,x: h; y: V_RHE,raster,0.0036,,17,1.505
+B090,8,fig5,b,Fe KOH,19.76,1.5039,x: h; y: V_RHE,raster,0.0017,,20,1.503
+B090,8,fig5,b,Fe KOH,38.616,1.5086,x: h; y: V_RHE,raster,0.0094,,40,1.506
+B090,8,fig5,b,Fe KOH,43.08,1.5049,x: h; y: V_RHE,raster,0.0062,,44,1.503
+B090,8,fig5,b,Fe KOH,69.534,1.5132,x: h; y: V_RHE,raster,0.0045,,69,1.512
+B090,8,fig5,b,Fe KOH,90.982,1.5169,x: h; y: V_RHE,raster,0.0086,,92,1.514
+B090,8,fig5,b,Fe KOH,97.232,1.533,x: h; y: V_RHE,raster,0.0065,,98,1.532
+B090,8,fig5,b,Fe KOH,121.77,1.5096,x: h; y: V_RHE,raster,0.0081,,123,1.51
+B090,8,fig5,b,Fe KOH,134.45,1.5122,x: h; y: V_RHE,raster,0.0029,,134,1.511
+B090,8,fig5,c,"Ni, clean KOH",0.0,0.22577,x: days; y: ppm,raster,0.0019,,0,0.22
+B090,8,fig5,c,"Ni, clean KOH",0.99621,1.7836,x: days; y: ppm,raster,0.0011,,1,1.78
+B090,8,fig5,c,"Ni, clean KOH",2.0,0.44113,x: days; y: ppm,raster,0.0004,,2,0.44
+B090,8,fig5,c,"Ni, clean KOH",4.9962,0.63855,x: days; y: ppm,raster,0.0028,,5,0.63
+B090,8,fig5,c,"Ni, clean KOH",5.9929,0.21309,x: days; y: ppm,raster,0.0139,,6,0.17
+B090,8,fig5,c,"Ni, Fe KOH",-0.0011017,0.13907,x: days; y: ppm,raster,0.0029,,0,0.13
+B090,8,fig5,c,"Ni, Fe KOH",0.99621,0.41242,x: days; y: ppm,raster,0.0010,,1,0.41
+B090,8,fig5,c,"Ni, Fe KOH",2.0,1.0047,x: days; y: ppm,raster,0.0015,,2,1.0
+B090,8,fig5,c,"Ni, Fe KOH",4.9998,0.2583,x: days; y: ppm,raster,0.0027,,5,0.25
+B090,8,fig5,c,"Ni, Fe KOH",5.9962,0.1504,x: days; y: ppm,raster,0.0034,,6,0.14
+B090,8,fig5,c,"Fe, clean KOH",0.0075758,0.0068206,x: days; y: ppm,raster,0.0042,,0,0.02
+B090,8,fig5,c,"Fe, clean KOH",0.99242,0.0068206,x: days; y: ppm,raster,0.0021,,1,0.01
+B090,8,fig5,c,"Fe, clean KOH",1.9924,-0.00035816,x: days; y: ppm,raster,0.0021,,2,0.0
+B090,8,fig5,c,"Fe, clean KOH",4.9962,0.0032312,x: days; y: ppm,raster,0.0054,,5,0.02
+B090,8,fig5,c,"Fe, clean KOH",5.9962,0.057072,x: days; y: ppm,raster,0.0184,,6,0.0
+B090,8,fig5,c,"Fe, Fe KOH",0.0,2.8245,x: days; y: ppm,raster,0.0014,,0,2.82
+B090,8,fig5,c,"Fe, Fe KOH",0.99621,0.50574,x: days; y: ppm,raster,0.0051,,1,0.49
+B090,8,fig5,c,"Fe, Fe KOH",2.0,0.32314,x: days; y: ppm,raster,0.0010,,2,0.32
+B090,8,fig5,c,"Fe, Fe KOH",4.9998,0.10755,x: days; y: ppm,raster,0.0057,,5,0.09
+B090,8,fig5,c,"Fe, Fe KOH",5.9962,0.049893,x: days; y: ppm,raster,0.0064,,6,0.03

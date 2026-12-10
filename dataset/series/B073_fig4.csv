@@ -1,0 +1,19 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B073,6,fig4,inset,LaCoO3-d,3.2821e-05,0.5005,x: S cm-1; y: eV,raster,0.0049,,3.1e-05,0.5
+B073,6,fig4,inset,La0.8Sr0.2CoO3-d,0.01068,0.30037,x: S cm-1; y: eV,raster,0.0006,,0.0107,0.3
+B073,6,fig4,inset,BSCF,0.0032403,0.19994,x: S cm-1; y: eV,raster,0.0011,,0.0032,0.2
+B073,6,fig4,inset,La0.6Sr0.4CoO3-d,0.082573,0.2003,x: S cm-1; y: eV,raster,0.0025,,0.085,0.2
+B073,6,fig4,inset,La0.4Sr0.6CoO3-d,0.11923,-1.6373e-07,x: S cm-1; y: eV,raster,0.0006,,0.12,0.0
+B073,6,fig4,inset,La0.2Sr0.8CoO3-d,0.24339,-0.0046259,x: S cm-1; y: eV,raster,0.0072,,0.24,0.0
+B073,6,fig4,inset,LaNiO3-d,0.72603,0.0043595,x: S cm-1; y: eV,raster,0.0068,,0.75,0.0
+B073,6,fig4,,LaCrO3-d,6.1767e-07,4.0091,x: S cm-1; y: eV,raster,0.0019,,6e-07,4.0
+B073,6,fig4,,LaFeO3-d,8.8239e-09,2.0015,x: S cm-1; y: eV,raster,0.0009,,9e-09,2.0
+B073,6,fig4,,PBCO,5.917e-06,0.31718,x: S cm-1; y: eV,raster,0.0015,,5.9e-06,0.31
+B073,6,fig4,,LaMnO3-d,0.00032483,0.00082385,x: S cm-1; y: eV,raster,0.0006,,0.00032,0.0
+B073,6,fig4,,LaCoO3-d,3.248e-05,0.50034,x: S cm-1; y: eV,raster,0.0006,,3.2e-05,0.5
+B073,6,fig4,,La0.8Sr0.2CoO3-d,0.010416,0.29995,x: S cm-1; y: eV,raster,0.0018,,0.01,0.3
+B073,6,fig4,,BSCF,0.0032918,0.21822,x: S cm-1; y: eV,raster,0.0012,,0.0032,0.22
+B073,6,fig4,,La0.6Sr0.4CoO3-d,0.082955,0.19875,x: S cm-1; y: eV,raster,0.0016,,0.08,0.2
+B073,6,fig4,,La0.4Sr0.6CoO3-d,0.11779,-0.043297,x: S cm-1; y: eV,raster,0.0091,,0.117,0.0
+B073,6,fig4,,La0.2Sr0.8CoO3-d,0.278,-0.038225,x: S cm-1; y: eV,raster,0.0082,,0.23,0.0
+B073,6,fig4,,LaNiO3-d,0.71444,0.000148,x: S cm-1; y: eV,raster,0.0003,,0.72,0.0

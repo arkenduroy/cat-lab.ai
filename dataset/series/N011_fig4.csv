@@ -1,0 +1,31 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N011,7,fig4,,CO3•−,0.0023647,8.8778e-11,x: uM (axis prints µM; vault says mM); y: M,vector,0.0021,,0,9.07e-11
+N011,7,fig4,,CO3•−,0.5016,1.1378e-10,x: uM (axis prints µM; vault says mM); y: M,vector,0.0027,,0.5,1.17e-10
+N011,7,fig4,,CO3•−,1.0021,1.0277e-10,x: uM (axis prints µM; vault says mM); y: M,vector,0.0011,,1,1.04e-10
+N011,7,fig4,,CO3•−,2.0019,8.6173e-11,x: uM (axis prints µM; vault says mM); y: M,vector,0.0030,,2,8.89e-11
+N011,7,fig4,,CO3•−,4.0014,8.3648e-11,x: uM (axis prints µM; vault says mM); y: M,vector,0.0040,,4,8.72e-11
+N011,7,fig4,,CO3•−,6.0008,7.7451e-11,x: uM (axis prints µM; vault says mM); y: M,vector,0.0001,,6,7.75e-11
+N011,7,fig4,,HO•,0.0017009,6.0972e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0005,hidden behind another marker (the reader's note),0,6.13e-13
+N011,7,fig4,,HO•,0.50094,6.2812e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0042,hidden behind another marker (the reader's note),0.5,6.01e-13
+N011,7,fig4,,HO•,1.0015,6.1424e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0002,,1,6.13e-13
+N011,7,fig4,,HO•,2.0012,5.8454e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0007,,2,5.89e-13
+N011,7,fig4,,HO•,4.0007,5.5898e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0007,,4,5.55e-13
+N011,7,fig4,,HO•,6.0002,5.5616e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0002,,6,5.55e-13
+N011,7,fig4,,Cl2•−,0.0017231,5.4055e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0064,hidden behind another marker (the reader's note),0,5.78e-13
+N011,7,fig4,,Cl2•−,0.50094,6.2117e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0100,hidden behind another marker (the reader's note),0.5,6.89e-13
+N011,7,fig4,,Cl2•−,1.0015,9.2154e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0041,,1,9.62e-13
+N011,7,fig4,,Cl2•−,2.0012,9.4003e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0003,,2,9.43e-13
+N011,7,fig4,,Cl2•−,4.0007,9.0571e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0001,,4,9.07e-13
+N011,7,fig4,,Cl2•−,6.0001,1.4122e-12,x: uM (axis prints µM; vault says mM); y: M,vector,0.0005,,6,1.42e-12
+N011,7,fig4,,SO4•−,0.0017011,2.4957e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0002,,0,2.49e-13
+N011,7,fig4,,SO4•−,0.50094,2.9397e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0029,,0.5,3.03e-13
+N011,7,fig4,,SO4•−,1.0015,2.5967e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0016,,1,2.64e-13
+N011,7,fig4,,SO4•−,2.0012,2.4105e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0012,,2,2.44e-13
+N011,7,fig4,,SO4•−,4.0007,2.5967e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0034,,4,2.69e-13
+N011,7,fig4,,SO4•−,6.0001,2.969e-13,x: uM (axis prints µM; vault says mM); y: M,vector,0.0020,,6,3.03e-13
+N011,7,fig4,,Cl•,0.0017231,2.5365e-14,x: uM (axis prints µM; vault says mM); y: M,vector,0.0029,,0,2.46e-14
+N011,7,fig4,,Cl•,0.50094,5.5693e-14,x: uM (axis prints µM; vault says mM); y: M,vector,0.0012,,0.5,5.5e-14
+N011,7,fig4,,Cl•,1.0015,4.981e-14,x: uM (axis prints µM; vault says mM); y: M,vector,0.0002,,1,4.99e-14
+N011,7,fig4,,Cl•,2.0012,3.6618e-14,x: uM (axis prints µM; vault says mM); y: M,vector,0.0015,,2,3.72e-14
+N011,7,fig4,,Cl•,4.0007,2.8786e-14,x: uM (axis prints µM; vault says mM); y: M,vector,0.0001,,4,2.88e-14
+N011,7,fig4,,Cl•,6.0001,2.3429e-14,x: uM (axis prints µM; vault says mM); y: M,vector,0.0011,,6,2.37e-14

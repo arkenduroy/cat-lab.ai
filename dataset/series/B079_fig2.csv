@@ -1,0 +1,108 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B079,4,fig2,a,20 mV/s pH 2.16,0.040984,0.010286,x: V vs SHE; y: mA,raster,0.0137,,0.0,0.01
+B079,4,fig2,a,20 mV/s pH 2.16,0.87158,-0.008,x: V vs SHE; y: mA,raster,0.0039,,0.86,0.0
+B079,4,fig2,a,20 mV/s pH 2.16,1.6366,-0.0034286,x: V vs SHE; y: mA,raster,0.0034,,1.63,0.01
+B079,4,fig2,a,20 mV/s pH 2.16,1.6694,0.019429,x: V vs SHE; y: mA,raster,0.0031,,1.66,0.02
+B079,4,fig2,a,20 mV/s pH 2.16,1.7787,0.28,x: V vs SHE; y: mA,raster,0.0425,"reading and measurement differ by 4.2 % of the axis range: read (1.77, 0.11), measured (1.779, 0.28)",1.77,0.11
+B079,4,fig2,a,20 mV/s pH 2.16,1.8552,0.54057,x: V vs SHE; y: mA,raster,0.0401,"reading and measurement differ by 4.0 % of the axis range: read (1.84, 0.38), measured (1.855, 0.5406)",1.84,0.38
+B079,4,fig2,a,20 mV/s pH 2.16,1.9208,0.664,x: V vs SHE; y: mA,raster,0.0135,,1.91,0.61
+B079,4,fig2,a,20 mV/s pH 2.16,1.9863,0.728,x: V vs SHE; y: mA,raster,0.0021,,1.98,0.73
+B079,4,fig2,a,20 mV/s pH 2.16,2.1284,0.664,x: V vs SHE; y: mA,raster,0.0065,,2.12,0.69
+B079,4,fig2,a,20 mV/s pH 2.16,2.2705,0.64114,x: V vs SHE; y: mA,raster,0.0072,,2.26,0.67
+B079,4,fig2,a,20 mV/s pH 2.16,2.3907,0.58629,x: V vs SHE; y: mA,raster,0.0036,,2.38,0.58
+B079,4,fig2,a,80 mV/s pH 2.16,0.019126,-0.021714,x: V vs SHE; y: mA,raster,0.0079,,0.0,0.01
+B079,4,fig2,a,80 mV/s pH 2.16,0.87158,0.024,x: V vs SHE; y: mA,raster,0.0060,,0.86,0.0
+B079,4,fig2,a,80 mV/s pH 2.16,1.6366,-0.072,x: V vs SHE; y: mA,raster,0.0055,,1.63,-0.05
+B079,4,fig2,a,80 mV/s pH 2.16,1.653,-0.058286,x: V vs SHE; y: mA,raster,0.0054,,1.64,-0.08
+B079,4,fig2,a,80 mV/s pH 2.16,1.7951,0.11543,x: V vs SHE; y: mA,raster,0.0314,"reading and measurement differ by 3.1 % of the axis range: read (1.79, -0.01), measured (1.795, 0.1154) — the reader's own position agrees with …",1.79,-0.01
+B079,4,fig2,a,80 mV/s pH 2.16,1.8552,0.29371,x: V vs SHE; y: mA,raster,0.0459,"reading and measurement differ by 4.6 % of the axis range: read (1.87, 0.11), measured (1.855, 0.2937)",1.87,0.11
+B079,4,fig2,a,80 mV/s pH 2.16,1.9426,0.63657,x: V vs SHE; y: mA,raster,0.0341,"reading and measurement differ by 3.4 % of the axis range: read (1.93, 0.5), measured (1.943, 0.6366)",1.93,0.5
+B079,4,fig2,a,80 mV/s pH 2.16,2.0519,0.98857,x: V vs SHE; y: mA,raster,0.0040,,2.04,0.98
+B079,4,fig2,a,80 mV/s pH 2.16,2.1503,1.1394,x: V vs SHE; y: mA,raster,0.0026,,2.15,1.15
+B079,4,fig2,a,80 mV/s pH 2.16,2.3798,1.1029,x: V vs SHE; y: mA,raster,0.0068,,2.37,1.13
+B079,4,fig2,a,80 mV/s pH 2.16,2.4891,0.73714,x: V vs SHE; y: mA,raster,0.0093,,2.48,0.7
+B079,4,fig2,a,300 mV/s pH 2.16,0.019126,0.033143,x: V vs SHE; y: mA,raster,0.0064,,0.0,0.01
+B079,4,fig2,a,300 mV/s pH 2.16,0.87705,0.069714,x: V vs SHE; y: mA,raster,0.0057,,0.86,0.08
+B079,4,fig2,a,300 mV/s pH 2.16,1.4344,-0.012571,x: V vs SHE; y: mA,raster,0.0081,,1.41,0.0
+B079,4,fig2,a,300 mV/s pH 2.16,1.7459,-0.072,x: V vs SHE; y: mA,raster,0.0070,,1.74,-0.1
+B079,4,fig2,a,300 mV/s pH 2.16,1.8552,0.056,x: V vs SHE; y: mA,raster,0.0090,,1.84,0.02
+B079,4,fig2,a,300 mV/s pH 2.16,1.9699,0.29829,x: V vs SHE; y: mA,raster,0.0121,,1.96,0.25
+B079,4,fig2,a,300 mV/s pH 2.16,2.0792,0.73257,x: V vs SHE; y: mA,raster,0.0119,,2.06,0.78
+B079,4,fig2,a,300 mV/s pH 2.16,2.1831,1.2126,x: V vs SHE; y: mA,raster,0.0219,,2.17,1.3
+B079,4,fig2,a,300 mV/s pH 2.16,2.2923,1.912,x: V vs SHE; y: mA,raster,0.0405,"reading and measurement differ by 4.0 % of the axis range: read (2.28, 1.75), measured (2.292, 1.912)",2.28,1.75
+B079,4,fig2,a,300 mV/s pH 2.16,2.4071,2.232,x: V vs SHE; y: mA,raster,0.0024,,2.4,2.24
+B079,4,fig2,a,300 mV/s pH 2.16,2.571,1.7611,x: V vs SHE; y: mA,raster,0.0037,,2.56,1.75
+B079,4,fig2,a,300 mV/s pH 2.16,2.6803,1.4046,x: V vs SHE; y: mA,raster,0.0061,,2.67,1.38
+B079,4,fig2,b,20 mV/s pH 5.80,0.035095,0.023544,x: V vs SHE; y: mA,raster,0.0117,,0.0,0.0
+B079,4,fig2,b,20 mV/s pH 5.80,0.33462,0.018439,x: V vs SHE; y: mA,raster,0.0082,,0.31,0.0
+B079,4,fig2,b,20 mV/s pH 5.80,0.6059,0.016013,x: V vs SHE; y: mA,raster,0.0114,,0.64,0.0
+B079,4,fig2,b,20 mV/s pH 5.80,0.99402,0.014874,x: V vs SHE; y: mA,raster,0.0080,,0.97,0.0
+B079,4,fig2,b,20 mV/s pH 5.80,1.3565,0.017774,x: V vs SHE; y: mA,raster,0.0095,,1.35,-0.02
+B079,4,fig2,b,20 mV/s pH 5.80,1.7026,0.12198,x: V vs SHE; y: mA,raster,0.0105,,1.7,0.08
+B079,4,fig2,b,20 mV/s pH 5.80,1.8097,0.56456,x: V vs SHE; y: mA,raster,0.0087,,1.82,0.53
+B079,4,fig2,b,20 mV/s pH 5.80,1.9108,0.8723,x: V vs SHE; y: mA,raster,0.0097,,1.94,0.84
+B079,4,fig2,b,20 mV/s pH 5.80,2.0453,0.81215,x: V vs SHE; y: mA,raster,0.0045,,2.05,0.83
+B079,4,fig2,b,20 mV/s pH 5.80,2.17,0.73914,x: V vs SHE; y: mA,raster,0.0048,,2.16,0.72
+B079,4,fig2,b,20 mV/s pH 5.80,2.2755,0.6152,x: V vs SHE; y: mA,raster,0.0038,,2.27,0.6
+B079,4,fig2,b,80 mV/s pH 5.80,-0.0022032,0.084098,x: V vs SHE; y: mA,raster,0.0211,,0.0,0.0
+B079,4,fig2,b,80 mV/s pH 5.80,0.34938,0.036173,x: V vs SHE; y: mA,raster,0.0131,,0.31,0.0
+B079,4,fig2,b,80 mV/s pH 5.80,0.60607,0.053902,x: V vs SHE; y: mA,raster,0.0135,,0.64,0.0
+B079,4,fig2,b,80 mV/s pH 5.80,0.96454,-0.01456,x: V vs SHE; y: mA,raster,0.0037,,0.97,0.0
+B079,4,fig2,b,80 mV/s pH 5.80,1.3944,0.010386,x: V vs SHE; y: mA,raster,0.0148,,1.35,-0.02
+B079,4,fig2,b,80 mV/s pH 5.80,1.6061,0.0023215,x: V vs SHE; y: mA,raster,0.0157,,1.6,-0.06
+B079,4,fig2,b,80 mV/s pH 5.80,1.8587,0.42777,x: V vs SHE; y: mA,raster,0.0020,,1.86,0.42
+B079,4,fig2,b,80 mV/s pH 5.80,1.9879,0.95308,x: V vs SHE; y: mA,raster,0.0058,,1.98,0.93
+B079,4,fig2,b,80 mV/s pH 5.80,2.104,1.2858,x: V vs SHE; y: mA,raster,0.0065,,2.1,1.26
+B079,4,fig2,b,80 mV/s pH 5.80,2.2304,1.3005,x: V vs SHE; y: mA,raster,0.0035,,2.22,1.29
+B079,4,fig2,b,80 mV/s pH 5.80,2.3596,1.2012,x: V vs SHE; y: mA,raster,0.0032,,2.35,1.19
+B079,4,fig2,b,80 mV/s pH 5.80,2.4769,0.84248,x: V vs SHE; y: mA,raster,0.0031,,2.47,0.83
+B079,4,fig2,b,300 mV/s pH 5.80,-0.0022032,-0.0034311,x: V vs SHE; y: mA,raster,0.0009,,0.0,0.0
+B079,4,fig2,b,300 mV/s pH 5.80,0.26516,-0.02599,x: V vs SHE; y: mA,raster,0.0150,,0.31,-0.02
+B079,4,fig2,b,300 mV/s pH 5.80,0.67861,0.010104,x: V vs SHE; y: mA,raster,0.0129,,0.64,-0.02
+B079,4,fig2,b,300 mV/s pH 5.80,0.94598,0.082294,x: V vs SHE; y: mA,raster,0.0131,,0.97,0.03
+B079,4,fig2,b,300 mV/s pH 5.80,1.3512,-0.021478,x: V vs SHE; y: mA,raster,0.0004,,1.35,-0.02
+B079,4,fig2,b,300 mV/s pH 5.80,1.7563,-0.16135,x: V vs SHE; y: mA,raster,0.0022,,1.76,-0.17
+B079,4,fig2,b,300 mV/s pH 5.80,1.8914,0.086806,x: V vs SHE; y: mA,raster,0.0042,,1.89,0.07
+B079,4,fig2,b,300 mV/s pH 5.80,2.032,0.4297,x: V vs SHE; y: mA,raster,0.0073,,2.01,0.43
+B079,4,fig2,b,300 mV/s pH 5.80,2.1588,1.2148,x: V vs SHE; y: mA,raster,0.0037,,2.15,1.2
+B079,4,fig2,b,300 mV/s pH 5.80,2.2883,2.0765,x: V vs SHE; y: mA,raster,0.0028,,2.28,2.07
+B079,4,fig2,b,300 mV/s pH 5.80,2.4261,2.4555,x: V vs SHE; y: mA,raster,0.0039,,2.42,2.44
+B079,4,fig2,b,300 mV/s pH 5.80,2.5612,2.0404,x: V vs SHE; y: mA,raster,0.0004,,2.56,2.04
+B079,4,fig2,c,20 mV/s pH 11.95,0.020975,-0.020171,x: V vs SHE; y: mA,raster,0.0084,,0.0,-0.01
+B079,4,fig2,c,20 mV/s pH 11.95,0.7595,0.010561,x: V vs SHE; y: mA,raster,0.0082,,0.75,-0.01
+B079,4,fig2,c,20 mV/s pH 11.95,1.2044,-0.0062023,x: V vs SHE; y: mA,raster,0.0025,,1.2,0.0
+B079,4,fig2,c,20 mV/s pH 11.95,1.4268,-0.022965,x: V vs SHE; y: mA,raster,0.0027,,1.42,-0.02
+B079,4,fig2,c,20 mV/s pH 11.95,1.6537,-0.056491,x: V vs SHE; y: mA,raster,0.0026,,1.65,-0.05
+B079,4,fig2,c,20 mV/s pH 11.95,1.8273,0.010561,x: V vs SHE; y: mA,raster,0.0202,,1.82,-0.04
+B079,4,fig2,c,20 mV/s pH 11.95,1.9741,0.13908,x: V vs SHE; y: mA,raster,0.0016,,1.97,0.14
+B079,4,fig2,c,20 mV/s pH 11.95,2.1209,0.074818,x: V vs SHE; y: mA,raster,0.0021,,2.12,0.08
+B079,4,fig2,c,80 mV/s pH 11.95,0.016526,-0.014584,x: V vs SHE; y: mA,raster,0.0066,,0.0,-0.01
+B079,4,fig2,c,80 mV/s pH 11.95,0.7595,0.004973,x: V vs SHE; y: mA,raster,0.0060,,0.75,-0.01
+B079,4,fig2,c,80 mV/s pH 11.95,1.2044,0.004973,x: V vs SHE; y: mA,raster,0.0020,,1.2,0.0
+B079,4,fig2,c,80 mV/s pH 11.95,1.498,0.0077668,x: V vs SHE; y: mA,raster,0.0071,,1.49,-0.01
+B079,4,fig2,c,80 mV/s pH 11.95,1.765,0.032911,x: V vs SHE; y: mA,raster,0.0028,,1.76,0.04
+B079,4,fig2,c,80 mV/s pH 11.95,1.9162,0.24804,x: V vs SHE; y: mA,raster,0.0232,,1.91,0.19
+B079,4,fig2,c,80 mV/s pH 11.95,2.0052,0.41008,x: V vs SHE; y: mA,raster,0.0021,,2.0,0.41
+B079,4,fig2,c,80 mV/s pH 11.95,2.0942,0.32626,x: V vs SHE; y: mA,raster,0.0025,,2.09,0.32
+B079,4,fig2,c,80 mV/s pH 11.95,2.1965,0.29832,x: V vs SHE; y: mA,raster,0.0026,,2.19,0.3
+B079,4,fig2,c,300 mV/s pH 11.95,0.016526,-0.00061464,x: V vs SHE; y: mA,raster,0.0066,,0.0,-0.01
+B079,4,fig2,c,300 mV/s pH 11.95,0.7595,-0.01179,x: V vs SHE; y: mA,raster,0.0038,,0.75,-0.01
+B079,4,fig2,c,300 mV/s pH 11.95,1.2044,0.016148,x: V vs SHE; y: mA,raster,0.0065,,1.2,0.0
+B079,4,fig2,c,300 mV/s pH 11.95,1.3646,0.02453,x: V vs SHE; y: mA,raster,0.0022,,1.36,0.03
+B079,4,fig2,c,300 mV/s pH 11.95,1.498,0.052468,x: V vs SHE; y: mA,raster,0.0032,,1.49,0.06
+B079,4,fig2,c,300 mV/s pH 11.95,1.6537,0.13349,x: V vs SHE; y: mA,raster,0.0134,,1.65,0.1
+B079,4,fig2,c,300 mV/s pH 11.95,1.8539,0.37096,x: V vs SHE; y: mA,raster,0.0363,"reading and measurement differ by 3.6 % of the axis range: read (1.85, 0.28), measured (1.854, 0.371)",1.85,0.28
+B079,4,fig2,c,300 mV/s pH 11.95,1.934,0.57212,x: V vs SHE; y: mA,raster,0.0448,"reading and measurement differ by 4.5 % of the axis range: read (1.94, 0.46), measured (1.934, 0.5721)",1.94,0.46
+B079,4,fig2,c,300 mV/s pH 11.95,1.9963,0.83753,x: V vs SHE; y: mA,raster,0.0070,,1.99,0.82
+B079,4,fig2,c,300 mV/s pH 11.95,2.0853,1.0918,x: V vs SHE; y: mA,raster,0.0021,,2.08,1.09
+B079,4,fig2,c,300 mV/s pH 11.95,2.1832,0.98281,x: V vs SHE; y: mA,raster,0.0189,,2.18,1.03
+B079,4,fig2,c,300 mV/s pH 11.95,2.281,0.94649,x: V vs SHE; y: mA,raster,0.0066,,2.28,0.93
+B079,4,fig2,d,pH 2.16,4.4807,0.72154,x: –; y: mA,raster,0.0005,,4.47,0.72
+B079,4,fig2,d,pH 2.16,8.9307,1.1351,x: –; y: mA,raster,0.0016,,8.94,1.14
+B079,4,fig2,d,pH 2.16,17.3,2.1611,x: –; y: mA,raster,0.0030,,17.3,2.17
+B079,4,fig2,d,pH 5.80,4.4638,0.55862,x: –; y: mA,raster,0.0071,,4.47,0.58
+B079,4,fig2,d,pH 5.80,8.9082,1.2724,x: –; y: mA,raster,0.0092,,8.94,1.3
+B079,4,fig2,d,pH 5.80,17.275,2.3655,x: –; y: mA,raster,0.0082,,17.3,2.39
+B079,4,fig2,d,pH 11.95,4.4661,0.12414,x: –; y: mA,raster,0.0014,,4.47,0.12
+B079,4,fig2,d,pH 11.95,8.9275,0.40345,x: –; y: mA,raster,0.0022,,8.94,0.41
+B079,4,fig2,d,pH 11.95,17.296,1.0895,x: –; y: mA,raster,0.0002,,17.3,1.09

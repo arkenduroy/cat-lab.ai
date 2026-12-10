@@ -1,0 +1,22 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B025,4,fig3,,alpha = 0.18,0.10065,6.8672,x: -; y: m2,vector,0.0007,,0.1,6.8
+B025,4,fig3,,alpha = 0.18,0.30082,20.527,x: -; y: m2,vector,0.0008,,0.3,20.5
+B025,4,fig3,,alpha = 0.18,0.50099,34.226,x: -; y: m2,vector,0.0010,,0.5,34.2
+B025,4,fig3,,alpha = 0.18,0.70116,47.945,x: -; y: m2,vector,0.0012,,0.7,47.9
+B025,4,fig3,,alpha = 0.18,0.821,56.096,x: -; y: m2,vector,0.0011,,0.82,56
+B025,4,fig3,,alpha = 0.18,0.90133,63.455,x: -; y: m2,vector,0.0338,"reading and measurement differ by 3.4 % of the axis range: read (0.9, 66.5), measured (0.9013, 63.46)",0.9,66.5
+B025,4,fig3,,alpha = 0.18,0.9702,78.123,x: -; y: m2,vector,0.0014,,0.97,78
+B025,4,fig3,,alpha = 0.37,0.10065,3.2964,x: -; y: m2,vector,0.0006,,0.1,3.3
+B025,4,fig3,,alpha = 0.37,0.20073,6.6454,x: -; y: m2,vector,0.0150,,0.2,8
+B025,4,fig3,,alpha = 0.37,0.4009,13.304,x: -; y: m2,vector,0.0133,,0.4,14.5
+B025,4,fig3,,alpha = 0.37,0.63136,20.982,x: -; y: m2,vector,0.0014,,0.63,21
+B025,4,fig3,,alpha = 0.37,0.80124,28.568,x: -; y: m2,vector,0.0103,,0.8,29.5
+B025,4,fig3,,alpha = 0.37,0.90133,37.159,x: -; y: m2,vector,0.0093,,0.9,38
+B025,4,fig3,,alpha = 0.37,0.9702,51.864,x: -; y: m2,vector,0.0015,,0.97,52
+B025,4,fig3,,alpha = 0.75,0.10065,1.6073,x: -; y: m2,vector,0.0006,,0.1,1.6
+B025,4,fig3,,alpha = 0.75,0.25078,4.0803,x: -; y: m2,vector,0.0009,,0.25,4
+B025,4,fig3,,alpha = 0.75,0.4009,6.8245,x: -; y: m2,vector,0.0053,,0.4,7.3
+B025,4,fig3,,alpha = 0.75,0.60107,11.825,x: -; y: m2,vector,0.0119,,0.6,12.9
+B025,4,fig3,,alpha = 0.75,0.80124,20.424,x: -; y: m2,vector,0.0175,,0.8,22
+B025,4,fig3,,alpha = 0.75,0.90133,29.014,x: -; y: m2,vector,0.0331,"reading and measurement differ by 3.3 % of the axis range: read (0.9, 32), measured (0.9013, 29.01)",0.9,32
+B025,4,fig3,,alpha = 0.75,0.96981,43.57,x: -; y: m2,vector,0.0008,,0.97,43.5

@@ -1,0 +1,10 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N009,4,fig3,a,HPC,HPC,317.37,x: –; y: μmol h-1,raster,0.0009,,HPC,317
+N009,4,fig3,a,FeN4-HPC,FeN4-HPC,52.562,x: –; y: μmol h-1,raster,0.0001,,FeN4-HPC,52.6
+N009,4,fig3,a,FeN2O2-HPC,FeN2O2-HPC,62.542,x: –; y: μmol h-1,raster,0.0001,,FeN2O2-HPC,62.6
+N009,4,fig3,c,HPC,HPC,2.6654,x: –; y: μmol h-1,raster,0.0012,,HPC,2.7
+N009,4,fig3,c,FeN4-HPC,FeN4-HPC,8.2596,x: –; y: μmol h-1,raster,0.0014,,FeN4-HPC,8.3
+N009,4,fig3,c,FeN2O2-HPC,FeN2O2-HPC,24.995,x: –; y: μmol h-1,raster,0.0002,,FeN2O2-HPC,25.0
+N009,4,fig3,d,HPC,HPC,0.17152,x: –; y: h-1,raster,0.0010,,HPC,0.17
+N009,4,fig3,d,FeN4-HPC,FeN4-HPC,1.0204,x: –; y: h-1,raster,0.0003,,FeN4-HPC,1.02
+N009,4,fig3,d,FeN2O2-HPC,FeN2O2-HPC,0.82126,x: –; y: h-1,raster,0.0008,,FeN2O2-HPC,0.82

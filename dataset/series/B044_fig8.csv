@@ -1,0 +1,11 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B044,6,fig8,lower,open circles (lower segment),70.006,0.64236,x: %; y: kWh m-3 order-1,raster,0.0010,,70,0.64
+B044,6,fig8,lower,open circles (lower segment),74.995,0.70392,x: %; y: kWh m-3 order-1,raster,0.0017,,75,0.7
+B044,6,fig8,lower,open circles (lower segment),79.988,1.0248,x: %; y: kWh m-3 order-1,raster,0.0023,,80,1.03
+B044,6,fig8,lower,open circles (lower segment),84.991,1.0547,x: %; y: kWh m-3 order-1,raster,0.0021,,85,1.05
+B044,6,fig8,lower,open circles (lower segment),89.991,1.1741,x: %; y: kWh m-3 order-1,raster,0.0018,,90,1.17
+B044,6,fig8,upper,filled circles (upper segment),69.997,52.067,x: %; y: kWh m-3 order-1,raster,0.0024,,70,52.2
+B044,6,fig8,upper,filled circles (upper segment),74.991,48.05,x: %; y: kWh m-3 order-1,raster,0.0009,,75,48
+B044,6,fig8,upper,filled circles (upper segment),79.994,41.369,x: %; y: kWh m-3 order-1,raster,0.0012,,80,41.3
+B044,6,fig8,upper,filled circles (upper segment),84.993,35.998,x: %; y: kWh m-3 order-1,raster,0.0003,,85,36
+B044,6,fig8,upper,filled circles (upper segment),89.986,28.9,x: %; y: kWh m-3 order-1,raster,0.0054,,90,28.6

@@ -1,0 +1,25 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B019,3,fig3,,curve 1,0.027145,0.9733,x: m3 mol-1; y: -,raster,0.0054,,0,0.9
+B019,3,fig3,,curve 1,1.0032,2.9198,x: m3 mol-1; y: -,raster,0.0006,,1,2.9
+B019,3,fig3,,curve 1,2.0007,4.9149,x: m3 mol-1; y: -,raster,0.0004,,2,4.9
+B019,3,fig3,,curve 1,3.0053,6.8614,x: m3 mol-1; y: -,raster,0.0015,,3,6.8
+B019,3,fig3,,curve 1,4.0098,8.8565,x: m3 mol-1; y: -,raster,0.0020,,4,8.8
+B019,3,fig3,,curve 1,4.9325,10.754,x: m3 mol-1; y: -,raster,0.0135,,5,10.8
+B019,3,fig3,,curve 2,0.027145,0.9733,x: m3 mol-1; y: -,raster,0.0054,,0,0.9
+B019,3,fig3,,curve 2,1.0032,3.9417,x: m3 mol-1; y: -,raster,0.0010,,1,3.9
+B019,3,fig3,,curve 2,2.0007,6.91,x: m3 mol-1; y: -,raster,0.0028,,2,6.8
+B019,3,fig3,,curve 2,3.0053,9.8784,x: m3 mol-1; y: -,raster,0.0020,,3,9.8
+B019,3,fig3,,curve 2,4.0098,12.944,x: m3 mol-1; y: -,raster,0.0061,,4,12.7
+B019,3,fig3,,curve 2,4.9574,15.718,x: m3 mol-1; y: -,raster,0.0085,,5,15.7
+B019,3,fig3,,curve 3,0.027145,0.9733,x: m3 mol-1; y: -,raster,0.0054,,0,0.9
+B019,3,fig3,,curve 3,1.0032,4.9149,x: m3 mol-1; y: -,raster,0.0006,,1,4.9
+B019,3,fig3,,curve 3,2.0007,8.9051,x: m3 mol-1; y: -,raster,0.0001,,2,8.9
+B019,3,fig3,,curve 3,3.0053,12.944,x: m3 mol-1; y: -,raster,0.0036,,3,12.8
+B019,3,fig3,,curve 3,4.0098,16.886,x: m3 mol-1; y: -,raster,0.0021,,4,16.8
+B019,3,fig3,,curve 3,4.9681,20.779,x: m3 mol-1; y: -,raster,0.0064,,5,20.8
+B019,3,fig3,,curve 4,0.027145,0.9733,x: m3 mol-1; y: -,raster,0.0054,,0,0.9
+B019,3,fig3,,curve 4,1.0032,6.9587,x: m3 mol-1; y: -,raster,0.0015,,1,6.9
+B019,3,fig3,,curve 4,2.0007,12.944,x: m3 mol-1; y: -,raster,0.0036,,2,12.8
+B019,3,fig3,,curve 4,3.0053,18.929,x: m3 mol-1; y: -,raster,0.0032,,3,18.8
+B019,3,fig3,,curve 4,4.0098,24.915,x: m3 mol-1; y: -,raster,0.0054,,4,24.7
+B019,3,fig3,,curve 4,5,30.7,x: m3 mol-1; y: -,reading,,not measured: no mark found at the reader's position,5,30.7

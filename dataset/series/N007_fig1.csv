@@ -1,0 +1,59 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N007,2,fig1,b,PMS,-0.032156,0.99458,x: min; y: –,vector,0.0052,,0,1.0
+N007,2,fig1,b,PMS,1.9709,0.99193,x: min; y: –,vector,0.0029,,2,0.995
+N007,2,fig1,b,PMS,4.9676,0.97732,x: min; y: –,vector,0.0073,,5,0.985
+N007,2,fig1,b,PMS,7.9757,0.99026,x: min; y: –,vector,0.0045,,8,0.995
+N007,2,fig1,b,PMS,9.9673,0.99138,x: min; y: –,vector,0.0035,,10,0.995
+N007,2,fig1,b,PMS,14.975,0.9776,x: min; y: –,vector,0.0023,,15,0.98
+N007,2,fig1,b,PMS,19.974,0.98121,x: min; y: –,vector,0.0036,,20,0.985
+N007,2,fig1,b,PMS,29.974,0.97983,x: min; y: –,vector,0.0049,,30,0.985
+N007,2,fig1,b,Pt(*OH),-0.030292,0.99465,x: min; y: –,vector,0.0051,,0,1.0
+N007,2,fig1,b,Pt(*OH),1.9727,0.98045,x: min; y: –,vector,0.0091,,2,0.99
+N007,2,fig1,b,Pt(*OH),4.9695,0.95277,x: min; y: –,vector,0.0021,,5,0.955
+N007,2,fig1,b,Pt(*OH),7.974,0.92257,x: min; y: –,vector,0.0023,,8,0.925
+N007,2,fig1,b,Pt(*OH),9.9692,0.91144,x: min; y: –,vector,0.0034,,10,0.915
+N007,2,fig1,b,Pt(*OH),14.976,0.87054,x: min; y: –,vector,0.0043,,15,0.875
+N007,2,fig1,b,Pt(*OH),19.976,0.83729,x: min; y: –,vector,0.0026,,20,0.84
+N007,2,fig1,b,Pt(*OH),29.976,0.7616,x: min; y: –,vector,0.0032,,30,0.765
+N007,2,fig1,b,Pt(*OH)+PMS,-0.032067,1.0007,x: min; y: –,vector,0.0010,,0,1.0
+N007,2,fig1,b,Pt(*OH)+PMS,1.9708,0.91583,x: min; y: –,vector,0.0009,,2,0.915
+N007,2,fig1,b,Pt(*OH)+PMS,4.9947,0.78511,x: min; y: –,raster,0.0047,,5,0.79
+N007,2,fig1,b,Pt(*OH)+PMS,7.9739,0.6656,x: min; y: –,vector,0.0008,,8,0.665
+N007,2,fig1,b,Pt(*OH)+PMS,9.9674,0.60313,x: min; y: –,vector,0.0030,,10,0.6
+N007,2,fig1,b,Pt(*OH)+PMS,14.975,0.44501,x: min; y: –,vector,0.0008,,15,0.445
+N007,2,fig1,b,Pt(*OH)+PMS,19.974,0.34677,x: min; y: –,vector,0.0031,,20,0.35
+N007,2,fig1,b,Pt(*OH)+PMS,29.974,0.19777,x: min; y: –,vector,0.0021,,30,0.2
+N007,2,fig1,d,"k_obs, CBZ",0.1,0.0085038,x: mM; y: min-1,raster,0.0001,,0.1,0.009
+N007,2,fig1,d,"k_obs, CBZ",0.5,0.019131,x: mM; y: min-1,raster,0.0018,,0.5,0.012
+N007,2,fig1,d,"k_obs, CBZ",1,0.029758,x: mM; y: min-1,raster,0.0034,,1,0.016
+N007,2,fig1,d,"k_obs, CBZ",5,0.061639,x: mM; y: min-1,raster,0.0017,,5,0.055
+N007,2,fig1,d,"k_obs, CBZ",10,0.16791,x: mM; y: min-1,raster,0.0015,,10,0.162
+N007,2,fig1,d,"k_obs, CBZ",20,0.34857,x: mM; y: min-1,raster,0.0009,,20,0.345
+N007,2,fig1,d,"k_obs, CBZ",50,0.93305,x: mM; y: min-1,raster,0.0018,,50,0.926
+N007,2,fig1,d,"k_obs, CBZ",100,2.1445,x: mM; y: min-1,raster,0.0019,,100,2.137
+N007,2,fig1,d,PMS (Ct/C0),0.1,0.99877,x: mM; y: –,raster,0.0081,,0.1,0.99
+N007,2,fig1,d,PMS (Ct/C0),0.5,1.0002,x: mM; y: –,raster,0.0095,,0.5,0.99
+N007,2,fig1,d,PMS (Ct/C0),1,0.9916,x: mM; y: –,raster,0.0108,,1,0.98
+N007,2,fig1,d,PMS (Ct/C0),5,0.96867,x: mM; y: –,raster,0.0080,,5,0.96
+N007,2,fig1,d,PMS (Ct/C0),10,0.9916,x: mM; y: –,raster,0.0108,,10,0.98
+N007,2,fig1,d,PMS (Ct/C0),20,0.99734,x: mM; y: –,raster,0.0161,,20,0.98
+N007,2,fig1,d,PMS (Ct/C0),50,0.99447,x: mM; y: –,raster,0.0134,,50,0.98
+N007,2,fig1,d,PMS (Ct/C0),100,0.99447,x: mM; y: –,raster,0.0134,,100,0.98
+N007,2,fig1,e,CBZ,-0.029619,0.99529,x: h; y: –,vector,0.0045,hidden behind another marker (the reader's note),0,1.0
+N007,2,fig1,e,CBZ,0.47008,0.93303,x: h; y: –,vector,0.0029,,0.5,0.93
+N007,2,fig1,e,CBZ,0.96978,0.92202,x: h; y: –,vector,0.0028,,1,0.925
+N007,2,fig1,e,CBZ,1.9726,0.8755,x: h; y: –,vector,0.0009,,2,0.875
+N007,2,fig1,e,CBZ,3.9677,0.79958,x: h; y: –,vector,0.0010,,4,0.8
+N007,2,fig1,e,CBZ,7.9722,0.64886,x: h; y: –,vector,0.0011,,8,0.65
+N007,2,fig1,e,CBZ,11.969,0.53547,x: h; y: –,vector,0.0010,,12,0.535
+N007,2,fig1,e,CBZ,23.979,0.22457,x: h; y: –,vector,0.0007,,24,0.225
+N007,2,fig1,e,PMS,-0.031431,0.99536,x: h; y: –,vector,0.0044,,0,1.0
+N007,2,fig1,e,PMS,0.46827,0.99773,x: h; y: –,vector,0.0022,,0.5,1.0
+N007,2,fig1,e,PMS,0.96797,1.0051,x: h; y: –,vector,0.0047,,1,1.01
+N007,2,fig1,e,PMS,1.9708,1.0033,x: h; y: –,vector,0.0064,,2,1.01
+N007,2,fig1,e,PMS,3.9695,1.0048,x: h; y: –,vector,0.0049,,4,1.01
+N007,2,fig1,e,PMS,7.974,0.98603,x: h; y: –,vector,0.0038,,8,0.99
+N007,2,fig1,e,PMS,11.971,0.98463,x: h; y: –,vector,0.0009,,12,0.985
+N007,2,fig1,e,PMS,23.977,0.99968,x: h; y: –,vector,0.0007,,24,1.0
+N007,2,fig1,e,TOC,7.1054e-15,0.99746,x: h; y: –,vector,0.0024,,0,1.0
+N007,2,fig1,e,TOC,23.986,0.62246,x: h; y: –,vector,0.0023,,24,0.62

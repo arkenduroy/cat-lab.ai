@@ -1,0 +1,41 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N006,4,fig3,a,adsorption,0,1,x: min; y: –,reading,,not measured: no mark found at the reader's position,0,1
+N006,4,fig3,a,adsorption,29.922,0.99863,x: min; y: –,raster,0.0012,,30,1.0
+N006,4,fig3,a,adsorption,59.952,0.99541,x: min; y: –,raster,0.0042,,60,1.0
+N006,4,fig3,a,adsorption,89.729,0.97993,x: min; y: –,raster,0.0036,,90,0.976
+N006,4,fig3,a,adsorption,119.95,0.97431,x: min; y: –,raster,0.0015,,120,0.976
+N006,4,fig3,a,H*/GDE (N2),0,1,x: min; y: –,reading,,not measured: no mark found at the reader's position,0,1
+N006,4,fig3,a,H*/GDE (N2),30,0.97,x: min; y: –,reading,,not measured: no mark found at the reader's position,30,0.97
+N006,4,fig3,a,H*/GDE (N2),59.184,0.972,x: min; y: –,raster,0.0064,,60,0.965
+N006,4,fig3,a,H*/GDE (N2),90.006,0.93972,x: min; y: –,raster,0.0094,,90,0.95
+N006,4,fig3,a,H*/GDE (N2),119.95,0.93945,x: min; y: –,raster,0.0040,,120,0.935
+N006,4,fig3,a,H*,0,1,x: min; y: –,reading,,not measured: no mark found at the reader's position,0,1
+N006,4,fig3,a,H*,29.963,0.96905,x: min; y: –,raster,0.0009,,30,0.97
+N006,4,fig3,a,H*,60.036,0.95596,x: min; y: –,raster,0.0009,,60,0.955
+N006,4,fig3,a,H*,89.946,0.9578,x: min; y: –,raster,0.0020,,90,0.96
+N006,4,fig3,a,H*,119.95,0.90826,x: min; y: –,raster,0.0016,,120,0.91
+N006,4,fig3,a,GDE,-0.031279,0.99897,x: min; y: –,raster,0.0009,,0,1
+N006,4,fig3,a,GDE,29.946,0.93761,x: min; y: –,raster,0.0022,,30,0.94
+N006,4,fig3,a,GDE,60.019,0.89894,x: min; y: –,raster,0.0010,,60,0.9
+N006,4,fig3,a,GDE,89.946,0.82385,x: min; y: –,raster,0.0010,,90,0.825
+N006,4,fig3,a,GDE,119.95,0.82389,x: min; y: –,raster,0.0010,,120,0.825
+N006,4,fig3,a,H*/GDE (O2),-0.040874,0.99892,x: min; y: –,raster,0.0010,,0,1
+N006,4,fig3,a,H*/GDE (O2),29.946,0.74128,x: min; y: –,raster,0.0012,,30,0.74
+N006,4,fig3,a,H*/GDE (O2),60.01,0.49882,x: min; y: –,raster,0.0007,,60,0.498
+N006,4,fig3,a,H*/GDE (O2),89.956,0.28726,x: min; y: –,raster,0.0003,,90,0.287
+N006,4,fig3,a,H*/GDE (O2),119.88,0.17334,x: min; y: –,raster,0.0009,,120,0.173
+N006,4,fig3,b,GDE,-0.093083,-0.020423,x: min; y: mM,raster,0.0009,,0,0
+N006,4,fig3,b,GDE,30.031,6.1772,x: min; y: mM,raster,0.0012,,30,6.15
+N006,4,fig3,b,GDE,59.982,10.44,x: min; y: mM,raster,0.0018,,60,10.4
+N006,4,fig3,b,GDE,89.933,13.059,x: min; y: mM,raster,0.0005,,90,13.05
+N006,4,fig3,b,GDE,120.0,15.702,x: min; y: mM,raster,0.0001,,120,15.7
+N006,4,fig3,b,H*/GDE (N2),0,0,x: min; y: mM,reading,,not measured: no mark found at the reader's position,0,0
+N006,4,fig3,b,H*/GDE (N2),30,0,x: min; y: mM,reading,,not measured: no mark found at the reader's position,30,0
+N006,4,fig3,b,H*/GDE (N2),60,0,x: min; y: mM,reading,,not measured: no mark found at the reader's position,60,0
+N006,4,fig3,b,H*/GDE (N2),90,0,x: min; y: mM,reading,,not measured: no mark found at the reader's position,90,0
+N006,4,fig3,b,H*/GDE (N2),120,0,x: min; y: mM,reading,,not measured: no mark found at the reader's position,120,0
+N006,4,fig3,b,H*/GDE (O2),-0.035794,-0.011009,x: min; y: mM,raster,0.0005,,0,0
+N006,4,fig3,b,H*/GDE (O2),29.982,0.0067023,x: min; y: mM,raster,0.0003,,30,0
+N006,4,fig3,b,H*/GDE (O2),59.966,0.0062457,x: min; y: mM,raster,0.0003,,60,0
+N006,4,fig3,b,H*/GDE (O2),89.907,0.024696,x: min; y: mM,raster,0.0011,,90,0
+N006,4,fig3,b,H*/GDE (O2),119.99,0.0058936,x: min; y: mM,raster,0.0003,,120,0

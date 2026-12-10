@@ -1,0 +1,73 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B037,5,fig6,a,black filled square,-0.0074155,0.092519,x: min; y: %,vector,0.0009,,0.0,0.0
+B037,5,fig6,a,black filled square,1.9961,23.632,x: min; y: %,vector,0.0051,,2.0,23.1
+B037,5,fig6,a,black filled square,3.996,37.345,x: min; y: %,vector,0.0033,,4.01,37.0
+B037,5,fig6,a,black filled square,5.9995,53.14,x: min; y: %,vector,0.0042,,6.01,52.7
+B037,5,fig6,a,black filled square,7.9995,65.405,x: min; y: %,vector,0.0020,,8.02,65.2
+B037,5,fig6,a,black filled square,10.003,80.489,x: min; y: %,vector,0.0037,,10.02,80.1
+B037,5,fig6,a,black filled square,12.003,93.313,x: min; y: %,vector,0.0030,,12.03,93.0
+B037,5,fig6,a,black filled square,14.006,97.883,x: min; y: %,vector,0.0013,,14.03,97.8
+B037,5,fig6,a,black filled square,16.006,98.239,x: min; y: %,vector,0.0018,,16.04,98.2
+B037,5,fig6,a,red filled circle,-0.007368,0.09253,x: min; y: %,vector,0.0009,,0.0,0.0
+B037,5,fig6,a,red filled circle,1.9961,29.092,x: min; y: %,vector,0.0037,,2.0,28.7
+B037,5,fig6,a,red filled circle,3.996,54.461,x: min; y: %,vector,0.0034,,4.01,54.1
+B037,5,fig6,a,red filled circle,5.9995,86.05,x: min; y: %,vector,0.0033,,6.01,85.7
+B037,5,fig6,a,red filled circle,7.9994,94.709,x: min; y: %,vector,0.0020,,8.02,94.5
+B037,5,fig6,a,red filled circle,10.003,96.233,x: min; y: %,vector,0.0051,,10.02,95.7
+B037,5,fig6,a,red filled circle,12.003,95.725,x: min; y: %,vector,0.0031,,12.03,95.4
+B037,5,fig6,a,red filled circle,14.006,96.259,x: min; y: %,vector,0.0025,,14.03,96.0
+B037,5,fig6,a,red filled circle,16.006,96.817,x: min; y: %,vector,0.0030,,16.04,96.5
+B037,5,fig6,a,blue filled up triangle,-0.0073673,0.43566,x: min; y: %,vector,0.0042,,0.0,0.0
+B037,5,fig6,a,blue filled up triangle,1.996,25.347,x: min; y: %,vector,0.0062,,2.0,24.7
+B037,5,fig6,a,blue filled up triangle,3.996,38.602,x: min; y: %,vector,0.0048,,4.01,38.1
+B037,5,fig6,a,blue filled up triangle,5.9995,59.502,x: min; y: %,vector,0.0048,,6.01,59.0
+B037,5,fig6,a,blue filled up triangle,7.9995,77.988,x: min; y: %,vector,0.0056,,8.02,77.4
+B037,5,fig6,a,blue filled up triangle,10.003,94.976,x: min; y: %,vector,0.0009,,10.02,94.9
+B037,5,fig6,a,blue filled up triangle,12.003,98.201,x: min; y: %,vector,0.0038,,12.03,97.8
+B037,5,fig6,a,blue filled up triangle,14.006,98.455,x: min; y: %,vector,0.0043,,14.03,98.0
+B037,5,fig6,a,blue filled up triangle,16.006,99.014,x: min; y: %,vector,0.0049,,16.04,98.5
+B037,5,fig6,a,green filled down triangle,-0.0073676,-0.27546,x: min; y: %,vector,0.0026,,0.0,0.0
+B037,5,fig6,a,green filled down triangle,1.996,33.168,x: min; y: %,vector,0.0035,,2.0,32.8
+B037,5,fig6,a,green filled down triangle,3.996,50.69,x: min; y: %,vector,0.0009,,4.01,50.6
+B037,5,fig6,a,green filled down triangle,5.9995,69.989,x: min; y: %,vector,0.0018,,6.01,69.8
+B037,5,fig6,a,green filled down triangle,7.9995,94.011,x: min; y: %,vector,0.0011,,8.02,93.9
+B037,5,fig6,a,green filled down triangle,10.003,96.728,x: min; y: %,vector,0.0022,,10.02,96.5
+B037,5,fig6,a,green filled down triangle,12.003,97.439,x: min; y: %,vector,0.0015,,12.03,97.5
+B037,5,fig6,a,green filled down triangle,14.006,97.896,x: min; y: %,vector,0.0013,,14.03,98.0
+B037,5,fig6,a,green filled down triangle,16.006,98.353,x: min; y: %,vector,0.0018,,16.04,98.3
+B037,5,fig6,b,black filled square,-0.00010806,1.0007,x: mA h/L; y: –,vector,0.0012,,0.0,1.002
+B037,5,fig6,b,black filled square,2.3994,0.76501,x: mA h/L; y: –,vector,0.0000,,2.4,0.765
+B037,5,fig6,b,black filled square,4.7987,0.62787,x: mA h/L; y: –,vector,0.0001,,4.8,0.628
+B037,5,fig6,b,black filled square,7.1982,0.46991,x: mA h/L; y: –,vector,0.0001,,7.2,0.47
+B037,5,fig6,b,black filled square,9.5976,0.34721,x: mA h/L; y: –,vector,0.0011,,9.6,0.346
+B037,5,fig6,b,black filled square,11.997,0.19613,x: mA h/L; y: –,vector,0.0010,,12.0,0.195
+B037,5,fig6,b,black filled square,14.396,0.067917,x: mA h/L; y: –,vector,0.0017,,14.4,0.066
+B037,5,fig6,b,black filled square,16.796,0.054779,x: mA h/L; y: –,vector,0.0007,,16.8,0.054
+B037,5,fig6,b,black filled square,19.195,0.044539,x: mA h/L; y: –,vector,0.0014,,19.2,0.043
+B037,5,fig6,b,red filled circle,-5.2498e-05,1.0007,x: mA h/L; y: –,vector,0.0012,,0.0,1.002
+B037,5,fig6,b,red filled circle,2.3994,0.71036,x: mA h/L; y: –,vector,0.0003,,2.4,0.71
+B037,5,fig6,b,red filled circle,4.7987,0.45677,x: mA h/L; y: –,vector,0.0007,,4.8,0.456
+B037,5,fig6,b,red filled circle,7.1982,0.14069,x: mA h/L; y: –,vector,0.0015,,7.2,0.139
+B037,5,fig6,b,red filled circle,9.5976,0.053987,x: mA h/L; y: –,vector,0.0018,,9.6,0.052
+B037,5,fig6,b,red filled circle,11.997,0.044007,x: mA h/L; y: –,vector,0.0018,,12.0,0.042
+B037,5,fig6,b,red filled circle,14.396,0.039017,x: mA h/L; y: –,vector,0.0018,,14.4,0.037
+B037,5,fig6,b,red filled circle,16.796,0.035343,x: mA h/L; y: –,vector,0.0021,,16.8,0.033
+B037,5,fig6,b,red filled circle,19.195,0.032972,x: mA h/L; y: –,vector,0.0027,,19.2,0.03
+B037,5,fig6,b,blue filled up triangle,-0.00010806,1.0038,x: mA h/L; y: –,vector,0.0017,,0.0,1.002
+B037,5,fig6,b,blue filled up triangle,2.3994,0.7545,x: mA h/L; y: –,vector,0.0005,,2.4,0.755
+B037,5,fig6,b,blue filled up triangle,4.7989,0.62156,x: mA h/L; y: –,vector,0.0005,,4.8,0.621
+B037,5,fig6,b,blue filled up triangle,7.1982,0.41237,x: mA h/L; y: –,vector,0.0022,,7.2,0.41
+B037,5,fig6,b,blue filled up triangle,9.5976,0.22793,x: mA h/L; y: –,vector,0.0018,,9.6,0.226
+B037,5,fig6,b,blue filled up triangle,11.997,0.057662,x: mA h/L; y: –,vector,0.0070,,12.0,0.05
+B037,5,fig6,b,blue filled up triangle,14.396,0.025356,x: mA h/L; y: –,vector,0.0058,,14.4,0.019
+B037,5,fig6,b,blue filled up triangle,16.796,0.025356,x: mA h/L; y: –,vector,0.0076,,16.8,0.017
+B037,5,fig6,b,blue filled up triangle,19.195,0.024564,x: mA h/L; y: –,vector,0.0069,,19.2,0.017
+B037,5,fig6,b,green filled down triangle,-5.0815e-05,0.99727,x: mA h/L; y: –,vector,0.0043,,0.0,1.002
+B037,5,fig6,b,green filled down triangle,2.3993,0.66281,x: mA h/L; y: –,vector,0.0011,,2.4,0.664
+B037,5,fig6,b,green filled down triangle,4.7987,0.48752,x: mA h/L; y: –,vector,0.0005,,4.8,0.487
+B037,5,fig6,b,green filled down triangle,7.1982,0.29414,x: mA h/L; y: –,vector,0.0001,,7.2,0.294
+B037,5,fig6,b,green filled down triangle,9.5976,0.053211,x: mA h/L; y: –,vector,0.0011,,9.6,0.052
+B037,5,fig6,b,green filled down triangle,11.997,0.026407,x: mA h/L; y: –,vector,0.0033,,12.0,0.03
+B037,5,fig6,b,green filled down triangle,14.396,0.019314,x: mA h/L; y: –,vector,0.0003,,14.4,0.019
+B037,5,fig6,b,green filled down triangle,16.796,0.014584,x: mA h/L; y: –,vector,0.0013,,16.8,0.016
+B037,5,fig6,b,green filled down triangle,19.195,0.010386,x: mA h/L; y: –,vector,0.0015,,19.2,0.012

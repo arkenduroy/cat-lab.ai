@@ -1,0 +1,36 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B073,7,fig8,a,(BSCF/ABf)centrifuged,0.0019128,1059.1,x: S cm-1; y: µA cm-2 oxide,raster,0.0105,,0.00215,964.0
+B073,7,fig8,a,PBCO,5.915e-06,224.86,x: S cm-1; y: µA cm-2 oxide,raster,0.0056,,6.76e-06,230.0
+B073,7,fig8,a,LaFeO3-d,8.9007e-09,2.0292,x: S cm-1; y: µA cm-2 oxide,raster,0.0070,,9.66e-09,2.16
+B073,7,fig8,a,LaCrO3-d,6.1718e-07,1.0949,x: S cm-1; y: µA cm-2 oxide,raster,0.0065,,6.87e-07,1.16
+B073,7,fig8,a,LaMnO3-d,0.00026745,0.57393,x: S cm-1; y: µA cm-2 oxide,raster,0.0117,,0.000353,0.598
+B073,7,fig8,a,LaCoO3-d,2.6331e-05,10.087,x: S cm-1; y: µA cm-2 oxide,raster,0.0030,,2.83e-05,10.1
+B073,7,fig8,a,La0.8Sr0.2CoO3-d,0.017135,62.098,x: S cm-1; y: µA cm-2 oxide,raster,0.0061,,0.0198,61.3
+B073,7,fig8,a,La0.4Sr0.6CoO3-d,0.15552,57.849,x: S cm-1; y: µA cm-2 oxide,raster,0.0065,,0.138,61.3
+B073,7,fig8,a,La0.6Sr0.4CoO3-d,0.081338,60.319,x: S cm-1; y: µA cm-2 oxide,raster,0.0139,hidden behind another marker (the reader's note),0.113,61.3
+B073,7,fig8,a,La0.2Sr0.8CoO3-d,0.20634,77.488,x: S cm-1; y: µA cm-2 oxide,raster,0.0062,,0.239,76.4
+B073,7,fig8,a,LaNiO3-d,0.72012,26.802,x: S cm-1; y: µA cm-2 oxide,raster,0.0082,,0.843,24.9
+B073,7,fig8,a,BSCF,0.0027545,31.699,x: S cm-1; y: µA cm-2 oxide,raster,0.0112,,0.00359,29.9
+B073,7,fig8,b,(BSCF/ABf)centrifuged,0.74583,1068.2,x: δ; y: µA cm-2 oxide,raster,0.0115,,0.744,964.0
+B073,7,fig8,b,PBCO,0.25096,255.84,x: δ; y: µA cm-2 oxide,raster,0.0119,,0.251,230.0
+B073,7,fig8,b,LaFeO3-d,0.015025,2.0837,x: δ; y: µA cm-2 oxide,raster,0.0062,,0.00974,2.16
+B073,7,fig8,b,LaCrO3-d,0.02622,1.094,x: δ; y: µA cm-2 oxide,raster,0.0085,,0.0256,1.18
+B073,7,fig8,b,LaMnO3-d,0.016042,0.59025,x: δ; y: µA cm-2 oxide,raster,0.0059,,0.011,0.598
+B073,7,fig8,b,LaCoO3-d,0.004878,9.3442,x: δ; y: µA cm-2 oxide,raster,0.0087,,0.00974,10.1
+B073,7,fig8,b,La0.8Sr0.2CoO3-d,0.017693,59.478,x: δ; y: µA cm-2 oxide,raster,0.0079,,0.011,61.3
+B073,7,fig8,b,La0.4Sr0.6CoO3-d,0.056707,61.182,x: δ; y: µA cm-2 oxide,raster,0.0066,,0.0511,61.3
+B073,7,fig8,b,La0.6Sr0.4CoO3-d,0.070122,60.071,x: δ; y: µA cm-2 oxide,raster,0.0122,hidden behind another marker (the reader's note),0.0597,61.3
+B073,7,fig8,b,La0.2Sr0.8CoO3-d,0.1464,73.448,x: δ; y: µA cm-2 oxide,raster,0.0075,,0.14,76.4
+B073,7,fig8,b,LaNiO3-d,0.1422,23.228,x: δ; y: µA cm-2 oxide,raster,0.0078,,0.141,24.9
+B073,7,fig8,b,BSCF,0.65976,30.206,x: δ; y: µA cm-2 oxide,raster,0.0011,,0.66,29.9
+B073,7,fig8,c,(BSCF/ABf)centrifuged,1.5327,1061.4,x: V vs. RHE; y: µA cm-2 oxide,raster,0.0128,,1.53,947.0
+B073,7,fig8,c,PBCO,1.4403,258.81,x: V vs. RHE; y: µA cm-2 oxide,raster,0.0108,,1.44,235.0
+B073,7,fig8,c,LaFeO3-d,3.0459,2.0395,x: V vs. RHE; y: µA cm-2 oxide,raster,0.0064,,3.04,2.16
+B073,7,fig8,c,LaCrO3-d,3.5389,1.0846,x: V vs. RHE; y: µA cm-2 oxide,raster,0.0075,,3.54,1.16
+B073,7,fig8,c,La0.6Sr0.4CoO3-d,1.4541,61.054,x: V vs. RHE; y: µA cm-2 oxide,raster,0.0075,,1.43,62.9
+B073,7,fig8,c,La0.8Sr0.2CoO3-d,1.4962,53.371,x: V vs. RHE; y: µA cm-2 oxide,raster,0.0122,hidden behind another marker (the reader's note),1.51,59.5
+B073,7,fig8,c,La0.4Sr0.6CoO3-d,1.5783,60.354,x: V vs. RHE; y: µA cm-2 oxide,raster,0.0120,hidden behind another marker (the reader's note),1.54,60.6
+B073,7,fig8,c,La0.2Sr0.8CoO3-d,1.4931,71.969,x: V vs. RHE; y: µA cm-2 oxide,raster,0.0054,hidden behind another marker (the reader's note),1.51,75.5
+B073,7,fig8,c,LaNiO3-d,1.4446,23.671,x: V vs. RHE; y: µA cm-2 oxide,raster,0.0066,,1.44,25.1
+B073,7,fig8,c,BSCF,1.8096,30.488,x: V vs. RHE; y: µA cm-2 oxide,raster,0.0011,,1.81,30.8
+B073,7,fig8,c,LaCoO3-d,1.7239,9.6576,x: V vs. RHE; y: µA cm-2 oxide,raster,0.0061,,1.71,10.2

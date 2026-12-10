@@ -1,0 +1,71 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N015,5,fig3,a,30 mM ClO-,-0.033204,149.08,x: min; y: mg L-1,raster,0.0046,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",0,150
+N015,5,fig3,a,30 mM ClO-,9.869,217.85,x: min; y: mg L-1,raster,0.0021,,10,218
+N015,5,fig3,a,30 mM ClO-,19.911,170.49,x: min; y: mg L-1,raster,0.0025,,20,170
+N015,5,fig3,a,30 mM ClO-,29.873,154.03,x: min; y: mg L-1,raster,0.0101,,30,152
+N015,5,fig3,a,30 mM ClO-,40.0,148.6,x: min; y: mg L-1,raster,0.0080,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",40,147
+N015,5,fig3,a,30 mM ClO-,49.978,149.73,x: min; y: mg L-1,raster,0.0013,,50,150
+N015,5,fig3,a,30 mM ClO-,59.882,151.58,x: min; y: mg L-1,raster,0.0179,,60,148
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO2-,0,150,x: min; y: mg L-1,reading,,not measured: no mark found at the reader's position,0,150
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO2-,10.02,181.0,x: min; y: mg L-1,raster,0.0051,,10,182
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO2-,20.051,161.18,x: min; y: mg L-1,raster,0.0059,,20,160
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO2-,30,150,x: min; y: mg L-1,reading,,not measured: no mark found at the reader's position,30,150
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO2-,40.016,146.74,x: min; y: mg L-1,raster,0.0163,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",40,150
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO2-,49.887,154.53,x: min; y: mg L-1,raster,0.0127,,50,152
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO2-,60.758,148.67,x: min; y: mg L-1,raster,0.0120,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",60,150
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO3-,0.084514,153.12,x: min; y: mg L-1,raster,0.0056,,0,152
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO3-,9.9783,185.26,x: min; y: mg L-1,raster,0.0013,,10,185
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO3-,20.077,157.39,x: min; y: mg L-1,raster,0.0030,,20,158
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO3-,29.613,148.0,x: min; y: mg L-1,raster,0.0061,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",30,149
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO3-,40.018,155.64,x: min; y: mg L-1,raster,0.0132,,40,153
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO3-,49.931,146.53,x: min; y: mg L-1,raster,0.0123,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",50,149
+N015,5,fig3,a,20 mM ClO- + 10 mM ClO3-,59.568,145.75,x: min; y: mg L-1,raster,0.0069,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",60,147
+N015,5,fig3,a,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,-0.033204,149.08,x: min; y: mg L-1,raster,0.0046,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",0,150
+N015,5,fig3,a,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,9.9803,192.38,x: min; y: mg L-1,raster,0.0019,,10,192
+N015,5,fig3,a,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,19.991,167.43,x: min; y: mg L-1,raster,0.0021,,20,167
+N015,5,fig3,a,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,29.842,153.8,x: min; y: mg L-1,raster,0.0040,,30,153
+N015,5,fig3,a,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,39.978,149.45,x: min; y: mg L-1,raster,0.0023,,40,149
+N015,5,fig3,a,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,49.98,149.79,x: min; y: mg L-1,raster,0.0189,,50,146
+N015,5,fig3,a,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,59.856,151.48,x: min; y: mg L-1,raster,0.0074,,60,150
+N015,5,fig3,a,TOC,-0.054557,54.718,x: min; y: mg L-1,raster,0.0036,,0,54
+N015,5,fig3,a,TOC,9.7596,54.507,x: min; y: mg L-1,raster,0.0038,,10,54
+N015,5,fig3,a,TOC,19.58,54.507,x: min; y: mg L-1,raster,0.0067,,20,53.5
+N015,5,fig3,a,TOC,29.505,54.718,x: min; y: mg L-1,raster,0.0079,,30,54.5
+N015,5,fig3,a,TOC,39.332,55.352,x: min; y: mg L-1,raster,0.0106,,40,55
+N015,5,fig3,a,TOC,49.183,55.327,x: min; y: mg L-1,raster,0.0130,,50,55
+N015,5,fig3,a,TOC,59.025,55.34,x: min; y: mg L-1,raster,0.0155,,60,55
+N015,5,fig3,c,30 mM ClO-,-0.061553,147.33,x: min; y: mg L-1,raster,0.0128,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",0,150
+N015,5,fig3,c,30 mM ClO-,9.9764,208.01,x: min; y: mg L-1,raster,0.0004,,10,208
+N015,5,fig3,c,30 mM ClO-,19.905,171.84,x: min; y: mg L-1,raster,0.0015,,20,172
+N015,5,fig3,c,30 mM ClO-,29.89,156.4,x: min; y: mg L-1,raster,0.0067,,30,155
+N015,5,fig3,c,30 mM ClO-,39.932,151.31,x: min; y: mg L-1,raster,0.0015,,40,151
+N015,5,fig3,c,30 mM ClO-,50.024,147.57,x: min; y: mg L-1,raster,0.0020,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",50,148
+N015,5,fig3,c,30 mM ClO-,59.796,148.59,x: min; y: mg L-1,raster,0.0032,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",60,149
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO2-,-0.062986,150.88,x: min; y: mg L-1,raster,0.0010,,0,151
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO2-,9.9764,196.99,x: min; y: mg L-1,raster,0.0004,,10,197
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO2-,19.954,159.83,x: min; y: mg L-1,raster,0.0008,,20,160
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO2-,30.0,149.87,x: min; y: mg L-1,raster,0.0102,,30,152
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO2-,40,150,x: min; y: mg L-1,reading,,not measured: no mark found at the reader's position,40,150
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO2-,49.913,153.49,x: min; y: mg L-1,raster,0.0024,,50,154
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO2-,60,150,x: min; y: mg L-1,reading,,not measured: no mark found at the reader's position,60,150
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO3-,-0.070866,153.78,x: min; y: mg L-1,raster,0.0085,,0,152
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO3-,10,190,x: min; y: mg L-1,reading,,not measured: no mark found at the reader's position,10,190
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO3-,20,162,x: min; y: mg L-1,reading,,not measured: no mark found at the reader's position,20,162
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO3-,30,146,x: min; y: mg L-1,reading,,not measured: no mark found at the reader's position,30,146
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO3-,39.984,150.31,x: min; y: mg L-1,raster,0.0063,,40,149
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO3-,50.024,147.57,x: min; y: mg L-1,raster,0.0020,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",50,148
+N015,5,fig3,c,20 mM ClO- + 10 mM ClO3-,60,153,x: min; y: mg L-1,reading,,not measured: no mark found at the reader's position,60,153
+N015,5,fig3,c,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,-0.015705,147.01,x: min; y: mg L-1,raster,0.0095,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",0,149
+N015,5,fig3,c,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,10.087,178.46,x: min; y: mg L-1,raster,0.0022,,10,178
+N015,5,fig3,c,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,20.014,154.93,x: min; y: mg L-1,raster,0.0099,,20,157
+N015,5,fig3,c,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,29.89,156.4,x: min; y: mg L-1,raster,0.0163,,30,153
+N015,5,fig3,c,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,39.929,151.32,x: min; y: mg L-1,raster,0.0255,,40,146
+N015,5,fig3,c,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,50.024,147.57,x: min; y: mg L-1,raster,0.0068,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",50,149
+N015,5,fig3,c,10 mM ClO- + 10 mM ClO2- + 10 mM ClO3-,59.787,148.68,x: min; y: mg L-1,raster,0.0034,"the point lies in the break of the y axis, where no value is defined; y axis: ticks are not on one line (worst …",60,149
+N015,5,fig3,c,TOC,-0.17676,44.324,x: min; y: mg L-1,raster,0.0028,,0,44
+N015,5,fig3,c,TOC,9.7493,43.676,x: min; y: mg L-1,raster,0.0040,,10,43
+N015,5,fig3,c,TOC,19.74,44.312,x: min; y: mg L-1,raster,0.0041,,20,44
+N015,5,fig3,c,TOC,29.718,44.559,x: min; y: mg L-1,raster,0.0045,,30,44
+N015,5,fig3,c,TOC,39.722,45.036,x: min; y: mg L-1,raster,0.0044,,40,45
+N015,5,fig3,c,TOC,49.689,44.545,x: min; y: mg L-1,raster,0.0049,,50,44
+N015,5,fig3,c,TOC,59.622,45.221,x: min; y: mg L-1,raster,0.0060,,60,45

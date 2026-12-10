@@ -608,7 +608,10 @@
         h('div', { class: 'sub', text: 'Arbitration: ' + (v.dispute.class || 'unknown') + (v.dispute.item
           ? ' · item ' + v.dispute.item : '') + ' · scope: ' + (v.dispute.scope || 'value')
           + (b.setup ? ' (the flag is on the run’s setup, not the number)' : '')
-          + '. The review batch is pending; the value shown is the knowledge base’s, unchanged.' })
+          // a digitised value carries only a flag on its run's setup: the number itself came off the figure
+          + (C.isDigitised(v) ? '. The review batch is pending; the run is shown as first extracted. The number itself '
+            + 'was read off the figure.'
+            : '. The review batch is pending; the value shown is the knowledge base’s, unchanged.') })
       ]));
     }
     var dl = h('dl', { class: 'kv' });

@@ -1,0 +1,23 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",0.4306,83.384,x: min; y: mg L-1,raster,0.0028,,0,83.1
+B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",5.1901,70.782,x: min; y: mg L-1,raster,0.0038,,5,70.4
+B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",10.239,60.739,x: min; y: mg L-1,raster,0.0034,,10,60.4
+B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",15.19,56.444,x: min; y: mg L-1,raster,0.0054,,15,55.9
+B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",20.188,47.678,x: min; y: mg L-1,raster,0.0038,,20,47.3
+B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",30.194,28.668,x: min; y: mg L-1,raster,0.0057,,30,28.1
+B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",60.03,15.365,x: min; y: mg L-1,raster,0.0066,,60,14.7
+B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",90.256,10.052,x: min; y: mg L-1,raster,0.0055,,90,9.5
+B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",120.12,10.024,x: min; y: mg L-1,raster,0.0052,,120,9.5
+B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",150.02,10.039,x: min; y: mg L-1,raster,0.0054,,150,9.5
+B046,4,fig5,,"0.7% NaCl, 310 mA cm-2",180.26,10.071,x: min; y: mg L-1,raster,0.0057,,180,9.5
+B046,4,fig5,,"2.0% NaCl, 637 mA cm-2",-4.6393,90.647,x: min; y: mg L-1,raster,0.0257,,0,92.8
+B046,4,fig5,,"2.0% NaCl, 637 mA cm-2",9.8651,48.123,x: min; y: mg L-1,raster,0.0052,,10,47.6
+B046,4,fig5,,"2.0% NaCl, 637 mA cm-2",20.107,23.235,x: min; y: mg L-1,raster,0.0054,,20,22.7
+B046,4,fig5,,"2.0% NaCl, 637 mA cm-2",45.019,10.11,x: min; y: mg L-1,raster,0.0061,,45,9.5
+B046,4,fig5,,"2.0% NaCl, 637 mA cm-2",59.968,10.111,x: min; y: mg L-1,raster,0.0061,,60,9.5
+B046,4,fig5,,"2.0% NaCl, 637 mA cm-2",90.256,10.052,x: min; y: mg L-1,raster,0.0055,hidden behind another marker (the reader's note),90,9.5
+B046,4,fig5,,"4.0% NaCl, 1131 mA cm-2",-4.6106,90.647,x: min; y: mg L-1,raster,0.0256,,0,90.5
+B046,4,fig5,,"4.0% NaCl, 1131 mA cm-2",10.097,38.256,x: min; y: mg L-1,raster,0.0046,,10,37.8
+B046,4,fig5,,"4.0% NaCl, 1131 mA cm-2",20.107,10.376,x: min; y: mg L-1,raster,0.0088,,20,9.5
+B046,4,fig5,,"4.0% NaCl, 1131 mA cm-2",45.029,10.146,x: min; y: mg L-1,raster,0.0065,hidden behind another marker (the reader's note),45,9.5
+B046,4,fig5,,"4.0% NaCl, 1131 mA cm-2",59.941,10.146,x: min; y: mg L-1,raster,0.0065,hidden behind another marker (the reader's note),60,9.5

@@ -1,0 +1,26 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B074,4,fig2,c,BSNW OER overpotential,0.97748,0.42012,x: –; y: V_RHE,raster,0.0011,,1,0.42
+B074,4,fig2,c,BSNW OER overpotential,1.9815,0.40098,x: –; y: V_RHE,raster,0.0007,,2,0.401
+B074,4,fig2,c,BSNW OER overpotential,2.9884,0.38993,x: –; y: V_RHE,raster,0.0006,,3,0.39
+B074,4,fig2,c,BSNW OER overpotential,3.9953,0.38199,x: –; y: V_RHE,raster,0.0002,,4,0.382
+B074,4,fig2,c,BSNW OER overpotential,5.0023,0.37498,x: –; y: V_RHE,raster,0.0002,,5,0.375
+B074,4,fig2,c,BSNW OER overpotential,6.0092,0.36798,x: –; y: V_RHE,raster,0.0004,,6,0.368
+B074,4,fig2,c,BSNW OER overpotential,6.9865,0.36299,x: –; y: V_RHE,raster,0.0005,,7,0.363
+B074,4,fig2,c,BSNW OER overpotential,7.9668,0.35909,x: –; y: V_RHE,raster,0.0013,,8,0.359
+B074,4,fig2,c,BSNW OER overpotential,8.9768,0.35505,x: –; y: V_RHE,raster,0.0009,,9,0.355
+B074,4,fig2,c,BSNW OER overpotential,9.9807,0.35102,x: –; y: V_RHE,raster,0.0007,,10,0.351
+B074,4,fig2,c,BSNW OER overpotential,10.985,0.34792,x: –; y: V_RHE,raster,0.0007,,11,0.348
+B074,4,fig2,c,BSNW OER overpotential,11.992,0.34602,x: –; y: V_RHE,raster,0.0003,,12,0.346
+B074,4,fig2,c,BSNW OER overpotential,12.999,0.344,x: –; y: V_RHE,raster,0.0001,,13,0.344
+B074,4,fig2,c,BSNW OER overpotential,14.005,0.34198,x: –; y: V_RHE,raster,0.0002,,14,0.342
+B074,4,fig2,c,BSNW OER overpotential,15.012,0.33995,x: –; y: V_RHE,raster,0.0005,,15,0.34
+B074,4,fig2,c,BSNW OER overpotential,16.019,0.33871,x: –; y: V_RHE,raster,0.0027,,16,0.339
+B074,4,fig2,c,BSNW OER overpotential,17.023,0.33732,x: –; y: V_RHE,raster,0.0016,,17,0.3375
+B074,4,fig2,c,BSNW OER overpotential,18.004,0.33606,x: –; y: V_RHE,raster,0.0005,,18,0.336
+B074,4,fig2,c,BSNW OER overpotential,18.984,0.33483,x: –; y: V_RHE,raster,0.0016,,19,0.335
+B074,4,fig2,c,BSNW OER overpotential,19.988,0.33388,x: –; y: V_RHE,raster,0.0011,,20,0.334
+B074,4,fig2,c,BSNW OER overpotential,20.998,0.33293,x: –; y: V_RHE,raster,0.0006,,21,0.333
+B074,4,fig2,c,BSNW OER overpotential,22.005,0.332,x: –; y: V_RHE,raster,0.0046,,22,0.3325
+B074,4,fig2,c,BSNW OER overpotential,23.009,0.33123,x: –; y: V_RHE,raster,0.0024,,23,0.3315
+B074,4,fig2,c,BSNW OER overpotential,24.016,0.33061,x: –; y: V_RHE,raster,0.0036,,24,0.331
+B074,4,fig2,c,BSNW OER overpotential,25.02,0.33013,x: –; y: V_RHE,raster,0.0012,,25,0.33

@@ -1,0 +1,40 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B064,5,fig5,,3-MP,0.0033007,5.6145,x: Ah dm-3; y: mmol dm-3,vector,0.0009,,0.0,5.62
+B064,5,fig5,,3-MP,0.72417,3.9753,x: Ah dm-3; y: mmol dm-3,vector,0.0008,,0.73,3.98
+B064,5,fig5,,3-MP,1.4587,2.6778,x: Ah dm-3; y: mmol dm-3,vector,0.0011,,1.45,2.68
+B064,5,fig5,,3-MP,2.2085,1.8414,x: Ah dm-3; y: mmol dm-3,vector,0.0002,,2.21,1.84
+B064,5,fig5,,3-MP,2.9908,1.2482,x: Ah dm-3; y: mmol dm-3,vector,0.0020,,2.99,1.26
+B064,5,fig5,,3-MP,3.7526,0.90023,x: Ah dm-3; y: mmol dm-3,vector,0.0003,,3.75,0.9
+B064,5,fig5,,3-MP,4.5484,0.63823,x: Ah dm-3; y: mmol dm-3,vector,0.0020,,4.54,0.65
+B064,5,fig5,,3-MP,5.3596,0.45796,x: Ah dm-3; y: mmol dm-3,vector,0.0012,,5.35,0.46
+B064,5,fig5,,3-MP,6.1879,0.33847,x: Ah dm-3; y: mmol dm-3,vector,0.0019,,6.18,0.35
+B064,5,fig5,,3-MP,7.5427,0.15824,x: Ah dm-3; y: mmol dm-3,vector,0.0003,,7.54,0.16
+B064,5,fig5,,TOC,-0.024821,365.01,x: Ah dm-3; y: mg dm-3,vector,0.0031,,0.0,364
+B064,5,fig5,,TOC,0.75229,335.13,x: Ah dm-3; y: mg dm-3,vector,0.0056,,0.73,333
+B064,5,fig5,,TOC,1.4306,289.04,x: Ah dm-3; y: mg dm-3,vector,0.0052,,1.45,291
+B064,5,fig5,,TOC,2.1804,235.79,x: Ah dm-3; y: mg dm-3,vector,0.0058,,2.21,238
+B064,5,fig5,,TOC,2.9627,191.04,x: Ah dm-3; y: mg dm-3,vector,0.0054,,2.99,189
+B064,5,fig5,,TOC,3.7245,137.78,x: Ah dm-3; y: mg dm-3,vector,0.0058,,3.75,140
+B064,5,fig5,,TOC,4.5203,102.06,x: Ah dm-3; y: mg dm-3,vector,0.0028,,4.54,101
+B064,5,fig5,,TOC,5.3315,81.209,x: Ah dm-3; y: mg dm-3,vector,0.0032,,5.35,80
+B064,5,fig5,,TOC,6.1598,60.625,x: Ah dm-3; y: mg dm-3,vector,0.0025,,6.18,60
+B064,5,fig5,,TOC,7.5146,32.073,x: Ah dm-3; y: mg dm-3,vector,0.0032,,7.54,31
+B064,5,fig5,,oxidation intermediates,0.00063617,-0.0055255,x: Ah dm-3; y: mmol dm-3,raster,0.0009,,0.0,0.0
+B064,5,fig5,,oxidation intermediates,0.72417,0.79127,x: Ah dm-3; y: mmol dm-3,vector,0.0007,,0.73,0.79
+B064,5,fig5,,oxidation intermediates,1.4587,1.3761,x: Ah dm-3; y: mmol dm-3,vector,0.0023,,1.45,1.39
+B064,5,fig5,,oxidation intermediates,2.2085,1.5584,x: Ah dm-3; y: mmol dm-3,vector,0.0003,,2.21,1.56
+B064,5,fig5,,oxidation intermediates,2.9908,1.4893,x: Ah dm-3; y: mmol dm-3,vector,0.0018,,2.99,1.5
+B064,5,fig5,,oxidation intermediates,3.7526,1.2796,x: Ah dm-3; y: mmol dm-3,vector,0.0003,,3.75,1.28
+B064,5,fig5,,oxidation intermediates,4.5484,1.0742,x: Ah dm-3; y: mmol dm-3,vector,0.0011,,4.54,1.08
+B064,5,fig5,,oxidation intermediates,5.3596,0.87928,x: Ah dm-3; y: mmol dm-3,vector,0.0018,,5.35,0.89
+B064,5,fig5,,oxidation intermediates,6.1879,0.63823,x: Ah dm-3; y: mmol dm-3,vector,0.0020,,6.18,0.65
+B064,5,fig5,,oxidation intermediates,7.5428,0.29864,x: Ah dm-3; y: mmol dm-3,vector,0.0036,,7.54,0.32
+B064,5,fig5,,nicotinic acid,0.00043093,-0.0029667,x: Ah dm-3; y: mmol dm-3,raster,0.0005,,0.0,0.0
+B064,5,fig5,,nicotinic acid,0.72417,0.4328,x: Ah dm-3; y: mmol dm-3,vector,0.0012,,0.73,0.44
+B064,5,fig5,,nicotinic acid,1.4587,0.56486,x: Ah dm-3; y: mmol dm-3,vector,0.0011,,1.45,0.57
+B064,5,fig5,,nicotinic acid,2.2085,0.57743,x: Ah dm-3; y: mmol dm-3,vector,0.0004,,2.21,0.58
+B064,5,fig5,,nicotinic acid,2.9908,0.46005,x: Ah dm-3; y: mmol dm-3,vector,0.0001,,2.99,0.46
+B064,5,fig5,,nicotinic acid,3.7526,0.33847,x: Ah dm-3; y: mmol dm-3,vector,0.0003,,3.75,0.34
+B064,5,fig5,,nicotinic acid,4.5484,0.24835,x: Ah dm-3; y: mmol dm-3,vector,0.0011,,4.54,0.25
+B064,5,fig5,,nicotinic acid,5.3596,0.11838,x: Ah dm-3; y: mmol dm-3,vector,0.0012,,5.35,0.12
+B064,5,fig5,,nicotinic acid,6.1879,0.059697,x: Ah dm-3; y: mmol dm-3,vector,0.0010,,6.18,0.06

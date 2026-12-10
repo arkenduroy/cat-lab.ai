@@ -1,0 +1,70 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N035,8,fig7,a,Ultrapure water,0,1.0,x: min; y: –,reading,,not measured: no mark found at the reader's position,0,1.0
+N035,8,fig7,a,Ultrapure water,3.0382,0.68281,x: min; y: –,raster,0.0423,"reading and measurement differ by 4.2 % of the axis range: read (3, 0.632), measured (3.038, 0.6828)",3,0.632
+N035,8,fig7,a,Ultrapure water,5.0135,0.51426,x: min; y: –,raster,0.0102,,5,0.502
+N035,8,fig7,a,Ultrapure water,9.6652,0.31536,x: min; y: –,raster,0.0195,,10,0.292
+N035,8,fig7,a,Ultrapure water,20.016,0.1106,x: min; y: –,raster,0.0003,,20,0.111
+N035,8,fig7,a,Ultrapure water,30.038,0.050348,x: min; y: –,raster,0.0030,,30,0.054
+N035,8,fig7,a,Ultrapure water,40.351,0.022715,x: min; y: –,raster,0.0081,,40,0.013
+N035,8,fig7,a,Tap water,0,1.0,x: min; y: –,reading,,not measured: no mark found at the reader's position,0,1.0
+N035,8,fig7,a,Tap water,2.9721,0.77936,x: min; y: –,raster,0.0036,,3,0.775
+N035,8,fig7,a,Tap water,4.9772,0.65223,x: min; y: –,raster,0.0015,,5,0.654
+N035,8,fig7,a,Tap water,10.004,0.43723,x: min; y: –,raster,0.0044,,10,0.432
+N035,8,fig7,a,Tap water,19.972,0.14303,x: min; y: –,raster,0.0084,,20,0.133
+N035,8,fig7,a,Tap water,29.987,0.099791,x: min; y: –,raster,0.0248,,30,0.07
+N035,8,fig7,a,Tap water,40.031,0.054505,x: min; y: –,raster,0.0029,,40,0.051
+N035,8,fig7,a,River water,0,1.0,x: min; y: –,reading,,not measured: no mark found at the reader's position,0,1.0
+N035,8,fig7,a,River water,3.0382,0.68281,x: min; y: –,raster,0.0082,,3,0.673
+N035,8,fig7,a,River water,5.0135,0.51426,x: min; y: –,raster,0.0052,,5,0.508
+N035,8,fig7,a,River water,10.546,0.27502,x: min; y: –,raster,0.0116,,10,0.289
+N035,8,fig7,a,River water,20.309,0.1391,x: min; y: –,raster,0.0076,,20,0.13
+N035,8,fig7,a,River water,30.038,0.050348,x: min; y: –,raster,0.0080,,30,0.06
+N035,8,fig7,a,River water,40.341,0.022856,x: min; y: –,raster,0.0082,,40,0.013
+N035,8,fig7,a,Sea water,-0.00067698,1.0005,x: min; y: –,raster,0.0005,,0,1.0
+N035,8,fig7,a,Sea water,2.9649,0.93998,x: min; y: –,raster,0.0058,,3,0.933
+N035,8,fig7,a,Sea water,4.971,0.92285,x: min; y: –,raster,0.0010,,5,0.924
+N035,8,fig7,a,Sea water,9.9801,0.89125,x: min; y: –,raster,0.0019,,10,0.889
+N035,8,fig7,a,Sea water,20.013,0.86706,x: min; y: –,raster,0.0034,,20,0.863
+N035,8,fig7,a,Sea water,30.08,0.79235,x: min; y: –,raster,0.0020,,30,0.79
+N035,8,fig7,a,Sea water,39.984,0.62789,x: min; y: –,raster,0.0024,,40,0.625
+N035,8,fig7,b,1st cycle,5.2526,0.69873,x: min; y: –,raster,0.0132,,2.6,0.699
+N035,8,fig7,b,1st cycle,6.1351,0.55456,x: min; y: –,raster,0.0052,,5.1,0.553
+N035,8,fig7,b,1st cycle,10.436,0.32366,x: min; y: –,raster,0.0052,,9.4,0.322
+N035,8,fig7,b,1st cycle,20.758,0.14537,x: min; y: –,raster,0.0053,,19.7,0.143
+N035,8,fig7,b,1st cycle,30.65,0.066459,x: min; y: –,raster,0.0052,,29.6,0.064
+N035,8,fig7,b,1st cycle,40.18,0.029722,x: min; y: –,raster,0.0039,,39.4,0.029
+N035,8,fig7,b,2nd cycle,41.225,1.0006,x: min; y: –,raster,0.0071,,39.8,0.997
+N035,8,fig7,b,2nd cycle,44.095,0.6605,x: min; y: –,raster,0.0065,,42.8,0.658
+N035,8,fig7,b,2nd cycle,45.899,0.49518,x: min; y: –,raster,0.0065,,45.0,0.488
+N035,8,fig7,b,2nd cycle,50.939,0.25528,x: min; y: –,raster,0.0062,,49.7,0.254
+N035,8,fig7,b,2nd cycle,61.013,0.067299,x: min; y: –,raster,0.0075,,59.5,0.064
+N035,8,fig7,b,2nd cycle,70.819,0.03223,x: min; y: –,raster,0.0071,,69.4,0.032
+N035,8,fig7,b,2nd cycle,80.568,0.023223,x: min; y: –,raster,0.0043,,79.7,0.02
+N035,8,fig7,b,3rd cycle,81.225,1.0014,x: min; y: –,raster,0.0076,,79.7,0.997
+N035,8,fig7,b,3rd cycle,83.94,0.59556,x: min; y: –,raster,0.0062,,82.7,0.594
+N035,8,fig7,b,3rd cycle,85.993,0.42504,x: min; y: –,raster,0.0060,,84.8,0.424
+N035,8,fig7,b,3rd cycle,91.072,0.18867,x: min; y: –,raster,0.0078,,89.5,0.187
+N035,8,fig7,b,3rd cycle,101.11,0.037822,x: min; y: –,raster,0.0085,,99.4,0.038
+N035,8,fig7,b,3rd cycle,111.06,0.02137,x: min; y: –,raster,0.0073,,109.6,0.015
+N035,8,fig7,b,3rd cycle,120.85,0.016187,x: min; y: –,raster,0.0092,,119.9,0.006
+N035,8,fig7,b,4th cycle,121.3,1.0004,x: min; y: –,raster,0.0070,,119.9,0.997
+N035,8,fig7,b,4th cycle,124.24,0.60207,x: min; y: –,raster,0.0067,,122.9,0.599
+N035,8,fig7,b,4th cycle,126.19,0.46041,x: min; y: –,raster,0.0054,,125.1,0.462
+N035,8,fig7,b,4th cycle,131.06,0.19956,x: min; y: –,raster,0.0063,,129.8,0.199
+N035,8,fig7,b,4th cycle,141.11,0.0418,x: min; y: –,raster,0.0075,,139.6,0.041
+N035,8,fig7,b,4th cycle,151.04,0.024491,x: min; y: –,raster,0.0059,,149.9,0.018
+N035,8,fig7,b,4th cycle,160.94,0.020241,x: min; y: –,raster,0.0075,,159.7,0.012
+N035,8,fig7,b,5th cycle,161.46,0.99638,x: min; y: –,raster,0.0088,,159.7,0.997
+N035,8,fig7,b,5th cycle,164.26,0.64377,x: min; y: –,raster,0.0078,,162.7,0.643
+N035,8,fig7,b,5th cycle,166.39,0.47573,x: min; y: –,raster,0.0074,,164.9,0.474
+N035,8,fig7,b,5th cycle,171.47,0.18553,x: min; y: –,raster,0.0073,,170.0,0.181
+N035,8,fig7,b,5th cycle,184.46,0.010737,x: min; y: –,raster,0.0228,,179.9,0.02
+N035,8,fig7,b,5th cycle,197.73,0.0094918,x: min; y: –,raster,0.0401,"reading and measurement differ by 4.0 % of the axis range: read (189.7, 0.015), measured (197.7, 0.009492)",189.7,0.015
+N035,8,fig7,b,5th cycle,197.73,0.0094918,x: min; y: –,raster,0.0113,,200.0,0.012
+N035,8,fig7,d,Removal efficiency,TAP,98.08,x: –; y: %,raster,0.0029,,TAP,98.4
+N035,8,fig7,d,Removal efficiency,SMX,99.631,x: –; y: %,raster,0.0034,,SMX,100.0
+N035,8,fig7,d,Removal efficiency,FLO,99.889,x: –; y: %,raster,0.0035,,FLO,99.5
+N035,8,fig7,d,Removal efficiency,CAP,90.583,x: –; y: %,raster,0.0056,,CAP,91.2
+N035,8,fig7,d,Removal efficiency,CIP,100.41,x: –; y: %,raster,0.0037,,CIP,100.0
+N035,8,fig7,d,Removal efficiency,BPA,99.631,x: –; y: %,raster,0.0034,,BPA,100.0
+N035,8,fig7,d,Removal efficiency,DCF,99.631,x: –; y: %,raster,0.0034,,DCF,100.0

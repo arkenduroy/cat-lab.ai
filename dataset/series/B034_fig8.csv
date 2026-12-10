@@ -1,0 +1,7 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B034,5,fig8,,"NaOH dosage (SnO2-Sb, benzoic acid)",1.0419,1.7384,x: gal min-1; y: cm3 Ah-1,raster,0.0005,,1.04,1.74
+B034,5,fig8,,"NaOH dosage (SnO2-Sb, benzoic acid)",1.4961,1.6329,x: gal min-1; y: cm3 Ah-1,raster,0.0015,,1.49,1.63
+B034,5,fig8,,"NaOH dosage (SnO2-Sb, benzoic acid)",2.044,2.0841,x: gal min-1; y: cm3 Ah-1,raster,0.0014,,2.04,2.08
+B034,5,fig8,,"NaOH dosage (SnO2-Sb, benzoic acid)",2.5345,2.1147,x: gal min-1; y: cm3 Ah-1,raster,0.0016,,2.53,2.11
+B034,5,fig8,,"NaOH dosage (SnO2-Sb, benzoic acid)",2.5335,1.9206,x: gal min-1; y: cm3 Ah-1,raster,0.0009,,2.53,1.92
+B034,5,fig8,,"NaOH dosage (SnO2-Sb, benzoic acid)",2.9955,1.6599,x: gal min-1; y: cm3 Ah-1,raster,0.0039,,2.98,1.66

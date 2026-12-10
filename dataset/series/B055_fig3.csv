@@ -1,0 +1,59 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B055,4,fig3,a,WO3,1.9094,1.8175,x: V vs. RHE; y: %,raster,0.0043,,1.9,2
+B055,4,fig3,a,WO3,2.1011,33.898,x: V vs. RHE; y: %,raster,0.0050,,2.1,33.5
+B055,4,fig3,a,WO3,2.2989,45.962,x: V vs. RHE; y: %,raster,0.0005,,2.3,46
+B055,4,fig3,a,WO3,2.4967,39.482,x: V vs. RHE; y: %,raster,0.0015,,2.5,39.5
+B055,4,fig3,a,WO3,2.6966,30.808,x: V vs. RHE; y: %,raster,0.0026,,2.7,30.6
+B055,4,fig3,a,WO3,2.8985,20.04,x: V vs. RHE; y: %,raster,0.0007,,2.9,20
+B055,4,fig3,a,BiVO4,2.1998,3.6756,x: V vs. RHE; y: %,raster,0.0022,,2.2,3.5
+B055,4,fig3,a,BiVO4,2.2988,10.728,x: V vs. RHE; y: %,raster,0.0028,,2.3,10.5
+B055,4,fig3,a,BiVO4,2.4999,30.531,x: V vs. RHE; y: %,raster,0.0041,,2.5,30.2
+B055,4,fig3,a,BiVO4,2.6985,34.709,x: V vs. RHE; y: %,raster,0.0026,,2.7,34.5
+B055,4,fig3,a,BiVO4,2.8988,45.997,x: V vs. RHE; y: %,raster,0.0006,,2.9,46
+B055,4,fig3,a,BiVO4,3.0993,69.305,x: V vs. RHE; y: %,raster,0.0024,,3.1,69.5
+B055,4,fig3,a,BiVO4,3.2961,42.672,x: V vs. RHE; y: %,raster,0.0041,,3.3,43
+B055,4,fig3,a,BiVO4,3.5003,41.153,x: V vs. RHE; y: %,raster,0.0019,,3.5,41
+B055,4,fig3,a,BiVO4,3.6996,19.989,x: V vs. RHE; y: %,raster,0.0024,,3.7,19.8
+B055,4,fig3,a,SnO2,2.4989,2.7847,x: V vs. RHE; y: %,raster,0.0011,,2.5,2.7
+B055,4,fig3,a,SnO2,2.6988,26.129,x: V vs. RHE; y: %,raster,0.0016,,2.7,26
+B055,4,fig3,a,SnO2,2.9003,34.405,x: V vs. RHE; y: %,raster,0.0013,,2.9,34.3
+B055,4,fig3,a,SnO2,3.1024,50.15,x: V vs. RHE; y: %,raster,0.0019,,3.1,50
+B055,4,fig3,a,SnO2,3.3002,44.865,x: V vs. RHE; y: %,raster,0.0021,,3.3,44.7
+B055,4,fig3,a,SnO2,3.5,31.904,x: V vs. RHE; y: %,raster,0.0026,,3.5,31.7
+B055,4,fig3,a,SnO2,3.6926,15.828,x: V vs. RHE; y: %,raster,0.0104,,3.7,15
+B055,4,fig3,a,TiO2,2.8985,1.9941,x: V vs. RHE; y: %,raster,0.0024,,2.9,1.8
+B055,4,fig3,a,TiO2,3.1004,6.3472,x: V vs. RHE; y: %,raster,0.0043,,3.1,6
+B055,4,fig3,a,TiO2,3.3002,17.946,x: V vs. RHE; y: %,raster,0.0018,,3.3,17.8
+B055,4,fig3,a,TiO2,3.4996,15.574,x: V vs. RHE; y: %,raster,0.0009,,3.5,15.5
+B055,4,fig3,a,TiO2,3.6998,13.659,x: V vs. RHE; y: %,raster,0.0005,,3.7,13.7
+B055,4,fig3,a,TiO2,3.8997,12.961,x: V vs. RHE; y: %,raster,0.0005,,3.9,13
+B055,4,fig3,a,TiO2,4.0817,10.293,x: V vs. RHE; y: %,raster,0.0083,,4.1,10
+B055,4,fig3,b,WO3,1.9135,0.0029091,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0061,,1.9,0
+B055,4,fig3,b,WO3,2.1024,0.047576,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0011,,2.1,0.05
+B055,4,fig3,b,WO3,2.3016,0.16935,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0007,,2.3,0.17
+B055,4,fig3,b,WO3,2.5028,0.34332,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0013,,2.5,0.35
+B055,4,fig3,b,WO3,2.7061,0.56947,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0028,,2.7,0.57
+B055,4,fig3,b,WO3,2.9,0.5,x: V vs. RHE; y: umol min-1 cm-2,reading,,not measured: no mark found at the reader's position,2.9,0.5
+B055,4,fig3,b,BiVO4,2.2002,-0.0091456,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0013,,2.2,0
+B055,4,fig3,b,BiVO4,2.2996,0.023042,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0039,,2.3,0.05
+B055,4,fig3,b,BiVO4,2.5053,0.51791,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0097,,2.5,0.45
+B055,4,fig3,b,BiVO4,2.6986,1.0799,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0006,,2.7,1.08
+B055,4,fig3,b,BiVO4,2.8985,2.1408,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0013,,2.9,2.15
+B055,4,fig3,b,BiVO4,3.1004,5.4081,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0012,,3.1,5.4
+B055,4,fig3,b,BiVO4,3.2978,5.7624,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0011,,3.3,5.77
+B055,4,fig3,b,BiVO4,3.5008,5.7559,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0020,,3.5,5.77
+B055,4,fig3,b,BiVO4,3.6995,3.7275,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0011,,3.7,3.72
+B055,4,fig3,b,SnO2,2.5008,0.012783,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0018,,2.5,0
+B055,4,fig3,b,SnO2,2.7,0.19545,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0022,,2.7,0.18
+B055,4,fig3,b,SnO2,2.8993,0.5353,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0022,,2.9,0.52
+B055,4,fig3,b,SnO2,3.0997,1.2496,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0001,,3.1,1.25
+B055,4,fig3,b,SnO2,3.2983,1.5245,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0008,,3.3,1.52
+B055,4,fig3,b,SnO2,3.4988,1.4306,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0006,,3.5,1.43
+B055,4,fig3,b,SnO2,3.6995,0.87986,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0072,,3.7,0.93
+B055,4,fig3,b,TiO2,2.9008,0.037057,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0024,,2.9,0.02
+B055,4,fig3,b,TiO2,3.0984,0.18675,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0024,,3.1,0.17
+B055,4,fig3,b,TiO2,3.2996,0.75213,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0003,,3.3,0.75
+B055,4,fig3,b,TiO2,3.5008,0.94009,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0014,,3.5,0.93
+B055,4,fig3,b,TiO2,3.6997,1.0204,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0029,,3.7,1.0
+B055,4,fig3,b,TiO2,3.9012,0.97829,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0012,,3.9,0.97
+B055,4,fig3,b,TiO2,4.079,0.94639,x: V vs. RHE; y: umol min-1 cm-2,raster,0.0095,,4.1,0.93

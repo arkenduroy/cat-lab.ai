@@ -1,0 +1,51 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B079,5,fig4,,COU,1.6402,59.425,x: V/SHE; y: kJ mol-1,raster,0.0096,,1.638,60.0
+B079,5,fig4,,COU,1.6662,53.122,x: V/SHE; y: kJ mol-1,raster,0.0020,,1.664,53.0
+B079,5,fig4,,COU,1.6956,44.395,x: V/SHE; y: kJ mol-1,raster,0.0134,,1.693,45.2
+B079,5,fig4,,COU,1.7217,42.294,x: V/SHE; y: kJ mol-1,raster,0.0383,"reading and measurement differ by 3.8 % of the axis range: read (1.72, 40), measured (1.722, 42.29)",1.72,40.0
+B079,5,fig4,,COU,1.7771,31.143,x: V/SHE; y: kJ mol-1,raster,0.0191,,1.775,30.0
+B079,5,fig4,,COU,1.8618,20.153,x: V/SHE; y: kJ mol-1,raster,0.0042,,1.861,19.9
+B079,5,fig4,,COU,1.9596,8.1935,x: V/SHE; y: kJ mol-1,raster,0.0285,,1.959,9.9
+B079,5,fig4,,COU,2.0313,3.0218,x: V/SHE; y: kJ mol-1,raster,0.0330,"reading and measurement differ by 3.3 % of the axis range: read (2.031, 5), measured (2.031, 3.022)",2.031,5.0
+B079,5,fig4,,COU,2.136,0.0,x: V/SHE; y: kJ mol-1,reading,,not measured: no mark found at the reader's position,2.136,0.0
+B079,5,fig4,,p-CBA,1.9694,58.698,x: V/SHE; y: kJ mol-1,raster,0.0217,,1.969,60.0
+B079,5,fig4,,p-CBA,2.0509,47.789,x: V/SHE; y: kJ mol-1,raster,0.0385,"reading and measurement differ by 3.9 % of the axis range: read (2.051, 50.1), measured (2.051, 47.79)",2.051,50.1
+B079,5,fig4,,p-CBA,2.1193,37.688,x: V/SHE; y: kJ mol-1,raster,0.0386,"reading and measurement differ by 3.9 % of the axis range: read (2.12, 40), measured (2.119, 37.69)",2.12,40.0
+B079,5,fig4,,p-CBA,2.1812,29.85,x: V/SHE; y: kJ mol-1,raster,0.0264,,2.234,30.0
+B079,5,fig4,,p-CBA,2.2888,18.214,x: V/SHE; y: kJ mol-1,raster,0.0281,,2.29,19.9
+B079,5,fig4,,p-CBA,2.4061,8.9208,x: V/SHE; y: kJ mol-1,raster,0.0163,,2.408,9.9
+B079,5,fig4,,p-CBA,2.5528,1.5673,x: V/SHE; y: kJ mol-1,raster,0.0206,,2.556,2.8
+B079,5,fig4,,p-CBA,2.687,0.0,x: V/SHE; y: kJ mol-1,reading,,not measured: no mark found at the reader's position,2.687,0.0
+B079,5,fig4,,BA,2.1291,59.425,x: V/SHE; y: kJ mol-1,raster,0.0096,,2.13,60.0
+B079,5,fig4,,BA,2.1812,49.89,x: V/SHE; y: kJ mol-1,raster,0.0035,,2.179,50.1
+B079,5,fig4,,BA,2.2301,39.87,x: V/SHE; y: kJ mol-1,raster,0.0039,,2.238,40.0
+B079,5,fig4,,BA,2.3083,27.749,x: V/SHE; y: kJ mol-1,raster,0.0375,"reading and measurement differ by 3.8 % of the axis range: read (2.31, 30), measured (2.308, 27.75)",2.31,30.0
+B079,5,fig4,,BA,2.354,20.557,x: V/SHE; y: kJ mol-1,raster,0.0110,,2.356,19.9
+B079,5,fig4,,BA,2.4452,9.8097,x: V/SHE; y: kJ mol-1,raster,0.0015,,2.448,9.9
+B079,5,fig4,,BA,2.5658,1.9713,x: V/SHE; y: kJ mol-1,raster,0.0145,,2.569,1.1
+B079,5,fig4,,BA,2.6017,0.92085,x: V/SHE; y: kJ mol-1,raster,0.0154,,2.605,0.0
+B079,5,fig4,,TA,2.3149,58.698,x: V/SHE; y: kJ mol-1,raster,0.0217,,2.316,60.0
+B079,5,fig4,,TA,2.3686,49.89,x: V/SHE; y: kJ mol-1,raster,0.0052,,2.379,50.1
+B079,5,fig4,,TA,2.4452,37.365,x: V/SHE; y: kJ mol-1,raster,0.0439,"reading and measurement differ by 4.4 % of the axis range: read (2.457, 40), measured (2.445, 37.37)",2.457,40.0
+B079,5,fig4,,TA,2.4876,29.85,x: V/SHE; y: kJ mol-1,raster,0.0257,,2.539,30.0
+B079,5,fig4,,TA,2.5984,17.244,x: V/SHE; y: kJ mol-1,raster,0.0443,"reading and measurement differ by 4.4 % of the axis range: read (2.621, 19.9), measured (2.598, 17.24)",2.621,19.9
+B079,5,fig4,,TA,2.6962,7.7087,x: V/SHE; y: kJ mol-1,raster,0.0365,"reading and measurement differ by 3.7 % of the axis range: read (2.7, 9.9), measured (2.696, 7.709)",2.7,9.9
+B079,5,fig4,,TA,2.7907,2.2138,x: V/SHE; y: kJ mol-1,raster,0.0098,,2.795,2.8
+B079,5,fig4,,TA,2.916,0.0,x: V/SHE; y: kJ mol-1,reading,,not measured: no mark found at the reader's position,2.916,0.0
+B079,5,fig4,,p-BQ,2.8885,58.133,x: V/SHE; y: kJ mol-1,raster,0.0311,"reading and measurement differ by 3.1 % of the axis range: read (2.893, 60), measured (2.889, 58.13) — the reader's own position agrees with …",2.893,60.0
+B079,5,fig4,,p-BQ,2.9211,50.698,x: V/SHE; y: kJ mol-1,raster,0.0100,,2.926,50.1
+B079,5,fig4,,p-BQ,2.9635,39.385,x: V/SHE; y: kJ mol-1,raster,0.0103,,2.969,40.0
+B079,5,fig4,,p-BQ,3.0026,28.88,x: V/SHE; y: kJ mol-1,raster,0.0187,,3.008,30.0
+B079,5,fig4,,p-BQ,3.058,17.325,x: V/SHE; y: kJ mol-1,raster,0.0429,"reading and measurement differ by 4.3 % of the axis range: read (3.064, 19.9), measured (3.058, 17.32)",3.064,19.9
+B079,5,fig4,,p-BQ,3.133,7.4663,x: V/SHE; y: kJ mol-1,raster,0.0406,"reading and measurement differ by 4.1 % of the axis range: read (3.139, 9.9), measured (3.133, 7.466)",3.139,9.9
+B079,5,fig4,,p-BQ,3.2047,1.2441,x: V/SHE; y: kJ mol-1,raster,0.0259,,3.211,2.8
+B079,5,fig4,,p-BQ,3.27,0.0,x: V/SHE; y: kJ mol-1,reading,,not measured: no mark found at the reader's position,3.27,0.0
+B079,5,fig4,,OH Radical,2.2301,59.021,x: V/SHE; y: kJ mol-1,raster,0.0163,,2.231,60.0
+B079,5,fig4,,OH Radical,2.2366,51.345,x: V/SHE; y: kJ mol-1,raster,0.0208,,2.234,50.1
+B079,5,fig4,,OH Radical,2.2432,38.254,x: V/SHE; y: kJ mol-1,raster,0.0291,,2.244,40.0
+B079,5,fig4,,OH Radical,2.2595,28.476,x: V/SHE; y: kJ mol-1,raster,0.0254,,2.261,30.0
+B079,5,fig4,,OH Radical,2.2692,20.88,x: V/SHE; y: kJ mol-1,raster,0.0163,,2.27,19.9
+B079,5,fig4,,OH Radical,2.279,9.4056,x: V/SHE; y: kJ mol-1,raster,0.0082,,2.28,9.9
+B079,5,fig4,,OH Radical,2.2888,1.7289,x: V/SHE; y: kJ mol-1,raster,0.0288,,2.29,0.0
+B079,5,fig4,,COU Exp.,1.6956,44.557,x: V/SHE; y: kJ mol-1,raster,0.0074,,1.7,45
+B079,5,fig4,,COU Exp.,1.9987,17.244,x: V/SHE; y: kJ mol-1,raster,0.0041,,2.0,17

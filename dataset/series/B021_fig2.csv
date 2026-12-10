@@ -1,0 +1,58 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B021,3,fig2,,"2.64 V vs SHE, thick solid",0,10,x: s; y: mA cm-2,reading,,not measured: no mark found at the reader's position,0,10
+B021,3,fig2,,"2.64 V vs SHE, thick solid",1.8829,7.27,x: s; y: mA cm-2,raster,0.0030,,2,7.3
+B021,3,fig2,,"2.64 V vs SHE, thick solid",4.4333,7.1161,x: s; y: mA cm-2,raster,0.0031,,5,7.1
+B021,3,fig2,,"2.64 V vs SHE, thick solid",9.3023,6.9333,x: s; y: mA cm-2,raster,0.0039,,10,6.95
+B021,3,fig2,,"2.64 V vs SHE, thick solid",19.272,6.7217,x: s; y: mA cm-2,raster,0.0040,,20,6.75
+B021,3,fig2,,"2.64 V vs SHE, thick solid",29.474,6.6255,x: s; y: mA cm-2,raster,0.0029,,30,6.6
+B021,3,fig2,,"2.64 V vs SHE, thick solid",39.443,6.5101,x: s; y: mA cm-2,raster,0.0031,,40,6.5
+B021,3,fig2,,"2.64 V vs SHE, thick solid",59.383,6.1542,x: s; y: mA cm-2,raster,0.0034,,60,6.15
+B021,3,fig2,,"2.64 V vs SHE, thick solid",79.554,5.8753,x: s; y: mA cm-2,raster,0.0025,,80,5.85
+B021,3,fig2,,"2.64 V vs SHE, thick solid",99.493,5.6444,x: s; y: mA cm-2,raster,0.0045,,100,5.6
+B021,3,fig2,,"2.64 V vs SHE, thick solid",119.66,5.5098,x: s; y: mA cm-2,raster,0.0060,,120,5.45
+B021,3,fig2,,"2.64 V vs SHE, thick solid",139.6,5.4328,x: s; y: mA cm-2,raster,0.0053,,140,5.38
+B021,3,fig2,,"2.64 V vs SHE, thick solid",178.79,5.3559,x: s; y: mA cm-2,raster,0.0067,,180,5.35
+B021,3,fig2,,"2.64 V vs SHE, thin dotted",-5.4205,5.9811,x: s; y: mA cm-2,raster,0.0329,"reading and measurement differ by 3.3 % of the axis range: read (0.5, 6), measured (-5.42, 5.981) — the reader's own position agrees with …",0.5,6
+B021,3,fig2,,"2.64 V vs SHE, thin dotted",1.4192,4.2305,x: s; y: mA cm-2,raster,0.0070,,2,4.3
+B021,3,fig2,,"2.64 V vs SHE, thin dotted",4.2015,3.4803,x: s; y: mA cm-2,raster,0.0081,,5,3.4
+B021,3,fig2,,"2.64 V vs SHE, thin dotted",9.3023,2.9609,x: s; y: mA cm-2,raster,0.0039,,10,3.0
+B021,3,fig2,,"2.64 V vs SHE, thin dotted",19.272,2.6434,x: s; y: mA cm-2,raster,0.0040,,20,2.65
+B021,3,fig2,,"2.64 V vs SHE, thin dotted",39.443,2.7973,x: s; y: mA cm-2,raster,0.0399,"reading and measurement differ by 4.0 % of the axis range: read (40, 2.4), measured (39.44, 2.797)",40,2.4
+B021,3,fig2,,"2.64 V vs SHE, thin dotted",59.383,2.1914,x: s; y: mA cm-2,raster,0.0059,,60,2.25
+B021,3,fig2,,"2.64 V vs SHE, thin dotted",79.554,2.0471,x: s; y: mA cm-2,raster,0.0053,,80,2.1
+B021,3,fig2,,"2.64 V vs SHE, thin dotted",99.493,1.922,x: s; y: mA cm-2,raster,0.0078,,100,2.0
+B021,3,fig2,,"2.64 V vs SHE, thin dotted",139.6,1.8355,x: s; y: mA cm-2,raster,0.0115,,140,1.95
+B021,3,fig2,,"2.64 V vs SHE, thin dotted",178.79,1.797,x: s; y: mA cm-2,raster,0.0134,,180,1.93
+B021,3,fig2,,"2.54 V vs SHE, thick solid",0,10,x: s; y: mA cm-2,reading,,not measured: no mark found at the reader's position,0,10
+B021,3,fig2,,"2.54 V vs SHE, thick solid",1.8829,7.27,x: s; y: mA cm-2,raster,0.0030,,2,7.3
+B021,3,fig2,,"2.54 V vs SHE, thick solid",4.4333,6.5005,x: s; y: mA cm-2,raster,0.0031,,5,6.5
+B021,3,fig2,,"2.54 V vs SHE, thick solid",9.3023,5.7599,x: s; y: mA cm-2,raster,0.0261,,10,5.5
+B021,3,fig2,,"2.54 V vs SHE, thick solid",19.272,4.1439,x: s; y: mA cm-2,raster,0.0044,,20,4.1
+B021,3,fig2,,"2.54 V vs SHE, thick solid",29.474,3.3264,x: s; y: mA cm-2,raster,0.0074,,30,3.4
+B021,3,fig2,,"2.54 V vs SHE, thick solid",39.443,2.7973,x: s; y: mA cm-2,raster,0.0053,,40,2.85
+B021,3,fig2,,"2.54 V vs SHE, thick solid",49.413,2.5569,x: s; y: mA cm-2,raster,0.0057,,50,2.5
+B021,3,fig2,,"2.54 V vs SHE, thick solid",59.383,2.2779,x: s; y: mA cm-2,raster,0.0034,,60,2.3
+B021,3,fig2,,"2.54 V vs SHE, thick solid",79.554,2.0471,x: s; y: mA cm-2,raster,0.0025,,80,2.05
+B021,3,fig2,,"2.54 V vs SHE, thick solid",99.493,1.922,x: s; y: mA cm-2,raster,0.0028,,100,1.95
+B021,3,fig2,,"2.54 V vs SHE, thick solid",119.66,1.8932,x: s; y: mA cm-2,raster,0.0019,,120,1.9
+B021,3,fig2,,"2.54 V vs SHE, thick solid",139.6,1.8355,x: s; y: mA cm-2,raster,0.0022,,140,1.85
+B021,3,fig2,,"2.54 V vs SHE, thick solid",178.79,1.797,x: s; y: mA cm-2,raster,0.0067,,180,1.8
+B021,3,fig2,,"2.54 V vs SHE, thin dash-dot",0.72366,0.77743,x: s; y: mA cm-2,raster,0.0224,,1,1.0
+B021,3,fig2,,"2.54 V vs SHE, thin dash-dot",4.4333,0.60429,x: s; y: mA cm-2,raster,0.0096,,5,0.7
+B021,3,fig2,,"2.54 V vs SHE, thin dash-dot",19.272,0.47925,x: s; y: mA cm-2,raster,0.0071,,20,0.55
+B021,3,fig2,,"2.54 V vs SHE, thin dash-dot",59.383,0.43116,x: s; y: mA cm-2,raster,0.0034,,60,0.45
+B021,3,fig2,,"2.54 V vs SHE, thin dash-dot",99.262,0.41192,x: s; y: mA cm-2,raster,0.0041,,100,0.42
+B021,3,fig2,,"2.54 V vs SHE, thin dash-dot",178.32,0.37344,x: s; y: mA cm-2,raster,0.0093,,180,0.4
+B021,3,fig2,,"1.74 V vs SHE, thick solid",-1.1312,3.9997,x: s; y: mA cm-2,raster,0.0201,,0,4.2
+B021,3,fig2,,"1.74 V vs SHE, thick solid",1.4192,2.4607,x: s; y: mA cm-2,raster,0.0039,,2,2.5
+B021,3,fig2,,"1.74 V vs SHE, thick solid",3.2741,1.3642,x: s; y: mA cm-2,raster,0.0366,"reading and measurement differ by 3.7 % of the axis range: read (4, 1), measured (3.274, 1.364)",4,1.0
+B021,3,fig2,,"1.74 V vs SHE, thick solid",5.3607,0.47925,x: s; y: mA cm-2,raster,0.0080,,6,0.4
+B021,3,fig2,,"1.74 V vs SHE, thick solid",9.3023,0.21955,x: s; y: mA cm-2,raster,0.0070,,10,0.15
+B021,3,fig2,,"1.74 V vs SHE, thick solid",19.272,0.13298,x: s; y: mA cm-2,raster,0.0040,,20,0.1
+B021,3,fig2,,"1.74 V vs SHE, thick solid",59.615,0.42154,x: s; y: mA cm-2,raster,0.0353,"reading and measurement differ by 3.5 % of the axis range: read (60, 0.07), measured (59.61, 0.4215)",60,0.07
+B021,3,fig2,,"1.74 V vs SHE, thick solid",178.32,0.38306,x: s; y: mA cm-2,raster,0.0355,"reading and measurement differ by 3.5 % of the axis range: read (180, 0.03), measured (178.3, 0.3831)",180,0.03
+B021,3,fig2,,"1.74 V vs SHE, thin",3.9696,1.4603,x: s; y: mA cm-2,raster,0.0193,,0.5,1.5
+B021,3,fig2,,"1.74 V vs SHE, thin",0.72366,0.15222,x: s; y: mA cm-2,raster,0.0148,,1,0.3
+B021,3,fig2,,"1.74 V vs SHE, thin",2.8103,0.22916,x: s; y: mA cm-2,raster,0.0130,,3,0.1
+B021,3,fig2,,"1.74 V vs SHE, thin",9.3023,0.26764,x: s; y: mA cm-2,raster,0.0229,,10,0.04
+B021,3,fig2,,"1.74 V vs SHE, thin",178.79,-0.040157,x: s; y: mA cm-2,raster,0.0067,,180,0.01

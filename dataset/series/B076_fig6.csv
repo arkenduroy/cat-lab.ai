@@ -1,0 +1,80 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),0.013322,5.2692,x: min; y: mA cm-2 geo,raster,0.0009,,0.04,5.268
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),0.031797,4.946,x: min; y: mA cm-2 geo,raster,0.0025,,0.11,4.944
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),0.29045,4.7152,x: min; y: mA cm-2 geo,raster,0.0012,,0.3,4.712
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),0.58605,4.6305,x: min; y: mA cm-2 geo,raster,0.0014,,0.59,4.627
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),1.1033,4.5709,x: min; y: mA cm-2 geo,raster,0.0127,,1.11,4.538
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),2.2118,4.494,x: min; y: mA cm-2 geo,raster,0.0174,,2.22,4.449
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),3.6898,4.4247,x: min; y: mA cm-2 geo,raster,0.0115,,3.7,4.395
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),5.9068,4.3458,x: min; y: mA cm-2 geo,raster,0.0077,,5.92,4.326
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),8.1238,4.267,x: min; y: mA cm-2 geo,raster,0.0005,,8.14,4.268
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),9.8051,4.2112,x: min; y: mA cm-2 geo,raster,0.0060,,9.99,4.206
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),10.008,4.8614,x: min; y: mA cm-2 geo,raster,0.0017,,10.06,4.859
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),10.119,4.3689,x: min; y: mA cm-2 geo,raster,0.0019,,10.1,4.364
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),10.655,4.2727,x: min; y: mA cm-2 geo,raster,0.0095,,10.36,4.268
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),11.08,4.2285,x: min; y: mA cm-2 geo,raster,0.0145,,11.1,4.191
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),13.297,4.1304,x: min; y: mA cm-2 geo,raster,0.0094,,13.32,4.106
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),16.253,4.0535,x: min; y: mA cm-2 geo,raster,0.0021,,16.28,4.048
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),19.874,3.9688,x: min; y: mA cm-2 geo,raster,0.0034,,19.98,3.963
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),20.003,4.5228,x: min; y: mA cm-2 geo,raster,0.0015,,20.05,4.519
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),20.077,3.9919,x: min; y: mA cm-2 geo,raster,0.0027,,20.16,3.986
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),20.687,3.8784,x: min; y: mA cm-2 geo,raster,0.0014,,20.72,3.882
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),21.795,3.8034,x: min; y: mA cm-2 geo,raster,0.0080,,21.82,3.824
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),24.382,3.7226,x: min; y: mA cm-2 geo,raster,0.0026,,24.41,3.716
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),28.077,3.6553,x: min; y: mA cm-2 geo,raster,0.0094,,28.11,3.631
+B076,6,fig6,a,GC/IrO2 (400 ug cm-2),29.998,3.613,x: min; y: mA cm-2 geo,raster,0.0035,,30.04,3.604
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),-0.0077336,-0.13554,x: min; y: mA cm-2 Disk,raster,0.0015,,0.04,-0.136
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),0.02922,-0.41416,x: min; y: mA cm-2 Disk,raster,0.0026,,0.11,-0.415
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),0.15856,-0.33037,x: min; y: mA cm-2 Disk,raster,0.0068,,0.37,-0.331
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),1.1009,-0.25057,x: min; y: mA cm-2 Disk,raster,0.0094,,0.81,-0.251
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),2.0247,-0.20403,x: min; y: mA cm-2 Disk,raster,0.0056,,1.85,-0.204
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),2.9855,-0.14418,x: min; y: mA cm-2 Disk,raster,0.0008,,2.96,-0.144
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),3.6322,-0.10428,x: min; y: mA cm-2 Disk,raster,0.0022,,3.7,-0.105
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),5.6277,-0.084333,x: min; y: mA cm-2 Disk,raster,0.0144,,5.18,-0.085
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),6.2005,-0.067709,x: min; y: mA cm-2 Disk,raster,0.0148,,6.66,-0.068
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),7.8264,-0.061059,x: min; y: mA cm-2 Disk,raster,0.0220,,8.51,-0.061
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),9.9697,-0.035791,x: min; y: mA cm-2 Disk,raster,0.0007,,9.99,-0.036
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),10.044,-0.40352,x: min; y: mA cm-2 Disk,raster,0.0011,,10.06,-0.404
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),10.321,-0.33702,x: min; y: mA cm-2 Disk,raster,0.0022,,10.36,-0.338
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),11.337,-0.23727,x: min; y: mA cm-2 Disk,raster,0.0043,,11.47,-0.238
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),12.871,-0.15748,x: min; y: mA cm-2 Disk,raster,0.0155,,12.39,-0.158
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),14.164,-0.13753,x: min; y: mA cm-2 Disk,raster,0.0034,,14.06,-0.138
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),15.513,-0.078016,x: min; y: mA cm-2 Disk,raster,0.0445,"reading and measurement differ by 4.5 % of the axis range: read (15.54, -0.098), measured (15.51, -0.07802)",15.54,-0.098
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),16.344,-0.051085,x: min; y: mA cm-2 Disk,raster,0.0099,,16.65,-0.051
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),18.469,-0.046098,x: min; y: mA cm-2 Disk,raster,0.0087,,18.5,-0.05
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),19.448,-0.051085,x: min; y: mA cm-2 Disk,raster,0.0172,,19.98,-0.051
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),20.04,-0.41017,x: min; y: mA cm-2 Disk,raster,0.0019,,20.05,-0.411
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),20.391,-0.34367,x: min; y: mA cm-2 Disk,raster,0.0013,,20.35,-0.344
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),21.943,-0.21068,x: min; y: mA cm-2 Disk,raster,0.0040,,21.82,-0.211
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),23.236,-0.15083,x: min; y: mA cm-2 Disk,raster,0.0021,,23.3,-0.151
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),24.382,-0.11725,x: min; y: mA cm-2 Disk,raster,0.0139,,24.41,-0.111
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),26.34,-0.090983,x: min; y: mA cm-2 Disk,raster,0.0094,,26.63,-0.091
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),28.816,-0.040778,x: min; y: mA cm-2 Disk,raster,0.0384,"reading and measurement differ by 3.8 % of the axis range: read (28.85, -0.058), measured (28.82, -0.04078)",28.85,-0.058
+B076,6,fig6,b,GC/IrO2 (400 ug cm-2),29.925,-0.030139,x: min; y: mA cm-2 Disk,raster,0.0048,,29.96,-0.028
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),0.0314,67.628,x: min; y: %,raster,0.0017,,0.04,67.456
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),0.012924,21.28,x: min; y: %,raster,0.0031,,0.11,21.154
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),0.16073,56.818,x: min; y: %,raster,0.0068,,0.37,56.657
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),0.99212,46.527,x: min; y: %,raster,0.0421,"reading and measurement differ by 4.2 % of the axis range: read (1.11, 50.74), measured (0.9921, 46.53)",1.11,50.74
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),1.6572,43.491,x: min; y: %,raster,0.0015,,1.66,43.343
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),3.32,25.204,x: min; y: %,raster,0.0334,"reading and measurement differ by 3.3 % of the axis range: read (3.33, 28.55), measured (3.32, 25.2)",3.33,28.55
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),5.3523,16.837,x: min; y: %,raster,0.0056,,5.18,16.716
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),7.3292,12.395,x: min; y: %,raster,0.0023,,7.4,12.278
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),9.731,8.6929,x: min; y: %,raster,0.0036,,9.62,8.58
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),9.9897,6.4718,x: min; y: %,raster,0.0011,,9.99,6.361
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),10.045,72.367,x: min; y: %,raster,0.0018,,10.06,72.189
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),10.119,65.703,x: min; y: %,raster,0.0078,,10.36,65.533
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),11.449,45.564,x: min; y: %,raster,0.0369,"reading and measurement differ by 3.7 % of the axis range: read (11.47, 49.26), measured (11.45, 45.56)",11.47,49.26
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),12.336,33.496,x: min; y: %,raster,0.0393,"reading and measurement differ by 3.9 % of the axis range: read (12.58, 37.43), measured (12.34, 33.5)",12.58,37.426
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),14.036,27.425,x: min; y: %,raster,0.0408,"reading and measurement differ by 4.1 % of the axis range: read (14.06, 31.51), measured (14.04, 27.42)",14.06,31.509
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),15.514,14.764,x: min; y: %,raster,0.0343,"reading and measurement differ by 3.4 % of the axis range: read (15.54, 18.2), measured (15.51, 14.76)",15.54,18.195
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),17.047,13.876,x: min; y: %,raster,0.0128,,16.65,13.757
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),18.47,9.2852,x: min; y: %,raster,0.0225,,18.5,11.538
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),19.56,10.914,x: min; y: %,raster,0.0135,,19.98,10.799
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),20.022,80.511,x: min; y: %,raster,0.0019,,20.05,80.325
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),20.317,71.626,x: min; y: %,raster,0.0018,,20.35,71.45
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),21.796,47.045,x: min; y: %,raster,0.0369,"reading and measurement differ by 3.7 % of the axis range: read (21.82, 50.74), measured (21.8, 47.05)",21.82,50.74
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),22.996,37.568,x: min; y: %,raster,0.0217,,23.67,37.426
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),25.084,22.982,x: min; y: %,raster,0.0408,"reading and measurement differ by 4.1 % of the axis range: read (25.15, 27.07), measured (25.08, 22.98)",25.15,27.071
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),26.969,16.911,x: min; y: %,raster,0.0276,,27.0,19.675
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),28.816,9.5814,x: min; y: %,raster,0.0417,"reading and measurement differ by 4.2 % of the axis range: read (28.85, 13.76), measured (28.82, 9.581)",28.85,13.757
+B076,6,fig6,c,GC/IrO2 (400 ug cm-2),29.925,6.6939,x: min; y: %,raster,0.0033,,29.96,6.361

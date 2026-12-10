@@ -1,0 +1,148 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B077,4,fig2,a,BSCF,0.039731,-4.0506,x: V vs. RHE; y: mA/cm2,raster,0.0010,,0.039,-4.056
+B077,4,fig2,a,BSCF,0.19982,-3.3979,x: V vs. RHE; y: mA/cm2,raster,0.0183,,0.199,-3.495
+B077,4,fig2,a,BSCF,0.30245,-2.8285,x: V vs. RHE; y: mA/cm2,raster,0.0007,,0.302,-2.832
+B077,4,fig2,a,BSCF,0.39892,-2.4893,x: V vs. RHE; y: mA/cm2,raster,0.0010,,0.4,-2.487
+B077,4,fig2,a,BSCF,0.5077,-2.323,x: V vs. RHE; y: mA/cm2,raster,0.0238,,0.507,-2.449
+B077,4,fig2,a,BSCF,0.56927,-1.8303,x: V vs. RHE; y: mA/cm2,raster,0.0326,"reading and measurement differ by 3.3 % of the axis range: read (0.569, -2.003), measured (0.5693, -1.83)",0.569,-2.003
+B077,4,fig2,a,BSCF,0.63085,-1.0113,x: V vs. RHE; y: mA/cm2,raster,0.0055,,0.63,-0.982
+B077,4,fig2,a,BSCF,0.69242,-0.29465,x: V vs. RHE; y: mA/cm2,raster,0.0026,,0.692,-0.281
+B077,4,fig2,a,BSCF,0.75399,-0.045105,x: V vs. RHE; y: mA/cm2,raster,0.0011,,0.754,-0.051
+B077,4,fig2,a,BSCF,0.83609,-0.00031583,x: V vs. RHE; y: mA/cm2,raster,0.0024,,0.836,-0.013
+B077,4,fig2,a,BSCF,0.97258,-0.00031583,x: V vs. RHE; y: mA/cm2,raster,0.0261,,1.0,-0.013
+B077,4,fig2,a,BSCM,0.043836,-4.4537,x: V vs. RHE; y: mA/cm2,raster,0.0046,,0.039,-4.464
+B077,4,fig2,a,BSCM,0.19982,-3.7818,x: V vs. RHE; y: mA/cm2,raster,0.0132,,0.199,-3.852
+B077,4,fig2,a,BSCM,0.30245,-3.174,x: V vs. RHE; y: mA/cm2,raster,0.0196,,0.302,-3.278
+B077,4,fig2,a,BSCM,0.39892,-2.8604,x: V vs. RHE; y: mA/cm2,raster,0.0010,,0.4,-2.857
+B077,4,fig2,a,BSCM,0.5077,-2.7069,x: V vs. RHE; y: mA/cm2,raster,0.0115,,0.507,-2.768
+B077,4,fig2,a,BSCM,0.56927,-2.2334,x: V vs. RHE; y: mA/cm2,raster,0.0286,,0.569,-2.385
+B077,4,fig2,a,BSCM,0.63085,-1.3312,x: V vs. RHE; y: mA/cm2,raster,0.0064,,0.63,-1.365
+B077,4,fig2,a,BSCM,0.69242,-0.42902,x: V vs. RHE; y: mA/cm2,raster,0.0040,,0.692,-0.408
+B077,4,fig2,a,BSCM,0.75399,-0.089895,x: V vs. RHE; y: mA/cm2,raster,0.0002,,0.754,-0.089
+B077,4,fig2,a,BSCM,0.83609,-0.02591,x: V vs. RHE; y: mA/cm2,raster,0.0001,,0.836,-0.026
+B077,4,fig2,a,BSCM,1.0,-0.026,x: V vs. RHE; y: mA/cm2,reading,,not measured: no mark found at the reader's position,1.0,-0.026
+B077,4,fig2,a,BSCF/LSM,0.039731,-4.5625,x: V vs. RHE; y: mA/cm2,raster,0.0056,,0.039,-4.592
+B077,4,fig2,a,BSCF/LSM,0.19982,-3.9482,x: V vs. RHE; y: mA/cm2,raster,0.0179,,0.199,-4.043
+B077,4,fig2,a,BSCF/LSM,0.30245,-3.4171,x: V vs. RHE; y: mA/cm2,raster,0.0147,,0.302,-3.495
+B077,4,fig2,a,BSCF/LSM,0.40097,-3.0652,x: V vs. RHE; y: mA/cm2,raster,0.0402,"reading and measurement differ by 4.0 % of the axis range: read (0.4, -3.278), measured (0.401, -3.065)",0.4,-3.278
+B077,4,fig2,a,BSCF/LSM,0.50154,-2.8413,x: V vs. RHE; y: mA/cm2,raster,0.0464,"reading and measurement differ by 4.6 % of the axis range: read (0.507, -3.087), measured (0.5015, -2.841)",0.507,-3.087
+B077,4,fig2,a,BSCF/LSM,0.55696,-2.3358,x: V vs. RHE; y: mA/cm2,raster,0.0455,"reading and measurement differ by 4.6 % of the axis range: read (0.569, -2.577), measured (0.557, -2.336)",0.569,-2.577
+B077,4,fig2,a,BSCF/LSM,0.62879,-1.3056,x: V vs. RHE; y: mA/cm2,raster,0.0473,"reading and measurement differ by 4.7 % of the axis range: read (0.63, -1.556), measured (0.6288, -1.306)",0.63,-1.556
+B077,4,fig2,a,BSCF/LSM,0.71294,-0.39702,x: V vs. RHE; y: mA/cm2,raster,0.0142,,0.713,-0.472
+B077,4,fig2,a,BSCF/LSM,0.77452,-0.15388,x: V vs. RHE; y: mA/cm2,raster,0.0005,,0.774,-0.153
+B077,4,fig2,a,BSCF/LSM,0.83609,-0.051504,x: V vs. RHE; y: mA/cm2,raster,0.0001,,0.836,-0.051
+B077,4,fig2,a,BSCF/LSM,0.99208,-0.083496,x: V vs. RHE; y: mA/cm2,raster,0.0075,,1.0,-0.089
+B077,4,fig2,a,LBSCM,0.047941,-4.6648,x: V vs. RHE; y: mA/cm2,raster,0.0085,,0.039,-4.643
+B077,4,fig2,a,LBSCM,0.19982,-4.089,x: V vs. RHE; y: mA/cm2,raster,0.0155,,0.199,-4.171
+B077,4,fig2,a,LBSCM,0.30245,-3.5963,x: V vs. RHE; y: mA/cm2,raster,0.0122,,0.302,-3.661
+B077,4,fig2,a,LBSCM,0.40097,-3.2891,x: V vs. RHE; y: mA/cm2,raster,0.0100,,0.4,-3.342
+B077,4,fig2,a,LBSCM,0.5077,-2.9372,x: V vs. RHE; y: mA/cm2,raster,0.0403,"reading and measurement differ by 4.0 % of the axis range: read (0.507, -3.151), measured (0.5077, -2.937)",0.507,-3.151
+B077,4,fig2,a,LBSCM,0.57748,-2.3294,x: V vs. RHE; y: mA/cm2,raster,0.0467,"reading and measurement differ by 4.7 % of the axis range: read (0.589, -2.577), measured (0.5775, -2.329)",0.589,-2.577
+B077,4,fig2,a,LBSCM,0.64316,-1.4336,x: V vs. RHE; y: mA/cm2,raster,0.0473,"reading and measurement differ by 4.7 % of the axis range: read (0.651, -1.684), measured (0.6432, -1.434)",0.651,-1.684
+B077,4,fig2,a,LBSCM,0.73347,-0.56978,x: V vs. RHE; y: mA/cm2,raster,0.0176,,0.733,-0.663
+B077,4,fig2,a,LBSCM,0.79504,-0.26905,x: V vs. RHE; y: mA/cm2,raster,0.0098,,0.795,-0.217
+B077,4,fig2,a,LBSCM,0.87714,-0.070699,x: V vs. RHE; y: mA/cm2,raster,0.0013,,0.877,-0.064
+B077,4,fig2,a,LBSCM,0.99208,-0.032308,x: V vs. RHE; y: mA/cm2,raster,0.0156,,1.0,-0.115
+B077,4,fig2,a,LSM,0.052046,-4.6968,x: V vs. RHE; y: mA/cm2,raster,0.0124,,0.039,-4.681
+B077,4,fig2,a,LSM,0.19982,-4.3577,x: V vs. RHE; y: mA/cm2,raster,0.0008,,0.199,-4.362
+B077,4,fig2,a,LSM,0.30245,-4.025,x: V vs. RHE; y: mA/cm2,raster,0.0085,,0.302,-3.98
+B077,4,fig2,a,LSM,0.39892,-3.7498,x: V vs. RHE; y: mA/cm2,raster,0.0049,,0.4,-3.724
+B077,4,fig2,a,LSM,0.5077,-3.3979,x: V vs. RHE; y: mA/cm2,raster,0.0134,,0.507,-3.469
+B077,4,fig2,a,LSM,0.589,-3.278,x: V vs. RHE; y: mA/cm2,reading,,not measured: no mark found at the reader's position,0.589,-3.278
+B077,4,fig2,a,LSM,0.651,-2.321,x: V vs. RHE; y: mA/cm2,reading,,not measured: no mark found at the reader's position,0.651,-2.321
+B077,4,fig2,a,LSM,0.733,-1.11,x: V vs. RHE; y: mA/cm2,reading,,not measured: no mark found at the reader's position,0.733,-1.11
+B077,4,fig2,a,LSM,0.80736,-0.19227,x: V vs. RHE; y: mA/cm2,raster,0.0167,,0.815,-0.281
+B077,4,fig2,a,LSM,0.89767,-0.083496,x: V vs. RHE; y: mA/cm2,raster,0.0010,,0.897,-0.089
+B077,4,fig2,a,LSM,0.99208,-0.064301,x: V vs. RHE; y: mA/cm2,raster,0.0075,,1.0,-0.089
+B077,4,fig2,b,BSCF,-0.00019569,3.4929,x: V vs. RHE; y: –,raster,0.0031,,0.0,3.491
+B077,4,fig2,b,BSCF,0.097747,3.5226,x: V vs. RHE; y: –,raster,0.0093,,0.098,3.517
+B077,4,fig2,b,BSCF,0.20091,3.5871,x: V vs. RHE; y: –,raster,0.0201,,0.201,3.575
+B077,4,fig2,b,BSCF,0.29363,3.6385,x: V vs. RHE; y: –,raster,0.0275,,0.293,3.622
+B077,4,fig2,b,BSCF,0.40072,3.6552,x: V vs. RHE; y: –,raster,0.0011,,0.4,3.655
+B077,4,fig2,b,BSCF,0.48952,3.6726,x: V vs. RHE; y: –,raster,0.0293,,0.489,3.655
+B077,4,fig2,b,BSCF,0.59399,3.7298,x: V vs. RHE; y: –,raster,0.0090,,0.6,3.73
+B077,4,fig2,b,BSCM,-0.00019569,3.7255,x: V vs. RHE; y: –,raster,0.0008,,0.0,3.725
+B077,4,fig2,b,BSCM,0.097747,3.7508,x: V vs. RHE; y: –,raster,0.0220,,0.098,3.764
+B077,4,fig2,b,BSCM,0.20091,3.7965,x: V vs. RHE; y: –,raster,0.0175,,0.201,3.807
+B077,4,fig2,b,BSCM,0.29363,3.8334,x: V vs. RHE; y: –,raster,0.0009,,0.293,3.833
+B077,4,fig2,b,BSCM,0.40072,3.8479,x: V vs. RHE; y: –,raster,0.0032,,0.4,3.846
+B077,4,fig2,b,BSCM,0.59399,3.8892,x: V vs. RHE; y: –,raster,0.0090,,0.6,3.888
+B077,4,fig2,b,BSCF/LSM,-0.00019569,3.8211,x: V vs. RHE; y: –,raster,0.0035,,0.0,3.819
+B077,4,fig2,b,BSCF/LSM,0.20091,3.8711,x: V vs. RHE; y: –,raster,0.0335,"reading and measurement differ by 3.4 % of the axis range: read (0.201, 3.851), measured (0.2009, 3.871)",0.201,3.851
+B077,4,fig2,b,BSCF/LSM,0.40072,3.8914,x: V vs. RHE; y: –,raster,0.0057,,0.4,3.888
+B077,4,fig2,b,BSCF/LSM,0.59399,3.9146,x: V vs. RHE; y: –,raster,0.0090,,0.6,3.912
+B077,4,fig2,b,LBSCM,-0.00019569,3.89,x: V vs. RHE; y: –,raster,0.0033,,0.0,3.888
+B077,4,fig2,b,LBSCM,0.097747,3.9117,x: V vs. RHE; y: –,raster,0.0072,,0.098,3.916
+B077,4,fig2,b,LBSCM,0.20091,3.9407,x: V vs. RHE; y: –,raster,0.0005,,0.201,3.941
+B077,4,fig2,b,LBSCM,0.40072,3.9588,x: V vs. RHE; y: –,raster,0.0063,,0.4,3.955
+B077,4,fig2,b,LBSCM,0.59399,3.9697,x: V vs. RHE; y: –,raster,0.0090,,0.6,3.967
+B077,4,fig2,b,LSM,-0.00019569,3.9479,x: V vs. RHE; y: –,raster,0.0032,,0.0,3.946
+B077,4,fig2,b,LSM,0.20091,3.9602,x: V vs. RHE; y: –,raster,0.0037,,0.201,3.958
+B077,4,fig2,b,LSM,0.40072,3.9639,x: V vs. RHE; y: –,raster,0.0048,,0.4,3.961
+B077,4,fig2,b,LSM,0.59399,3.9617,x: V vs. RHE; y: –,raster,0.0090,,0.6,3.961
+B077,4,fig2,c,BSCF,-0.00087049,24.963,x: V vs. RHE; y: %,raster,0.0021,,0.0,24.89
+B077,4,fig2,c,BSCF,0.077536,23.648,x: V vs. RHE; y: %,raster,0.0023,,0.078,23.571
+B077,4,fig2,c,BSCF,0.1995,20.033,x: V vs. RHE; y: %,raster,0.0023,,0.2,20.11
+B077,4,fig2,c,BSCF,0.32645,16.048,x: V vs. RHE; y: %,raster,0.0031,,0.327,16.154
+B077,4,fig2,c,BSCF,0.39988,14.322,x: V vs. RHE; y: %,raster,0.0067,,0.4,14.093
+B077,4,fig2,c,BSCF,0.51313,11.98,x: V vs. RHE; y: %,raster,0.0057,,0.513,11.786
+B077,4,fig2,c,BSCF,0.59403,10.994,x: V vs. RHE; y: %,raster,0.0094,,0.6,10.879
+B077,4,fig2,c,BSCM,-0.00087049,13.418,x: V vs. RHE; y: %,raster,0.0044,,0.0,13.269
+B077,4,fig2,c,BSCM,0.077536,12.597,x: V vs. RHE; y: %,raster,0.0166,,0.078,12.033
+B077,4,fig2,c,BSCM,0.1995,10.008,x: V vs. RHE; y: %,raster,0.0253,,0.2,9.148
+B077,4,fig2,c,BSCM,0.32645,7.3377,x: V vs. RHE; y: %,raster,0.0073,,0.327,7.088
+B077,4,fig2,c,BSCM,0.39988,6.3106,x: V vs. RHE; y: %,raster,0.0087,,0.4,6.016
+B077,4,fig2,c,BSCM,0.51313,5.1603,x: V vs. RHE; y: %,raster,0.0112,,0.513,4.78
+B077,4,fig2,c,BSCM,0.59403,4.544,x: V vs. RHE; y: %,raster,0.0094,,0.6,4.286
+B077,4,fig2,c,BSCF/LSM,-0.00087049,8.94,x: V vs. RHE; y: %,raster,0.0036,,0.0,8.819
+B077,4,fig2,c,BSCF/LSM,0.077536,8.2005,x: V vs. RHE; y: %,raster,0.0085,,0.078,7.912
+B077,4,fig2,c,BSCF/LSM,0.1995,6.475,x: V vs. RHE; y: %,raster,0.0062,,0.2,6.264
+B077,4,fig2,c,BSCF/LSM,0.32645,5.2835,x: V vs. RHE; y: %,raster,0.0009,,0.327,5.275
+B077,4,fig2,c,BSCF/LSM,0.39988,5.4068,x: V vs. RHE; y: %,raster,0.0039,,0.4,5.275
+B077,4,fig2,c,BSCF/LSM,0.51313,4.9548,x: V vs. RHE; y: %,raster,0.0143,,0.513,5.44
+B077,4,fig2,c,BSCF/LSM,0.59403,4.2564,x: V vs. RHE; y: %,raster,0.0094,,0.6,4.203
+B077,4,fig2,c,LBSCM,0.0,4.203,x: V vs. RHE; y: %,reading,,not measured: no mark found at the reader's position,0.0,4.203
+B077,4,fig2,c,LBSCM,0.077536,2.3665,x: V vs. RHE; y: %,raster,0.0298,,0.078,3.379
+B077,4,fig2,c,LBSCM,0.1995,1.9968,x: V vs. RHE; y: %,raster,0.0008,,0.2,1.978
+B077,4,fig2,c,LBSCM,0.32645,1.8324,x: V vs. RHE; y: %,raster,0.0224,,0.327,1.071
+B077,4,fig2,c,LBSCM,0.51313,1.8324,x: V vs. RHE; y: %,raster,0.0296,,0.513,0.824
+B077,4,fig2,c,LBSCM,0.59403,1.9146,x: V vs. RHE; y: %,raster,0.0466,"reading and measurement differ by 4.7 % of the axis range: read (0.6, 0.33), measured (0.594, 1.915)",0.6,0.33
+B077,4,fig2,c,LSM,-0.00087049,2.613,x: V vs. RHE; y: %,raster,0.0041,,0.0,2.473
+B077,4,fig2,c,LSM,0.1995,1.9968,x: V vs. RHE; y: %,raster,0.0030,,0.2,1.896
+B077,4,fig2,c,LSM,0.39988,1.8735,x: V vs. RHE; y: %,raster,0.0042,,0.4,1.731
+B077,4,fig2,c,LSM,0.59403,1.9146,x: V vs. RHE; y: %,raster,0.0094,,0.6,1.896
+B077,4,fig2,d,BSCF,0.99807,-0.15556,x: V vs. RHE; y: mA/cm2,raster,0.0027,,1.0,-0.144
+B077,4,fig2,d,BSCF,1.2017,0.10556,x: V vs. RHE; y: mA/cm2,raster,0.0060,,1.202,0.078
+B077,4,fig2,d,BSCF,1.4025,0.18889,x: V vs. RHE; y: mA/cm2,raster,0.0048,,1.401,0.167
+B077,4,fig2,d,BSCF,1.4768,0.31667,x: V vs. RHE; y: mA/cm2,raster,0.0036,,1.475,0.3
+B077,4,fig2,d,BSCF,1.5043,0.47222,x: V vs. RHE; y: mA/cm2,raster,0.0230,,1.502,0.578
+B077,4,fig2,d,BSCF,1.5249,1.0444,x: V vs. RHE; y: mA/cm2,raster,0.0314,"reading and measurement differ by 3.1 % of the axis range: read (1.522, 1.189), measured (1.525, 1.044)",1.522,1.189
+B077,4,fig2,d,BSCF,1.54,1.9611,x: V vs. RHE; y: mA/cm2,raster,0.0254,,1.537,2.078
+B077,4,fig2,d,BSCF,1.551,2.8889,x: V vs. RHE; y: mA/cm2,raster,0.0071,,1.548,2.856
+B077,4,fig2,d,BSCF,1.5613,3.6611,x: V vs. RHE; y: mA/cm2,raster,0.0076,,1.556,3.656
+B077,4,fig2,d,BSCM,0.99807,-0.088889,x: V vs. RHE; y: mA/cm2,raster,0.0071,,1.0,-0.056
+B077,4,fig2,d,BSCM,1.2017,0.066667,x: V vs. RHE; y: mA/cm2,raster,0.0023,,1.202,0.056
+B077,4,fig2,d,BSCM,1.4025,0.13889,x: V vs. RHE; y: mA/cm2,raster,0.0132,,1.401,0.078
+B077,4,fig2,d,BSCM,1.5111,0.32222,x: V vs. RHE; y: mA/cm2,raster,0.0048,,1.509,0.3
+B077,4,fig2,d,BSCM,1.5455,0.72222,x: V vs. RHE; y: mA/cm2,raster,0.0047,,1.543,0.744
+B077,4,fig2,d,BSCM,1.562,1.1944,x: V vs. RHE; y: mA/cm2,raster,0.0043,,1.559,1.189
+B077,4,fig2,d,BSCM,1.5689,1.7722,x: V vs. RHE; y: mA/cm2,raster,0.0027,,1.567,1.767
+B077,4,fig2,d,BSCF/LSM,0.99807,-0.12778,x: V vs. RHE; y: mA/cm2,raster,0.0027,,1.0,-0.122
+B077,4,fig2,d,BSCF/LSM,1.2017,0.072222,x: V vs. RHE; y: mA/cm2,raster,0.0085,,1.202,0.033
+B077,4,fig2,d,BSCF/LSM,1.4025,0.13333,x: V vs. RHE; y: mA/cm2,raster,0.0072,,1.401,0.1
+B077,4,fig2,d,BSCF/LSM,1.5043,0.27778,x: V vs. RHE; y: mA/cm2,raster,0.0048,,1.502,0.3
+B077,4,fig2,d,BSCF/LSM,1.5318,0.48333,x: V vs. RHE; y: mA/cm2,raster,0.0206,,1.529,0.578
+B077,4,fig2,d,BSCF/LSM,1.5538,1.0222,x: V vs. RHE; y: mA/cm2,raster,0.0363,"reading and measurement differ by 3.6 % of the axis range: read (1.55, 1.189), measured (1.554, 1.022)",1.55,1.189
+B077,4,fig2,d,BSCF/LSM,1.56,2.078,x: V vs. RHE; y: mA/cm2,reading,,not measured: no mark found at the reader's position,1.56,2.078
+B077,4,fig2,d,BSCF/LSM,1.566,2.967,x: V vs. RHE; y: mA/cm2,reading,,not measured: no mark found at the reader's position,1.566,2.967
+B077,4,fig2,d,LBSCM,0.99807,-0.044444,x: V vs. RHE; y: mA/cm2,raster,0.0027,,1.0,-0.056
+B077,4,fig2,d,LBSCM,1.4025,0.055556,x: V vs. RHE; y: mA/cm2,raster,0.0073,,1.401,0.022
+B077,4,fig2,d,LBSCM,1.5043,0.12222,x: V vs. RHE; y: mA/cm2,raster,0.0032,,1.502,0.133
+B077,4,fig2,d,LBSCM,1.5455,0.32222,x: V vs. RHE; y: mA/cm2,raster,0.0048,,1.543,0.3
+B077,4,fig2,d,LBSCM,1.5668,0.58333,x: V vs. RHE; y: mA/cm2,raster,0.0045,,1.57,0.578
+B077,4,fig2,d,LBSCM,1.584,0.99444,x: V vs. RHE; y: mA/cm2,raster,0.0108,,1.581,1.044
+B077,4,fig2,d,LSM,0.99807,-0.044444,x: V vs. RHE; y: mA/cm2,raster,0.0097,,1.0,-0.089
+B077,4,fig2,d,LSM,1.4025,-0.033333,x: V vs. RHE; y: mA/cm2,raster,0.0021,,1.401,-0.033
+B077,4,fig2,d,LSM,1.5043,0.022222,x: V vs. RHE; y: mA/cm2,raster,0.0072,,1.502,-0.011
+B077,4,fig2,d,LSM,1.5579,0.31667,x: V vs. RHE; y: mA/cm2,raster,0.0471,"reading and measurement differ by 4.7 % of the axis range: read (1.556, 0.1), measured (1.558, 0.3167)",1.556,0.1
+B077,4,fig2,d,LSM,1.595,0.256,x: V vs. RHE; y: mA/cm2,reading,,not measured: no mark found at the reader's position,1.595,0.256

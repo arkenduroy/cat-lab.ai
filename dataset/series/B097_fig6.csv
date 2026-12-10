@@ -1,0 +1,141 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B097,6,fig6,a,start,0.10182,0.0025811,x: nm-1; y: –,raster,0.0046,,0.1,0.00268
+B097,6,fig6,a,start,0.12364,0.0011725,x: nm-1; y: –,raster,0.0048,,0.1226,0.00111
+B097,6,fig6,a,start,0.15495,0.00046766,x: nm-1; y: –,raster,0.0047,,0.1538,0.000443
+B097,6,fig6,a,start,0.19419,0.00018017,x: nm-1; y: –,raster,0.0045,,0.1929,0.000171
+B097,6,fig6,a,start,0.2313,2.93e-05,x: nm-1; y: –,reading,,not measured: no mark found at the reader's position,0.2313,2.93e-05
+B097,6,fig6,a,start,0.27868,3.0194e-05,x: nm-1; y: –,raster,0.0133,,0.2773,2.59e-05
+B097,6,fig6,a,start,0.3191,1.1836e-05,x: nm-1; y: –,raster,0.0129,,0.3177,1.02e-05
+B097,6,fig6,a,start,0.37204,1.4899e-06,x: nm-1; y: –,raster,0.0421,"reading and measurement differ by 4.2 % of the axis range: read (0.3639, 9.17e-07), measured (0.372, 1.49e-06)",0.3639,9.17e-07
+B097,6,fig6,a,start,0.41555,1.1244e-07,x: nm-1; y: –,raster,0.0026,,0.4113,1.15e-07
+B097,6,fig6,a,start,0.57388,6.425e-07,x: nm-1; y: –,raster,0.0141,,0.5726,5.46e-07
+B097,6,fig6,a,start,0.65712,7.7082e-07,x: nm-1; y: –,raster,0.0377,"reading and measurement differ by 3.8 % of the axis range: read (0.656, 1.19e-06), measured (0.6571, 7.708e-07)",0.656,1.19e-06
+B097,6,fig6,a,start,0.75244,1.4899e-06,x: nm-1; y: –,raster,0.0104,,0.7516,1.68e-06
+B097,6,fig6,a,start,0.98655,2.0894e-06,x: nm-1; y: –,raster,0.0037,,0.9865,2.18e-06
+B097,6,fig6,a,start,1.1659,3.1407e-06,x: nm-1; y: –,raster,0.0036,,1.1826,3.03e-06
+B097,6,fig6,a,start,1.4811,1.5559e-06,x: nm-1; y: –,raster,0.0035,,1.4834,1.62e-06
+B097,6,fig6,a,start,1.8562,1.1191e-06,x: nm-1; y: –,raster,0.0053,,1.8607,1.19e-06
+B097,6,fig6,a,start,2.3263,6.1524e-07,x: nm-1; y: –,raster,0.0089,,2.3341,5.55e-07
+B097,6,fig6,a,start,2.9155,1.8918e-07,x: nm-1; y: –,raster,0.0017,,2.9278,1.93e-07
+B097,6,fig6,a,start,3.1623,1.0956e-07,x: nm-1; y: –,raster,0.0037,,3.2056,1.05e-07
+B097,6,fig6,a,after 1st cycle,0.10182,0.00062801,x: nm-1; y: –,raster,0.0046,,0.1,0.000638
+B097,6,fig6,a,after 1st cycle,0.12364,0.00030052,x: nm-1; y: –,raster,0.0022,,0.1226,0.000303
+B097,6,fig6,a,after 1st cycle,0.15495,0.00012627,x: nm-1; y: –,raster,0.0039,,0.1538,0.000132
+B097,6,fig6,a,after 1st cycle,0.19419,4.9927e-05,x: nm-1; y: –,raster,0.0017,,0.1929,4.92e-05
+B097,6,fig6,a,after 1st cycle,0.22236,2.2098e-05,x: nm-1; y: –,raster,0.0016,,0.221,2.18e-05
+B097,6,fig6,a,after 1st cycle,0.26043,8.8138e-06,x: nm-1; y: –,raster,0.0013,,0.2591,8.71e-06
+B097,6,fig6,a,after 1st cycle,0.29155,2.7576e-06,x: nm-1; y: –,raster,0.0202,,0.2901,3.48e-06
+B097,6,fig6,a,after 1st cycle,0.47906,3.6395e-06,x: nm-1; y: –,raster,0.0126,,0.4777,4.21e-06
+B097,6,fig6,a,after 1st cycle,0.62812,5.5183e-06,x: nm-1; y: –,raster,0.0025,,0.627,5.36e-06
+B097,6,fig6,a,after 1st cycle,0.82354,5.3766e-06,x: nm-1; y: –,raster,0.0028,,0.8229,5.55e-06
+B097,6,fig6,a,after 1st cycle,1.0,4.4428e-06,x: nm-1; y: –,raster,0.0028,,1.0,4.59e-06
+B097,6,fig6,a,after 1st cycle,1.2761,2.5952e-06,x: nm-1; y: –,raster,0.0149,,1.2948,3.08e-06
+B097,6,fig6,a,after 1st cycle,1.6959,1.2746e-06,x: nm-1; y: –,raster,0.0043,,1.6995,1.34e-06
+B097,6,fig6,a,after 1st cycle,2.1255,5.5926e-07,x: nm-1; y: –,raster,0.0084,,2.1318,6.16e-07
+B097,6,fig6,a,after 1st cycle,2.5461,2.2501e-07,x: nm-1; y: –,raster,0.0077,,2.5555,2.46e-07
+B097,6,fig6,a,after 1st cycle,2.8504,1.1342e-07,x: nm-1; y: –,raster,0.0056,,2.8622,1.21e-07
+B097,6,fig6,a,after 10th cycle,0.10182,0.00031932,x: nm-1; y: –,raster,0.0104,,0.1,0.00036
+B097,6,fig6,a,after 10th cycle,0.12364,0.00014759,x: nm-1; y: –,raster,0.0022,,0.1226,0.000144
+B097,6,fig6,a,after 10th cycle,0.15495,7.0017e-05,x: nm-1; y: –,raster,0.0019,,0.1538,6.95e-05
+B097,6,fig6,a,after 10th cycle,0.19419,2.6055e-05,x: nm-1; y: –,raster,0.0019,,0.1929,2.55e-05
+B097,6,fig6,a,after 10th cycle,0.23263,1.1043e-05,x: nm-1; y: –,raster,0.0020,,0.2313,1.13e-05
+B097,6,fig6,a,after 10th cycle,0.26637,6.795e-06,x: nm-1; y: –,raster,0.0034,,0.265,7.07e-06
+B097,6,fig6,a,after 10th cycle,0.33383,7.8062e-06,x: nm-1; y: –,raster,0.0026,,0.3324,7.58e-06
+B097,6,fig6,a,after 10th cycle,0.41838,1.0303e-05,x: nm-1; y: –,raster,0.0071,,0.4169,9.49e-06
+B097,6,fig6,a,after 10th cycle,0.52433,1.1734e-05,x: nm-1; y: –,raster,0.0007,,0.523,1.17e-05
+B097,6,fig6,a,after 10th cycle,0.65712,9.6122e-06,x: nm-1; y: –,raster,0.0093,,0.656,1.07e-05
+B097,6,fig6,a,after 10th cycle,0.82354,7.8062e-06,x: nm-1; y: –,raster,0.0034,,0.8229,8.12e-06
+B097,6,fig6,a,after 10th cycle,1.0,5.2842e-06,x: nm-1; y: –,raster,0.0012,,1.0,5.36e-06
+B097,6,fig6,a,after 10th cycle,1.2935,2.6868e-06,x: nm-1; y: –,raster,0.0045,,1.2948,2.83e-06
+B097,6,fig6,a,after 10th cycle,1.6959,9.4915e-07,x: nm-1; y: –,raster,0.0079,,1.6995,1.04e-06
+B097,6,fig6,a,after 10th cycle,2.1255,3.0479e-07,x: nm-1; y: –,raster,0.0115,,2.1318,3.48e-07
+B097,6,fig6,a,after 10th cycle,2.4337,1.2918e-07,x: nm-1; y: –,raster,0.0051,,2.4423,1.37e-07
+B097,6,fig6,a,after 10th cycle,2.5347,1.0674e-07,x: nm-1; y: –,raster,0.0021,,2.5555,1.05e-07
+B097,6,fig6,a,after 100th cycle,0.10182,0.00028038,x: nm-1; y: –,raster,0.0053,,0.1,0.000298
+B097,6,fig6,a,after 100th cycle,0.12364,0.00017104,x: nm-1; y: –,raster,0.0091,,0.1226,0.000154
+B097,6,fig6,a,after 100th cycle,0.15495,8.8488e-05,x: nm-1; y: –,raster,0.0019,,0.1538,9.01e-05
+B097,6,fig6,a,after 100th cycle,0.19419,4.3084e-05,x: nm-1; y: –,raster,0.0024,,0.1929,4.43e-05
+B097,6,fig6,a,after 100th cycle,0.23263,3.0194e-05,x: nm-1; y: –,raster,0.0026,,0.2313,2.93e-05
+B097,6,fig6,a,after 100th cycle,0.30501,2.5386e-05,x: nm-1; y: –,raster,0.0012,,0.3036,2.55e-05
+B097,6,fig6,a,after 100th cycle,0.38225,2.6282e-05,x: nm-1; y: –,raster,0.0026,,0.3808,2.55e-05
+B097,6,fig6,a,after 100th cycle,0.47906,2.3685e-05,x: nm-1; y: –,raster,0.0019,,0.4777,2.42e-05
+B097,6,fig6,a,after 100th cycle,0.60039,1.8419e-05,x: nm-1; y: –,raster,0.0006,,0.5992,1.83e-05
+B097,6,fig6,a,after 100th cycle,0.75244,1.2577e-05,x: nm-1; y: –,raster,0.0209,,0.7516,1.6e-05
+B097,6,fig6,a,after 100th cycle,1.0,5.9147e-06,x: nm-1; y: –,raster,0.0040,,1.0,5.65e-06
+B097,6,fig6,a,after 100th cycle,1.2935,2.2787e-06,x: nm-1; y: –,raster,0.0190,,1.2948,1.83e-06
+B097,6,fig6,a,after 100th cycle,1.6959,6.0992e-07,x: nm-1; y: –,raster,0.0009,,1.6995,6.16e-07
+B097,6,fig6,a,after 100th cycle,2.1255,1.9757e-07,x: nm-1; y: –,raster,0.0011,,2.1318,2e-07
+B097,6,fig6,a,after 100th cycle,2.3687,1.1244e-07,x: nm-1; y: –,raster,0.0059,,2.3876,1.05e-07
+B097,6,fig6,a,after 500th cycle,0.10182,0.00047584,x: nm-1; y: –,raster,0.0059,,0.1,0.000509
+B097,6,fig6,a,after 500th cycle,0.12364,0.00025487,x: nm-1; y: –,raster,0.0022,,0.1226,0.000255
+B097,6,fig6,a,after 500th cycle,0.15495,0.00014632,x: nm-1; y: –,raster,0.0019,,0.1538,0.000144
+B097,6,fig6,a,after 500th cycle,0.19419,9.2409e-05,x: nm-1; y: –,raster,0.0022,,0.1929,9.01e-05
+B097,6,fig6,a,after 500th cycle,0.24337,6.8813e-05,x: nm-1; y: –,raster,0.0014,,0.242,6.83e-05
+B097,6,fig6,a,after 500th cycle,0.30501,5.7857e-05,x: nm-1; y: –,raster,0.0012,,0.3036,5.75e-05
+B097,6,fig6,a,after 500th cycle,0.38225,4.7809e-05,x: nm-1; y: –,raster,0.0010,,0.3808,4.75e-05
+B097,6,fig6,a,after 500th cycle,0.47906,3.4388e-05,x: nm-1; y: –,raster,0.0025,,0.4777,3.54e-05
+B097,6,fig6,a,after 500th cycle,0.60039,2.153e-05,x: nm-1; y: –,raster,0.0027,,0.5992,2.22e-05
+B097,6,fig6,a,after 500th cycle,0.75244,1.1734e-05,x: nm-1; y: –,raster,0.0055,,0.7516,1.25e-05
+B097,6,fig6,a,after 500th cycle,1.0,4.2543e-06,x: nm-1; y: –,raster,0.0051,,1.0,4.51e-06
+B097,6,fig6,a,after 500th cycle,1.2364,1.6822e-06,x: nm-1; y: –,raster,0.0087,,1.2374,1.86e-06
+B097,6,fig6,a,after 500th cycle,1.5495,5.3554e-07,x: nm-1; y: –,raster,0.0167,,1.5522,6.49e-07
+B097,6,fig6,a,after 500th cycle,1.9419,1.9757e-07,x: nm-1; y: –,raster,0.0147,,1.947,2.34e-07
+B097,6,fig6,a,after 500th cycle,2.2236,1.1641e-07,x: nm-1; y: –,raster,0.0109,,2.2306,1.32e-07
+B097,6,fig6,a,after 500th cycle,2.3263,1.0674e-07,x: nm-1; y: –,raster,0.0039,,2.3341,1.02e-07
+B097,6,fig6,b,start,1.3295,0.014854,x: nm; y: nm-1,raster,0.0009,,1.32,0.015
+B097,6,fig6,b,start,1.4451,0.058096,x: nm; y: nm-1,raster,0.0015,,1.43,0.059
+B097,6,fig6,b,start,1.6185,0.26903,x: nm; y: nm-1,raster,0.0018,,1.6,0.268
+B097,6,fig6,b,start,1.7457,0.56434,x: nm; y: nm-1,raster,0.0026,,1.72,0.564
+B097,6,fig6,b,start,1.8728,0.89973,x: nm; y: nm-1,raster,0.0023,,1.85,0.899
+B097,6,fig6,b,start,2.104,1.2246,x: nm; y: nm-1,raster,0.0014,,2.09,1.225
+B097,6,fig6,b,start,2.2428,1.1296,x: nm; y: nm-1,raster,0.0023,,2.22,1.13
+B097,6,fig6,b,start,2.3815,0.89762,x: nm; y: nm-1,raster,0.0022,,2.36,0.897
+B097,6,fig6,b,start,2.4971,0.66137,x: nm; y: nm-1,raster,0.0007,,2.49,0.661
+B097,6,fig6,b,start,2.6705,0.35552,x: nm; y: nm-1,raster,0.0018,,2.66,0.353
+B097,6,fig6,b,start,2.8786,0.15302,x: nm; y: nm-1,raster,0.0050,,2.87,0.146
+B097,6,fig6,b,start,3.0058,0.082354,x: nm; y: nm-1,raster,0.0031,,2.99,0.078
+B097,6,fig6,b,start,3.3295,0.0138,x: nm; y: nm-1,raster,0.0009,,3.32,0.013
+B097,6,fig6,b,after 1st cycle,0.71676,0.009581,x: nm; y: nm-1,raster,0.0040,,0.68,0.004
+B097,6,fig6,b,after 1st cycle,0.98266,0.065479,x: nm; y: nm-1,raster,0.0018,,0.97,0.068
+B097,6,fig6,b,after 1st cycle,1.3988,0.34075,x: nm; y: nm-1,raster,0.0019,,1.38,0.34
+B097,6,fig6,b,after 1st cycle,1.6879,0.51688,x: nm; y: nm-1,raster,0.0015,,1.68,0.519
+B097,6,fig6,b,after 1st cycle,1.9653,0.577,x: nm; y: nm-1,raster,0.0015,,1.95,0.576
+B097,6,fig6,b,after 1st cycle,2.2659,0.52743,x: nm; y: nm-1,raster,0.0016,,2.25,0.528
+B097,6,fig6,b,after 1st cycle,2.6012,0.40509,x: nm; y: nm-1,raster,0.0015,,2.59,0.403
+B097,6,fig6,b,after 1st cycle,3.0983,0.2279,x: nm; y: nm-1,raster,0.0028,,3.09,0.224
+B097,6,fig6,b,after 1st cycle,3.6879,0.097119,x: nm; y: nm-1,raster,0.0015,,3.68,0.095
+B097,6,fig6,b,after 1st cycle,4.4855,0.027511,x: nm; y: nm-1,raster,0.0016,,4.47,0.027
+B097,6,fig6,b,after 1st cycle,5.3642,0.009581,x: nm; y: nm-1,raster,0.0036,,5.4,0.006
+B097,6,fig6,b,after 10th cycle,0.94,0.002,x: nm; y: nm-1,reading,,not measured: no mark found at the reader's position,0.94,0.002
+B097,6,fig6,b,after 10th cycle,1.4566,0.080244,x: nm; y: nm-1,raster,0.0007,,1.45,0.08
+B097,6,fig6,b,after 10th cycle,1.9075,0.27325,x: nm; y: nm-1,raster,0.0008,,1.9,0.274
+B097,6,fig6,b,after 10th cycle,2.3815,0.43989,x: nm; y: nm-1,raster,0.0012,,2.37,0.441
+B097,6,fig6,b,after 10th cycle,2.5896,0.46098,x: nm; y: nm-1,raster,0.0007,,2.59,0.462
+B097,6,fig6,b,after 10th cycle,2.8555,0.44622,x: nm; y: nm-1,raster,0.0015,,2.84,0.446
+B097,6,fig6,b,after 10th cycle,3.3179,0.3513,x: nm; y: nm-1,raster,0.0024,,3.31,0.348
+B097,6,fig6,b,after 10th cycle,3.9191,0.20259,x: nm; y: nm-1,raster,0.0009,,3.91,0.203
+B097,6,fig6,b,after 10th cycle,4.6012,0.092901,x: nm; y: nm-1,raster,0.0014,,4.59,0.091
+B097,6,fig6,b,after 10th cycle,5.4104,0.031729,x: nm; y: nm-1,raster,0.0010,,5.4,0.032
+B097,6,fig6,b,after 10th cycle,6.5665,0.009581,x: nm; y: nm-1,raster,0.0040,,6.55,0.004
+B097,6,fig6,b,after 100th cycle,1.2948,0.0138,x: nm; y: nm-1,raster,0.0041,,1.32,0.008
+B097,6,fig6,b,after 100th cycle,1.9306,0.065479,x: nm; y: nm-1,raster,0.0032,,1.92,0.07
+B097,6,fig6,b,after 100th cycle,2.3699,0.19942,x: nm; y: nm-1,raster,0.0039,,2.36,0.194
+B097,6,fig6,b,after 100th cycle,2.9595,0.34075,x: nm; y: nm-1,raster,0.0034,,2.95,0.336
+B097,6,fig6,b,after 100th cycle,3.3873,0.36923,x: nm; y: nm-1,raster,0.0030,,3.38,0.365
+B097,6,fig6,b,after 100th cycle,3.6763,0.35552,x: nm; y: nm-1,raster,0.0032,,3.66,0.351
+B097,6,fig6,b,after 100th cycle,4.2659,0.26692,x: nm; y: nm-1,raster,0.0022,,4.25,0.27
+B097,6,fig6,b,after 100th cycle,4.9595,0.17095,x: nm; y: nm-1,raster,0.0042,,4.95,0.165
+B097,6,fig6,b,after 100th cycle,5.9884,0.068643,x: nm; y: nm-1,raster,0.0040,,5.98,0.063
+B097,6,fig6,b,after 100th cycle,7.1445,0.0138,x: nm; y: nm-1,raster,0.0023,,7.13,0.017
+B097,6,fig6,b,after 100th cycle,8.64,0.004,x: nm; y: nm-1,reading,,not measured: no mark found at the reader's position,8.64,0.004
+B097,6,fig6,b,after 500th cycle,1.2832,0.009581,x: nm; y: nm-1,raster,0.0054,,1.24,0.002
+B097,6,fig6,b,after 500th cycle,1.9191,0.074971,x: nm; y: nm-1,raster,0.0009,,1.91,0.074
+B097,6,fig6,b,after 500th cycle,2.3815,0.1604,x: nm; y: nm-1,raster,0.0012,,2.37,0.16
+B097,6,fig6,b,after 500th cycle,3.0867,0.26059,x: nm; y: nm-1,raster,0.0010,,3.08,0.262
+B097,6,fig6,b,after 500th cycle,3.5607,0.27852,x: nm; y: nm-1,raster,0.0011,,3.55,0.279
+B097,6,fig6,b,after 500th cycle,4.0231,0.2627,x: nm; y: nm-1,raster,0.0013,,4.01,0.264
+B097,6,fig6,b,after 500th cycle,4.9364,0.18888,x: nm; y: nm-1,raster,0.0016,,4.92,0.188
+B097,6,fig6,b,after 500th cycle,5.8613,0.11294,x: nm; y: nm-1,raster,0.0011,,5.85,0.112
+B097,6,fig6,b,after 500th cycle,7.0289,0.051768,x: nm; y: nm-1,raster,0.0009,,7.02,0.053
+B097,6,fig6,b,after 500th cycle,8.4162,0.020128,x: nm; y: nm-1,raster,0.0016,,8.4,0.019
+B097,6,fig6,b,after 500th cycle,9.95,0.004,x: nm; y: nm-1,reading,,not measured: no mark found at the reader's position,9.95,0.004

@@ -120,7 +120,8 @@ table.values td.c-toggle{width:2.2rem;padding-right:0}
 button.expand{width:1.7rem;height:1.7rem;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:600 1rem/1 var(--mono);cursor:pointer}
 button.expand:hover{border-color:var(--accent)}button.expand[aria-expanded=true]{border-color:var(--accent2);color:var(--accent)}
 td.c-paper{white-space:nowrap}td.c-value{min-width:8.5rem;max-width:13rem}td.c-value .val{font-family:var(--mono);font-size:.85rem}
-td.c-value .badge{white-space:normal}
+/* a badge that wraps is a rounded box, not a pill: its text stays inside the border */
+td.c-value .badge{white-space:normal;border-radius:.7rem}
 td.c-cond{min-width:10rem;max-width:240px;color:#c9d4e0}td.c-page{white-space:nowrap}td.c-fig{min-width:4.5rem;max-width:9rem}
 td.c-field{min-width:9.5rem;max-width:230px}td.c-anode{max-width:190px}td.c-pollutant{max-width:170px}
 .sub{font-size:.76rem;color:var(--muted);margin-top:.1rem}

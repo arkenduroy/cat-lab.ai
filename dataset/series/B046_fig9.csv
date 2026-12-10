@@ -1,0 +1,61 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B046,6,fig9,,"O,O,O-triethylphosphoric acid",-0.06357,0.01055,x: min; y: mg L-1,raster,0.0044,,0,0.015
+B046,6,fig9,,"O,O,O-triethylphosphoric acid",4.7107,0.23032,x: min; y: mg L-1,raster,0.0016,,5,0.23
+B046,6,fig9,,"O,O,O-triethylphosphoric acid",10.049,0.40919,x: min; y: mg L-1,raster,0.0008,,10,0.41
+B046,6,fig9,,"O,O,O-triethylphosphoric acid",14.885,0.5702,x: min; y: mg L-1,raster,0.0006,,15,0.57
+B046,6,fig9,,"O,O,O-triethylphosphoric acid",19.752,0.6316,x: min; y: mg L-1,raster,0.0016,,20,0.63
+B046,6,fig9,,"O,O,O-triethylphosphoric acid",29.78,0.66196,x: min; y: mg L-1,raster,0.0020,,30,0.66
+B046,6,fig9,,"O,O,O-triethylphosphoric acid",44.838,0.66192,x: min; y: mg L-1,raster,0.0019,,45,0.66
+B046,6,fig9,,"O,O,O-triethylphosphoric acid",59.836,0.63156,x: min; y: mg L-1,raster,0.0016,,60,0.63
+B046,6,fig9,,"O,O,O-triethylphosphoric acid",90.273,0.58074,x: min; y: mg L-1,raster,0.0015,,90,0.58
+B046,6,fig9,,"O,O,O-triethylphosphoric acid",120.12,0.58074,x: min; y: mg L-1,raster,0.0007,,120,0.58
+B046,6,fig9,,"O,O,O-triethylphosphoric acid",149.98,0.58074,x: min; y: mg L-1,raster,0.0007,,150,0.58
+B046,6,fig9,,"O,O,O-triethylphosphoric acid",180.22,0.57083,x: min; y: mg L-1,raster,0.0012,,180,0.57
+B046,6,fig9,,"O,O,O-triethyl-thiophosphoric acid",0.022145,0.94054,x: min; y: mg L-1,raster,0.0005,,0,0.94
+B046,6,fig9,,"O,O,O-triethyl-thiophosphoric acid",5.081,0.65285,x: min; y: mg L-1,raster,0.0028,,5,0.65
+B046,6,fig9,,"O,O,O-triethyl-thiophosphoric acid",10.039,0.40919,x: min; y: mg L-1,raster,0.0008,,10,0.41
+B046,6,fig9,,"O,O,O-triethyl-thiophosphoric acid",14.895,0.19285,x: min; y: mg L-1,raster,0.0029,,15,0.19
+B046,6,fig9,,"O,O,O-triethyl-thiophosphoric acid",20.055,0.051664,x: min; y: mg L-1,raster,0.0017,,20,0.05
+B046,6,fig9,,"O,O,O-triethyl-thiophosphoric acid",29.768,0.040278,x: min; y: mg L-1,raster,0.0013,,30,0.04
+B046,6,fig9,,"O,O,O-triethyl-thiophosphoric acid",44.844,0.041037,x: min; y: mg L-1,raster,0.0010,,45,0.04
+B046,6,fig9,,"O,O,O-triethyl-thiophosphoric acid",59.919,0.040278,x: min; y: mg L-1,raster,0.0004,,60,0.04
+B046,6,fig9,,"O,O,O-triethyl-thiophosphoric acid",90.374,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),90,0.013
+B046,6,fig9,,"O,O,O-triethyl-thiophosphoric acid",120.32,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),120,0.013
+B046,6,fig9,,"O,O,O-triethyl-thiophosphoric acid",150.47,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),150,0.013
+B046,6,fig9,,"O,O,O-triethyl-thiophosphoric acid",180.42,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),180,0.013
+B046,6,fig9,,"O,O,S-triethyl-dithiophosphoric acid",0.3494,0.26524,x: min; y: mg L-1,raster,0.0048,,0,0.27
+B046,6,fig9,,"O,O,S-triethyl-dithiophosphoric acid",5.2177,0.17592,x: min; y: mg L-1,raster,0.0041,,5,0.18
+B046,6,fig9,,"O,O,S-triethyl-dithiophosphoric acid",10.205,0.10575,x: min; y: mg L-1,raster,0.0043,,10,0.11
+B046,6,fig9,,"O,O,S-triethyl-dithiophosphoric acid",19.934,0.049614,x: min; y: mg L-1,raster,0.0274,,15,0.05
+B046,6,fig9,,"O,O,S-triethyl-dithiophosphoric acid",19.934,0.049614,x: min; y: mg L-1,raster,0.0366,"reading and measurement differ by 3.7 % of the axis range: read (20, 0.013), measured (19.93, 0.04961)",20,0.013
+B046,6,fig9,,"O,O,S-triethyl-dithiophosphoric acid",29.761,0.038418,x: min; y: mg L-1,raster,0.0254,,30,0.013
+B046,6,fig9,,"O,O,S-triethyl-dithiophosphoric acid",44.83,0.038819,x: min; y: mg L-1,raster,0.0258,hidden behind another marker (the reader's note),45,0.013
+B046,6,fig9,,"O,O,S-triethyl-dithiophosphoric acid",59.873,0.038356,x: min; y: mg L-1,raster,0.0253,hidden behind another marker (the reader's note),60,0.013
+B046,6,fig9,,"O,O,S-triethyl-dithiophosphoric acid",90.374,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),90,0.013
+B046,6,fig9,,"O,O,S-triethyl-dithiophosphoric acid",120.32,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),120,0.013
+B046,6,fig9,,"O,O,S-triethyl-dithiophosphoric acid",150.47,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),150,0.013
+B046,6,fig9,,"O,O,S-triethyl-dithiophosphoric acid",180.42,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),180,0.013
+B046,6,fig9,,"O,O,S-triethyl-thiophosphoric acid",0.42577,0.078699,x: min; y: mg L-1,raster,0.0024,,0,0.08
+B046,6,fig9,,"O,O,S-triethyl-thiophosphoric acid",5.1311,0.074871,x: min; y: mg L-1,raster,0.0007,,5,0.075
+B046,6,fig9,,"O,O,S-triethyl-thiophosphoric acid",10.25,0.073698,x: min; y: mg L-1,raster,0.0014,,10,0.075
+B046,6,fig9,,"O,O,S-triethyl-thiophosphoric acid",20.055,0.051664,x: min; y: mg L-1,raster,0.0281,,15,0.05
+B046,6,fig9,,"O,O,S-triethyl-thiophosphoric acid",20.055,0.051664,x: min; y: mg L-1,raster,0.0386,"reading and measurement differ by 3.9 % of the axis range: read (20, 0.013), measured (20.06, 0.05166)",20,0.013
+B046,6,fig9,,"O,O,S-triethyl-thiophosphoric acid",29.768,0.040278,x: min; y: mg L-1,raster,0.0273,,30,0.013
+B046,6,fig9,,"O,O,S-triethyl-thiophosphoric acid",44.844,0.041037,x: min; y: mg L-1,raster,0.0280,hidden behind another marker (the reader's note),45,0.013
+B046,6,fig9,,"O,O,S-triethyl-thiophosphoric acid",59.919,0.040278,x: min; y: mg L-1,raster,0.0273,hidden behind another marker (the reader's note),60,0.013
+B046,6,fig9,,"O,O,S-triethyl-thiophosphoric acid",90.374,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),90,0.013
+B046,6,fig9,,"O,O,S-triethyl-thiophosphoric acid",120.32,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),120,0.013
+B046,6,fig9,,"O,O,S-triethyl-thiophosphoric acid",150.47,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),150,0.013
+B046,6,fig9,,"O,O,S-triethyl-thiophosphoric acid",180.42,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),180,0.013
+B046,6,fig9,,"O,O-diethyl-S-methyl-thiophosphoric acid",0.3364,0.35545,x: min; y: mg L-1,raster,0.0045,,0,0.36
+B046,6,fig9,,"O,O-diethyl-S-methyl-thiophosphoric acid",5.0031,0.35515,x: min; y: mg L-1,raster,0.0048,,5,0.36
+B046,6,fig9,,"O,O-diethyl-S-methyl-thiophosphoric acid",10.325,0.3279,x: min; y: mg L-1,raster,0.0021,,10,0.33
+B046,6,fig9,,"O,O-diethyl-S-methyl-thiophosphoric acid",14.5,0.272,x: min; y: mg L-1,raster,0.0028,,15,0.27
+B046,6,fig9,,"O,O-diethyl-S-methyl-thiophosphoric acid",19.815,0.14196,x: min; y: mg L-1,raster,0.0020,,20,0.14
+B046,6,fig9,,"O,O-diethyl-S-methyl-thiophosphoric acid",29.761,0.038418,x: min; y: mg L-1,raster,0.0254,,30,0.013
+B046,6,fig9,,"O,O-diethyl-S-methyl-thiophosphoric acid",44.83,0.038819,x: min; y: mg L-1,raster,0.0258,hidden behind another marker (the reader's note),45,0.013
+B046,6,fig9,,"O,O-diethyl-S-methyl-thiophosphoric acid",59.873,0.038356,x: min; y: mg L-1,raster,0.0253,hidden behind another marker (the reader's note),60,0.013
+B046,6,fig9,,"O,O-diethyl-S-methyl-thiophosphoric acid",90.374,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),90,0.013
+B046,6,fig9,,"O,O-diethyl-S-methyl-thiophosphoric acid",120.32,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),120,0.013
+B046,6,fig9,,"O,O-diethyl-S-methyl-thiophosphoric acid",150.47,0.0098346,x: min; y: mg L-1,raster,0.0032,hidden behind another marker (the reader's note),150,0.013
+B046,6,fig9,,"O,O-diethyl-S-methyl-thiophosphoric acid",180.42,0.0099147,x: min; y: mg L-1,raster,0.0031,hidden behind another marker (the reader's note),180,0.013

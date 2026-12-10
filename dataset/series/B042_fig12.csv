@@ -1,0 +1,22 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B042,6,fig12,,200 mA cm-2,-1.9007,1.0067,x: min; y: –,raster,0.0293,hidden behind another marker (the reader's note),0,1.0
+B042,6,fig12,,200 mA cm-2,9.8324,0.6544,x: min; y: –,raster,0.0026,,10,0.654
+B042,6,fig12,,200 mA cm-2,19.986,0.34092,x: min; y: –,raster,0.0028,,20,0.344
+B042,6,fig12,,200 mA cm-2,30.162,0.24816,x: min; y: –,raster,0.0025,,30,0.248
+B042,6,fig12,,200 mA cm-2,40.143,0.19034,x: min; y: –,raster,0.0022,,40,0.188
+B042,6,fig12,,200 mA cm-2,49.948,0.15357,x: min; y: –,raster,0.0008,,50,0.153
+B042,6,fig12,,200 mA cm-2,59.926,0.12846,x: min; y: –,raster,0.0031,,60,0.125
+B042,6,fig12,,167 mA cm-2,-1.9197,1.0067,x: min; y: –,raster,0.0296,hidden behind another marker (the reader's note),0,1.0
+B042,6,fig12,,167 mA cm-2,9.9375,0.67856,x: min; y: –,raster,0.0013,,10,0.68
+B042,6,fig12,,167 mA cm-2,19.986,0.41255,x: min; y: –,raster,0.0005,,20,0.412
+B042,6,fig12,,167 mA cm-2,29.964,0.3021,x: min; y: –,raster,0.0010,,30,0.301
+B042,6,fig12,,167 mA cm-2,40.002,0.21479,x: min; y: –,raster,0.0002,,40,0.215
+B042,6,fig12,,167 mA cm-2,49.955,0.17287,x: min; y: –,raster,0.0007,,50,0.173
+B042,6,fig12,,167 mA cm-2,59.965,0.13713,x: min; y: –,raster,0.0008,,60,0.138
+B042,6,fig12,,111 mA cm-2,-1.9197,1.0067,x: min; y: –,raster,0.0296,hidden behind another marker (the reader's note),0,1.0
+B042,6,fig12,,111 mA cm-2,9.9638,0.75423,x: min; y: –,raster,0.0006,,10,0.754
+B042,6,fig12,,111 mA cm-2,19.967,0.56883,x: min; y: –,raster,0.0026,,20,0.566
+B042,6,fig12,,111 mA cm-2,29.978,0.43737,x: min; y: –,raster,0.0015,,30,0.439
+B042,6,fig12,,111 mA cm-2,39.96,0.35669,x: min; y: –,raster,0.0006,,40,0.357
+B042,6,fig12,,111 mA cm-2,50.007,0.28888,x: min; y: –,raster,0.0010,,50,0.29
+B042,6,fig12,,111 mA cm-2,59.993,0.26384,x: min; y: –,raster,0.0008,,60,0.263

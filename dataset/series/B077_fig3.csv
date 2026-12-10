@@ -1,0 +1,26 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B077,6,fig3,h,BSCF,1-2,8.6406,x: –; y: %,raster,0.0012,,1-2,8.6
+B077,6,fig3,h,BSCF,2-3,10.123,x: –; y: %,raster,0.0175,,2-3,10.7
+B077,6,fig3,h,BSCF,3-4,19.299,x: –; y: %,raster,0.0000,hidden behind another marker (the reader's note),3-4,19.3
+B077,6,fig3,h,BSCF,4-5,22.395,x: –; y: %,raster,0.0029,,4-5,22.3
+B077,6,fig3,h,BSCF,5-6,8.5,x: –; y: %,reading,,not measured: hidden behind another marker,5-6,8.5
+B077,6,fig3,h,BSCM,1-2,17.256,x: –; y: %,raster,0.0017,,1-2,17.2
+B077,6,fig3,h,BSCM,2-3,8.2758,x: –; y: %,raster,0.0205,,2-3,7.6
+B077,6,fig3,h,BSCM,3-4,12.858,x: –; y: %,raster,0.0073,,3-4,13.1
+B077,6,fig3,h,BSCM,4-5,19.305,x: –; y: %,raster,0.0001,,4-5,19.3
+B077,6,fig3,h,BSCM,5-6,10.293,x: –; y: %,raster,0.0089,,5-6,10.0
+B077,6,fig3,h,BSCF/LSM,1-2,24.053,x: –; y: %,raster,0.0046,,1-2,23.9
+B077,6,fig3,h,BSCF/LSM,2-3,11.019,x: –; y: %,raster,0.0006,,2-3,11.0
+B077,6,fig3,h,BSCF/LSM,3-4,13.894,x: –; y: %,raster,0.0119,,3-4,13.5
+B077,6,fig3,h,BSCF/LSM,4-5,16.079,x: –; y: %,raster,0.0024,,4-5,16.0
+B077,6,fig3,h,BSCF/LSM,5-6,8.3742,x: –; y: %,raster,0.0099,hidden behind another marker (the reader's note),5-6,8.7
+B077,6,fig3,h,LBSCM,1-2,5.5,x: –; y: %,reading,,not measured: no mark found at the reader's position,1-2,5.5
+B077,6,fig3,h,LBSCM,2-3,7.4151,x: –; y: %,raster,0.0247,,2-3,6.6
+B077,6,fig3,h,LBSCM,3-4,10.137,x: –; y: %,raster,0.0019,,3-4,10.2
+B077,6,fig3,h,LBSCM,4-5,11.172,x: –; y: %,raster,0.0403,"reading and measurement differ by 4.0 % of the axis range: read (4-5, 12.5), measured (4-5, 11.17)",4-5,12.5
+B077,6,fig3,h,LBSCM,5-6,11.2,x: –; y: %,reading,,not measured: no mark found at the reader's position,5-6,11.2
+B077,6,fig3,h,LSM,1-2,22.637,x: –; y: %,raster,0.0042,,1-2,22.5
+B077,6,fig3,h,LSM,2-3,7.4251,x: –; y: %,raster,0.0023,,2-3,7.5
+B077,6,fig3,h,LSM,3-4,10.137,x: –; y: %,raster,0.0019,,3-4,10.2
+B077,6,fig3,h,LSM,4-5,11.172,x: –; y: %,raster,0.0022,,4-5,11.1
+B077,6,fig3,h,LSM,5-6,9.1435,x: –; y: %,raster,0.0013,,5-6,9.1

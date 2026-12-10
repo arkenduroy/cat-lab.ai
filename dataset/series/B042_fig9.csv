@@ -1,0 +1,4 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B042,5,fig9,,EOI at 60 min,a,0.39484,x: –; y: –,raster,0.0026,,a,0.396
+B042,5,fig9,,EOI at 60 min,b,0.33385,x: –; y: –,raster,0.0025,,b,0.335
+B042,5,fig9,,EOI at 60 min,c,0.20928,x: –; y: –,raster,0.0006,,c,0.209

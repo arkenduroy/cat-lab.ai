@@ -1,0 +1,15 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B038,6,fig5,,1% Cu-PbO2,65.838,20.989,x: –; y: mg L-1,vector,0.0003,,65.8,21.0
+B038,6,fig5,,1% Cu-PbO2,86.801,29.002,x: –; y: mg L-1,vector,0.0007,,86.7,29.0
+B038,6,fig5,,1% Cu-PbO2,100.32,36.605,x: –; y: mg L-1,vector,0.0006,,100.4,36.6
+B038,6,fig5,,1% Cu-PbO2,138.01,46.433,x: –; y: mg L-1,vector,0.0033,,138.2,46.3
+B038,6,fig5,,1% Cu-PbO2,142.82,49.791,x: –; y: mg L-1,vector,0.0023,,143.0,49.7
+B038,6,fig5,,1% Cu-PbO2,158.29,52.133,x: –; y: mg L-1,vector,0.0033,,158.4,52.0
+B038,6,fig5,,1% Cu-PbO2,173.73,57.491,x: –; y: mg L-1,vector,0.0023,,174.0,57.4
+B038,6,fig5,,undoped PbO2,52.046,24.396,x: –; y: mg L-1,vector,0.0018,,51.8,24.4
+B038,6,fig5,,undoped PbO2,69.423,32.174,x: –; y: mg L-1,vector,0.0009,,69.3,32.2
+B038,6,fig5,,undoped PbO2,109.98,35.131,x: –; y: mg L-1,vector,0.0008,,110.0,35.1
+B038,6,fig5,,undoped PbO2,135.1,46.331,x: –; y: mg L-1,vector,0.0008,,135.2,46.3
+B038,6,fig5,,undoped PbO2,147.63,48.01,x: –; y: mg L-1,vector,0.0005,,147.7,48.0
+B038,6,fig5,,undoped PbO2,164.06,49.254,x: –; y: mg L-1,vector,0.0013,,164.2,49.2
+B038,6,fig5,,undoped PbO2,168.91,52.231,x: –; y: mg L-1,vector,0.0014,,169.1,52.2

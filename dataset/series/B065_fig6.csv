@@ -1,0 +1,37 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B065,6,fig6,a,DSA,0.038868,1.0004,x: h; y: –,raster,0.0095,,0,1.0
+B065,6,fig6,a,DSA,1.0014,0.92884,x: h; y: –,raster,0.0011,,1,0.93
+B065,6,fig6,a,DSA,1.996,0.89855,x: h; y: –,raster,0.0013,,2,0.9
+B065,6,fig6,a,DSA,2.9997,0.82348,x: h; y: –,raster,0.0032,,3,0.82
+B065,6,fig6,a,DSA,3.9978,0.72486,x: h; y: –,raster,0.0044,,4,0.72
+B065,6,fig6,a,Nb/BDD2500,0.046445,1.0088,x: h; y: –,raster,0.0113,hidden behind another marker (the reader's note),0,1.0
+B065,6,fig6,a,Nb/BDD2500,1.0009,0.62789,x: h; y: –,raster,0.0019,,1,0.63
+B065,6,fig6,a,Nb/BDD2500,1.9982,0.35482,x: h; y: –,raster,0.0044,,2,0.35
+B065,6,fig6,a,Nb/BDD2500,2.9982,0.20559,x: h; y: –,raster,0.0051,,3,0.2
+B065,6,fig6,a,Nb/BDD2500,3.9999,0.09139,x: h; y: –,raster,0.0013,,4,0.09
+B065,6,fig6,b,DSA,0.036817,1.0,x: h; y: –,raster,0.0090,,0,1.0
+B065,6,fig6,b,DSA,1.0006,0.98606,x: h; y: –,raster,0.0036,,1,0.99
+B065,6,fig6,b,DSA,1.9988,0.9513,x: h; y: –,raster,0.0012,,2,0.95
+B065,6,fig6,b,DSA,2.9967,0.93005,x: h; y: –,raster,0.0008,,3,0.93
+B065,6,fig6,b,DSA,4.0007,0.88124,x: h; y: –,raster,0.0011,,4,0.88
+B065,6,fig6,b,Nb/BDD2500,0.033071,1.014,x: h; y: –,raster,0.0127,hidden behind another marker (the reader's note),0,1.0
+B065,6,fig6,b,Nb/BDD2500,1.0005,0.78169,x: h; y: –,raster,0.0015,,1,0.78
+B065,6,fig6,b,Nb/BDD2500,1.999,0.63982,x: h; y: –,raster,0.0002,,2,0.64
+B065,6,fig6,b,Nb/BDD2500,2.9981,0.53078,x: h; y: –,raster,0.0007,,3,0.53
+B065,6,fig6,b,Nb/BDD2500,3.9995,0.38154,x: h; y: –,raster,0.0014,,4,0.38
+B065,6,fig6,c,DSA,1.0014,0.175,x: h; y: %,raster,0.0010,,1,0.17
+B065,6,fig6,c,DSA,1.996,0.30524,x: h; y: %,raster,0.0011,,2,0.3
+B065,6,fig6,c,DSA,2.9997,0.29706,x: h; y: %,raster,0.0014,,3,0.29
+B065,6,fig6,c,DSA,3.9977,0.37,x: h; y: %,raster,0.0020,,4,0.36
+B065,6,fig6,c,Nb/BDD2500,0.95396,2.9335,x: h; y: %,raster,0.0112,,1,2.96
+B065,6,fig6,c,Nb/BDD2500,1.9972,2.5706,x: h; y: %,raster,0.0266,,2,2.44
+B065,6,fig6,c,Nb/BDD2500,3.0508,2.0987,x: h; y: %,raster,0.0124,,3,2.11
+B065,6,fig6,c,Nb/BDD2500,4.0525,2.0872,x: h; y: %,raster,0.0128,,4,2.09
+B065,6,fig6,d,DSA,1.0007,280.47,x: h; y: kW h kg-1,raster,0.0016,,1,280
+B065,6,fig6,d,DSA,1.9988,98.171,x: h; y: kW h kg-1,raster,0.0006,,2,98
+B065,6,fig6,d,DSA,2.9968,66.463,x: h; y: kW h kg-1,raster,0.0015,,3,66
+B065,6,fig6,d,DSA,4.0006,39.634,x: h; y: kW h kg-1,raster,0.0021,,4,39
+B065,6,fig6,d,Nb/BDD2500,1.0069,19.311,x: h; y: kW h kg-1,raster,0.0056,,1,21
+B065,6,fig6,d,Nb/BDD2500,2.0093,12.793,x: h; y: kW h kg-1,raster,0.0023,,2,13
+B065,6,fig6,d,Nb/BDD2500,3.0105,12.487,x: h; y: kW h kg-1,raster,0.0083,,3,10
+B065,6,fig6,d,Nb/BDD2500,4.0052,8.7668,x: h; y: kW h kg-1,raster,0.0059,,4,7

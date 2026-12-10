@@ -1,0 +1,23 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B034,2,fig1,a,SnO2,0.17602,82.381,x: Ah; y: mg,raster,0.0162,,0.1,84
+B034,2,fig1,a,SnO2,0.1696,60.158,x: Ah; y: mg,raster,0.0116,,0.2,59
+B034,2,fig1,a,SnO2,0.84977,20.4,x: Ah; y: mg,raster,0.0140,,0.9,19
+B034,2,fig1,a,SnO2,1.6156,2.8907,x: Ah; y: mg,raster,0.0139,,1.6,1.5
+B034,2,fig1,a,SnO2,11.214,0.97504,x: Ah; y: mg,raster,0.0098,,11.2,0
+B034,2,fig1,a,PbO2,0.012766,83.177,x: Ah; y: mg,raster,0.0082,hidden behind another marker (the reader's note),0,84
+B034,2,fig1,a,PbO2,0.84969,79.448,x: Ah; y: mg,raster,0.0105,,0.9,80.5
+B034,2,fig1,a,PbO2,1.6092,76.146,x: Ah; y: mg,raster,0.0035,hidden behind another marker (the reader's note),1.6,76.5
+B034,2,fig1,a,PbO2,11.256,55.647,x: Ah; y: mg,raster,0.0035,,11.2,56
+B034,2,fig1,a,Pt,0.078907,82.943,x: Ah; y: mg,raster,0.0056,hidden behind another marker (the reader's note),0.1,83.5
+B034,2,fig1,a,Pt,0.8707,78.014,x: Ah; y: mg,raster,0.0035,,0.8,78
+B034,2,fig1,a,Pt,1.6076,76.143,x: Ah; y: mg,raster,0.0036,hidden behind another marker (the reader's note),1.6,76.5
+B034,2,fig1,a,Pt,11.259,46.273,x: Ah; y: mg,raster,0.0073,,11.2,47
+B034,2,fig1,b,SnO2,0.0055711,52.676,x: Ah; y: mg,raster,0.0221,,0,54
+B034,2,fig1,b,SnO2,0.13794,43.864,x: Ah; y: mg,raster,0.0190,,0.1,45
+B034,2,fig1,b,SnO2,0.99043,31.589,x: Ah; y: mg,raster,0.0095,,0.8,32
+B034,2,fig1,b,SnO2,1.5935,13.05,x: Ah; y: mg,raster,0.0159,,1.6,14
+B034,2,fig1,b,SnO2,11.189,-0.65663,x: Ah; y: mg,raster,0.0110,,11.2,0
+B034,2,fig1,b,PbO2,-0.017233,53.843,x: Ah; y: mg,raster,0.0026,hidden behind another marker (the reader's note),0,54
+B034,2,fig1,b,PbO2,1.5948,53.075,x: Ah; y: mg,raster,0.0071,,1.6,53.5
+B034,2,fig1,b,Pt,-0.018564,53.801,x: Ah; y: mg,raster,0.0033,hidden behind another marker (the reader's note),0,54
+B034,2,fig1,b,Pt,1.6106,53.143,x: Ah; y: mg,raster,0.0024,,1.6,53

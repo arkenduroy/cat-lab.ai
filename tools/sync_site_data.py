@@ -400,8 +400,9 @@ def _figure_id_ok(x) -> bool:
 
 def _check_digitised_value(where: str, v: dict) -> list[str]:
     """A value read off a figure (provenance "digitized"): its 'digitised' object, and what the record itself must
-    then say: no quote (quote_status "figure"), its figure and page, not disputed (its review status is
-    digitised.status, "under review" until the owner confirms)."""
+    then say: no quote (quote_status "figure"), its figure and page, and no flag on the number (its own review status
+    is digitised.status, "under review" until the owner confirms). A flag on the setup of its run is served with it,
+    as with every other value of that run."""
     d = v.get("digitised")
     if not isinstance(d, dict):
         return [f"{where}: provenance {DIGITIZED!r} needs a 'digitised' object ({', '.join(DIGITISED_KEYS)})"]
@@ -431,8 +432,9 @@ def _check_digitised_value(where: str, v: dict) -> list[str]:
         errs.append(f"{where}: a digitised value needs its figure")
     if not _is_int(v.get("page")):
         errs.append(f"{where}: a digitised value needs the page of its figure")
-    if v["disputed"] is not False:
-        errs.append(f"{where}: a digitised value is not 'disputed' (its review status is digitised.status)")
+    if v["disputed"] is not False and (v.get("dispute") or {}).get("scope") not in ("condition", "record"):
+        errs.append(f"{where}: a digitised value carries only a flag on its run's setup (scope condition or record), "
+                    "never one on the number (its own review status is digitised.status)")
     return errs
 
 

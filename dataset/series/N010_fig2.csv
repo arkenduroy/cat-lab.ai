@@ -1,0 +1,146 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N010,4,fig2,a-inset,peak current,0.97536,0.018617,x: mM; y: mA,raster,0.0010,,0.957,0.0183
+N010,4,fig2,a-inset,peak current,2.4941,0.040633,x: mM; y: mA,raster,0.0009,,2.461,0.0408
+N010,4,fig2,a-inset,peak current,5.2042,0.074347,x: mM; y: mA,raster,0.0035,,5.195,0.0732
+N010,4,fig2,a-inset,peak current,7.8121,0.1012,x: mM; y: mA,raster,0.0041,,7.656,0.1014
+N010,4,fig2,a-inset,peak current,10.42,0.1335,x: mM; y: mA,raster,0.0009,,10.391,0.1338
+N010,4,fig2,a-inset,peak current,13.302,0.15753,x: mM; y: mA,raster,0.0025,,13.398,0.1577
+N010,4,fig2,a-inset,peak current,19.831,0.17572,x: mM; y: mA,raster,0.0038,,19.688,0.1761
+N010,4,fig2,a-inset,peak current,30.12,0.27153,x: mM; y: mA,raster,0.0011,,30.078,0.2718
+N010,4,fig2,a,1 mM,0.0,0.0,x: V; y: mA,reading,,not measured: no mark found at the reader's position,0.0,0.0
+N010,4,fig2,a,1 mM,1.348,0.0014,x: V; y: mA,reading,,not measured: no mark found at the reader's position,1.348,0.0014
+N010,4,fig2,a,1 mM,1.7308,0.007413,x: V; y: mA,raster,0.0012,,1.734,0.0069
+N010,4,fig2,a,1 mM,1.859,0.016469,x: V; y: mA,raster,0.0019,,1.862,0.0151
+N010,4,fig2,a,1 mM,1.9872,0.019256,x: V; y: mA,raster,0.0019,,1.991,0.0206
+N010,4,fig2,a,1 mM,2.0299,0.019256,x: V; y: mA,raster,0.0019,,2.033,0.0206
+N010,4,fig2,a,1 mM,2.2009,0.021346,x: V; y: mA,raster,0.0030,,2.205,0.0192
+N010,4,fig2,a,1 mM,2.3291,0.047121,x: V; y: mA,raster,0.0216,,2.333,0.0316
+N010,4,fig2,a,1 mM,2.4573,0.14326,x: V; y: mA,raster,0.0217,,2.461,0.1277
+N010,4,fig2,a,1 mM,2.5855,0.28398,x: V; y: mA,raster,0.0214,,2.59,0.2993
+N010,4,fig2,a,2.5 mM,0.0,0.0,x: V; y: mA,reading,,not measured: no mark found at the reader's position,0.0,0.0
+N010,4,fig2,a,2.5 mM,1.348,0.0014,x: V; y: mA,reading,,not measured: no mark found at the reader's position,1.348,0.0014
+N010,4,fig2,a,2.5 mM,1.7308,0.007413,x: V; y: mA,raster,0.0030,,1.734,0.0096
+N010,4,fig2,a,2.5 mM,1.859,0.033189,x: V; y: mA,raster,0.0099,,1.862,0.0261
+N010,4,fig2,a,2.5 mM,1.9872,0.041548,x: V; y: mA,raster,0.0024,,1.991,0.0398
+N010,4,fig2,a,2.5 mM,2.0299,0.041548,x: V; y: mA,raster,0.0011,,2.033,0.0412
+N010,4,fig2,a,2.5 mM,2.2009,0.040155,x: V; y: mA,raster,0.0024,,2.205,0.0384
+N010,4,fig2,a,2.5 mM,2.3291,0.061054,x: V; y: mA,raster,0.0029,,2.333,0.059
+N010,4,fig2,a,2.5 mM,2.4573,0.15789,x: V; y: mA,raster,0.0344,"reading and measurement differ by 3.4 % of the axis range: read (2.461, 0.1826), measured (2.457, 0.1579)",2.461,0.1826
+N010,4,fig2,a,2.5 mM,2.5855,0.32369,x: V; y: mA,raster,0.0138,,2.59,0.3336
+N010,4,fig2,a,5 mM,0.0,0.0,x: V; y: mA,reading,,not measured: no mark found at the reader's position,0.0,0.0
+N010,4,fig2,a,5 mM,1.348,0.0014,x: V; y: mA,reading,,not measured: no mark found at the reader's position,1.348,0.0014
+N010,4,fig2,a,5 mM,1.7308,0.017166,x: V; y: mA,raster,0.0048,,1.734,0.0137
+N010,4,fig2,a,5 mM,1.859,0.055481,x: V; y: mA,raster,0.0142,,1.862,0.0453
+N010,4,fig2,a,5 mM,1.9872,0.07429,x: V; y: mA,raster,0.0060,,1.991,0.07
+N010,4,fig2,a,5 mM,2.0299,0.075683,x: V; y: mA,raster,0.0011,,2.033,0.0755
+N010,4,fig2,a,5 mM,2.2009,0.075683,x: V; y: mA,raster,0.0040,,2.205,0.0728
+N010,4,fig2,a,5 mM,2.3291,0.093796,x: V; y: mA,raster,0.0102,,2.333,0.0865
+N010,4,fig2,a,5 mM,2.4573,0.17879,x: V; y: mA,raster,0.0244,,2.461,0.1963
+N010,4,fig2,a,5 mM,2.5855,0.28955,x: V; y: mA,raster,0.0327,"reading and measurement differ by 3.3 % of the axis range: read (2.59, 0.313), measured (2.585, 0.2896)",2.59,0.313
+N010,4,fig2,a,7.5 mM,0.0,0.0,x: V; y: mA,reading,,not measured: no mark found at the reader's position,0.0,0.0
+N010,4,fig2,a,7.5 mM,1.348,0.0014,x: V; y: mA,reading,,not measured: no mark found at the reader's position,1.348,0.0014
+N010,4,fig2,a,7.5 mM,1.7308,0.017166,x: V; y: mA,raster,0.0012,,1.734,0.0178
+N010,4,fig2,a,7.5 mM,1.859,0.055481,x: V; y: mA,raster,0.0145,,1.862,0.0659
+N010,4,fig2,a,7.5 mM,1.9872,0.10285,x: V; y: mA,raster,0.0132,,1.991,0.0934
+N010,4,fig2,a,7.5 mM,2.0299,0.10355,x: V; y: mA,raster,0.0047,,2.033,0.1002
+N010,4,fig2,a,7.5 mM,2.2009,0.10076,x: V; y: mA,raster,0.0026,,2.205,0.0989
+N010,4,fig2,a,7.5 mM,2.3291,0.11539,x: V; y: mA,raster,0.0019,,2.333,0.114
+N010,4,fig2,a,7.5 mM,2.4786,0.19481,x: V; y: mA,raster,0.0404,"reading and measurement differ by 4.0 % of the axis range: read (2.461, 0.2238), measured (2.479, 0.1948)",2.461,0.2238
+N010,4,fig2,a,7.5 mM,2.59,0.3474,x: V; y: mA,reading,,not measured: no mark found at the reader's position,2.59,0.3474
+N010,4,fig2,a,10 mM,0.0,0.0,x: V; y: mA,reading,,not measured: no mark found at the reader's position,0.0,0.0
+N010,4,fig2,a,10 mM,1.348,0.0014,x: V; y: mA,reading,,not measured: no mark found at the reader's position,1.348,0.0014
+N010,4,fig2,a,10 mM,1.7308,0.031795,x: V; y: mA,raster,0.0156,,1.734,0.0206
+N010,4,fig2,a,10 mM,1.859,0.10355,x: V; y: mA,raster,0.0238,,1.862,0.0865
+N010,4,fig2,a,10 mM,1.9872,0.13629,x: V; y: mA,raster,0.0120,,1.991,0.1277
+N010,4,fig2,a,10 mM,2.0299,0.13699,x: V; y: mA,raster,0.0053,,2.033,0.1332
+N010,4,fig2,a,10 mM,2.2009,0.13141,x: V; y: mA,raster,0.0015,,2.205,0.1318
+N010,4,fig2,a,10 mM,2.3291,0.14395,x: V; y: mA,raster,0.0061,,2.333,0.1483
+N010,4,fig2,a,10 mM,2.5321,0.26795,x: V; y: mA,raster,0.0258,,2.461,0.265
+N010,4,fig2,a,10 mM,2.59,0.3954,x: V; y: mA,reading,,not measured: no mark found at the reader's position,2.59,0.3954
+N010,4,fig2,a,15 mM,-0.017094,0.0018399,x: V; y: mA,raster,0.0062,,0.0,0.0
+N010,4,fig2,a,15 mM,1.3419,-0.0023399,x: V; y: mA,raster,0.0052,,1.348,0.0014
+N010,4,fig2,a,15 mM,1.7308,0.022739,x: V; y: mA,raster,0.0027,,1.734,0.0247
+N010,4,fig2,a,15 mM,1.8547,0.12584,x: V; y: mA,raster,0.0165,,1.862,0.114
+N010,4,fig2,a,15 mM,1.9872,0.13838,x: V; y: mA,raster,0.0272,,1.991,0.1579
+N010,4,fig2,a,15 mM,2.0427,0.17879,x: V; y: mA,raster,0.0214,,2.033,0.1634
+N010,4,fig2,a,15 mM,2.1966,0.1342,x: V; y: mA,raster,0.0387,"reading and measurement differ by 3.9 % of the axis range: read (2.205, 0.162), measured (2.197, 0.1342)",2.205,0.162
+N010,4,fig2,a,15 mM,2.3034,0.20665,x: V; y: mA,raster,0.0335,"reading and measurement differ by 3.4 % of the axis range: read (2.333, 0.1826), measured (2.303, 0.2067)",2.333,0.1826
+N010,4,fig2,a,15 mM,2.4658,0.29025,x: V; y: mA,raster,0.0222,,2.461,0.3062
+N010,4,fig2,a,15 mM,2.5812,0.43097,x: V; y: mA,raster,0.0175,,2.59,0.4435
+N010,4,fig2,a,20 mM,0.017094,-0.0023399,x: V; y: mA,raster,0.0062,,0.0,0.0
+N010,4,fig2,a,20 mM,1.3462,0.0018399,x: V; y: mA,raster,0.0007,,1.348,0.0014
+N010,4,fig2,a,20 mM,1.7308,0.039458,x: V; y: mA,raster,0.0149,,1.734,0.0288
+N010,4,fig2,a,20 mM,1.859,0.12584,x: V; y: mA,raster,0.0026,,1.862,0.1277
+N010,4,fig2,a,20 mM,1.9872,0.17461,x: V; y: mA,raster,0.0080,,1.991,0.1689
+N010,4,fig2,a,20 mM,2.0299,0.17948,x: V; y: mA,raster,0.0014,,2.033,0.1785
+N010,4,fig2,a,20 mM,2.2009,0.18715,x: V; y: mA,raster,0.0160,,2.205,0.1757
+N010,4,fig2,a,20 mM,2.3291,0.21222,x: V; y: mA,raster,0.0222,,2.333,0.1963
+N010,4,fig2,a,20 mM,2.5214,0.33762,x: V; y: mA,raster,0.0219,,2.461,0.3336
+N010,4,fig2,a,20 mM,2.5855,0.43584,x: V; y: mA,raster,0.0298,,2.59,0.4572
+N010,4,fig2,a,30 mM,0.017094,-0.00094665,x: V; y: mA,raster,0.0062,,0.0,0.0
+N010,4,fig2,a,30 mM,1.3462,-0.00025001,x: V; y: mA,raster,0.0023,,1.348,0.0014
+N010,4,fig2,a,30 mM,1.6453,0.018559,x: V; y: mA,raster,0.0105,,1.648,0.011
+N010,4,fig2,a,30 mM,1.7244,0.058964,x: V; y: mA,raster,0.0267,,1.798,0.059
+N010,4,fig2,a,30 mM,1.8141,0.15649,x: V; y: mA,raster,0.0330,"reading and measurement differ by 3.3 % of the axis range: read (1.905, 0.1551), measured (1.814, 0.1565)",1.905,0.1551
+N010,4,fig2,a,30 mM,2.0085,0.2784,x: V; y: mA,raster,0.0474,"reading and measurement differ by 4.7 % of the axis range: read (2.012, 0.2444), measured (2.009, 0.2784)",2.012,0.2444
+N010,4,fig2,a,30 mM,1.9872,0.27492,x: V; y: mA,raster,0.0042,,1.991,0.2719
+N010,4,fig2,a,30 mM,2.1581,0.27562,x: V; y: mA,raster,0.0071,,2.162,0.2705
+N010,4,fig2,a,30 mM,2.3291,0.29652,x: V; y: mA,raster,0.0152,,2.333,0.2856
+N010,4,fig2,a,30 mM,2.4573,0.37245,x: V; y: mA,raster,0.0158,,2.461,0.3611
+N010,4,fig2,a,30 mM,2.5427,0.46441,x: V; y: mA,raster,0.0091,,2.547,0.4709
+N010,4,fig2,a,30 mM,2.5983,0.58562,x: V; y: mA,raster,0.0106,,2.598,0.578
+N010,4,fig2,b-inset,peak current,0.10377,2.529,x: (V s-1)^0.5; y: uA,raster,0.0141,,0.098,2.973
+N010,4,fig2,b-inset,peak current,0.32075,8.1081,x: (V s-1)^0.5; y: uA,raster,0.0043,,0.321,8.2432
+N010,4,fig2,b-inset,peak current,0.50189,13.378,x: (V s-1)^0.5; y: uA,raster,0.0043,,0.506,13.243
+N010,4,fig2,b-inset,peak current,0.70943,19.054,x: (V s-1)^0.5; y: uA,raster,0.0030,,0.706,19.054
+N010,4,fig2,b-inset,peak current,1.0,28.649,x: (V s-1)^0.5; y: uA,raster,0.0000,,1.0,28.649
+N010,4,fig2,b,0.01 V s-1,0.0,0.0,x: V; y: uA,reading,,not measured: no mark found at the reader's position,0.0,0.0
+N010,4,fig2,b,0.01 V s-1,1.173,0.1524,x: V; y: uA,reading,,not measured: no mark found at the reader's position,1.173,0.1524
+N010,4,fig2,b,0.01 V s-1,1.6233,0.91463,x: V; y: uA,raster,0.0019,,1.628,0.7622
+N010,4,fig2,b,0.01 V s-1,1.8091,2.8201,x: V; y: uA,raster,0.0067,,1.814,2.2866
+N010,4,fig2,b,0.01 V s-1,1.9577,2.8201,x: V; y: uA,raster,0.0022,,1.963,2.8963
+N010,4,fig2,b,0.01 V s-1,2.0617,2.9726,x: V; y: uA,raster,0.0022,,2.067,3.0488
+N010,4,fig2,b,0.01 V s-1,2.1731,3.5823,x: V; y: uA,raster,0.0029,,2.179,3.3537
+N010,4,fig2,b,0.01 V s-1,2.266,8.003,x: V; y: uA,raster,0.0181,,2.272,9.4512
+N010,4,fig2,b,0.01 V s-1,2.3403,25.762,x: V; y: uA,raster,0.0438,"reading and measurement differ by 4.4 % of the axis range: read (2.346, 29.27), measured (2.34, 25.76)",2.346,29.268
+N010,4,fig2,b,0.01 V s-1,2.402,44.512,x: V; y: uA,reading,,not measured: no mark found at the reader's position,2.402,44.512
+N010,4,fig2,b,0.10 V s-1,0.0,0.0,x: V; y: uA,reading,,not measured: no mark found at the reader's position,0.0,0.0
+N010,4,fig2,b,0.10 V s-1,1.185,8.5265e-14,x: V; y: uA,raster,0.0050,,1.173,0.1524
+N010,4,fig2,b,0.10 V s-1,1.6233,1.1433,x: V; y: uA,raster,0.0019,,1.628,1.0671
+N010,4,fig2,b,0.10 V s-1,1.8091,7.1646,x: V; y: uA,raster,0.0285,,1.814,4.878
+N010,4,fig2,b,0.10 V s-1,1.9577,8.3079,x: V; y: uA,raster,0.0048,,1.963,7.9268
+N010,4,fig2,b,0.10 V s-1,2.0245,8.1555,x: V; y: uA,raster,0.0023,,2.03,8.2317
+N010,4,fig2,b,0.10 V s-1,2.1731,8.7652,x: V; y: uA,raster,0.0024,,2.179,8.689
+N010,4,fig2,b,0.10 V s-1,2.2845,17.454,x: V; y: uA,raster,0.0428,"reading and measurement differ by 4.3 % of the axis range: read (2.291, 14.02), measured (2.285, 17.45)",2.291,14.024
+N010,4,fig2,b,0.10 V s-1,2.357,44.512,x: V; y: uA,raster,0.0033,,2.365,44.512
+N010,4,fig2,b,0.10 V s-1,2.3923,69.284,x: V; y: uA,raster,0.0333,"reading and measurement differ by 3.3 % of the axis range: read (2.402, 71.95), measured (2.392, 69.28)",2.402,71.951
+N010,4,fig2,b,0.25 V s-1,-0.014858,8.5265e-14,x: V; y: uA,raster,0.0062,,0.0,0.0
+N010,4,fig2,b,0.25 V s-1,1.173,0.1524,x: V; y: uA,reading,,not measured: no mark found at the reader's position,1.173,0.1524
+N010,4,fig2,b,0.25 V s-1,1.628,1.8293,x: V; y: uA,reading,,not measured: no mark found at the reader's position,1.628,1.8293
+N010,4,fig2,b,0.25 V s-1,1.814,6.4024,x: V; y: uA,reading,,not measured: no mark found at the reader's position,1.814,6.4024
+N010,4,fig2,b,0.25 V s-1,1.963,9.4512,x: V; y: uA,reading,,not measured: no mark found at the reader's position,1.963,9.4512
+N010,4,fig2,b,0.25 V s-1,2.03,9.7561,x: V; y: uA,reading,,not measured: no mark found at the reader's position,2.03,9.7561
+N010,4,fig2,b,0.25 V s-1,2.179,9.4512,x: V; y: uA,reading,,not measured: no mark found at the reader's position,2.179,9.4512
+N010,4,fig2,b,0.25 V s-1,2.291,15.549,x: V; y: uA,reading,,not measured: no mark found at the reader's position,2.291,15.549
+N010,4,fig2,b,0.25 V s-1,2.365,44.512,x: V; y: uA,reading,,not measured: no mark found at the reader's position,2.365,44.512
+N010,4,fig2,b,0.25 V s-1,2.399,74.695,x: V; y: uA,reading,,not measured: no mark found at the reader's position,2.399,74.695
+N010,4,fig2,b,0.50 V s-1,0.01486,8.5265e-14,x: V; y: uA,raster,0.0062,,0.0,0.0
+N010,4,fig2,b,0.50 V s-1,1.1701,0.30488,x: V; y: uA,raster,0.0019,,1.173,0.1524
+N010,4,fig2,b,0.50 V s-1,1.6233,1.9817,x: V; y: uA,raster,0.0076,,1.628,2.5915
+N010,4,fig2,b,0.50 V s-1,1.8091,12.881,x: V; y: uA,raster,0.0428,"reading and measurement differ by 4.3 % of the axis range: read (1.814, 9.451), measured (1.809, 12.88)",1.814,9.4512
+N010,4,fig2,b,0.50 V s-1,1.963,14.024,x: V; y: uA,reading,,not measured: no mark found at the reader's position,1.963,14.024
+N010,4,fig2,b,0.50 V s-1,2.03,14.482,x: V; y: uA,reading,,not measured: no mark found at the reader's position,2.03,14.482
+N010,4,fig2,b,0.50 V s-1,2.179,15.549,x: V; y: uA,reading,,not measured: no mark found at the reader's position,2.179,15.549
+N010,4,fig2,b,0.50 V s-1,2.2845,31.098,x: V; y: uA,raster,0.0228,,2.291,29.268
+N010,4,fig2,b,0.50 V s-1,2.3588,62.424,x: V; y: uA,raster,0.0333,"reading and measurement differ by 3.3 % of the axis range: read (2.365, 59.76), measured (2.359, 62.42)",2.365,59.756
+N010,4,fig2,b,0.50 V s-1,2.387,74.695,x: V; y: uA,reading,,not measured: no mark found at the reader's position,2.387,74.695
+N010,4,fig2,b,1.00 V s-1,0.01486,0.15244,x: V; y: uA,raster,0.0062,,0.0,0.0
+N010,4,fig2,b,1.00 V s-1,1.1701,0.45732,x: V; y: uA,raster,0.0019,,1.173,0.3049
+N010,4,fig2,b,1.00 V s-1,1.6233,3.2012,x: V; y: uA,raster,0.0019,,1.628,3.0488
+N010,4,fig2,b,1.00 V s-1,1.7533,9.9848,x: V; y: uA,raster,0.0447,"reading and measurement differ by 4.5 % of the axis range: read (1.777, 6.402), measured (1.753, 9.985)",1.777,6.4024
+N010,4,fig2,b,1.00 V s-1,1.7961,15.549,x: V; y: uA,raster,0.0382,"reading and measurement differ by 3.8 % of the axis range: read (1.888, 15.55), measured (1.796, 15.55)",1.888,15.549
+N010,4,fig2,b,1.00 V s-1,1.9948,28.811,x: V; y: uA,raster,0.0133,,2.0,27.744
+N010,4,fig2,b,1.00 V s-1,2.0617,29.345,x: V; y: uA,raster,0.0048,,2.067,28.963
+N010,4,fig2,b,1.00 V s-1,2.2103,33.155,x: V; y: uA,raster,0.0295,,2.216,30.793
+N010,4,fig2,b,1.00 V s-1,2.2883,43.369,x: V; y: uA,raster,0.0428,"reading and measurement differ by 4.3 % of the axis range: read (2.309, 39.94), measured (2.288, 43.37)",2.309,39.939
+N010,4,fig2,b,1.00 V s-1,2.3588,73.857,x: V; y: uA,raster,0.0105,,2.365,74.695

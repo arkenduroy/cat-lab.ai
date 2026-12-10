@@ -1,0 +1,42 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B018,5,fig5,,1600 A cm-2,0.29751,0.16509,x: h; y: mol m-3,raster,0.0031,,0.27,0.162
+B018,5,fig5,,1600 A cm-2,0.59426,0.29441,x: h; y: mol m-3,raster,0.0024,,0.59,0.292
+B018,5,fig5,,1600 A cm-2,0.91477,0.41994,x: h; y: mol m-3,raster,0.0019,,0.91,0.418
+B018,5,fig5,,1600 A cm-2,1.22,0.51488,x: h; y: mol m-3,raster,0.0033,,1.17,0.513
+B018,5,fig5,,1600 A cm-2,1.5194,0.58246,x: h; y: mol m-3,raster,0.0015,,1.5,0.581
+B018,5,fig5,,1600 A cm-2,1.8196,0.64094,x: h; y: mol m-3,raster,0.0019,,1.8,0.639
+B018,5,fig5,,1600 A cm-2,3.6255,0.8571,x: h; y: mol m-3,raster,0.0021,,3.62,0.855
+B018,5,fig5,,1600 A cm-2,5.6683,0.86446,x: h; y: mol m-3,raster,0.0015,,5.66,0.863
+B018,5,fig5,,1600 A cm-2,7.229,0.87668,x: h; y: mol m-3,raster,0.0017,,7.22,0.875
+B018,5,fig5,,1600 A cm-2,9.6357,0.88018,x: h; y: mol m-3,raster,0.0012,,9.62,0.879
+B018,5,fig5,,950 A cm-2,0.51501,0.15949,x: h; y: mol m-3,raster,0.0035,hidden behind another marker (the reader's note),0.51,0.156
+B018,5,fig5,,950 A cm-2,1.0082,0.28836,x: h; y: mol m-3,raster,0.0034,,1.0,0.285
+B018,5,fig5,,950 A cm-2,1.5262,0.37969,x: h; y: mol m-3,raster,0.0017,,1.53,0.378
+B018,5,fig5,,950 A cm-2,2.0216,0.44487,x: h; y: mol m-3,raster,0.0019,,2.03,0.443
+B018,5,fig5,,950 A cm-2,2.5344,0.49715,x: h; y: mol m-3,raster,0.0031,,2.54,0.494
+B018,5,fig5,,950 A cm-2,3.0564,0.52589,x: h; y: mol m-3,raster,0.0019,,3.05,0.524
+B018,5,fig5,,950 A cm-2,4.5114,0.55465,x: h; y: mol m-3,raster,0.0017,,4.51,0.553
+B018,5,fig5,,950 A cm-2,5.9892,0.57662,x: h; y: mol m-3,raster,0.0026,,5.95,0.575
+B018,5,fig5,,950 A cm-2,9.031,0.58306,x: h; y: mol m-3,raster,0.0021,,9.02,0.581
+B018,5,fig5,,950 A cm-2,15.026,0.59428,x: h; y: mol m-3,raster,0.0023,,15.0,0.592
+B018,5,fig5,,470 A cm-2,-0.567,0.0013885,x: h; y: mol m-3,raster,0.0370,"reading and measurement differ by 3.7 % of the axis range: read (0, 0.008), measured (-0.567, 0.001389)",0.0,0.008
+B018,5,fig5,,470 A cm-2,0.51501,0.11466,x: h; y: mol m-3,raster,0.0037,,0.51,0.111
+B018,5,fig5,,470 A cm-2,1.0082,0.19086,x: h; y: mol m-3,raster,0.0029,,1.0,0.188
+B018,5,fig5,,470 A cm-2,1.5014,0.2525,x: h; y: mol m-3,raster,0.0035,,1.5,0.249
+B018,5,fig5,,470 A cm-2,2.0135,0.29396,x: h; y: mol m-3,raster,0.0030,,2.01,0.291
+B018,5,fig5,,470 A cm-2,2.5067,0.32758,x: h; y: mol m-3,raster,0.0026,,2.5,0.325
+B018,5,fig5,,470 A cm-2,2.9998,0.34999,x: h; y: mol m-3,raster,0.0030,,2.99,0.347
+B018,5,fig5,,470 A cm-2,4.5173,0.38137,x: h; y: mol m-3,raster,0.0024,,4.51,0.379
+B018,5,fig5,,470 A cm-2,5.9588,0.40042,x: h; y: mol m-3,raster,0.0024,,5.95,0.398
+B018,5,fig5,,470 A cm-2,9.0317,0.3993,x: h; y: mol m-3,raster,0.0023,,9.02,0.397
+B018,5,fig5,,470 A cm-2,15.026,0.40826,x: h; y: mol m-3,raster,0.0023,,15.0,0.406
+B018,5,fig5,,230 A cm-2,0.0093942,0.028366,x: h; y: mol m-3,raster,0.0034,,0.0,0.025
+B018,5,fig5,,230 A cm-2,1.0082,0.18862,x: h; y: mol m-3,raster,0.0036,hidden behind another marker (the reader's note),1.0,0.185
+B018,5,fig5,,230 A cm-2,1.5014,0.23905,x: h; y: mol m-3,raster,0.0030,,1.5,0.236
+B018,5,fig5,,230 A cm-2,2.0029,0.26321,x: h; y: mol m-3,raster,0.0032,,2.01,0.26
+B018,5,fig5,,230 A cm-2,2.4917,0.28268,x: h; y: mol m-3,raster,0.0037,,2.5,0.279
+B018,5,fig5,,230 A cm-2,2.9933,0.29991,x: h; y: mol m-3,raster,0.0029,,2.99,0.297
+B018,5,fig5,,230 A cm-2,4.504,0.32297,x: h; y: mol m-3,raster,0.0040,,4.51,0.319
+B018,5,fig5,,230 A cm-2,5.9926,0.33204,x: h; y: mol m-3,raster,0.0050,,5.95,0.327
+B018,5,fig5,,230 A cm-2,9.0142,0.32567,x: h; y: mol m-3,raster,0.0037,,9.02,0.322
+B018,5,fig5,,230 A cm-2,15.007,0.33704,x: h; y: mol m-3,raster,0.0040,,15.0,0.333

@@ -1,0 +1,7 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B030,6,fig7,,O-BDD starting,O (starting),70.08,x: –; y: °,raster,0.0092,,O (starting),69
+B030,6,fig7,,H-BDD starting,H (starting),98.005,x: –; y: °,raster,0.0085,,H (starting),97
+B030,6,fig7,,PF-BDD starting,PF (starting),153.11,x: –; y: °,raster,0.0094,,PF (starting),152
+B030,6,fig7,,H-BDD after electrolysis,H (after electrolysis),64.868,x: –; y: °,raster,0.0074,,H (after electrolysis),64
+B030,6,fig7,,PF-BDD after electrolysis,PF (after electrolysis),93.165,x: –; y: °,raster,0.0099,,PF (after electrolysis),92
+B030,6,fig7,,PF-BDD rinsed only,PF (rinsed only),119.6,x: –; y: °,raster,0.0034,,PF (rinsed only),120

@@ -1,0 +1,21 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N002,8,fig5,a,PSFZM,0,-0.039068,x: –; y: eV,raster,0.0067,,0,0
+N002,8,fig5,a,PSFZM,1,-0.039068,x: –; y: eV,raster,0.0038,,1,-0.017
+N002,8,fig5,a,PSFZM,2,-0.40958,x: –; y: eV,raster,0.0070,,2,-0.369
+N002,8,fig5,a,PSFZM,3,-1.0844,x: –; y: eV,raster,0.0063,,3,-1.121
+N002,8,fig5,a,PSFZM,4,-0.025835,x: –; y: eV,raster,0.0045,,4,0
+N002,8,fig5,a,PSFM,0,-0.039068,x: –; y: eV,raster,0.0067,,0,0
+N002,8,fig5,a,PSFM,1,0.066792,x: –; y: eV,raster,0.0046,,1,0.04
+N002,8,fig5,a,PSFM,2,1.2445,x: –; y: eV,raster,0.0046,,2,1.271
+N002,8,fig5,a,PSFM,3,1.8135,x: –; y: eV,raster,0.0053,,3,1.844
+N002,8,fig5,a,PSFM,4,-0.025835,x: –; y: eV,raster,0.0045,,4,0
+N002,8,fig5,a,PSFZ,0,-0.039068,x: –; y: eV,raster,0.0067,,0,0
+N002,8,fig5,a,PSFZ,1,-2.272,x: –; y: eV,reading,,not measured: no mark found at the reader's position,1,-2.272
+N002,8,fig5,a,PSFZ,2,-2.665,x: –; y: eV,reading,,not measured: no mark found at the reader's position,2,-2.665
+N002,8,fig5,a,PSFZ,3,-0.95211,x: –; y: eV,raster,0.0038,,3,-0.93
+N002,8,fig5,a,PSFZ,4,-0.025835,x: –; y: eV,raster,0.0045,,4,0
+N002,8,fig5,a,PSF,0,-0.039068,x: –; y: eV,raster,0.0067,,0,0
+N002,8,fig5,a,PSF,1,1.9,x: –; y: eV,reading,,not measured: no mark found at the reader's position,1,1.9
+N002,8,fig5,a,PSF,2,2.184,x: –; y: eV,raster,0.0093,,2,2.13
+N002,8,fig5,a,PSF,3,2.184,x: –; y: eV,raster,0.0093,,3,2.13
+N002,8,fig5,a,PSF,4,-0.025835,x: –; y: eV,raster,0.0045,,4,0

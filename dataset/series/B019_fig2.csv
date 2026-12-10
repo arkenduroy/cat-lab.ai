@@ -1,0 +1,25 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B019,3,fig2,,k2/k1 = 0.5 mol m-3,0.020767,1.0411,x: m3 mol-1; y: –,raster,0.0042,,0,1.0
+B019,3,fig2,,k2/k1 = 0.5 mol m-3,0.99749,1.5223,x: m3 mol-1; y: –,raster,0.0005,,1,1.52
+B019,3,fig2,,k2/k1 = 0.5 mol m-3,1.9956,2.0226,x: m3 mol-1; y: –,raster,0.0011,,2,2.04
+B019,3,fig2,,k2/k1 = 0.5 mol m-3,3.0008,2.5615,x: m3 mol-1; y: –,raster,0.0002,,3,2.56
+B019,3,fig2,,k2/k1 = 0.5 mol m-3,3.9989,3.0811,x: m3 mol-1; y: –,raster,0.0002,,4,3.08
+B019,3,fig2,,k2/k1 = 0.5 mol m-3,4.9685,3.6199,x: m3 mol-1; y: –,raster,0.0063,,5,3.6
+B019,3,fig2,,k2/k1 = 1 mol m-3,0.020767,1.0411,x: m3 mol-1; y: –,raster,0.0042,,0,1.0
+B019,3,fig2,,k2/k1 = 1 mol m-3,0.99749,2.0226,x: m3 mol-1; y: –,raster,0.0005,,1,2.02
+B019,3,fig2,,k2/k1 = 1 mol m-3,1.9956,3.0233,x: m3 mol-1; y: –,raster,0.0010,,2,3.04
+B019,3,fig2,,k2/k1 = 1 mol m-3,3.0008,4.0818,x: m3 mol-1; y: –,raster,0.0014,,3,4.06
+B019,3,fig2,,k2/k1 = 1 mol m-3,3.9989,5.1018,x: m3 mol-1; y: –,raster,0.0014,,4,5.08
+B019,3,fig2,,k2/k1 = 1 mol m-3,4.9685,6.0832,x: m3 mol-1; y: –,raster,0.0063,,5,6.1
+B019,3,fig2,,k2/k1 = 2 mol m-3,0.020767,1.0411,x: m3 mol-1; y: –,raster,0.0042,,0,1.0
+B019,3,fig2,,k2/k1 = 2 mol m-3,0.99749,3.0041,x: m3 mol-1; y: –,raster,0.0010,,1,3.02
+B019,3,fig2,,k2/k1 = 2 mol m-3,1.9956,5.044,x: m3 mol-1; y: –,raster,0.0009,,2,5.04
+B019,3,fig2,,k2/k1 = 2 mol m-3,3.0008,7.0647,x: m3 mol-1; y: –,raster,0.0003,,3,7.06
+B019,3,fig2,,k2/k1 = 2 mol m-3,3.9989,9.0469,x: m3 mol-1; y: –,raster,0.0021,,4,9.08
+B019,3,fig2,,k2/k1 = 2 mol m-3,4.9685,11.068,x: m3 mol-1; y: –,raster,0.0063,,5,11.1
+B019,3,fig2,,k2/k1 = 3 mol m-3,0.020767,1.0411,x: m3 mol-1; y: –,raster,0.0042,,0,1.0
+B019,3,fig2,,k2/k1 = 3 mol m-3,0.99749,4.0241,x: m3 mol-1; y: –,raster,0.0015,,1,4.0
+B019,3,fig2,,k2/k1 = 3 mol m-3,1.9956,6.9877,x: m3 mol-1; y: –,raster,0.0009,,2,7.0
+B019,3,fig2,,k2/k1 = 3 mol m-3,3.0008,10.048,x: m3 mol-1; y: –,raster,0.0030,,3,10.0
+B019,3,fig2,,k2/k1 = 3 mol m-3,3.9989,13.108,x: m3 mol-1; y: –,raster,0.0067,,4,13.0
+B019,3,fig2,,k2/k1 = 3 mol m-3,4.9614,15.975,x: m3 mol-1; y: –,raster,0.0077,,5,16.0

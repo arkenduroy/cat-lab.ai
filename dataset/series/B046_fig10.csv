@@ -1,0 +1,19 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B046,6,fig10,,Untreated drainage water,methyl-parathion,0.13285,x: –; y: mg L-1,raster,0.0023,,methyl-parathion,0.13
+B046,6,fig10,,Untreated drainage water,parathion,0.44111,x: –; y: mg L-1,raster,0.0009,,parathion,0.44
+B046,6,fig10,,Untreated drainage water,malathion,0.071565,x: –; y: mg L-1,raster,0.0013,,malathion,0.07
+B046,6,fig10,,Untreated drainage water,ethyl-amino-parathion,1.2199,x: –; y: mg L-1,raster,0.0001,,ethyl-amino-parathion,1.22
+B046,6,fig10,,Untreated drainage water,"O,O,O-triethylthiophosphoric acid",0.79984,x: –; y: mg L-1,raster,0.0001,,"O,O,O-triethylthiophosphoric acid",0.8
+B046,6,fig10,,Untreated drainage water,"O,O,O-triethylphosphoric acid",0.0012611,x: –; y: mg L-1,raster,0.0070,,"O,O,O-triethylphosphoric acid",0.01
+B046,6,fig10,,Intermixed (1:1) with EC generated oxidant,methyl-parathion,-0.0023442,x: –; y: mg L-1,raster,0.0099,,methyl-parathion,0.01
+B046,6,fig10,,Intermixed (1:1) with EC generated oxidant,parathion,0.012077,x: –; y: mg L-1,raster,0.0017,,parathion,0.01
+B046,6,fig10,,Intermixed (1:1) with EC generated oxidant,malathion,0.012077,x: –; y: mg L-1,raster,0.0017,,malathion,0.01
+B046,6,fig10,,Intermixed (1:1) with EC generated oxidant,ethyl-amino-parathion,0.0012611,x: –; y: mg L-1,raster,0.0070,,ethyl-amino-parathion,0.01
+B046,6,fig10,,Intermixed (1:1) with EC generated oxidant,"O,O,O-triethylthiophosphoric acid",0.012077,x: –; y: mg L-1,raster,0.0017,,"O,O,O-triethylthiophosphoric acid",0.01
+B046,6,fig10,,Intermixed (1:1) with EC generated oxidant,"O,O,O-triethylphosphoric acid",0.18153,x: –; y: mg L-1,raster,0.0012,,"O,O,O-triethylphosphoric acid",0.18
+B046,6,fig10,,Intermixed (1:1) with commercial hypochlorite,methyl-parathion,0.0012611,x: –; y: mg L-1,raster,0.0070,,methyl-parathion,0.01
+B046,6,fig10,,Intermixed (1:1) with commercial hypochlorite,parathion,0.0012611,x: –; y: mg L-1,raster,0.0070,,parathion,0.01
+B046,6,fig10,,Intermixed (1:1) with commercial hypochlorite,malathion,0.0012611,x: –; y: mg L-1,raster,0.0070,,malathion,0.01
+B046,6,fig10,,Intermixed (1:1) with commercial hypochlorite,ethyl-amino-parathion,0.012077,x: –; y: mg L-1,raster,0.0017,,ethyl-amino-parathion,0.01
+B046,6,fig10,,Intermixed (1:1) with commercial hypochlorite,"O,O,O-triethylthiophosphoric acid",0.012077,x: –; y: mg L-1,raster,0.0017,,"O,O,O-triethylthiophosphoric acid",0.01
+B046,6,fig10,,Intermixed (1:1) with commercial hypochlorite,"O,O,O-triethylphosphoric acid",0.38162,x: –; y: mg L-1,raster,0.0013,,"O,O,O-triethylphosphoric acid",0.38

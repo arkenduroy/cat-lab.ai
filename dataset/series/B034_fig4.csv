@@ -1,0 +1,12 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B034,4,fig4,,COD,0.00041011,109.73,x: Ah; y: mg,raster,0.0145,,0,108
+B034,4,fig4,,COD,0.76075,52.029,x: Ah; y: mg,raster,0.0170,,0.76,50
+B034,4,fig4,,COD,1.8725,22.823,x: Ah; y: mg,raster,0.0153,,1.87,21
+B034,4,fig4,,TOC,-0.0026191,50.086,x: Ah; y: mg,raster,0.0013,,0,50
+B034,4,fig4,,TOC,0.41542,46.43,x: Ah; y: mg,raster,0.0048,,0.41,47
+B034,4,fig4,,TOC,0.75923,34.438,x: Ah; y: mg,raster,0.0047,,0.76,35
+B034,4,fig4,,TOC,1.2333,26.103,x: Ah; y: mg,raster,0.0075,,1.23,27
+B034,4,fig4,,TOC,1.8664,20.838,x: Ah; y: mg,raster,0.0018,hidden behind another marker (the reader's note),1.87,21
+B034,4,fig4,,AOX,-0.0037706,16.881,x: Ah; y: mg,raster,0.0019,,0,17
+B034,4,fig4,,AOX,0.75793,14.933,x: Ah; y: mg,raster,0.0010,,0.76,15
+B034,4,fig4,,AOX,1.871,8.2588,x: Ah; y: mg,raster,0.0020,,1.87,8.5

@@ -1,0 +1,17 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B034,4,fig5,,acid divided,0.0067998,159.82,x: Ah; y: mg,raster,0.0041,,0,159
+B034,4,fig5,,acid divided,0.33034,83.582,x: Ah; y: mg,raster,0.0039,,0.35,83
+B034,4,fig5,,acid divided,0.71704,31.871,x: Ah; y: mg,raster,0.0026,,0.73,32
+B034,4,fig5,,acid divided,0.9174,17.883,x: Ah; y: mg,raster,0.0006,,0.92,18
+B034,4,fig5,,TOC divided,-0.0023607,127.71,x: Ah; y: mg,raster,0.0014,,0,128
+B034,4,fig5,,TOC divided,0.33565,109.2,x: Ah; y: mg,raster,0.0010,,0.34,109
+B034,4,fig5,,TOC divided,0.70746,96.112,x: Ah; y: mg,raster,0.0006,,0.71,96
+B034,4,fig5,,TOC divided,0.90276,81.052,x: Ah; y: mg,raster,0.0014,,0.91,81
+B034,4,fig5,,TOC divided,4.3354,0.81511,x: Ah; y: mg,raster,0.0071,,4.3,1
+B034,4,fig5,,acid undivided,-0.007209,169.8,x: Ah; y: mg,raster,0.0014,,0,170
+B034,4,fig5,,acid undivided,0.16696,158.22,x: Ah; y: mg,raster,0.0046,,0.19,158
+B034,4,fig5,,acid undivided,1.3009,27.972,x: Ah; y: mg,raster,0.0048,,1.3,27
+B034,4,fig5,,acid undivided,4.1454,1.4295,x: Ah; y: mg,raster,0.0051,,4.12,1
+B034,4,fig5,,TOC undivided,0.013256,137.4,x: Ah; y: mg,raster,0.0027,,0,137
+B034,4,fig5,,TOC undivided,1.2933,100.06,x: Ah; y: mg,raster,0.0027,,1.28,100
+B034,4,fig5,,TOC undivided,4.14,13.925,x: Ah; y: mg,raster,0.0054,,4.12,15

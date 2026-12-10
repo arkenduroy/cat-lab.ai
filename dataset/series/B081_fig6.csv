@@ -1,0 +1,31 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B081,7,fig6,b,Data,0.019298,14.012,x: ms; y: AU (x1e-3),raster,0.0133,,0.007,13.8
+B081,7,fig6,b,Data,0.019493,8.8515,x: ms; y: AU (x1e-3),raster,0.0093,,0.018,9.0
+B081,7,fig6,b,Data,0.041012,5.3634,x: ms; y: AU (x1e-3),raster,0.0165,,0.04,5.1
+B081,7,fig6,b,Data,0.086791,3.4829,x: ms; y: AU (x1e-3),raster,0.0114,,0.084,3.3
+B081,7,fig6,b,Data,0.16864,2.0081,x: ms; y: AU (x1e-3),raster,0.0008,,0.17,2.0
+B081,7,fig6,b,Data,0.2483,1.3552,x: ms; y: AU (x1e-3),raster,0.0066,,0.25,1.25
+B081,7,fig6,b,Data,0.32604,1.0582,x: ms; y: AU (x1e-3),raster,0.0036,,0.32,1.0
+B081,7,fig6,c,Data,0.07,38.5,x: ms; y: AU (x1e-3),reading,,not measured: no mark found at the reader's position,0.07,38.5
+B081,7,fig6,c,Data,0.24691,30.99,x: ms; y: AU (x1e-3),raster,0.0028,,0.28,31
+B081,7,fig6,c,Data,0.56819,25.025,x: ms; y: AU (x1e-3),raster,0.0007,,0.56,25
+B081,7,fig6,c,Data,1.1634,17.647,x: ms; y: AU (x1e-3),raster,0.0038,,1.15,17.8
+B081,7,fig6,c,Data,1.6954,13.565,x: ms; y: AU (x1e-3),raster,0.0034,,1.67,13.7
+B081,7,fig6,c,Data,2.2389,10.466,x: ms; y: AU (x1e-3),raster,0.0066,,2.2,10.2
+B081,7,fig6,c,Data,2.8008,8.1311,x: ms; y: AU (x1e-3),raster,0.0033,,2.8,8
+B081,7,fig6,c,Data,3.9276,4.9518,x: ms; y: AU (x1e-3),raster,0.0060,,4,4.8
+B081,7,fig6,c,Data,5.0109,3.2971,x: ms; y: AU (x1e-3),raster,0.0009,,5,3.3
+B081,7,fig6,c,Data,8.0191,1.055,x: ms; y: AU (x1e-3),raster,0.0016,,8,1.0
+B081,7,fig6,c,Data,9.9696,0.74618,x: ms; y: AU (x1e-3),raster,0.0112,,10,0.3
+B081,7,fig6,c,Data,11.106,0.75396,x: ms; y: AU (x1e-3),raster,0.0138,,11.1,0.2
+B081,7,fig6,f,Data,480.8,0.2,x: G; y: ms^-1,reading,,not measured: no mark found at the reader's position,480.8,0.2
+B081,7,fig6,f,Data,489.89,11.769,x: G; y: ms^-1,vector,0.0067,,490,11.5
+B081,7,fig6,f,Data,494.6,25.851,x: G; y: ms^-1,vector,0.0038,,494.7,25.7
+B081,7,fig6,f,Data,498.85,3.1511,x: G; y: ms^-1,vector,0.0063,,498.9,2.9
+B081,7,fig6,f,Data,501.98,5.7693,x: G; y: ms^-1,vector,0.0020,,502.1,5.7
+B081,7,fig6,f,Data,509.51,38.702,x: G; y: ms^-1,vector,0.0201,,509.6,37.9
+B081,7,fig6,f,Data,517.04,7.4611,x: G; y: ms^-1,vector,0.0060,,517.0,7.7
+B081,7,fig6,f,Data,520.44,2.8527,x: G; y: ms^-1,vector,0.0063,,520.3,2.6
+B081,7,fig6,f,Data,525.1,21.307,x: G; y: ms^-1,vector,0.0002,,525.1,21.3
+B081,7,fig6,f,Data,530.44,11.224,x: G; y: ms^-1,vector,0.0056,,530.4,11.0
+B081,7,fig6,f,Data,538,0.1,x: G; y: ms^-1,reading,,not measured: no mark found at the reader's position,538,0.1

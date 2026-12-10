@@ -1,0 +1,23 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B022,4,fig4,,CO2,2.5,22.49,x: V vs. RHE; y: %,vector,0.0001,,2.5,22.5
+B022,4,fig4,,CO2,2.55,37.313,x: V vs. RHE; y: %,vector,0.0014,,2.55,37.2
+B022,4,fig4,,CO2,2.6001,53.633,x: V vs. RHE; y: %,vector,0.0004,,2.6,53.6
+B022,4,fig4,,CO2,2.6501,58.414,x: V vs. RHE; y: %,vector,0.0003,,2.65,58.4
+B022,4,fig4,,CO2,2.6999,44.49,x: V vs. RHE; y: %,vector,0.0002,,2.7,44.5
+B022,4,fig4,,CO2,2.75,30.123,x: V vs. RHE; y: %,vector,0.0003,,2.75,30.1
+B022,4,fig4,,CO2,2.8001,21.268,x: V vs. RHE; y: %,vector,0.0004,,2.8,21.3
+B022,4,fig4,,CO2,2.8501,15.528,x: V vs. RHE; y: %,vector,0.0003,,2.85,15.5
+B022,4,fig4,,O2,2.5,0.034262,x: V vs. RHE; y: %,vector,0.0004,,2.5,0
+B022,4,fig4,,O2,2.55,0.034262,x: V vs. RHE; y: %,vector,0.0004,,2.55,0
+B022,4,fig4,,O2,2.6001,0.034262,x: V vs. RHE; y: %,vector,0.0004,,2.6,0
+B022,4,fig4,,O2,2.6501,16.115,x: V vs. RHE; y: %,vector,0.0014,,2.65,16
+B022,4,fig4,,O2,2.6999,42.669,x: V vs. RHE; y: %,vector,0.0004,,2.7,42.7
+B022,4,fig4,,O2,2.75,62.729,x: V vs. RHE; y: %,vector,0.0004,,2.75,62.7
+B022,4,fig4,,O2,2.8001,70.362,x: V vs. RHE; y: %,vector,0.0008,,2.8,70.3
+B022,4,fig4,,intermediates,2.5,77.587,x: V vs. RHE; y: %,vector,0.0023,,2.5,77.4
+B022,4,fig4,,intermediates,2.55,62.777,x: V vs. RHE; y: %,vector,0.0003,,2.55,62.8
+B022,4,fig4,,intermediates,2.6001,46.456,x: V vs. RHE; y: %,vector,0.0007,,2.6,46.4
+B022,4,fig4,,intermediates,2.6501,25.63,x: V vs. RHE; y: %,vector,0.0004,,2.65,25.6
+B022,4,fig4,,intermediates,2.6999,12.988,x: V vs. RHE; y: %,vector,0.0014,,2.7,13.1
+B022,4,fig4,,intermediates,2.75,7.248,x: V vs. RHE; y: %,vector,0.0006,,2.75,7.2
+B022,4,fig4,,intermediates,2.8001,8.4819,x: V vs. RHE; y: %,vector,0.0002,,2.8,8.5

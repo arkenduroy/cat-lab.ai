@@ -1,0 +1,66 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B018,4,fig4,a,0.4 mA cm-2,0.01031,0.54566,x: Ah dm-3; y: %,raster,0.0050,,0.01,0.62
+B018,4,fig4,a,0.4 mA cm-2,0.039393,4.5297,x: Ah dm-3; y: %,raster,0.0040,,0.04,4.56
+B018,4,fig4,a,0.4 mA cm-2,0.049962,7.239,x: Ah dm-3; y: %,raster,0.0079,,0.05,7.12
+B018,4,fig4,a,0.4 mA cm-2,0.074695,9.0626,x: Ah dm-3; y: %,raster,0.0020,,0.075,9.06
+B018,4,fig4,a,0.4 mA cm-2,0.090173,11.329,x: Ah dm-3; y: %,raster,0.0100,,0.09,11.48
+B018,4,fig4,a,0.4 mA cm-2,0.10846,13.43,x: Ah dm-3; y: %,raster,0.0103,,0.11,13.38
+B018,4,fig4,a,1.6 mA cm-2,0.010501,0.41643,x: Ah dm-3; y: %,raster,0.0042,,0.01,0.48
+B018,4,fig4,a,1.6 mA cm-2,0.02525,2.5581,x: Ah dm-3; y: %,raster,0.0017,,0.025,2.56
+B018,4,fig4,a,1.6 mA cm-2,0.040664,5.1733,x: Ah dm-3; y: %,raster,0.0051,,0.04,5.25
+B018,4,fig4,a,1.6 mA cm-2,0.049925,7.2658,x: Ah dm-3; y: %,raster,0.0089,,0.05,7.4
+B018,4,fig4,a,1.6 mA cm-2,0.074693,8.9693,x: Ah dm-3; y: %,raster,0.0059,,0.075,8.88
+B018,4,fig4,a,1.6 mA cm-2,0.10974,12.581,x: Ah dm-3; y: %,raster,0.0047,,0.11,12.51
+B018,4,fig4,a,4 mA cm-2,0.00030388,-0.074417,x: Ah dm-3; y: %,raster,0.0050,,0.0,0.0
+B018,4,fig4,a,4 mA cm-2,0.039299,4.0903,x: Ah dm-3; y: %,raster,0.0020,,0.039,4.11
+B018,4,fig4,a,4 mA cm-2,0.049302,5.7702,x: Ah dm-3; y: %,raster,0.0020,,0.049,5.74
+B018,4,fig4,a,4 mA cm-2,0.074436,7.4069,x: Ah dm-3; y: %,raster,0.0042,,0.074,7.47
+B018,4,fig4,a,4 mA cm-2,0.089571,8.6609,x: Ah dm-3; y: %,raster,0.0061,,0.09,8.57
+B018,4,fig4,a,4 mA cm-2,0.10882,10.578,x: Ah dm-3; y: %,raster,0.0072,,0.109,10.47
+B018,4,fig4,b,0.4 mA cm-2,0.0099028,65.741,x: Ah dm-3; y: %,raster,0.0054,,0.01,66.28
+B018,4,fig4,b,0.4 mA cm-2,0.024927,65.276,x: Ah dm-3; y: %,raster,0.0030,,0.025,65.58
+B018,4,fig4,b,0.4 mA cm-2,0.039659,49.806,x: Ah dm-3; y: %,raster,0.0042,,0.04,50.23
+B018,4,fig4,b,0.4 mA cm-2,0.059659,41.897,x: Ah dm-3; y: %,raster,0.0023,,0.06,42.09
+B018,4,fig4,b,0.4 mA cm-2,0.089658,34.734,x: Ah dm-3; y: %,raster,0.0039,,0.09,35.12
+B018,4,fig4,b,1.6 mA cm-2,0.025385,45.049,x: Ah dm-3; y: %,raster,0.0026,,0.025,45.12
+B018,4,fig4,b,1.6 mA cm-2,0.040232,32.825,x: Ah dm-3; y: %,raster,0.0019,,0.04,33.02
+B018,4,fig4,b,1.6 mA cm-2,0.059951,33.888,x: Ah dm-3; y: %,raster,0.0006,,0.06,33.95
+B018,4,fig4,b,1.6 mA cm-2,0.075198,38.168,x: Ah dm-3; y: %,raster,0.0020,,0.075,38.37
+B018,4,fig4,b,1.6 mA cm-2,0.089893,33.508,x: Ah dm-3; y: %,raster,0.0025,,0.09,33.26
+B018,4,fig4,b,1.6 mA cm-2,0.10979,35.997,x: Ah dm-3; y: %,raster,0.0019,,0.11,35.81
+B018,4,fig4,b,4 mA cm-2,0.024725,50.262,x: Ah dm-3; y: %,raster,0.0021,,0.025,50.47
+B018,4,fig4,b,4 mA cm-2,0.039381,44.901,x: Ah dm-3; y: %,raster,0.0025,,0.039,45.12
+B018,4,fig4,b,4 mA cm-2,0.074878,38.756,x: Ah dm-3; y: %,raster,0.0054,,0.075,39.3
+B018,4,fig4,b,4 mA cm-2,0.089317,40.152,x: Ah dm-3; y: %,raster,0.0045,,0.09,40.23
+B018,4,fig4,b,4 mA cm-2,0.10971,39.723,x: Ah dm-3; y: %,raster,0.0028,,0.11,40.0
+B018,4,fig4,b,trend line (all series),0.017805,69.114,x: Ah dm-3; y: %,raster,0.0042,,0.018,69.53
+B018,4,fig4,b,trend line (all series),0.023659,60.507,x: Ah dm-3; y: %,raster,0.0144,,0.024,59.07
+B018,4,fig4,b,trend line (all series),0.031464,47.596,x: Ah dm-3; y: %,raster,0.0179,,0.031,45.81
+B018,4,fig4,b,trend line (all series),0.039268,41.548,x: Ah dm-3; y: %,raster,0.0108,,0.039,40.47
+B018,4,fig4,b,trend line (all series),0.049025,38.989,x: Ah dm-3; y: %,raster,0.0062,,0.049,38.37
+B018,4,fig4,b,trend line (all series),0.058781,37.709,x: Ah dm-3; y: %,raster,0.0027,,0.059,37.44
+B018,4,fig4,b,trend line (all series),0.068537,37.128,x: Ah dm-3; y: %,raster,0.0036,,0.068,36.98
+B018,4,fig4,b,trend line (all series),0.084146,37.244,x: Ah dm-3; y: %,raster,0.0020,,0.084,37.44
+B018,4,fig4,b,trend line (all series),0.11341,37.593,x: Ah dm-3; y: %,raster,0.0032,,0.113,37.91
+B018,4,fig4,b,trend line (all series),0.14073,37.826,x: Ah dm-3; y: %,raster,0.0018,,0.141,37.91
+B018,4,fig4,c,0.4 mA cm-2,0.010047,2.5166,x: Ah dm-3; y: –,raster,0.0029,,0.01,2.54
+B018,4,fig4,c,0.4 mA cm-2,0.025209,1.9396,x: Ah dm-3; y: –,raster,0.0014,,0.025,1.95
+B018,4,fig4,c,0.4 mA cm-2,0.040093,1.9303,x: Ah dm-3; y: –,raster,0.0025,,0.04,1.91
+B018,4,fig4,c,0.4 mA cm-2,0.059907,1.7162,x: Ah dm-3; y: –,raster,0.0017,,0.06,1.73
+B018,4,fig4,c,0.4 mA cm-2,0.07507,1.7442,x: Ah dm-3; y: –,raster,0.0020,,0.075,1.76
+B018,4,fig4,c,0.4 mA cm-2,0.089953,1.7069,x: Ah dm-3; y: –,raster,0.0029,,0.09,1.73
+B018,4,fig4,c,0.4 mA cm-2,0.10967,1.7069,x: Ah dm-3; y: –,raster,0.0029,,0.11,1.73
+B018,4,fig4,c,1.6 mA cm-2,0.010031,3.775,x: Ah dm-3; y: –,raster,0.0031,,0.01,3.75
+B018,4,fig4,c,1.6 mA cm-2,0.025404,4.3798,x: Ah dm-3; y: –,raster,0.0027,hidden behind another marker (the reader's note),0.025,4.36
+B018,4,fig4,c,1.6 mA cm-2,0.040093,2.9167,x: Ah dm-3; y: –,raster,0.0033,,0.04,2.89
+B018,4,fig4,c,1.6 mA cm-2,0.059808,2.7778,x: Ah dm-3; y: –,raster,0.0022,,0.06,2.76
+B018,4,fig4,c,1.6 mA cm-2,0.07525,3.6048,x: Ah dm-3; y: –,raster,0.0017,,0.075,3.6
+B018,4,fig4,c,1.6 mA cm-2,0.089767,2.5445,x: Ah dm-3; y: –,raster,0.0016,,0.09,2.54
+B018,4,fig4,c,1.6 mA cm-2,0.10966,2.7585,x: Ah dm-3; y: –,raster,0.0023,,0.11,2.75
+B018,4,fig4,c,4 mA cm-2,0.0097837,5.1116,x: Ah dm-3; y: –,raster,0.0014,,0.01,5.1
+B018,4,fig4,c,4 mA cm-2,0.025395,4.3778,x: Ah dm-3; y: –,raster,0.0026,,0.025,4.36
+B018,4,fig4,c,4 mA cm-2,0.039842,4.709,x: Ah dm-3; y: –,raster,0.0024,,0.04,4.69
+B018,4,fig4,c,4 mA cm-2,0.059636,5.1683,x: Ah dm-3; y: –,raster,0.0024,,0.06,5.16
+B018,4,fig4,c,4 mA cm-2,0.074963,5.2183,x: Ah dm-3; y: –,raster,0.0035,,0.075,5.19
+B018,4,fig4,c,4 mA cm-2,0.089506,5.2866,x: Ah dm-3; y: –,raster,0.0046,,0.09,5.25
+B018,4,fig4,c,4 mA cm-2,0.1094,5.2029,x: Ah dm-3; y: –,raster,0.0040,,0.11,5.19

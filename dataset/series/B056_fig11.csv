@@ -1,0 +1,16 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B056,9,fig11,,J = 2.5 A/dm2,2,80.983,x: hr; y: %,raster,0.0120,,2,79.5
+B056,9,fig11,,J = 2.5 A/dm2,4,75.316,x: hr; y: %,raster,0.0217,,4,78
+B056,9,fig11,,J = 2.5 A/dm2,6,74.4,x: hr; y: %,reading,,not measured: no mark found at the reader's position,6,74.4
+B056,9,fig11,,J = 2.5 A/dm2,8,69.5,x: hr; y: %,reading,,not measured: no mark found at the reader's position,8,69.5
+B056,9,fig11,,J = 2.5 A/dm2,10,70.7,x: hr; y: %,reading,,not measured: no mark found at the reader's position,10,70.7
+B056,9,fig11,,J = 3.0 A/dm2,2,88.477,x: hr; y: %,raster,0.0523,"reading and measurement differ by 5.2 % of the axis range: read (2, 82), measured (2, 88.48) — the reader's own position agrees with …",2,82
+B056,9,fig11,,J = 3.0 A/dm2,4,90.305,x: hr; y: %,raster,0.0219,,4,87.6
+B056,9,fig11,,J = 3.0 A/dm2,6,75.9,x: hr; y: %,reading,,not measured: no mark found at the reader's position,6,75.9
+B056,9,fig11,,J = 3.0 A/dm2,8,69.65,x: hr; y: %,raster,0.0311,"reading and measurement differ by 3.1 % of the axis range: read (8, 73.5), measured (8, 69.65) — the reader's own position agrees with …",8,73.5
+B056,9,fig11,,J = 3.0 A/dm2,10,62.521,x: hr; y: %,raster,0.0475,"reading and measurement differ by 4.8 % of the axis range: read (10, 68.4), measured (10, 62.52) — the reader's own position agrees with …",10,68.4
+B056,9,fig11,,J = 3.5 A/dm2,2,99.124,x: hr; y: %,vector,0.0980,"reading and measurement differ by 9.8 % of the axis range: read (2, 87), measured (2, 99.12) — the reader's own position agrees with …",2,87
+B056,9,fig11,,J = 3.5 A/dm2,4,98.187,x: hr; y: %,vector,0.0742,"reading and measurement differ by 7.4 % of the axis range: read (4, 89), measured (4, 98.19) — the reader's own position agrees with …",4,89
+B056,9,fig11,,J = 3.5 A/dm2,6,80.331,x: hr; y: %,vector,0.0390,"reading and measurement differ by 3.9 % of the axis range: read (6, 75.5), measured (6, 80.33) — the reader's own position agrees with …",6,75.5
+B056,9,fig11,,J = 3.5 A/dm2,8,71.398,x: hr; y: %,vector,0.0113,,8,70
+B056,9,fig11,,J = 3.5 A/dm2,10,62.476,x: hr; y: %,vector,0.0123,,10,64

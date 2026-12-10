@@ -1,0 +1,14 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B073,6,fig3,a,La1-xSrxCoO3-d,-0.000379,3.2505e-05,x: –; y: S cm-1,raster,0.0014,,0.0,3.2e-05
+B073,6,fig3,a,La1-xSrxCoO3-d,0.19955,0.01048,x: –; y: S cm-1,raster,0.0041,,0.2,0.01
+B073,6,fig3,a,La1-xSrxCoO3-d,0.39978,0.083196,x: –; y: S cm-1,raster,0.0002,,0.4,0.083
+B073,6,fig3,a,La1-xSrxCoO3-d,0.59992,0.11892,x: –; y: S cm-1,raster,0.0008,,0.6,0.12
+B073,6,fig3,a,La1-xSrxCoO3-d,0.79986,0.23386,x: –; y: S cm-1,raster,0.0023,,0.8,0.24
+B073,6,fig3,b,LaCrO3-d,24.051,6.2193e-07,x: –; y: S cm-1,raster,0.0102,,24,6e-07
+B073,6,fig3,b,LaMnO3-d,25.053,0.00032475,x: –; y: S cm-1,raster,0.0106,,25,0.00034
+B073,6,fig3,b,LaFeO3-d,25.947,6.7414e-09,x: –; y: S cm-1,raster,0.0140,,26,9.3e-09
+B073,6,fig3,b,LaCoO3-d,27.048,3.1661e-05,x: –; y: S cm-1,raster,0.0096,,27,3.5e-05
+B073,6,fig3,b,LaNiO3-d,28.054,0.7264,x: –; y: S cm-1,raster,0.0108,,28,0.7
+B073,6,fig3,b,BSCF,27.059,0.0038993,x: –; y: S cm-1,raster,0.0118,,27,0.0033
+B073,6,fig3,b,(BSCF/ABf)centrifuged,26.998,0.0018173,x: –; y: S cm-1,raster,0.0019,,27,0.0019
+B073,6,fig3,b,PBCO,27.009,5.1719e-06,x: –; y: S cm-1,raster,0.0057,,27,5.9e-06

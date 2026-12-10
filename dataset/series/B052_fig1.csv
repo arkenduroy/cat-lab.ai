@@ -1,0 +1,28 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B052,2,fig1,a,H2O2 evolution,step 1,0.00098134,x: –; y: eV,raster,0.0002,,step 1,0.0
+B052,2,fig1,a,H2O2 evolution,step 2,2.2808,x: –; y: eV,raster,0.0001,,step 2,2.28
+B052,2,fig1,a,H2O2 evolution,step 3,3.5235,x: –; y: eV,raster,0.0006,,step 3,3.52
+B052,2,fig1,a,O2 evolution,step 1,0.015658,x: –; y: eV,raster,0.0026,,step 1,0.0
+B052,2,fig1,a,O2 evolution,step 2,2.2808,x: –; y: eV,raster,0.0001,,step 2,2.28
+B052,2,fig1,a,O2 evolution,step 3,4.8689,x: –; y: eV,raster,0.0002,,step 3,4.87
+B052,2,fig1,a,O2 evolution,step 4,5.2603,x: –; y: eV,raster,0.0000,,step 4,5.26
+B052,2,fig1,a,O2 evolution,step 5,4.9227,x: –; y: eV,raster,0.0004,,step 5,4.92
+B052,2,fig1,a,OH(aq),step 2,2.3982,x: –; y: eV,raster,0.0020,,step 2,2.41
+B052,2,fig1,b,H2O2 evolution,step 1,-0.004902,x: –; y: eV,raster,0.0008,,step 1,0.0
+B052,2,fig1,b,H2O2 evolution,step 2,0.25,x: –; y: eV,raster,0.0000,,step 2,0.25
+B052,2,fig1,b,H2O2 evolution,step 3,3.5196,x: –; y: eV,raster,0.0001,,step 3,3.52
+B052,2,fig1,b,O2 evolution,step 1,-0.019608,x: –; y: eV,raster,0.0033,,step 1,0.0
+B052,2,fig1,b,O2 evolution,step 2,0.2451,x: –; y: eV,raster,0.0008,,step 2,0.25
+B052,2,fig1,b,O2 evolution,step 3,1.6765,x: –; y: eV,raster,0.0006,,step 3,1.68
+B052,2,fig1,b,O2 evolution,step 4,3.4167,x: –; y: eV,raster,0.0022,,step 4,3.43
+B052,2,fig1,b,O2 evolution,step 5,4.9167,x: –; y: eV,raster,0.0006,,step 5,4.92
+B052,2,fig1,b,OH(aq),step 2,2.3971,x: –; y: eV,raster,0.0005,,step 2,2.4
+B052,2,fig1,c,H2O2 evolution,step 1,-0.0014619,x: –; y: eV,raster,0.0002,,step 1,0.0
+B052,2,fig1,c,H2O2 evolution,step 2,1.6546,x: –; y: eV,raster,0.0026,,step 2,1.67
+B052,2,fig1,c,H2O2 evolution,step 3,3.5164,x: –; y: eV,raster,0.0023,,step 3,3.53
+B052,2,fig1,c,O2 evolution,step 1,-0.016161,x: –; y: eV,raster,0.0027,,step 1,0.0
+B052,2,fig1,c,O2 evolution,step 2,1.6595,x: –; y: eV,raster,0.0018,,step 2,1.67
+B052,2,fig1,c,O2 evolution,step 3,3.8153,x: –; y: eV,raster,0.0008,,step 3,3.82
+B052,2,fig1,c,O2 evolution,step 4,4.707,x: –; y: eV,raster,0.0022,,step 4,4.72
+B052,2,fig1,c,O2 evolution,step 5,4.9177,x: –; y: eV,raster,0.0021,,step 5,4.93
+B052,2,fig1,c,OH(aq),step 2,2.3993,x: –; y: eV,raster,0.0018,,step 2,2.41

@@ -1,0 +1,42 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B046,4,fig2,a,bulk ORP,0.525,229.81,x: min; y: mV,raster,0.0076,,0,220
+B046,4,fig2,a,bulk ORP,5.3043,162.57,x: min; y: mV,raster,0.0097,,5,150
+B046,4,fig2,a,bulk ORP,10.273,209.75,x: min; y: mV,raster,0.0075,,10,200
+B046,4,fig2,a,bulk ORP,20.378,301.59,x: min; y: mV,raster,0.0090,,20,290
+B046,4,fig2,a,bulk ORP,30.46,399.81,x: min; y: mV,raster,0.0026,,30,400
+B046,4,fig2,a,bulk ORP,35.862,430.62,x: min; y: mV,raster,0.0008,,36,430
+B046,4,fig2,a,bulk ORP,37.867,768.83,x: min; y: mV,raster,0.0068,,38,760
+B046,4,fig2,a,bulk ORP,39.962,919.82,x: min; y: mV,raster,0.0002,,40,920
+B046,4,fig2,a,bulk ORP,42.396,1060.6,x: min; y: mV,raster,0.0022,,42,1060
+B046,4,fig2,a,bulk ORP,50.212,1108.5,x: min; y: mV,raster,0.0012,,50,1110
+B046,4,fig2,a,bulk ORP,60.345,1067.4,x: min; y: mV,raster,0.0020,,60,1070
+B046,4,fig2,a,bulk ORP,80.24,1000.7,x: min; y: mV,raster,0.0072,,80,1010
+B046,4,fig2,a,bulk ORP,100.38,951.9,x: min; y: mV,raster,0.0021,,100,950
+B046,4,fig2,a,bulk ORP,120.48,928.21,x: min; y: mV,raster,0.0063,,120,920
+B046,4,fig2,a,bulk ORP,140.54,910.8,x: min; y: mV,raster,0.0032,,140,915
+B046,4,fig2,a,bulk ORP,180.11,906.43,x: min; y: mV,raster,0.0028,,180,910
+B046,4,fig2,a,bulk pH,0.1664,4.1742,x: min; y: –,raster,0.0114,,0,4.1
+B046,4,fig2,a,bulk pH,10.246,3.6154,x: min; y: –,raster,0.0101,,10,3.55
+B046,4,fig2,a,bulk pH,20.382,3.4684,x: min; y: –,raster,0.0105,,20,3.4
+B046,4,fig2,a,bulk pH,30.28,3.3072,x: min; y: –,raster,0.0088,,30,3.25
+B046,4,fig2,a,bulk pH,40.315,3.395,x: min; y: –,raster,0.0069,,40,3.35
+B046,4,fig2,a,bulk pH,50.512,3.6849,x: min; y: –,raster,0.0028,,50,3.7
+B046,4,fig2,a,bulk pH,60.164,4.4161,x: min; y: –,raster,0.0179,,60,4.3
+B046,4,fig2,a,bulk pH,70.421,5.0555,x: min; y: –,raster,0.0162,,70,4.95
+B046,4,fig2,a,bulk pH,80.558,5.5499,x: min; y: –,raster,0.0154,,80,5.45
+B046,4,fig2,a,bulk pH,100.38,6.3849,x: min; y: –,raster,0.0208,,100,6.25
+B046,4,fig2,a,bulk pH,120.54,6.877,x: min; y: –,raster,0.0180,,120,6.76
+B046,4,fig2,a,bulk pH,140.51,7.1823,x: min; y: –,raster,0.0234,,140,7.03
+B046,4,fig2,a,bulk pH,180.16,7.507,x: min; y: –,raster,0.0165,,180,7.4
+B046,4,fig2,b,dissolved iron (Fe(II)),0.1414,59.865,x: min; y: mg L-1,raster,0.0021,,0,60
+B046,4,fig2,b,dissolved iron (Fe(II)),5.063,55.005,x: min; y: mg L-1,raster,0.0003,,5,55
+B046,4,fig2,b,dissolved iron (Fe(II)),9.9908,53.908,x: min; y: mg L-1,raster,0.0014,,10,54
+B046,4,fig2,b,dissolved iron (Fe(II)),15.011,49.938,x: min; y: mg L-1,raster,0.0009,,15,50
+B046,4,fig2,b,dissolved iron (Fe(II)),20.026,45.144,x: min; y: mg L-1,raster,0.0022,,20,45
+B046,4,fig2,b,dissolved iron (Fe(II)),29.891,23.378,x: min; y: mg L-1,raster,0.0058,,30,23
+B046,4,fig2,b,dissolved iron (Fe(II)),45.176,1.9902,x: min; y: mg L-1,raster,0.0010,,45,2
+B046,4,fig2,b,dissolved iron (Fe(II)),60.114,1.1227,x: min; y: mg L-1,raster,0.0019,,60,1
+B046,4,fig2,b,dissolved iron (Fe(II)),90.186,0.0020517,x: min; y: mg L-1,raster,0.0010,,90,0
+B046,4,fig2,b,dissolved iron (Fe(II)),120.05,0.00289,x: min; y: mg L-1,raster,0.0003,,120,0
+B046,4,fig2,b,dissolved iron (Fe(II)),149.88,0.0020517,x: min; y: mg L-1,raster,0.0006,,150,0
+B046,4,fig2,b,dissolved iron (Fe(II)),180.16,0.016961,x: min; y: mg L-1,raster,0.0009,,180,0

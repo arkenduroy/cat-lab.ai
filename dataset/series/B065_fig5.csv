@@ -1,0 +1,37 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B065,6,fig5,a,Si/DDB2500,0,1.0,x: h; y: –,reading,,not measured: hidden behind another marker,0,1.0
+B065,6,fig5,a,Si/DDB2500,1.0109,0.73117,x: h; y: –,raster,0.0026,,1,0.73
+B065,6,fig5,a,Si/DDB2500,2.0158,0.45194,x: h; y: –,raster,0.0038,,2,0.45
+B065,6,fig5,a,Si/DDB2500,3.0236,0.33762,x: h; y: –,raster,0.0057,,3,0.34
+B065,6,fig5,a,Si/DDB2500,4.0179,0.022158,x: h; y: –,raster,0.0122,,4,0.01
+B065,6,fig5,a,Nb/DDB2500,0,1.0,x: h; y: –,reading,,not measured: no mark found at the reader's position,0,1.0
+B065,6,fig5,a,Nb/DDB2500,1.0519,0.6228,x: h; y: –,raster,0.0125,,1,0.625
+B065,6,fig5,a,Nb/DDB2500,2.0588,0.3569,x: h; y: –,raster,0.0142,,2,0.355
+B065,6,fig5,a,Nb/DDB2500,3.0681,0.20825,x: h; y: –,raster,0.0165,,3,0.205
+B065,6,fig5,a,Nb/DDB2500,4.0782,0.08883,x: h; y: –,raster,0.0189,,4,0.09
+B065,6,fig5,b,Si/DDB2500,0,1.0,x: h; y: –,reading,,not measured: hidden behind another marker,0,1.0
+B065,6,fig5,b,Si/DDB2500,1.0122,0.9181,x: h; y: –,raster,0.0030,,1,0.92
+B065,6,fig5,b,Si/DDB2500,2.0104,0.75329,x: h; y: –,raster,0.0033,,2,0.75
+B065,6,fig5,b,Si/DDB2500,3.0467,0.56009,x: h; y: –,raster,0.0114,,3,0.555
+B065,6,fig5,b,Si/DDB2500,3.9872,0.34763,x: h; y: –,raster,0.0124,,4,0.36
+B065,6,fig5,b,Nb/DDB2500,0,1.0,x: h; y: –,reading,,not measured: no mark found at the reader's position,0,1.0
+B065,6,fig5,b,Nb/DDB2500,1.0166,0.76321,x: h; y: –,raster,0.0168,,1,0.78
+B065,6,fig5,b,Nb/DDB2500,1.9457,0.63909,x: h; y: –,raster,0.0132,,2,0.64
+B065,6,fig5,b,Nb/DDB2500,3,0.53,x: h; y: –,reading,,not measured: no mark found at the reader's position,3,0.53
+B065,6,fig5,b,Nb/DDB2500,3.9995,0.35906,x: h; y: –,raster,0.0209,,4,0.38
+B065,6,fig5,c,Si/DDB2500,1.0087,3.1242,x: h; y: %,raster,0.0049,,1,3.1
+B065,6,fig5,c,Si/DDB2500,2.0046,3.4386,x: h; y: %,raster,0.0011,,2,3.44
+B065,6,fig5,c,Si/DDB2500,3.0072,3.0909,x: h; y: %,raster,0.0018,,3,3.09
+B065,6,fig5,c,Si/DDB2500,4.0128,2.4677,x: h; y: %,raster,0.0036,,4,2.45
+B065,6,fig5,c,Nb/DDB2500,0.9997,2.9647,x: h; y: %,raster,0.0010,,1,2.96
+B065,6,fig5,c,Nb/DDB2500,1.9974,2.4389,x: h; y: %,raster,0.0018,,2,2.43
+B065,6,fig5,c,Nb/DDB2500,2.999,2.1138,x: h; y: %,raster,0.0008,,3,2.11
+B065,6,fig5,c,Nb/DDB2500,4.0003,2.0892,x: h; y: %,raster,0.0002,,4,2.09
+B065,6,fig5,d,Si/DDB2500,1.0145,37.934,x: h; y: kW h kg-1,raster,0.0035,,1,37.9
+B065,6,fig5,d,Si/DDB2500,2.0145,17.08,x: h; y: kW h kg-1,raster,0.0035,,2,17.1
+B065,6,fig5,d,Si/DDB2500,3.0087,12.612,x: h; y: kW h kg-1,raster,0.0021,,3,12.7
+B065,6,fig5,d,Si/DDB2500,4.0087,11.917,x: h; y: kW h kg-1,raster,0.0021,,4,11.9
+B065,6,fig5,d,Nb/DDB2500,1.0088,19.406,x: h; y: kW h kg-1,raster,0.0285,,1,20.8
+B065,6,fig5,d,Nb/DDB2500,1.9436,12.497,x: h; y: kW h kg-1,raster,0.0137,,2,12.6
+B065,6,fig5,d,Nb/DDB2500,3.0014,8.5838,x: h; y: kW h kg-1,raster,0.0248,,3,9.8
+B065,6,fig5,d,Nb/DDB2500,4,7.4,x: h; y: kW h kg-1,reading,,not measured: no mark found at the reader's position,4,7.4

@@ -1,0 +1,19 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B030,6,fig6,A,O-BDD,O-BDD,8.9069,x: –; y: %,raster,0.0006,,O-BDD,8.9
+B030,6,fig6,A,H-BDD,H-BDD,1.0036,x: –; y: %,raster,0.0088,,H-BDD,0.9
+B030,6,fig6,A,H-BDD 30 min,H-BDD 30 min,11.124,x: –; y: %,raster,0.0021,,H-BDD 30 min,11.1
+B030,6,fig6,A,PF-BDD,PF-BDD,0.32127,x: –; y: %,raster,0.0067,,PF-BDD,0.4
+B030,6,fig6,A,PF-BDD 30 min,PF-BDD 30 min,2.7093,x: –; y: %,raster,0.0590,"reading and measurement differ by 5.9 % of the axis range: read (PF-BDD 30 min, 3.4), measured (PF-BDD 30 min, 2.709)",PF-BDD 30 min,3.4
+B030,6,fig6,A,PF-BDD 24 hr,PF-BDD 24 hr,6.6894,x: –; y: %,raster,0.0076,,PF-BDD 24 hr,6.6
+B030,6,fig6,B,O-BDD,O-BDD,1.4531,x: –; y: %,raster,0.0094,,O-BDD,0.8
+B030,6,fig6,B,H-BDD,H-BDD,0.78537,x: –; y: %,raster,0.0031,,H-BDD,1
+B030,6,fig6,B,H-BDD 30 min,H-BDD 30 min,1.4531,x: –; y: %,raster,0.0065,,H-BDD 30 min,1
+B030,6,fig6,B,PF-BDD,PF-BDD,62.553,x: –; y: %,raster,0.0079,,PF-BDD,62
+B030,6,fig6,B,PF-BDD 30 min,PF-BDD 30 min,48.197,x: –; y: %,raster,0.0100,,PF-BDD 30 min,47.5
+B030,6,fig6,B,PF-BDD 24 hr,PF-BDD 24 hr,20.484,x: –; y: %,raster,0.0002,,PF-BDD 24 hr,20.5
+B030,6,fig6,C,O-BDD,O-BDD,90.523,x: –; y: %,raster,0.0002,,O-BDD,90.5
+B030,6,fig6,C,H-BDD,H-BDD,97.639,x: –; y: %,raster,0.0066,,H-BDD,97
+B030,6,fig6,C,H-BDD 30 min,H-BDD 30 min,88.625,x: –; y: %,raster,0.0065,,H-BDD 30 min,88
+B030,6,fig6,C,PF-BDD,PF-BDD,36.44,x: –; y: %,raster,0.0046,,PF-BDD,36
+B030,6,fig6,C,PF-BDD 30 min,PF-BDD 30 min,47.826,x: –; y: %,raster,0.0034,,PF-BDD 30 min,47.5
+B030,6,fig6,C,PF-BDD 24 hr,PF-BDD 24 hr,72.021,x: –; y: %,raster,0.0054,,PF-BDD 24 hr,71.5

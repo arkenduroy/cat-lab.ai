@@ -714,7 +714,7 @@ def test_provenance_is_reported_cited_or_digitized_with_its_object():
                for e in _dig_errors(values, papers, meta, figures, series))
 
 
-def test_a_digitised_value_has_no_quote_a_figure_a_page_and_no_dispute():
+def test_a_digitised_value_has_no_quote_a_figure_a_page_and_no_flag_on_the_number():
     cases = {
         "a digitised value has no quote": lambda v: v.update(quote="k reached 0.01 min-1", quote_status=None),
         "needs quote_status 'figure'": lambda v: v.update(quote_status="withheld"),
@@ -722,7 +722,7 @@ def test_a_digitised_value_has_no_quote_a_figure_a_page_and_no_dispute():
         "needs its figure": lambda v: v.update(figure=None),
         "needs its figure ": lambda v: v.update(figure="  "),
         "needs the page of its figure": lambda v: v.update(page=None),
-        "is not 'disputed'": lambda v: v.update(disputed=True, dispute={
+        "never one on the number": lambda v: v.update(disputed=True, dispute={
             "class": "UNRESOLVED", "note": "arbiters split", "item": "ARB9", "scope": "value"}),
         "digitised: missing key 'where'": lambda v: v["digitised"].pop("where"),
         "digitised.where must say where": lambda v: v["digitised"].update(where=""),
@@ -742,6 +742,11 @@ def test_a_digitised_value_has_no_quote_a_figure_a_page_and_no_dispute():
         mutate(values[2])
         errs = _dig_errors(values, papers, meta, figures, series)
         assert any(expect.strip() in e for e in errs), (expect, errs)
+    # a flag on the setup of the value's run is served with the digitised value, as with the run's other values
+    values, papers, meta, figures, series = _digitised_dataset()
+    values[2].update(disputed=True, dispute={"class": "UNRESOLVED", "note": "Setup under review (c1 pH).",
+                                             "item": "ARB9", "scope": "condition"})
+    assert not any("flag on its run's setup" in e for e in _dig_errors(values, papers, meta, figures, series))
     # quote_status "figure" says "read off a figure": never on a reported or cited value
     values, papers, meta, figures, series = _digitised_dataset()
     values[1]["quote_status"] = "figure"
@@ -1058,6 +1063,10 @@ def test_digitised_badge_filter_and_details_are_in_the_pages():
     assert ui.count("provenanceBadgeEl(v)") >= 4                     # the column, the narrow layouts, the details
     assert "C.digitisedRows(v)" in ui and "C.figureHref(v.digitised.figure_id)" in ui and "text: 'Figure page'" in ui
     assert "row('provenance', pb ? pb.detail : v.provenance)" in ui
+    # a digitised value may carry a flag on its run's setup: both badges show, and the note does not call the number
+    # the knowledge base's
+    assert "C.isDigitised(v) ? '. The review batch is pending; the run is shown as first extracted." in ui
+    assert "td.c-value .badge{white-space:normal;border-radius:.7rem}" in css
     paper = (ASSETS_DIR / "paper.js").read_text(encoding="utf-8")
     assert "text: 'Digitised figures'" in paper and "U.loadFigures(data.meta)" in paper
     assert "C.figuresOfPaper(figures, paper.doc_id)" in paper and "C.figureHref(f.id)" in paper
@@ -1223,6 +1232,21 @@ def test_methods_page_has_known_issues_from_qa_json():
     assert "The QA report is not available for this snapshot." in section.group(1)
     js = (ASSETS_DIR / "methods.js").read_text(encoding="utf-8")
     assert "getJson('/dataset/qa.json')" in js and "'/site/qa/REPORT.md'" in js
+
+
+def test_methods_page_explains_digitised_values():
+    html = _html(METHODS)
+    para = re.search(r'<p id="digitised">(.*?)</p>', html, flags=re.S)
+    assert para, "the legend's link lands on the Methods page: it must say what a digitised value is"
+    text = _text(para.group(1))
+    assert '<span class="badge digitised">digitised</span>' in para.group(1)
+    for phrase in ("read off figures in the paper’s PDF by the digitiser", "axes calibrated on tick marks",
+                   "points measured from the drawing or pixels", "checked against an independent reading",
+                   "within 3 % of the axis range", "Under review until confirmed"):
+        assert phrase in text, phrase
+    served = re.search(r'<section class="panel served"[^>]*>(.*?)</section>', html, flags=re.S).group(1)
+    assert "no figure image is served" in _text(served)
+    assert html.index('id="disputes"') < html.index('id="digitised"') < html.index("<h2>Validation status</h2>")
 
 
 def test_pages_never_show_the_run_label_as_an_electrode():

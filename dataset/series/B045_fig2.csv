@@ -1,0 +1,7 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B045,4,fig2,,a: 0.033 mol L-1 Na2SO4,Electrochemical,24.912,x: –; y: %,vector,0.0009,,Electrochemical,25
+B045,4,fig2,,a: 0.033 mol L-1 Na2SO4,Photo-chemical,17.903,x: –; y: %,vector,0.0010,,Photo-chemical,18
+B045,4,fig2,,a: 0.033 mol L-1 Na2SO4,Photo-assisted,81.897,x: –; y: %,vector,0.0010,,Photo-assisted,82
+B045,4,fig2,,b: 0.10 mol L-1 NaCl,Electrochemical,84.919,x: –; y: %,vector,0.0008,,Electrochemical,85
+B045,4,fig2,,b: 0.10 mol L-1 NaCl,Photo-chemical,18.885,x: –; y: %,vector,0.0011,,Photo-chemical,19
+B045,4,fig2,,b: 0.10 mol L-1 NaCl,Photo-assisted,94.892,x: –; y: %,vector,0.0011,,Photo-assisted,95

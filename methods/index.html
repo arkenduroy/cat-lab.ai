@@ -36,6 +36,8 @@
     <p>Only extracted values with their units and conditions, verbatim snippets of at most 25 words, page / figure /
       table references and DOI links. Never full text, abstracts, PDFs or page images. The site is a set of static
       files: no server, no accounts, no model calls.</p>
+    <p>For a digitised figure the site serves the points read off it, as numbers and as a re-plot drawn from them; no
+      figure image is served.</p>
     <p class="small muted snapshot-line pending" id="snapshot-line">This snapshot: <span data-meta="n_values">…</span> values from
       <span data-meta="n_papers">…</span> papers (<span data-meta="n_papers_with_values">…</span> with values),
       <span data-meta="n_disputed">…</span> of them under review<span id="disputed-split"> (<span
@@ -111,6 +113,9 @@
   <p>Every value under review carries a badge and a one-line note; the value shown is always the knowledge base’s,
     unchanged, never silently corrected. The flags come from the batch <code data-meta="flag_batch.name">…</code>
     (<span data-meta="flag_batch.status">…</span>; <span data-meta="flag_batch.n_pending">…</span> pending flags).</p>
+  <p id="digitised"><span class="badge digitised">digitised</span> values are read off figures in the paper’s PDF by
+    the digitiser: axes calibrated on tick marks, points measured from the drawing or pixels, checked against an
+    independent reading within 3 % of the axis range. Under review until confirmed.</p>
 
   <h2>Validation status</h2>
   <p>These are reference extractions, not gold, and not yet fully hand-validated: an owner hand-check of 40 sampled

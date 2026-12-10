@@ -1,0 +1,10 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B030,4,fig3,,O-BDD pH 7.4,O pH 7.4,0.0078454,x: –; y: %,raster,0.0100,,O pH 7.4,0.0075
+B030,4,fig3,,H-BDD pH 7.4,H pH 7.4,0.011672,x: –; y: %,raster,0.0079,,H pH 7.4,0.0114
+B030,4,fig3,,PF-BDD pH 7.4,PF pH 7.4,0.027066,x: –; y: %,raster,0.0106,,PF pH 7.4,0.0267
+B030,4,fig3,,E-BDD pH 7.4,E pH 7.4,0.014786,x: –; y: %,raster,0.0083,,E pH 7.4,0.0145
+B030,4,fig3,,O-BDD pH 9.2,O pH 9.2,0.0055318,x: –; y: %,raster,0.0067,,O pH 9.2,0.0053
+B030,4,fig3,,H-BDD pH 9.2,H pH 9.2,0.0055318,x: –; y: %,raster,0.0067,,H pH 9.2,0.0053
+B030,4,fig3,,PF-BDD pH 9.2,PF pH 9.2,0.026888,x: –; y: %,raster,0.0084,,PF pH 9.2,0.0266
+B030,4,fig3,,O-BDD quench,O quench,0.00045981,x: –; y: %,raster,0.0017,,O quench,0.0004
+B030,4,fig3,,PF-BDD quench,PF quench,0.00054879,x: –; y: %,raster,0.0043,,PF quench,0.0004

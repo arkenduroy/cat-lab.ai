@@ -1,0 +1,28 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N027,7,fig5,a,SA-Cu1.0CA,-0.19282,1.0045,x: min; y: –,raster,0.0062,,0,1.0
+N027,7,fig5,a,SA-Cu1.0CA,4.9821,0.30022,x: min; y: –,raster,0.0006,,5,0.3
+N027,7,fig5,a,SA-Cu1.0CA,10.01,0.066048,x: min; y: –,raster,0.0050,,10,0.06
+N027,7,fig5,a,SA-Cu1.0CA,14.986,0.032634,x: min; y: –,raster,0.0047,,15,0.027
+N027,7,fig5,a,SA-Cu1.0CA,20.003,0.016789,x: min; y: –,raster,0.0040,,20,0.012
+N027,7,fig5,a,SA-Cu1.0CA,24.997,0.010501,x: min; y: –,raster,0.0038,,25,0.006
+N027,7,fig5,a,SA-Cu1.0CA,29.986,0.003419,x: min; y: –,raster,0.0028,,30,0.0
+N027,7,fig5,a,NP-Cu1.0CA,0.0040844,0.99752,x: min; y: –,raster,0.0063,,0,0.99
+N027,7,fig5,a,NP-Cu1.0CA,5.0323,0.94856,x: min; y: –,raster,0.0071,,5,0.94
+N027,7,fig5,a,NP-Cu1.0CA,10.032,0.91889,x: min; y: –,raster,0.0074,,10,0.91
+N027,7,fig5,a,NP-Cu1.0CA,14.976,0.88328,x: min; y: –,raster,0.0056,,15,0.89
+N027,7,fig5,a,NP-Cu1.0CA,19.976,0.85064,x: min; y: –,raster,0.0047,,20,0.845
+N027,7,fig5,a,NP-Cu1.0CA,24.948,0.81652,x: min; y: –,raster,0.0054,,25,0.81
+N027,7,fig5,a,NP-Cu1.0CA,30.004,0.7631,x: min; y: –,raster,0.0059,,30,0.756
+N027,7,fig5,c,0 ppm NOM,SA-Cu1.0CA,99.787,x: –; y: %,raster,0.0072,,SA-Cu1.0CA,99
+N027,7,fig5,c,0 ppm NOM,NP-Cu1.0CA,41.725,x: –; y: %,raster,0.0066,,NP-Cu1.0CA,41
+N027,7,fig5,c,10 ppm NOM,SA-Cu1.0CA,99.244,x: –; y: %,raster,0.0113,,SA-Cu1.0CA,98
+N027,7,fig5,c,10 ppm NOM,NP-Cu1.0CA,37.384,x: –; y: %,raster,0.0081,,NP-Cu1.0CA,36.5
+N027,7,fig5,c,30 ppm NOM,SA-Cu1.0CA,97.616,x: –; y: %,raster,0.0056,,SA-Cu1.0CA,97
+N027,7,fig5,c,30 ppm NOM,NP-Cu1.0CA,31.686,x: –; y: %,raster,0.0017,,NP-Cu1.0CA,31.5
+N027,7,fig5,c,50 ppm NOM,SA-Cu1.0CA,97.616,x: –; y: %,raster,0.0102,,SA-Cu1.0CA,96.5
+N027,7,fig5,c,50 ppm NOM,NP-Cu1.0CA,23.547,x: –; y: %,raster,0.0095,,NP-Cu1.0CA,22.5
+N027,7,fig5,e,SA-Cu1.0CA,Deionized water,99.427,x: –; y: %,raster,0.0066,,Deionized water,98.7
+N027,7,fig5,e,SA-Cu1.0CA,Tap water,99.695,x: –; y: %,raster,0.0063,,Tap water,99
+N027,7,fig5,e,SA-Cu1.0CA,HuangpuRiver water,99.695,x: –; y: %,raster,0.0063,,HuangpuRiver water,99
+N027,7,fig5,e,SA-Cu1.0CA,Jinze Reservoir water,99.16,x: –; y: %,raster,0.0069,,Jinze Reservoir water,98.4
+N027,7,fig5,e,SA-Cu1.0CA,Sanhaowu Pond water,99.16,x: –; y: %,raster,0.0069,,Sanhaowu Pond water,98.4

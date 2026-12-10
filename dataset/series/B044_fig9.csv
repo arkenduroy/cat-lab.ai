@@ -1,0 +1,11 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B044,6,fig9,,PAEC,69.992,5.2984,x: %; y: %,raster,0.0133,,70,5.0
+B044,6,fig9,,PAEC,75,9.0,x: %; y: %,reading,,not measured: no mark found at the reader's position,75,9.0
+B044,6,fig9,,PAEC,80,14.4,x: %; y: %,reading,,not measured: no mark found at the reader's position,80,14.4
+B044,6,fig9,,PAEC,85,19.0,x: %; y: %,reading,,not measured: no mark found at the reader's position,85,19.0
+B044,6,fig9,,PAEC,90,20.9,x: %; y: %,reading,,not measured: no mark found at the reader's position,90,20.9
+B044,6,fig9,,EC,70.018,0.6103,x: %; y: %,raster,0.0040,,70,0.7
+B044,6,fig9,,EC,74.983,0.56188,x: %; y: %,raster,0.0061,,75,0.7
+B044,6,fig9,,EC,79.974,0.59252,x: %; y: %,raster,0.0048,,80,0.7
+B044,6,fig9,,EC,84.939,0.67034,x: %; y: %,raster,0.0058,,85,0.8
+B044,6,fig9,,EC,89.967,0.89318,x: %; y: %,raster,0.0047,,90,1.0
