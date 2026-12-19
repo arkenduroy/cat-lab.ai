@@ -1206,6 +1206,14 @@ def test_home_has_the_purpose_counts_search_and_entry_points():
     assert (REPO / "CNAME").read_text().strip() == "cat-lab.ai" and (REPO / ".nojekyll").exists()
 
 
+def _methods_digitised_section(html: str) -> str:
+    """The Methods page's one section on digitised values: from its heading to the next heading."""
+    assert html.count('id="digitised"') == 1, "one section on digitised values, not two"
+    section = re.search(r'<h2 id="digitised">Digitised values</h2>(.*?)<h2>Validation status</h2>', html, flags=re.S)
+    assert section, "the legend's link lands on the Methods page: it must say what a digitised value is"
+    return section.group(1)
+
+
 def test_methods_page_states_the_status_and_the_serving_rule():
     html = _html(METHODS)
     text = _text(html)
@@ -1220,8 +1228,10 @@ def test_methods_page_states_the_status_and_the_serving_rule():
     for key in ("n_values_with_quote", "n_quote_withheld", "n_quote_not_located", "n_quote_no_text"):
         assert f'data-meta="{key}"' in html, key
     prose = re.search(r'<h2>Scope</h2>(.*)<section class="panel known"', html, flags=re.S).group(1)
-    words = len(re.sub(r"<[^>]+>", " ", prose).split())
+    digitised = _methods_digitised_section(html)                   # bounded on its own, below
+    words = len(re.sub(r"<[^>]+>", " ", prose.replace(digitised, " ")).split())
     assert 300 <= words <= 850, words
+    assert 200 <= len(_text(digitised).split()) <= 400, len(_text(digitised).split())
 
 
 def test_methods_page_has_known_issues_from_qa_json():
@@ -1236,16 +1246,50 @@ def test_methods_page_has_known_issues_from_qa_json():
 
 def test_methods_page_explains_digitised_values():
     html = _html(METHODS)
-    para = re.search(r'<p id="digitised">(.*?)</p>', html, flags=re.S)
-    assert para, "the legend's link lands on the Methods page: it must say what a digitised value is"
-    text = _text(para.group(1))
-    assert '<span class="badge digitised">digitised</span>' in para.group(1)
-    for phrase in ("read off figures in the paper’s PDF by the digitiser", "axes calibrated on tick marks",
-                   "points measured from the drawing or pixels", "checked against an independent reading",
-                   "within 3 % of the axis range", "Under review until confirmed"):
+    section = _methods_digitised_section(html)
+    text = _text(section)
+    assert '<span class="badge digitised">digitised</span>' in section
+    # how a figure is digitised, and what makes a value
+    for phrase in ("read off figures in the paper’s PDF by the digitiser", "located on its PDF page and cropped",
+                   "A model reads the axes, the tick labels, the legend and a rough value for every point",
+                   "measured independently", "from the PDF’s drawing operators where the figure is vector",
+                   "from the pixels otherwise", "on axes calibrated at the tick marks",
+                   "only when the reading and its measurement agree within 3 % of the axis range",
+                   "anything else is flagged and not published as a value"):
         assert phrase in text, phrase
+    # the validation numbers (catlab-kb-engine eval/digitize/VALIDATION.md) and the independent check
+    for phrase in ("On 48 synthetic plots with known truth the median error is 0.09 % of the axis range from vector "
+                   "PDFs (90th percentile 0.15 %)",
+                   "0.21 % and 0.24 % from rasters at 300 and 150 dpi (90th percentile 0.82 % and 0.86 %)",
+                   "a model reading 16 of those plots end to end, none of the 360 accepted points was more than 3 % "
+                   "from the truth (median 0.16 %)",
+                   "118 digitised numbers that the papers also print differ from the printed number by a median of "
+                   "0.44 %; 104 of them are within 3 % of the axis range",
+                   "read again by a reader that had not seen the digitiser’s output",
+                   "59 agreed within 3 % of the axis range at first reading",
+                   "a different point of the plot, not a different value of the same point",
+                   "a second blind reader of the labelled point agreed"):
+        assert phrase in text, phrase
+    # the counts are this snapshot's: the page says no number the data does not have
+    meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
+    n, n_figs = meta["n_values_digitised"], meta["n_figures_digitised"]
+    values = json.loads((DATA / "values.json").read_text(encoding="utf-8"))
+    digitised = [v for v in values if v.get("provenance") == sync.DIGITIZED]
+    assert len(digitised) == n and {v["digitised"]["status"] for v in digitised} == {"under review"}
+    proposals = [p["status"] for f in json.loads((DATA / "figures.json").read_text(encoding="utf-8"))["figures"]
+                 for p in f["proposals"]]
+    assert proposals.count("accepted") == n and len(proposals) - n == proposals.count("review")
+    assert f"60 of the {n} values were drawn at random" in text
+    assert (f"All {n} digitised values, from {n_figs} figures, are marked “under review”: the owner accepted them "
+            "into the data set on 2026-12-19 as under review, and they are not hand-validated") in text
+    assert f"{proposals.count('review')} further proposals were flagged" in text
+    assert "are not published as values; each is listed on its figure’s page with a “review” badge" in text
+    assert "The figures themselves are not served: each figure page re-plots the digitised points and links to the " \
+           "paper" in text
+    assert "756" not in _text(html) and "Under review until confirmed" not in html      # the first sync's wording
     served = re.search(r'<section class="panel served"[^>]*>(.*?)</section>', html, flags=re.S).group(1)
     assert "no figure image is served" in _text(served)
+    assert "<img" not in html                                         # the Methods page shows no image at all
     assert html.index('id="disputes"') < html.index('id="digitised"') < html.index("<h2>Validation status</h2>")
 
 

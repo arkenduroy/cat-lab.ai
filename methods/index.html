@@ -113,9 +113,29 @@
   <p>Every value under review carries a badge and a one-line note; the value shown is always the knowledge base’s,
     unchanged, never silently corrected. The flags come from the batch <code data-meta="flag_batch.name">…</code>
     (<span data-meta="flag_batch.status">…</span>; <span data-meta="flag_batch.n_pending">…</span> pending flags).</p>
-  <p id="digitised"><span class="badge digitised">digitised</span> values are read off figures in the paper’s PDF by
-    the digitiser: axes calibrated on tick marks, points measured from the drawing or pixels, checked against an
-    independent reading within 3 % of the axis range. Under review until confirmed.</p>
+
+  <h2 id="digitised">Digitised values</h2>
+  <p><span class="badge digitised">digitised</span> values are read off figures in the paper’s PDF by the digitiser;
+    the paper does not print them. The figure is located on its PDF page and cropped. A model reads the axes, the
+    tick labels, the legend and a rough value for every point. The points are then measured independently — from the
+    PDF’s drawing operators where the figure is vector, from the pixels otherwise — on axes calibrated at the tick
+    marks. A value is offered only when the reading and its measurement agree within 3 % of the axis range; anything
+    else is flagged and not published as a value.</p>
+  <p>On 48 synthetic plots with known truth the median error is 0.09 % of the axis range from vector PDFs (90th
+    percentile 0.15 %), and 0.21 % and 0.24 % from rasters at 300 and 150 dpi (90th percentile 0.82 % and 0.86 %).
+    With a model reading 16 of those plots end to end, none of the 360 accepted points was more than 3 % from the
+    truth (median 0.16 %). 118 digitised numbers that the papers also print differ from the printed number by a
+    median of 0.44 %; 104 of them are within 3 % of the axis range.</p>
+  <p>As an independent check, 60 of the 752 values were drawn at random and read again by a reader that had not seen
+    the digitiser’s output. 59 agreed within 3 % of the axis range at first reading. The other reading was of a
+    different point of the plot, not a different value of the same point; a second blind reader of the labelled
+    point agreed.</p>
+  <p>All 752 digitised values, from 208 figures, are marked “under review”: the owner accepted them into the data set
+    on 2026-12-19 as under review, and they are not hand-validated. 88 further proposals were flagged — the point
+    could not be measured or compared, the measurement differs from the reading, or the paper prints a different
+    number — and are not published as values; each is listed on its figure’s page with a “review” badge and the
+    reason. The figures themselves are not served: each figure page re-plots the digitised points and links to the
+    paper.</p>
 
   <h2>Validation status</h2>
   <p>These are reference extractions, not gold, and not yet fully hand-validated: an owner hand-check of 40 sampled
