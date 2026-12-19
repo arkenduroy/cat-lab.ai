@@ -195,5 +195,6 @@
  "serving_rule": "Values with units and conditions, page/figure/table references, DOI links, verbatim quotes of at most 25 words. No full text, abstracts, PDFs or page images.",
  "disclaimer": "Reference extractions, cross-checked by a second model and arbitrated; not yet fully hand-validated.",
  "n_values_digitised": 752,
- "n_figures_digitised": 208
+ "n_figures_digitised": 208,
+ "n_proposals_held": 88
 }

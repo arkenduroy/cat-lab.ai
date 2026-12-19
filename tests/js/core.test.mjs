@@ -709,7 +709,7 @@ test('digitised values: badge, no quote to show, and their own details', () => {
   const b = C.provenanceBadge(DIG);
   assert.equal(b.label, 'digitised');
   assert.equal(b.cls, 'digitised');
-  assert.equal(b.title, 'Read off a figure by the digitiser, not printed in the paper; under review');
+  assert.equal(b.title, 'Read off a figure by the digitiser; under review');
   assert.equal(C.provenanceBadge({ provenance: 'cited' }).label, 'cited');
   assert.equal(C.provenanceBadge({ provenance: 'reported' }), null);
   assert.equal(C.provenanceBadge({ provenance: '__proto__' }), null);

@@ -115,12 +115,12 @@
     (<span data-meta="flag_batch.status">…</span>; <span data-meta="flag_batch.n_pending">…</span> pending flags).</p>
 
   <h2 id="digitised">Digitised values</h2>
-  <p><span class="badge digitised">digitised</span> values are read off figures in the paper’s PDF by the digitiser;
-    the paper does not print them. The figure is located on its PDF page and cropped. A model reads the axes, the
-    tick labels, the legend and a rough value for every point. The points are then measured independently — from the
-    PDF’s drawing operators where the figure is vector, from the pixels otherwise — on axes calibrated at the tick
-    marks. A value is offered only when the reading and its measurement agree within 3 % of the axis range; anything
-    else is flagged and not published as a value.</p>
+  <p><span class="badge digitised">digitised</span> values are read off figures in the paper’s PDF by the digitiser.
+    The figure is located on its PDF page and cropped. A model reads the axes, the tick labels, the legend and a
+    rough value for every point. The points are then measured independently — from the PDF’s drawing operators where
+    the figure is vector, from the pixels otherwise — on axes calibrated at the tick marks. A value is offered only
+    when the reading and its measurement agree within 3 % of the axis range; anything else is flagged and not
+    published as a value.</p>
   <p>On 48 synthetic plots with known truth the median error is 0.09 % of the axis range from vector PDFs (90th
     percentile 0.15 %), and 0.21 % and 0.24 % from rasters at 300 and 150 dpi (90th percentile 0.82 % and 0.86 %).
     With a model reading 16 of those plots end to end, none of the 360 accepted points was more than 3 % from the
@@ -133,9 +133,9 @@
   <p>All 752 digitised values, from 208 figures, are marked “under review”: the owner accepted them into the data set
     on 2026-12-19 as under review, and they are not hand-validated. 88 further proposals were flagged — the point
     could not be measured or compared, the measurement differs from the reading, or the paper prints a different
-    number — and are not published as values; each is listed on its figure’s page with a “review” badge and the
-    reason. The figures themselves are not served: each figure page re-plots the digitised points and links to the
-    paper.</p>
+    number — and are not published, neither as values nor on the figure pages; the owner decides each. The figures
+    themselves are not served: each figure page re-plots every point read off the figure, with flagged points and
+    readings that were not measured marked as such, and links to the paper.</p>
 
   <h2>Validation status</h2>
   <p>These are reference extractions, not gold, and not yet fully hand-validated: an owner hand-check of 40 sampled

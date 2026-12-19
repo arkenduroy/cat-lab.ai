@@ -327,8 +327,8 @@
     cited: { label: 'cited', cls: 'cited', title: 'Attributed by the paper to another work',
       detail: 'cited (attributed by the paper to another work)' },
     digitized: { label: 'digitised', cls: 'digitised',
-      title: 'Read off a figure by the digitiser, not printed in the paper; under review',
-      detail: 'digitised (read off a figure by the digitiser, not printed in the paper; under review)' }
+      title: 'Read off a figure by the digitiser; under review',
+      detail: 'digitised (read off a figure by the digitiser; under review)' }
   };
 
   function isDigitised(v) { return !!v && v.provenance === DIGITIZED; }
@@ -828,7 +828,7 @@
     page: 'Page of the paper the number is printed on; p.S… is a page of the supporting information.',
     figure_table: 'Figure or table the number was read from, when it is not only in the text.',
     provenance: 'Reported: measured in this paper. Cited: attributed to another work. Digitised: read off a figure '
-      + 'by the digitiser, not printed; under review.',
+      + 'by the digitiser; under review.',
     dispute: 'Under review: blinded arbitration between two independent extractions flagged this value; the review '
       + 'batch is pending, and the value shown is the knowledge base’s, unchanged.',
     quote: 'Expand for a verbatim quote of at most 25 words from the cited page, and every recorded condition.',

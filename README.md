@@ -85,18 +85,20 @@ yet fully hand-validated; disputed values carry their flag and note.
 
 ### Digitised values and figure pages
 
-The engine's digitiser reads points off the papers' figures. When its export is made with `--digitised`, three things
-arrive together and the sync tool validates and copies them in one step:
+The engine's digitiser reads points off the papers' figures. The engine exports the digitised values by default once
+its `eval/digitize/accepted.json` exists (the owner's list of accepted proposals; `--no-digitised` leaves them out).
+Three things then arrive together and the sync tool validates and copies them in one step:
 
 - **values.json** gains values of provenance `digitized` (the data token; the pages say "digitised"): read off a
-  figure by the digitiser, not printed in the paper, **under review** until the owner confirms them. They have no
-  quote (`quote_status: "figure"`), always a figure and a page, and a `digitised` object (figure id, panel, series,
-  where on the figure, method `vector | raster | reading`, residual, plotted value, arithmetic, the reader's estimate,
-  the printed number). The browser shows them with a blue "digitised" badge, filters them with
+  figure by the digitiser (some are also printed in the paper), **under review** until the owner confirms them. They
+  have no quote (`quote_status: "figure"`), always a figure and a page, and a `digitised` object (figure id, panel,
+  series, where on the figure, method `vector | raster | reading`, residual, plotted value, arithmetic, the reader's
+  estimate, the printed number). The browser shows them with a blue "digitised" badge, filters them with
   `/browse/?prov=digitized`, and their details say where on the figure the number was read and link its figure page.
   The CSV download carries `digitized` in its provenance column.
 - **figures.json**: every digitised figure with its axes, series, points (`[x, y, residual, code]`, code 0 accepted,
-  1 flagged, 2 reading only) and the values proposed from it.
+  1 flagged, 2 reading only) and the accepted proposals, each a digitised value of values.json. Flagged proposals are
+  in no export file; `meta.json` counts them in `n_proposals_held`.
 - **series/<figure id>.csv**: the same points as a table, one file per figure; a file that is no longer exported is
   removed from `dataset/series/` by the sync.
 

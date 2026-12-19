@@ -593,7 +593,7 @@
       append(box, h('div', { class: 'digitised-detail' }, [
         provenanceBadgeEl(v),
         h('span', { class: 'note', text: ' Read off ' + (v.figure ? C.clipWords(v.figure, 6) : 'a figure')
-          + ' by the digitiser, not printed in the paper; under review until the owner confirms it.' }),
+          + ' by the digitiser; under review until the owner confirms it.' }),
         h('dl', { class: 'kv' }, dig.map(function (pair) {
           return [h('dt', { text: pair[0] }), h('dd', { text: pair[1] })];
         })),

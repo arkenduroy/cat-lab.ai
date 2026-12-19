@@ -457,15 +457,18 @@
     review: { cls: 'dispute-warn', title: 'Waiting for review: not in the value browser' }
   };
 
-  function proposalRow(pr) {
+  function proposalReasons(pr) {
+    return (Array.isArray(pr.reasons) ? pr.reasons : []).filter(function (r) { return typeof r === 'string' && r; });
+  }
+
+  function proposalRow(pr, withReasons) {
     var st = PROPOSAL_STATUS[pr.status] || { cls: '', title: null };
     var value = C.fmtSig(pr.value, 6);
     var subs = [];
     if (C.fmtSig(pr.estimate, 6)) subs.push('reader’s estimate ' + C.fmtSig(pr.estimate, 6));
     if (C.fmtSig(pr.printed, 6)) subs.push('printed in the paper ' + C.fmtSig(pr.printed, 6));
     if (pr.derivation) subs.push('arithmetic: ' + C.clipWords(String(pr.derivation), 40));
-    var reasons = (Array.isArray(pr.reasons) ? pr.reasons : [])
-      .filter(function (r) { return typeof r === 'string' && r; });
+    var reasons = proposalReasons(pr);
     var link = C.valueHref(pr.id);
     return h('tr', { class: 'vrow' }, [
       h('td', { class: 'c-what' }, [
@@ -483,7 +486,7 @@
         U.badge(C.clipWords(String(pr.status || 'unknown'), 4), st.cls, st.title),
         link ? h('div', { class: 'sub' }, h('a', { href: link, text: 'In the value browser' })) : null
       ]),
-      h('td', { class: 'c-reasons' }, reasons.length
+      !withReasons ? null : h('td', { class: 'c-reasons' }, reasons.length
         ? h('ul', { class: 'reasons' }, reasons.map(function (r) { return h('li', { text: C.clipWords(r, 60) }); }))
         : h('span', { class: 'muted', text: '—' }))
     ]);
@@ -494,20 +497,23 @@
       .filter(function (p) { return p && typeof p === 'object'; });
     var sec = h('section', { class: 'panel', 'aria-labelledby': 'proposals-h' }, [
       h('h2', { id: 'proposals-h', text: 'Values proposed from this figure' }),
-      h('p', { class: 'muted small', text: 'A proposal the digitiser accepts (reading and measurement agree) is in '
-        + 'the value browser as a digitised value, still under review. The others wait for review and are not in the '
-        + 'browser.' })
+      h('p', { class: 'muted small', text: 'A value taken from this figure is listed here when the reading and the '
+        + 'measurement agree; it is then in the value browser as a digitised value, still under review. Proposals '
+        + 'that were flagged are not published.' })
     ]);
     if (!list.length) {
-      U.append(sec, h('p', { class: 'muted', text: 'No value was proposed from this figure.' }));
+      U.append(sec, h('p', { class: 'muted', text: 'No value from this figure is published.' }));
       return sec;
     }
+    // The export lists accepted proposals only, and those carry no reasons: the column shows only when one does.
+    var withReasons = list.some(function (pr) { return proposalReasons(pr).length > 0; });
     U.append(sec, h('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Proposed values' },
       h('table', { class: 'values props' }, [
         h('caption', { class: 'sr-only', text: 'Values proposed from ' + C.clipWords(fig.figure, 6) }),
-        h('thead', null, h('tr', null, ['What', 'Value', 'Where on the figure', 'Method', 'Status', 'Reasons']
+        h('thead', null, h('tr', null, ['What', 'Value', 'Where on the figure', 'Method', 'Status']
+          .concat(withReasons ? ['Reasons'] : [])
           .map(function (t) { return h('th', { scope: 'col' }, h('span', { class: 'th-label', text: t })); }))),
-        h('tbody', null, list.map(proposalRow))
+        h('tbody', null, list.map(function (pr) { return proposalRow(pr, withReasons); }))
       ])));
     return sec;
   }

@@ -771,6 +771,17 @@ def test_digitised_values_come_with_figures_json_and_today_s_exports_have_neithe
     meta["n_figures_digitised"] = "1"
     assert any("n_figures_digitised must be an integer" in e
                for e in _dig_errors(values, papers, meta, figures, series))
+    # the count of flagged proposals the engine keeps out of every export file: an integer, never below 0
+    values, papers, meta, figures, series = _digitised_dataset()
+    meta["n_proposals_held"] = 88
+    assert _dig_errors(values, papers, meta, figures, series) == []
+    meta["n_proposals_held"] = 0
+    assert _dig_errors(values, papers, meta, figures, series) == []
+    for bad, message in ((-1, "n_proposals_held must not be negative"), ("88", "n_proposals_held must be an integer"),
+                         (True, "n_proposals_held must be an integer"), (88.0, "n_proposals_held must be an integer"),
+                         (None, "n_proposals_held must be an integer")):
+        meta["n_proposals_held"] = bad
+        assert any(message in e for e in _dig_errors(values, papers, meta, figures, series)), bad
     values, papers, meta, figures, series = _digitised_dataset()
     figures["figures"][0]["doc_id"] = "X002"
     papers.append(dict(papers[0], doc_id="X002", n_values=0, n_disputed=0, disputes=[]))
@@ -1057,7 +1068,13 @@ def test_digitised_badge_filter_and_details_are_in_the_pages():
     assert "--digitised:#60a5fa" in css and ".badge.digitised{" in css and "color:var(--digitised)" in css
     core = (ASSETS_DIR / "core.js").read_text(encoding="utf-8")
     assert "var PROVENANCES = ['reported', 'cited', DIGITIZED];" in core and "var DIGITIZED = 'digitized';" in core
-    assert "title: 'Read off a figure by the digitiser, not printed in the paper; under review'" in core
+    assert "title: 'Read off a figure by the digitiser; under review'" in core
+    # some digitised numbers are also printed in the paper: no page says they are not
+    for page in (BROWSE, METHODS, FIGURE, PAPER):
+        assert "not printed" not in _html(page), page
+    for name in ("core.js", "ui.js", "browser.js", "paper.js", "figure.js"):
+        assert "not printed" not in (ASSETS_DIR / name).read_text(encoding="utf-8"), name
+    assert "<span>“digitised”: read off a figure by the digitiser; under review</span>" in html
     assert "'Read off the figure: there is no sentence to quote.'" in core
     ui = (ASSETS_DIR / "ui.js").read_text(encoding="utf-8")
     assert ui.count("provenanceBadgeEl(v)") >= 4                     # the column, the narrow layouts, the details
@@ -1083,7 +1100,8 @@ def test_figure_page_replots_from_the_numbers_and_serves_no_figure():
                    "class: 'pt-flag'", "' reading'", "class: 'plot-legend'", "text: 'Download CSV'",
                    "C.figureCsvHref(fig)", "C.valueHref(pr.id)", "C.groupFiguresByPaper(figures, papers)",
                    "C.findFigure(figures, window.location.search)", "U.loadFigures()", "text: 'residual'",
-                   "'Values proposed from this figure'",
+                   "'Values proposed from this figure'", "+ 'that were flagged are not published.'",
+                   "'No value from this figure is published.'", ".concat(withReasons ? ['Reasons'] : [])",
                    "This snapshot of the knowledge base has no digitised figures."):
         assert needle in js, needle
     assert "values.json" not in js                                    # the page needs figures.json and papers.json only
@@ -1276,16 +1294,25 @@ def test_methods_page_explains_digitised_values():
     values = json.loads((DATA / "values.json").read_text(encoding="utf-8"))
     digitised = [v for v in values if v.get("provenance") == sync.DIGITIZED]
     assert len(digitised) == n and {v["digitised"]["status"] for v in digitised} == {"under review"}
-    proposals = [p["status"] for f in json.loads((DATA / "figures.json").read_text(encoding="utf-8"))["figures"]
-                 for p in f["proposals"]]
-    assert proposals.count("accepted") == n and len(proposals) - n == proposals.count("review")
     assert f"60 of the {n} values were drawn at random" in text
     assert (f"All {n} digitised values, from {n_figs} figures, are marked “under review”: the owner accepted them "
             "into the data set on 2026-12-19 as under review, and they are not hand-validated") in text
-    assert f"{proposals.count('review')} further proposals were flagged" in text
-    assert "are not published as values; each is listed on its figure’s page with a “review” badge" in text
-    assert "The figures themselves are not served: each figure page re-plots the digitised points and links to the " \
-           "paper" in text
+    # the flagged proposals: counted in meta.json, in no export file, so on no page
+    held = meta["n_proposals_held"]
+    assert sync._is_int(held) and held > 0
+    assert f"{held} further proposals were flagged" in text
+    assert "are not published, neither as values nor on the figure pages; the owner decides each" in text
+    figures = json.loads((DATA / "figures.json").read_text(encoding="utf-8"))["figures"]
+    proposals = [p for f in figures for p in f["proposals"]]
+    assert len(proposals) == n and {p["status"] for p in proposals} == {"accepted"}
+    assert sorted(p["id"] for p in proposals) == sorted(v["id"] for v in digitised)
+    assert not any(p["reasons"] for p in proposals)
+    # the points stay: a figure page shows every point, flagged or not
+    codes = {pt[3] for f in figures for panel in f["panels"] for s in panel["series"] for pt in s["points"]}
+    assert codes == {0, 1, 2}
+    assert ("The figures themselves are not served: each figure page re-plots every point read off the figure, with "
+            "flagged points and readings that were not measured marked as such, and links to the paper") in text
+    assert "not print" not in text                                    # some digitised numbers are also printed
     assert "756" not in _text(html) and "Under review until confirmed" not in html      # the first sync's wording
     served = re.search(r'<section class="panel served"[^>]*>(.*?)</section>', html, flags=re.S).group(1)
     assert "no figure image is served" in _text(served)

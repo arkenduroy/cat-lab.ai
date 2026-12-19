@@ -170,6 +170,7 @@ META_INT_EXTRAS = (
     "n_paper_disputes_setup", "n_paper_disputes_paper_level", "n_values_reported", "n_values_cited",
     "n_values_with_quote", "n_quote_withheld", "n_quote_not_located", "n_quote_no_text",
     "n_values_digitised", "n_figures_digitised",
+    "n_proposals_held",     # digitiser proposals that were flagged and are in no export file (a count, never below 0)
 )
 META_COUNT_MAPS = ("n_quote_by_source",)    # {source: count}: prose (running text) and the QUOTE_SOURCES
 META_STR_EXTRAS = ("contract_version", "serving_rule")
@@ -681,6 +682,8 @@ def check_meta(meta) -> list[str]:
     for k in ("n_papers", "n_papers_with_values", "n_values", "n_disputed", *META_INT_EXTRAS):
         if k in meta and not _is_int(meta[k]):
             errs.append(f"meta.json: {k} must be an integer")
+    if _is_int(meta.get("n_proposals_held")) and meta["n_proposals_held"] < 0:
+        errs.append("meta.json: n_proposals_held must not be negative")
     fields = meta.get("fields")
     if "fields" in meta and not (isinstance(fields, dict) and all(
             isinstance(f, dict) and set(f) <= {"unit", "description"} and all(_str_or_none(x) for x in f.values())
