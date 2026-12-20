@@ -149,6 +149,7 @@ dl.kv dt{color:var(--muted)}dl.kv dd{margin:0}
 .badge.dispute-mild{border-color:rgba(147,197,253,.55);color:var(--mild);background:transparent;font-weight:500}
 .badge.cited{border-color:rgba(167,139,250,.5);color:var(--cited);font-weight:500}
 .badge.digitised{border-color:rgba(96,165,250,.55);color:var(--digitised);font-weight:500}
+.badge.digitised.review{border-color:var(--warn);border-style:dashed;white-space:normal;border-radius:.7rem}
 .badge.tag{font-weight:500;font-size:.66rem;padding:.02rem .42rem}.badge.probe{color:#7dd3fc;border-color:rgba(125,211,252,.45)}
 .badge.head{color:var(--accent);border-color:rgba(45,212,191,.5)}
 .pill.tag{color:#fcd34d;border-color:rgba(245,158,11,.5)}

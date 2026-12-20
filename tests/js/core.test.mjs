@@ -450,12 +450,13 @@ test('CSV: BOM, CRLF, header of the contract columns, no quote and no dispute no
   assert.ok(text.endsWith('\r\n'));
   const rows = parseCsv(text.slice(1));
   assert.deepEqual(rows[0], C.CSV_COLUMNS);
-  assert.equal(C.CSV_COLUMNS.length, 36);
+  assert.equal(C.CSV_COLUMNS.length, 37);
   assert.ok(C.CSV_COLUMNS.includes('qualifier') && C.CSV_COLUMNS.includes('under_review'));
+  assert.equal(C.CSV_COLUMNS[C.CSV_COLUMNS.indexOf('provenance') + 1], 'digitised_status');
   assert.ok(!C.CSV_COLUMNS.includes('quote') && !C.CSV_COLUMNS.includes('dispute_note'));
   assert.ok(!text.includes('SECRET-QUOTE') && !text.includes('SECRET-NOTE'));
   assert.equal(rows.length, 4);
-  assert.ok(rows.every((r) => r.length === 36));
+  assert.ok(rows.every((r) => r.length === 37));
   const rec = Object.fromEntries(C.CSV_COLUMNS.map((k, i) => [k, rows[1][i]]));
   assert.equal(rec.id, 'A:1');
   assert.equal(rec.doi_url, 'https://doi.org/10.5555/a.1');
@@ -465,6 +466,7 @@ test('CSV: BOM, CRLF, header of the contract columns, no quote and no dispute no
   assert.equal(rec.figure, 'Fig. 2');
   assert.equal(rec.under_review, 'true');
   assert.equal(rec.review_class, 'UNRESOLVED');
+  assert.equal(rec.digitised_status, '');                             // only a digitised value has one
   assert.equal(rec.j_mA_cm2, '10–50');
   assert.equal(rec.E_V, '2.5');
   assert.equal(rec.E_ref, 'SCE');
@@ -683,8 +685,15 @@ const DIG = V('B086:digitised.fig10.run.c7', 'A', {
   conditions: { cid: 'c7', ctx: 'Fig. 10, series PbO2, last point' },
   digitised: { figure_id: 'B086_fig10', panel: '', series: 'PbO2', where: 'Fig. 10, series PbO2, last point',
     method: 'raster', residual: 0.0044, plotted: 59.32414247628439, derivation: null, estimate: null, printed: null,
-    status: 'under review' }
+    status: 'approved', pass: 'first', note: null }
 });
+// the same value in the other places a digitised value can stand with the owner
+const digWith = (kw, top = {}) => ({ ...DIG, ...top, digitised: { ...DIG.digitised, ...kw } });
+const DIG_REVIEW = digWith({ status: 'under review', note: 'exceeds 100% within digitising error' },
+  { id: 'B086:digitised.fig10.run.c8' });
+const DIG_SECOND = digWith({ pass: 'second-pass', residual: 0.035 }, { id: 'B086:digitised.fig10.run.c9' });
+const DIG_READER = digWith({ pass: 'second-pass', method: 'reading', residual: null },
+  { id: 'B086:digitised.fig10.run.c10' });
 
 test('digitised values: a third provenance in the filter, the URL and the CSV', () => {
   assert.deepEqual(C.PROVENANCES, ['reported', 'cited', 'digitized']);
@@ -700,7 +709,11 @@ test('digitised values: a third provenance in the filter, the URL and the CSV', 
   const rec = C.csvRecord(DIG);
   assert.equal(rec.provenance, 'digitized');
   assert.equal(rec.figure, 'Fig. 10');
-  assert.equal(rec.under_review, 'false');                            // that column is the arbitration flag
+  assert.equal(rec.digitised_status, 'approved');
+  assert.equal(rec.under_review, 'false');                            // approved, and no arbitration flag on its run
+  const review = C.csvRecord(DIG_REVIEW);
+  assert.deepEqual([review.digitised_status, review.under_review, review.review_class], ['under review', 'true', '']);
+  assert.equal(C.csvRecord(values[0]).digitised_status, '');
   assert.match(C.csvFilename({ ...C.DEFAULT_STATE, prov: 'digitized' }, new Date(2026, 11, 10)),
     /^catlab-values-digitized-2026-12-10\.csv$/);
 });
@@ -709,7 +722,9 @@ test('digitised values: badge, no quote to show, and their own details', () => {
   const b = C.provenanceBadge(DIG);
   assert.equal(b.label, 'digitised');
   assert.equal(b.cls, 'digitised');
-  assert.equal(b.title, 'Read off a figure by the digitiser; under review');
+  assert.equal(b.title, 'Read off a figure by the digitiser; approved by the owner');
+  assert.equal(b.detail, 'digitised (read off a figure by the digitiser; approved by the owner)');
+  assert.equal(C.provenanceBadge(DIG_SECOND).label, 'digitised');
   assert.equal(C.provenanceBadge({ provenance: 'cited' }).label, 'cited');
   assert.equal(C.provenanceBadge({ provenance: 'reported' }), null);
   assert.equal(C.provenanceBadge({ provenance: '__proto__' }), null);
@@ -721,7 +736,7 @@ test('digitised values: badge, no quote to show, and their own details', () => {
     ['where on the figure', 'Fig. 10, series PbO2, last point'],
     ['method', 'raster (measured on the image of the figure)'],
     ['residual', '0.44 % of the axis range between reading and measurement'],
-    ['review', 'under review']
+    ['review', 'approved by the owner']
   ]);
   const derived = { ...DIG, digitised: { ...DIG.digitised, method: 'vector', residual: null, plotted: 0.0306,
     derivation: '100 × (1 − y) with y = 0.0306', estimate: 96.8, printed: 96.9 } };
@@ -736,6 +751,94 @@ test('digitised values: badge, no quote to show, and their own details', () => {
   const long = { ...DIG, digitised: { ...DIG.digitised, where: Array(40).fill('w').join(' ') } };
   assert.equal(C.wordCount(C.digitisedRows(long)[0][1]), 25);                      // never more than 25 words
   assert.ok(C.wordCount(C.COLUMN_HELP.provenance) <= 25 && /Digitised: read off a figure/.test(C.COLUMN_HELP.provenance));
+  assert.ok(/approved by the owner unless marked under review/.test(C.COLUMN_HELP.provenance));
+  assert.ok(C.wordCount(C.COLUMN_HELP.dispute) <= 25 && /still queued/.test(C.COLUMN_HELP.dispute));
+});
+
+test('digitised values: approved by the owner, on the second pass, or under review with the owner’s note', () => {
+  assert.deepEqual([DIG, DIG_SECOND, DIG_READER, DIG_REVIEW].map(C.digitisedStatus),
+    ['approved', 'approved', 'approved', 'under review']);
+  assert.equal(C.digitisedStatus(values[0]), '');                                  // not a digitised value
+  // never approved unless the data says so: an unknown or missing status stays under review
+  assert.equal(C.digitisedStatus(digWith({ status: 'accepted' })), 'under review');
+  assert.equal(C.digitisedStatus(digWith({ status: undefined })), 'under review');
+  assert.equal(C.digitisedStatus({ ...DIG, digitised: null }), 'under review');
+
+  const rb = C.provenanceBadge(DIG_REVIEW);
+  assert.deepEqual([rb.label, rb.cls], ['digitised · under review', 'digitised review']);
+  assert.equal(rb.title, 'Read off a figure by the digitiser; under review: exceeds 100% within digitising error');
+  assert.equal(C.provenanceBadge(digWith({ status: 'under review' })).title,
+    'Read off a figure by the digitiser; under review');
+  assert.equal(C.provenanceBadge(DIG).title, 'Read off a figure by the digitiser; approved by the owner');  // not shared
+
+  assert.equal(C.digitisedSentence(DIG), 'Read off Fig. 10 by the digitiser and approved by the owner.');
+  assert.equal(C.digitisedSentence(DIG_SECOND), 'Read off Fig. 10 by the digitiser; approved by the owner on the '
+    + 'second pass over the flagged proposals, with the measurement.');
+  assert.equal(C.digitisedSentence(DIG_READER), 'Read off Fig. 10 by the digitiser; approved by the owner on the '
+    + 'second pass over the flagged proposals, with the reader’s value and no measurement.');
+  assert.equal(C.digitisedSentence(DIG_REVIEW),
+    'Read off Fig. 10 by the digitiser; under review: exceeds 100% within digitising error.');
+  assert.equal(C.digitisedSentence({ ...DIG, figure: null }), 'Read off a figure by the digitiser and approved by the owner.');
+  assert.equal(C.digitisedSentence(values[0]), '');
+
+  const last = (v) => C.digitisedRows(v).at(-1);
+  assert.deepEqual(last(DIG_SECOND), ['review', 'approved by the owner on the second pass over the flagged proposals']);
+  assert.deepEqual(last(DIG_REVIEW), ['review', 'under review: exceeds 100% within digitising error']);
+  // the reader's value: said to be a reading, and no residual, because nothing was measured
+  assert.deepEqual(C.digitisedRows(DIG_READER).map((r) => r[0]), ['where on the figure', 'method', 'review']);
+  assert.match(C.digitisedRows(DIG_READER)[1][1], /^reading \(read off the figure by eye; not measured\)$/);
+  const longNote = digWith({ status: 'under review', note: Array(40).fill('w').join(' ') });
+  assert.ok(C.wordCount(last(longNote)[1]) <= 27);                                 // "under review:" + 25 words
+});
+
+test('under review: an arbitration flag, or a digitised value the owner has not approved', () => {
+  const flagged = digWith({}, { id: 'B086:digitised.fig10.run.c11', disputed: true,
+    dispute: { class: 'UNRESOLVED', note: 'setup split', item: 'ARB3', scope: 'condition' } });
+  assert.deepEqual([DIG, DIG_SECOND, DIG_READER, DIG_REVIEW, flagged, values[0], values[3]].map(C.isUnderReview),
+    [false, false, false, true, true, false, true]);
+  assert.equal(C.isUnderReview(null), false);
+  const rs = C.prepare([...values, DIG, DIG_SECOND, DIG_READER, DIG_REVIEW, flagged], papers);
+  const G = (kw) => C.filterRows(rs, { ...C.DEFAULT_STATE, ...kw });
+  assert.deepEqual(ids(G({ disputed: true })), ['B:1', 'B:2', DIG_REVIEW.id, flagged.id]);
+  assert.deepEqual(ids(G({ disputed: true, prov: 'digitized' })), [DIG_REVIEW.id, flagged.id]);
+  assert.equal(G({ prov: 'digitized' }).length, 5);
+
+  const s = C.summarize(rs);
+  assert.deepEqual([s.underReview, s.disputed, s.disputedValue, s.disputedSetup, s.digitisedReview], [4, 3, 1, 2, 1]);
+  assert.equal(C.underReviewText(s), '4 under review (1 on the number, 2 on the run’s setup, 1 digitised)');
+  // a value with a flag on its run that is also a digitised value under review counts once
+  const both = C.summarize(C.prepare([{ ...DIG_REVIEW, disputed: true, dispute: flagged.dispute }], papers));
+  assert.deepEqual([both.underReview, both.disputed, both.digitisedReview], [1, 1, 1]);
+  assert.equal(C.underReviewText(both), '1 under review (0 on the number, 1 on the run’s setup, 1 digitised)');
+  const digOnly = C.summarize(C.prepare([DIG, DIG_REVIEW], papers));
+  assert.equal(C.underReviewText(digOnly), '1 under review (1 digitised)');
+  assert.equal(C.underReviewText(C.summarize(rows)), '2 under review (1 on the number, 1 on the run’s setup)');
+  assert.equal(C.underReviewText(C.summarize(C.prepare([DIG], papers))), '');
+  assert.equal(C.underReviewText(null), '');
+});
+
+test('figure pages: where a figure’s values stand with the owner', () => {
+  const other = digWith({ figure_id: 'B086_fig12' }, { id: 'B086:digitised.fig12.run.c1' });
+  const all = [...values, DIG, DIG_SECOND, DIG_REVIEW, other];
+  assert.deepEqual(C.figureValues(all, 'B086_fig10').map((v) => v.id), [DIG.id, DIG_SECOND.id, DIG_REVIEW.id]);
+  assert.deepEqual(C.figureValues(all, 'B086_fig99'), []);
+  assert.equal(C.figureValues(null, 'B086_fig10'), null);                          // values.json did not load
+  assert.equal(C.figureValues(all, ''), null);
+  assert.equal(C.figureValuesText(C.figureValues(all, 'B086_fig10')),
+    '3 values taken from this figure: 2 approved by the owner, 1 under review');
+  assert.equal(C.figureValuesText([DIG]), '1 value taken from this figure: 1 approved by the owner');
+  assert.equal(C.figureValuesText([DIG_REVIEW]), '1 value taken from this figure: 1 under review');
+  assert.equal(C.figureValuesText([]), 'no value is taken from this figure');
+  assert.equal(C.figureValuesText(null), 'where this figure’s values stand with the owner could not be loaded');
+
+  assert.deepEqual(C.digitisedStanding(DIG), { label: 'approved', cls: 'digitised',
+    title: 'Read off Fig. 10 by the digitiser and approved by the owner.', note: '' });
+  assert.equal(C.digitisedStanding(DIG_READER).label, 'approved · second pass');
+  assert.match(C.digitisedStanding(DIG_READER).title, /with the reader’s value and no measurement\.$/);
+  const st = C.digitisedStanding(DIG_REVIEW);
+  assert.deepEqual([st.label, st.cls, st.note], ['under review', 'dispute-warn', 'exceeds 100% within digitising error']);
+  assert.equal(C.digitisedStanding(values[0]), null);
+  assert.equal(C.digitisedStanding(undefined), null);
 });
 
 test('search token id:<value id> shows that one value; other tokens search as before', () => {

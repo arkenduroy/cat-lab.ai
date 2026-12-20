@@ -609,7 +609,7 @@ CSV_HEAD = "doc_id,page,figure,panel,series,x,y,units,method,residual,review_fla
 
 
 def _digitised_value(**kw):
-    """A well-formed digitised value: read off Fig. 10 of X001, no quote, under review."""
+    """A well-formed digitised value: read off Fig. 10 of X001, no quote, approved by the owner at the first pass."""
     v = _value(
         id="X001:digitised.fig10.run.c7", anode="PbO2", field="k_obs_min-1", value=59.32, value_text="59.32",
         unit="mg", page=5, page_label=None, figure="Fig. 10", quote=None, quote_status="figure",
@@ -617,7 +617,7 @@ def _digitised_value(**kw):
         digitised={"figure_id": "X001_fig10", "panel": "", "series": "PbO2",
                    "where": "Fig. 10, series 'PbO2', last point (Charge = 12.57 Ah)", "method": "raster",
                    "residual": 0.0044, "plotted": 59.32414247628439, "derivation": None, "estimate": None,
-                   "printed": None, "status": "under review"})
+                   "printed": None, "status": "approved", "pass": "first", "note": None})
     v.update(kw)
     return v
 
@@ -727,7 +727,19 @@ def test_a_digitised_value_has_no_quote_a_figure_a_page_and_no_flag_on_the_numbe
         "digitised: missing key 'where'": lambda v: v["digitised"].pop("where"),
         "digitised.where must say where": lambda v: v["digitised"].update(where=""),
         "digitised.method 'ocr' not one of": lambda v: v["digitised"].update(method="ocr"),
-        "digitised.status must be 'under review'": lambda v: v["digitised"].update(status="accepted"),
+        "digitised.status 'accepted' not one of ['approved', 'under review']":
+            lambda v: v["digitised"].update(status="accepted"),
+        "digitised.status None not one of": lambda v: v["digitised"].update(status=None),
+        "digitised: missing key 'status'": lambda v: v["digitised"].pop("status"),
+        "digitised.pass 'second' not one of ['first', 'second-pass']":
+            lambda v: v["digitised"].update({"pass": "second"}),
+        "digitised.pass None not one of": lambda v: v["digitised"].update({"pass": None}),
+        "digitised: missing key 'pass'": lambda v: v["digitised"].pop("pass"),
+        "digitised: missing key 'note'": lambda v: v["digitised"].pop("note"),
+        "digitised.note must be a string or null": lambda v: v["digitised"].update(note=["exceeds 100%"]),
+        "digitised.note: string of 26 words": lambda v: v["digitised"].update(note=" ".join(["w"] * 26)),
+        "digitised.note: '.png' looks like a path or link to an image":
+            lambda v: v["digitised"].update(note="see page.png"),
         "digitised.residual must be a finite number or null": lambda v: v["digitised"].update(residual="0.4 %"),
         "digitised.plotted must be a finite number or null": lambda v: v["digitised"].update(plotted=float("nan")),
         "digitised.derivation must be a string or null": lambda v: v["digitised"].update(derivation=3),
@@ -742,6 +754,16 @@ def test_a_digitised_value_has_no_quote_a_figure_a_page_and_no_flag_on_the_numbe
         mutate(values[2])
         errs = _dig_errors(values, papers, meta, figures, series)
         assert any(expect.strip() in e for e in errs), (expect, errs)
+    # where a value stands with the owner: approved or under review, at the first pass or the second, with a short note
+    for status, which, note, method, residual in (
+            ("approved", "first", None, "raster", 0.0044),
+            ("under review", "first", "exceeds 100% within digitising error", "vector", 0.0016),
+            ("approved", "second-pass", None, "raster", 0.035),
+            ("approved", "second-pass", None, "reading", None)):        # the reader's value: no measurement
+        values, papers, meta, figures, series = _digitised_dataset()
+        values[2]["digitised"].update({"status": status, "pass": which, "note": note, "method": method,
+                                       "residual": residual})
+        assert _dig_errors(values, papers, meta, figures, series) == [], (status, which)
     # a flag on the setup of the value's run is served with the digitised value, as with the run's other values
     values, papers, meta, figures, series = _digitised_dataset()
     values[2].update(disputed=True, dispute={"class": "UNRESOLVED", "note": "Setup under review (c1 pH).",
@@ -961,7 +983,7 @@ def test_sync_copies_figures_and_series_and_removes_what_is_no_longer_exported(t
     dest = tmp_path / "dest"
     assert sync.main([str(src), "--dest", str(dest)]) == 0
     out = capsys.readouterr().out
-    assert "digitised: 1 values (under review) from 1 figures in 1 papers; 1 series CSV files" in out
+    assert "digitised: 1 values (1 approved, 0 under review) from 1 figures in 1 papers; 1 series CSV files" in out
     assert "figures.json and 1 files of series/" in out
     assert sorted(p.name for p in dest.iterdir()) == ["figures.json", "meta.json", "papers.json", "qa.json", "series",
                                                       "values.json"]
@@ -1062,19 +1084,36 @@ def test_page_images_stay_out_of_git_and_out_of_the_deploy():
 
 def test_digitised_badge_filter_and_details_are_in_the_pages():
     html = _html(BROWSE)
-    assert '<option value="digitized">Digitised (read off a figure; under review)</option>' in html
+    assert '<option value="digitized">Digitised (read off a figure)</option>' in html
     assert '<span class="badge digitised">digitised</span>' in html
     css = (ASSETS_DIR / "style.css").read_text(encoding="utf-8")
     assert "--digitised:#60a5fa" in css and ".badge.digitised{" in css and "color:var(--digitised)" in css
     core = (ASSETS_DIR / "core.js").read_text(encoding="utf-8")
     assert "var PROVENANCES = ['reported', 'cited', DIGITIZED];" in core and "var DIGITIZED = 'digitized';" in core
-    assert "title: 'Read off a figure by the digitiser; under review'" in core
+    assert "title: 'Read off a figure by the digitiser; approved by the owner'" in core
+    # a digitised value is under review only when its status says so; then its badge, the filter, the counts and the
+    # CSV say so too
+    assert "return d && typeof d === 'object' && d.status === APPROVED ? APPROVED : UNDER_REVIEW;" in core
+    assert "label: 'digitised · under review', cls: 'digitised review'" in core
+    assert "if (s.disputed && !isUnderReview(v)) return false;" in core
+    assert "under_review: isUnderReview(v) ? 'true' : 'false'" in core
+    assert "digitised_status: digitisedStatus(v)" in core
+    browser = (ASSETS_DIR / "browser.js").read_text(encoding="utf-8")
+    assert "s.underReview ? ' · ' + C.underReviewText(s) : ''" in browser
+    assert ".badge.digitised.review{" in css
     # some digitised numbers are also printed in the paper: no page says they are not
     for page in (BROWSE, METHODS, FIGURE, PAPER):
         assert "not printed" not in _html(page), page
     for name in ("core.js", "ui.js", "browser.js", "paper.js", "figure.js"):
         assert "not printed" not in (ASSETS_DIR / name).read_text(encoding="utf-8"), name
-    assert "<span>“digitised”: read off a figure by the digitiser; under review</span>" in html
+    assert ("<span>“digitised”: read off a figure by the digitiser; approved by the owner unless it says “under "
+            "review”</span>") in html
+    # no page or script says of every digitised value that it is under review, or that the owner has confirmed nothing
+    for name in ("core.js", "ui.js", "browser.js", "paper.js", "figure.js"):
+        src = (ASSETS_DIR / name).read_text(encoding="utf-8")
+        for stale in ("until the owner confirms", "nothing here is confirmed", "everything here is under review",
+                      "still under review", "and are under review", "review batch is pending"):
+            assert stale not in src, (name, stale)
     assert "'Read off the figure: there is no sentence to quote.'" in core
     ui = (ASSETS_DIR / "ui.js").read_text(encoding="utf-8")
     assert ui.count("provenanceBadgeEl(v)") >= 4                     # the column, the narrow layouts, the details
@@ -1082,10 +1121,14 @@ def test_digitised_badge_filter_and_details_are_in_the_pages():
     assert "row('provenance', pb ? pb.detail : v.provenance)" in ui
     # a digitised value may carry a flag on its run's setup: both badges show, and the note does not call the number
     # the knowledge base's
-    assert "C.isDigitised(v) ? '. The review batch is pending; the run is shown as first extracted." in ui
+    assert "C.isDigitised(v) ? '. The flag is still queued for review; the run is shown as first extracted." in ui
+    assert "text: ' ' + C.digitisedSentence(v)" in ui                 # approved, second pass, or under review and why
+    assert "if (C.isDigitisedReview(v)) cls.push('digitised-review');" in ui
     assert "td.c-value .badge{white-space:normal;border-radius:.7rem}" in css
     paper = (ASSETS_DIR / "paper.js").read_text(encoding="utf-8")
     assert "text: 'Digitised figures'" in paper and "U.loadFigures(data.meta)" in paper
+    assert "values.filter(C.isUnderReview).length" in paper           # the paper's own count of values under review
+    assert "approved them unless the badge says “under review”" in paper
     assert "C.figuresOfPaper(figures, paper.doc_id)" in paper and "C.figureHref(f.id)" in paper
 
 
@@ -1100,11 +1143,18 @@ def test_figure_page_replots_from_the_numbers_and_serves_no_figure():
                    "class: 'pt-flag'", "' reading'", "class: 'plot-legend'", "text: 'Download CSV'",
                    "C.figureCsvHref(fig)", "C.valueHref(pr.id)", "C.groupFiguresByPaper(figures, papers)",
                    "C.findFigure(figures, window.location.search)", "U.loadFigures()", "text: 'residual'",
-                   "'Values proposed from this figure'", "+ 'that were flagged are not published.'",
-                   "'No value from this figure is published.'", ".concat(withReasons ? ['Reasons'] : [])",
+                   "'Values proposed from this figure'", "'rejected or still wait for the owner are not published.'",
+                   "'No value from this figure is published.'", ".concat(withReasons ? ['Why it was flagged'] : [])",
+                   # where the figure's values stand with the owner comes from the values, never from a fixed sentence
+                   "row('values', C.figureValuesText(values))", "C.digitisedStanding(value)",
+                   "C.figureValues(res[2], fig.id)", "asked ? loadValues() : null",
+                   "The owner’s approval is of the values taken from the figure, not of every point.",
                    "This snapshot of the knowledge base has no digitised figures."):
         assert needle in js, needle
-    assert "values.json" not in js                                    # the page needs figures.json and papers.json only
+    # one figure's page reads values.json for the standing of its values (and never fails without it); the list of
+    # figures needs figures.json and papers.json only
+    assert js.count("values.json") == 3 and "U.fetchJson('/dataset/values.json')" in js
+    assert "}, function () { return null; });" in js
     css = (ASSETS_DIR / "style.css").read_text(encoding="utf-8")
     for needle in ("svg .pt{fill:var(--c)", "svg .pt.reading{fill:var(--plot-bg)", "svg .pt-flag{fill:none",
                    ".c0{--c:var(--s1)}", ".c7{--c:var(--s8)}", "--plot-bg:#0f1620"):
@@ -1209,7 +1259,7 @@ def test_home_has_the_purpose_counts_search_and_entry_points():
                                  "pollutants.")
     for key in ("papers", "values", "fields", "disputed"):
         assert f'data-count="{key}"' in html, key
-    assert ">values under review<" in html
+    assert ">values flagged in arbitration<" in html
     form = re.search(r"<form\b([^>]*)>(.*?)</form>", html, flags=re.S)
     assert 'action="browse/"' in form.group(1) and 'method="get"' in form.group(1)
     assert re.search(r'<input id="home-q" name="q" type="search"', form.group(2))
@@ -1249,7 +1299,40 @@ def test_methods_page_states_the_status_and_the_serving_rule():
     digitised = _methods_digitised_section(html)                   # bounded on its own, below
     words = len(re.sub(r"<[^>]+>", " ", prose.replace(digitised, " ")).split())
     assert 300 <= words <= 850, words
-    assert 200 <= len(_text(digitised).split()) <= 400, len(_text(digitised).split())
+    assert 200 <= len(_text(digitised).split()) <= 480, len(_text(digitised).split())
+
+
+def test_methods_page_states_the_arbitration_batch_as_meta_json_has_it():
+    """The review batch is no longer wholly pending: the page's numbers are the snapshot's (meta.flag_batch)."""
+    html = _html(METHODS)
+    text = _text(html)
+    meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
+    batch = meta["flag_batch"]
+    applied, pending = batch["n_applied"], batch["n_pending"]
+    disagreements, excluded = (int(re.search(rx, text).group(1)) for rx in
+                               (r"(\d+) disagreements", r"(\d+) items were excluded as cross-check artefacts"))
+    queued = disagreements - excluded                                 # the batch as it was queued in October
+    rejected = queued - applied - pending
+    assert 0 <= rejected <= batch["n_rejected_skipped"]
+    panel = _text(re.search(r'<h2 id="disputes">.*?</h2>\s*<p class="panel">(.*?)</p>', html, flags=re.S).group(1))
+    if applied or rejected:
+        assert "The review batch is partly applied." in panel and batch["status"] == "partly applied to the notes"
+        assert (f"Of the {queued} flags queued in October, {applied} have been applied to the notes and {rejected} "
+                "rejected") in panel
+        assert "after two further independent readings of the PDF agreed with the earlier arbiters" in panel
+        assert f"{pending} are still queued for the owner’s review" in panel
+        assert "none has yet been applied" not in text and "review batch is pending" not in text.lower()
+    else:
+        assert "none has yet been applied" in panel
+    assert "marked “under review” and shown as first extracted" in panel
+    # the counts in the snapshot line and after the flag classes are filled from meta.json, never typed in
+    for key in ("n_disputed", "n_disputed_value_scope", "n_disputed_setup_scope", "flag_batch.name",
+                "flag_batch.status", "flag_batch.n_pending"):
+        assert f'data-meta="{key}"' in html, key
+    assert '<span data-meta="n_disputed">…</span> of them under review after arbitration' in html
+    for stale in ("499 pending", "787"):                              # the October counts, where the page gave them
+        assert stale not in text, stale
+    assert str(meta["n_disputed"]) not in text                        # only through data-meta
 
 
 def test_methods_page_has_known_issues_from_qa_json():
@@ -1267,15 +1350,15 @@ def test_methods_page_explains_digitised_values():
     section = _methods_digitised_section(html)
     text = _text(section)
     assert '<span class="badge digitised">digitised</span>' in section
-    # how a figure is digitised, and what makes a value
+    # how a figure is digitised, and what makes a value at the first pass
     for phrase in ("read off figures in the paper’s PDF by the digitiser", "located on its PDF page and cropped",
                    "A model reads the axes, the tick labels, the legend and a rough value for every point",
                    "measured independently", "from the PDF’s drawing operators where the figure is vector",
                    "from the pixels otherwise", "on axes calibrated at the tick marks",
-                   "only when the reading and its measurement agree within 3 % of the axis range",
-                   "anything else is flagged and not published as a value"):
+                   "At the first pass a value is offered only when the reading and its measurement agree within 3 % "
+                   "of the axis range", "anything else is flagged and left to the owner"):
         assert phrase in text, phrase
-    # the validation numbers (catlab-kb-engine eval/digitize/VALIDATION.md) and the independent check
+    # the validation numbers (catlab-kb-engine eval/digitize/VALIDATION.md) and the independent check (AUDIT_752.md)
     for phrase in ("On 48 synthetic plots with known truth the median error is 0.09 % of the axis range from vector "
                    "PDFs (90th percentile 0.15 %)",
                    "0.21 % and 0.24 % from rasters at 300 and 150 dpi (90th percentile 0.82 % and 0.86 %)",
@@ -1288,32 +1371,64 @@ def test_methods_page_explains_digitised_values():
                    "a different point of the plot, not a different value of the same point",
                    "a second blind reader of the labelled point agreed"):
         assert phrase in text, phrase
-    # the counts are this snapshot's: the page says no number the data does not have
+
+    # where the values stand with the owner: every count is this snapshot's
     meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
     n, n_figs = meta["n_values_digitised"], meta["n_figures_digitised"]
     values = json.loads((DATA / "values.json").read_text(encoding="utf-8"))
-    digitised = [v for v in values if v.get("provenance") == sync.DIGITIZED]
-    assert len(digitised) == n and {v["digitised"]["status"] for v in digitised} == {"under review"}
-    assert f"60 of the {n} values were drawn at random" in text
-    assert (f"All {n} digitised values, from {n_figs} figures, are marked “under review”: the owner accepted them "
-            "into the data set on 2026-12-19 as under review, and they are not hand-validated") in text
-    # the flagged proposals: counted in meta.json, in no export file, so on no page
+    digitised = [v["digitised"] | {"id": v["id"], "value": v["value"], "field": v["field"]}
+                 for v in values if v.get("provenance") == sync.DIGITIZED]
+    assert len(digitised) == n
+
+    def count(**kw):
+        return sum(1 for d in digitised if all(d[k.rstrip("_")] == want for k, want in kw.items()))
+
+    approved, review = count(status="approved"), count(status="under review")
+    first, second = count(pass_="first"), count(pass_="second-pass")
+    assert approved + review == n == first + second and review > 0
+    assert (f"The snapshot holds {n} digitised values from {n_figs} figures: {approved} approved by the owner and "
+            f"{review} under review.") in text
+    assert f"{first} passed the agreement test at the first pass, and the owner approved that batch on 2026-12-20" \
+        in text
+    assert f"60 of the {first} first-pass values were drawn at random" in text
+    assert ("The approval rests on the audit of 60 values drawn at random, described above, not on a hand check of "
+            "every value.") in text
+    # the values kept under review: first-pass removals just above 100 %, kept as measured, with the owner's note
+    kept = [d for d in digitised if d["status"] == "under review"]
+    assert {(d["pass"], d["field"], d["note"]) for d in kept} == \
+        {("first", "pollutant_removal_pct", "exceeds 100% within digitising error")}
+    assert all(d["method"] in ("vector", "raster") and d["residual"] is not None for d in kept)
+    lo, hi = min(d["value"] for d in kept), max(d["value"] for d in kept)
+    assert (f"{review} of the {first} stay under review: removals of {lo:g}–{hi:g} %, kept as measured, which exceed "
+            "100 % by less than the digitising error.") in text
+    # the first pass takes a measured value only; the second pass is the owner's, with the measurement or the reader's
+    # value (then there is no measurement, so no residual)
+    assert all(d["method"] in ("vector", "raster") for d in digitised if d["pass"] == "first")
+    reader = [d for d in digitised if d["method"] == "reading"]
+    assert all(d["pass"] == "second-pass" and d["residual"] is None and d["status"] == "approved" for d in reader)
+    assert count(pass_="second-pass", status="approved") == second
     held = meta["n_proposals_held"]
-    assert sync._is_int(held) and held > 0
-    assert f"{held} further proposals were flagged" in text
-    assert "are not published, neither as values nor on the figure pages; the owner decides each" in text
+    flagged, rejected = (int(re.search(rx, text).group(1)) for rx in
+                         (r"(\d+) further proposals were flagged at the first pass", r"(\d+) were rejected"))
+    assert flagged == second + rejected + held and rejected > 0 and sync._is_int(held) and held > 0
+    assert (f"On a second pass over them the owner approved {second} where a second blind reading agreed with the "
+            f"first, {second - len(reader)} with the measurement and {len(reader)} with the reader’s value") in text
+    assert f"{rejected} were rejected and {held} still wait for the owner; neither are published as values." in text
+    # what figures.json lists is exactly the digitised values: no flagged proposal is on a figure page
     figures = json.loads((DATA / "figures.json").read_text(encoding="utf-8"))["figures"]
     proposals = [p for f in figures for p in f["proposals"]]
     assert len(proposals) == n and {p["status"] for p in proposals} == {"accepted"}
-    assert sorted(p["id"] for p in proposals) == sorted(v["id"] for v in digitised)
-    assert not any(p["reasons"] for p in proposals)
+    assert sorted(p["id"] for p in proposals) == sorted(d["id"] for d in digitised)
+    # a proposal carries reasons only when it was flagged at first, i.e. when its value is a second-pass value
+    by_id = {d["id"]: d for d in digitised}
+    assert all(bool(p["reasons"]) == (by_id[p["id"]]["pass"] == "second-pass") for p in proposals)
     # the points stay: a figure page shows every point, flagged or not
-    codes = {pt[3] for f in figures for panel in f["panels"] for s in panel["series"] for pt in s["points"]}
+    codes = {pt[3] for f in figures for panel in f["panels"] for srs in panel["series"] for pt in srs["points"]}
     assert codes == {0, 1, 2}
     assert ("The figures themselves are not served: each figure page re-plots every point read off the figure, with "
             "flagged points and readings that were not measured marked as such, and links to the paper") in text
-    assert "not print" not in text                                    # some digitised numbers are also printed
-    assert "756" not in _text(html) and "Under review until confirmed" not in html      # the first sync's wording
+    for stale in ("not print", "are marked “under review”", "not hand-validated", "2026-12-19", "756"):
+        assert stale not in text, stale
     served = re.search(r'<section class="panel served"[^>]*>(.*?)</section>', html, flags=re.S).group(1)
     assert "no figure image is served" in _text(served)
     assert "<img" not in html                                         # the Methods page shows no image at all

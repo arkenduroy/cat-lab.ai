@@ -407,17 +407,17 @@
     return block;
   }
 
-  function head(fig, paper) {
+  function head(fig, paper, values) {
     var label = C.clipWords(fig.figure, 6) || fig.id;
     var page = pageText(fig);
     var hasDoi = !!paper && C.isValidDoi(paper.doi);
     var authors = paper ? C.authorsText(paper) : '';
-    var prov = C.provenanceBadge({ provenance: C.DIGITIZED });
     function row(k, val) { return [h('dt', { text: k }), h('dd', null, val)]; }
     return h('section', { class: 'panel paper-head figure-head' }, [
       h('p', { class: 'crumbs' }, [h('a', { href: '/figure/', text: 'Digitised figures' }), ' / ',
         paper ? h('a', { href: C.paperHref(paper), text: paper.doc_id }) : fig.doc_id, ' / ', label]),
-      h('div', { class: 'tags' }, [U.badge(prov.label, prov.cls, prov.title), ' ',
+      h('div', { class: 'tags' }, [
+        U.badge('digitised', 'digitised', 'Points read off this figure by the digitiser'), ' ',
         h('span', { class: 'pill', title: 'What the digitiser says of this figure',
           text: fig.status || 'status unknown' })]),
       h('h1', { text: label + (page ? ', ' + page : '') }),
@@ -440,20 +440,21 @@
         row('points', C.figureCountsText(fig)),
         row('status', STATUS_TEXT[fig.status] || C.clipWords(String(fig.status || '—'), 4)),
         fig.reason ? row('note', C.clipWords(String(fig.reason), 80)) : null,
-        row('review', 'under review: nothing here is confirmed by the owner yet')
+        row('values', C.figureValuesText(values))
       ]),
       h('p', { class: 'muted small', text: 'Accepted points were measured on the figure and agree with the reader. '
         + 'Flagged points differ from the reading (the measurement is plotted). Reading-only points were read by eye '
         + 'and not measured. The residual is the distance between reading and measurement, as a share of the axis '
-        + 'range.' })
+        + 'range. The owner’s approval is of the values taken from the figure, not of every point.' })
     ]);
   }
 
   /* ---------- the proposals ---------- */
 
+  // A proposal's own status, shown only when values.json could not be loaded: where its value stands with the owner
+  // (approved, approved on the second pass, under review) is on the value.
   var PROPOSAL_STATUS = {
-    accepted: { cls: 'digitised', title: 'Reading and measurement agree: in the value browser as a digitised value, '
-      + 'under review' },
+    accepted: { cls: 'digitised', title: 'In the value browser as a digitised value' },
     review: { cls: 'dispute-warn', title: 'Waiting for review: not in the value browser' }
   };
 
@@ -461,8 +462,9 @@
     return (Array.isArray(pr.reasons) ? pr.reasons : []).filter(function (r) { return typeof r === 'string' && r; });
   }
 
-  function proposalRow(pr, withReasons) {
+  function proposalRow(pr, withReasons, value) {
     var st = PROPOSAL_STATUS[pr.status] || { cls: '', title: null };
+    var standing = C.digitisedStanding(value);
     var value = C.fmtSig(pr.value, 6);
     var subs = [];
     if (C.fmtSig(pr.estimate, 6)) subs.push('reader’s estimate ' + C.fmtSig(pr.estimate, 6));
@@ -483,7 +485,9 @@
       h('td', { class: 'c-where', text: C.clipWords(pr.where) || '—' }),
       h('td', { class: 'c-method', text: pr.method ? C.clipWords(String(pr.method), 3) : '—' }),
       h('td', { class: 'c-status' }, [
-        U.badge(C.clipWords(String(pr.status || 'unknown'), 4), st.cls, st.title),
+        standing ? U.badge(standing.label, standing.cls, standing.title)
+          : U.badge(C.clipWords(String(pr.status || 'unknown'), 4), st.cls, st.title),
+        standing && standing.note ? h('div', { class: 'sub', text: standing.note }) : null,
         link ? h('div', { class: 'sub' }, h('a', { href: link, text: 'In the value browser' })) : null
       ]),
       !withReasons ? null : h('td', { class: 'c-reasons' }, reasons.length
@@ -492,28 +496,34 @@
     ]);
   }
 
-  function proposalsSection(fig) {
+  function proposalsSection(fig, values) {
     var list = (Array.isArray(fig.proposals) ? fig.proposals : [])
       .filter(function (p) { return p && typeof p === 'object'; });
+    var byId = Object.create(null);
+    (values || []).forEach(function (v) { byId[v.id] = v; });
     var sec = h('section', { class: 'panel', 'aria-labelledby': 'proposals-h' }, [
       h('h2', { id: 'proposals-h', text: 'Values proposed from this figure' }),
-      h('p', { class: 'muted small', text: 'A value taken from this figure is listed here when the reading and the '
-        + 'measurement agree; it is then in the value browser as a digitised value, still under review. Proposals '
-        + 'that were flagged are not published.' })
+      h('p', { class: 'muted small', text: 'The values taken from this figure, each in the value browser as a '
+        + 'digitised value. At the first pass a value is taken only when the reading and the measurement agree. A '
+        + 'value approved on the owner’s second pass was flagged at first and says why. Flagged proposals that were '
+        + 'rejected or still wait for the owner are not published.' })
     ]);
     if (!list.length) {
       U.append(sec, h('p', { class: 'muted', text: 'No value from this figure is published.' }));
       return sec;
     }
-    // The export lists accepted proposals only, and those carry no reasons: the column shows only when one does.
+    // Only a proposal that was flagged carries reasons (a value approved on the second pass keeps them): the column
+    // shows only when one does.
     var withReasons = list.some(function (pr) { return proposalReasons(pr).length > 0; });
     U.append(sec, h('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Proposed values' },
       h('table', { class: 'values props' }, [
         h('caption', { class: 'sr-only', text: 'Values proposed from ' + C.clipWords(fig.figure, 6) }),
         h('thead', null, h('tr', null, ['What', 'Value', 'Where on the figure', 'Method', 'Status']
-          .concat(withReasons ? ['Reasons'] : [])
+          .concat(withReasons ? ['Why it was flagged'] : [])
           .map(function (t) { return h('th', { scope: 'col' }, h('span', { class: 'th-label', text: t })); }))),
-        h('tbody', null, list.map(function (pr) { return proposalRow(pr, withReasons); }))
+        h('tbody', null, list.map(function (pr) {
+          return proposalRow(pr, withReasons, typeof pr.id === 'string' ? byId[pr.id] : null);
+        }))
       ])));
     return sec;
   }
@@ -528,19 +538,19 @@
     ]);
   }
 
-  function renderFigure(fig, paper) {
+  function renderFigure(fig, paper, values) {
     var label = C.clipWords(fig.figure, 6) || fig.id;
     document.title = label + ' · ' + paperLabel(paper, fig.doc_id) + ' — Cat Lab';
     var panels = (Array.isArray(fig.panels) ? fig.panels : [])
       .filter(function (p) { return p && typeof p === 'object'; });
     U.clear(main);
-    U.append(main, [head(fig, paper), snapBlock(fig)]);
+    U.append(main, [head(fig, paper, values), snapBlock(fig)]);
     if (!panels.length) {
       U.append(main, h('section', { class: 'panel' }, h('p', { class: 'muted',
         text: 'No points were digitised from this figure, so there is nothing to re-plot.' })));
     }
     panels.forEach(function (p, i) { U.append(main, panelSection(p, i + 1, panels.length)); });
-    U.append(main, [panels.length ? downloadSection(fig) : null, proposalsSection(fig),
+    U.append(main, [panels.length ? downloadSection(fig) : null, proposalsSection(fig, values),
       h('p', { class: 'muted small' }, [h('a', { href: '/figure/', text: '← All digitised figures' }), ' · ',
         paper ? h('a', { href: C.paperHref(paper), text: 'The paper’s page' }) : null])]);
   }
@@ -553,8 +563,8 @@
     U.append(main, [
       h('h1', null, ['Digitised ', h('em', { text: 'figures' })]),
       h('p', { class: 'lead', text: 'Figures whose points were read off by the digitiser. Each page re-plots the '
-        + 'points from the numbers, lists them, and shows the values proposed from them. The figures themselves are '
-        + 'not served; everything here is under review.' })
+        + 'points from the numbers, lists them, and shows the values taken from them. The figures themselves are '
+        + 'not served. A value taken from a figure is approved by the owner unless it is marked under review.' })
     ]);
     if (!figures.length) {
       U.append(main, h('div', { class: 'panel notice' }, [
@@ -612,16 +622,25 @@
     document.body.setAttribute('data-ready', 'error');
   }
 
-  Promise.all([U.loadFigures(), U.fetchJson('/dataset/papers.json')]).then(function (res) {
+  // One figure's page also says where its values stand with the owner (approved or under review): that is on the
+  // values, so it reads values.json; the list of figures does not. Never rejects: without the values the page says
+  // that their standing could not be loaded.
+  function loadValues() {
+    return U.fetchJson('/dataset/values.json').then(function (values) {
+      return Array.isArray(values) ? values : null;
+    }, function () { return null; });
+  }
+
+  var asked = String(new URLSearchParams(window.location.search).get('id') || '').trim();
+  Promise.all([U.loadFigures(), U.fetchJson('/dataset/papers.json'), asked ? loadValues() : null]).then(function (res) {
     var figures = res[0];
     var papers = res[1];
     if (!Array.isArray(papers)) throw new Error('papers.json is not a list');
     try {
-      var asked = String(new URLSearchParams(window.location.search).get('id') || '').trim();
       var fig = C.findFigure(figures, window.location.search);
       if (!asked) renderList(figures, papers);
       else if (!fig) notFound(asked);
-      else renderFigure(fig, C.indexPapers(papers)[fig.doc_id] || null);
+      else renderFigure(fig, C.indexPapers(papers)[fig.doc_id] || null, C.figureValues(res[2], fig.id));
       document.body.setAttribute('data-ready', 'true');
     } catch (err) { failed(err, 'render'); }
   }).catch(function (err) { failed(err, 'load'); });

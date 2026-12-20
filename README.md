@@ -90,22 +90,29 @@ its `eval/digitize/accepted.json` exists (the owner's list of accepted proposals
 Three things then arrive together and the sync tool validates and copies them in one step:
 
 - **values.json** gains values of provenance `digitized` (the data token; the pages say "digitised"): read off a
-  figure by the digitiser (some are also printed in the paper), **under review** until the owner confirms them. They
-  have no quote (`quote_status: "figure"`), always a figure and a page, and a `digitised` object (figure id, panel,
-  series, where on the figure, method `vector | raster | reading`, residual, plotted value, arithmetic, the reader's
-  estimate, the printed number). The browser shows them with a blue "digitised" badge, filters them with
-  `/browse/?prov=digitized`, and their details say where on the figure the number was read and link its figure page.
-  The CSV download carries `digitized` in its provenance column.
+  figure by the digitiser (some are also printed in the paper). They have no quote (`quote_status: "figure"`), always
+  a figure and a page, and a `digitised` object: figure id, panel, series, where on the figure, method
+  `vector | raster | reading`, residual, plotted value, arithmetic, the reader's estimate, the printed number, and
+  where the value stands with the owner — `status` (`approved` or `under review`), `pass` (`first`, or `second-pass`
+  for a flagged proposal the owner accepted on a second pass; with method `reading` it is the reader's value and has
+  no residual) and `note` (a short string or null: why a value stays under review). The browser shows them with a
+  blue "digitised" badge ("digitised · under review" when the status says so), filters them with
+  `/browse/?prov=digitized`, and their details say where on the figure the number was read, that the owner approved
+  it (and on which pass) or why it is under review, and link its figure page. "Under review only" and the counts
+  take an arbitration flag or a digitised value whose status is `under review`. The CSV download carries `digitized`
+  in its provenance column and the status in `digitised_status`.
 - **figures.json**: every digitised figure with its axes, series, points (`[x, y, residual, code]`, code 0 accepted,
-  1 flagged, 2 reading only) and the accepted proposals, each a digitised value of values.json. Flagged proposals are
-  in no export file; `meta.json` counts them in `n_proposals_held`.
+  1 flagged, 2 reading only) and the accepted proposals, each a digitised value of values.json (a proposal that was
+  flagged and then accepted on the second pass keeps its reasons). Flagged proposals that wait for the owner are in
+  no export file; `meta.json` counts them in `n_proposals_held`.
 - **series/<figure id>.csv**: the same points as a table, one file per figure; a file that is no longer exported is
   removed from `dataset/series/` by the sync.
 
 `/figure/?id=<figure id>` (e.g. `/figure/?id=B086_fig10`) shows the paper, how the figure was digitised, a re-plot
 drawn in the page from the numbers (inline SVG; one chart per y axis; accepted points filled, flagged points ringed,
-reading-only points hollow), a table per series, the CSV link and the proposals; `/figure/` lists all figures by
-paper, and a paper's page lists its own under "Digitised figures". `/browse/?q=id:<value id>` shows one value.
+reading-only points hollow), a table per series, the CSV link, and the values taken from the figure with where each
+stands with the owner (read from `values.json`); `/figure/` lists all figures by paper, and a paper's page lists its
+own under "Digitised figures". `/browse/?q=id:<value id>` shows one value.
 
 **No figure of a paper is ever served.** The figure page says where to find it (DOI and page). The sync tool refuses
 any string in `figures.json`, in a digitised value or in a series file that looks like a path or link to an image or

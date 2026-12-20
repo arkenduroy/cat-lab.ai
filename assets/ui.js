@@ -439,6 +439,7 @@
     if (v.disputed === true) cls.push('disputed');
     if (v.provenance === 'cited') cls.push('cited');
     if (C.isDigitised(v)) cls.push('digitised');
+    if (C.isDigitisedReview(v)) cls.push('digitised-review');
     var tr = h('tr', { class: cls.join(' ') });
     var detail = h('tr', { class: 'detail', id: detailId, hidden: !isOpen });
     var btn = null;
@@ -592,8 +593,7 @@
       var figHref = C.figureHref(v.digitised.figure_id);
       append(box, h('div', { class: 'digitised-detail' }, [
         provenanceBadgeEl(v),
-        h('span', { class: 'note', text: ' Read off ' + (v.figure ? C.clipWords(v.figure, 6) : 'a figure')
-          + ' by the digitiser; under review until the owner confirms it.' }),
+        h('span', { class: 'note', text: ' ' + C.digitisedSentence(v) }),
         h('dl', { class: 'kv' }, dig.map(function (pair) {
           return [h('dt', { text: pair[0] }), h('dd', { text: pair[1] })];
         })),
@@ -609,9 +609,9 @@
           ? ' · item ' + v.dispute.item : '') + ' · scope: ' + (v.dispute.scope || 'value')
           + (b.setup ? ' (the flag is on the run’s setup, not the number)' : '')
           // a digitised value carries only a flag on its run's setup: the number itself came off the figure
-          + (C.isDigitised(v) ? '. The review batch is pending; the run is shown as first extracted. The number itself '
-            + 'was read off the figure.'
-            : '. The review batch is pending; the value shown is the knowledge base’s, unchanged.') })
+          + (C.isDigitised(v) ? '. The flag is still queued for review; the run is shown as first extracted. The '
+            + 'number itself was read off the figure.'
+            : '. The flag is still queued for review; the value shown is the knowledge base’s, unchanged.') })
       ]));
     }
     var dl = h('dl', { class: 'kv' });

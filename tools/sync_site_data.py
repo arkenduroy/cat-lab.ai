@@ -17,12 +17,13 @@ sentence, qa.json describes this export (its snapshot and counts match meta.json
 overlap so that, joined, they rebuild more than 25 consecutive words of the paper. Prints the counts. Standard library
 only.
 
-Digitised values (provenance "digitized": read off a figure by the digitiser, under review) come with two more things in
-SRC_DIR: figures.json (every digitised figure: its axes, series, points and proposals) and series/<figure id>.csv (the
-points as a table). They are validated and copied in the same step; series files that are no longer in the export are
-removed. An export without figures.json may hold no digitised value, and dataset/figures.json and dataset/series/ are
-then removed. No image is ever copied: a string that looks like a path or link to an image or a PDF is refused, and
-series/ may hold nothing but the CSV files the figures name.
+Digitised values (provenance "digitized": read off a figure by the digitiser; approved by the owner or under review,
+as digitised.status says) come with two more things in SRC_DIR: figures.json (every digitised figure: its axes,
+series, points and proposals) and series/<figure id>.csv (the points as a table). They are validated and copied in
+the same step; series files that are no longer in the export are removed. An export without figures.json may hold
+no digitised value, and dataset/figures.json and dataset/series/ are then removed. No image is ever copied: a string
+that looks like a path or link to an image or a PDF is refused, and series/ may hold nothing but the CSV files the
+figures name.
 """
 from __future__ import annotations
 
@@ -100,11 +101,15 @@ QUOTE_STATUS = {"withheld", "not_located", "no_text"}    # why quote is null: pa
 QUOTE_SOURCES = {"table", "caption", "format", "row"}
 QUOTE_STATUS_FIGURE = "figure"  # a digitised value's quote_status: read off a figure, there is no sentence to quote
 
-# A digitised value's extra object: where on the figure it was read, how, and what the reader and the paper say.
+# A digitised value's extra object: where on the figure it was read, how, what the reader and the paper say, and
+# where it stands with the owner: its status, the pass it was accepted on, and a short note or null.
 DIGITISED_KEYS = ("figure_id", "panel", "series", "where", "method", "residual", "plotted", "derivation", "estimate",
-                  "printed", "status")
+                  "printed", "status", "pass", "note")
 DIGITISE_METHODS = {"vector", "raster", "reading"}
-DIGITISED_STATUS = "under review"       # until the owner confirms
+DIGITISED_APPROVED = "approved"         # by the owner
+DIGITISED_REVIEW = "under review"       # kept back by the owner; digitised.note says why when there is a reason
+DIGITISED_STATUSES = {DIGITISED_APPROVED, DIGITISED_REVIEW}
+DIGITISED_PASSES = {"first", "second-pass"}     # second-pass: a flagged proposal the owner accepted on a second pass
 FIGURE_KEYS = ("id", "doc_id", "figure", "page", "source", "status", "points", "accepted", "flagged", "reading_only",
                "reason", "panels", "proposals", "csv")
 FIGURE_SOURCES = {"vector", "raster", "scanned"}
@@ -402,7 +407,7 @@ def _figure_id_ok(x) -> bool:
 def _check_digitised_value(where: str, v: dict) -> list[str]:
     """A value read off a figure (provenance "digitized"): its 'digitised' object, and what the record itself must
     then say: no quote (quote_status "figure"), its figure and page, and no flag on the number (its own review status
-    is digitised.status, "under review" until the owner confirms). A flag on the setup of its run is served with it,
+    is digitised.status: approved by the owner, or under review). A flag on the setup of its run is served with it,
     as with every other value of that run."""
     d = v.get("digitised")
     if not isinstance(d, dict):
@@ -420,8 +425,12 @@ def _check_digitised_value(where: str, v: dict) -> list[str]:
         errs.append(f"{where}: digitised.method {d.get('method')!r} not one of {sorted(DIGITISE_METHODS)}")
     errs += [f"{where}: digitised.{k} must be a finite number or null"
              for k in ("residual", "plotted", "estimate", "printed") if d.get(k) is not None and not _is_num(d[k])]
-    if d.get("status") != DIGITISED_STATUS:
-        errs.append(f"{where}: digitised.status must be {DIGITISED_STATUS!r}, not {d.get('status')!r}")
+    if d.get("status") not in DIGITISED_STATUSES:
+        errs.append(f"{where}: digitised.status {d.get('status')!r} not one of {sorted(DIGITISED_STATUSES)}")
+    if d.get("pass") not in DIGITISED_PASSES:
+        errs.append(f"{where}: digitised.pass {d.get('pass')!r} not one of {sorted(DIGITISED_PASSES)}")
+    if not _str_or_none(d.get("note")):
+        errs.append(f"{where}: digitised.note must be a string or null")
     for path, _key, text in walk(d, f"{where} digitised"):
         if text is not None and (m := _IMAGE_REF.search(text) or _LINK.search(text)):
             errs.append(f"{path}: {m.group(0)!r} looks like a path or link to an image or a PDF (never served)")
@@ -1183,6 +1192,8 @@ def counts(values, papers) -> dict:
         "disputed": sum(1 for v in values if v.get("disputed") is True),
         "cited": sum(1 for v in values if v.get("provenance") == "cited"),
         "digitised": sum(1 for v in values if v.get("provenance") == DIGITIZED),
+        "digitised_status": dict(Counter((v.get("digitised") or {}).get("status") for v in values
+                                         if v.get("provenance") == DIGITIZED)),
         "with_quote": sum(1 for v in values if v.get("quote")),
         "quote_status": dict(Counter(v["quote_status"] for v in values if v.get("quote_status")).most_common()),
         "paper_level_disputes": sum(len(p.get("disputes") or []) for p in papers),
@@ -1351,7 +1362,9 @@ def main(argv: list[str] | None = None) -> int:
         print("values without a quote: " + ", ".join(f"{n} {k}" for k, n in c["quote_status"].items()))
     figs = figure_list(data.get(FIGURES_FILE))
     if FIGURES_FILE in data:
-        print(f"digitised: {c['digitised']} values (under review) from {len(figs)} figures in "
+        by_status = c["digitised_status"]
+        print(f"digitised: {c['digitised']} values ({by_status.get(DIGITISED_APPROVED, 0)} approved, "
+              f"{by_status.get(DIGITISED_REVIEW, 0)} under review) from {len(figs)} figures in "
               f"{len({f.get('doc_id') for f in figs})} papers; {len(series)} series CSV files")
     else:
         print("digitised: none in this export (no figures.json)"

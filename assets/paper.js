@@ -92,7 +92,7 @@
     return h('section', { class: 'panel', 'aria-labelledby': 'flags-h' }, [
       h('h2', { id: 'flags-h', text: 'Under review: this paper’s categories' }),
       h('p', { class: 'muted small', text: '“Under review” flags from arbitration on categorical fields (not on a '
-        + 'number); the review batch is pending. The knowledge base’s entries above are shown unchanged.' }),
+        + 'number), still queued for review. The knowledge base’s entries above are shown unchanged.' }),
       h('ul', { class: 'disputes' }, disputes.map(function (d) {
         return h('li', null, [
           U.disputeBadgeEl(d), ' ', h('code', { text: d.field || '?' }), ' — ',
@@ -110,8 +110,8 @@
     return h('section', { class: 'panel', id: 'digitised-figures', 'aria-labelledby': 'figs-h' }, [
       h('h2', { id: 'figs-h', text: 'Digitised figures' }),
       h('p', { class: 'muted small', text: 'Figures of this paper whose points the digitiser read off. Each page '
-        + 're-plots the points from the numbers; values taken from them are marked “digitised” and are under review. '
-        + 'The figures themselves are not served.' }),
+        + 're-plots the points from the numbers; values taken from them are marked “digitised”, and the owner has '
+        + 'approved them unless the badge says “under review”. The figures themselves are not served.' }),
       h('ul', { class: 'fig-links' }, list.map(function (f) {
         return h('li', null, [
           h('a', { href: C.figureHref(f.id), text: C.clipWords(f.figure, 6) || f.id }),
@@ -140,8 +140,7 @@
     if (pending) pending.parentNode.removeChild(pending);
     var counts = document.getElementById('paper-counts');
     if (counts) {
-      counts.textContent = countText(values.length, values.filter(function (v) { return v.disputed === true; }).length,
-        C.isValidDoi(paper.doi));
+      counts.textContent = countText(values.length, values.filter(C.isUnderReview).length, C.isValidDoi(paper.doi));
     }
 
     if (!values.length) {

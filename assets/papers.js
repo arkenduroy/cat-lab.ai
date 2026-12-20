@@ -22,8 +22,8 @@
       + 'last.',
     type: 'Research paper, review, or context paper; “adjacent” papers sit next to the core scope.',
     values: 'Number of values extracted from the paper.',
-    disputed: '“Under review” flags from arbitration (the review batch is pending): on values, and on the paper’s '
-      + 'categories.',
+    disputed: '“Under review” flags from arbitration that are still queued for review: on values, and on the '
+      + 'paper’s categories.',
     source: 'Link to the paper by its DOI; the full text is not served here.'
   };
   var COLS = [
