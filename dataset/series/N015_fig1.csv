@@ -12,14 +12,14 @@ N015,3,fig1,a,ClO2-,5.3112,100.45,x: mM; y: %,raster,0.0150,,5.0,98.6
 N015,3,fig1,a,ClO2-,10.227,99.632,x: mM; y: %,raster,0.0038,,10.0,100.0
 N015,3,fig1,a,ClO2-,15.1,100.2,x: mM; y: %,raster,0.0017,,15.0,100.0
 N015,3,fig1,a,ClO2-,20.067,100.21,x: mM; y: %,raster,0.0017,,20.0,100.0
-N015,3,fig1,a,ClO2-,29.916,100.19,x: mM; y: %,raster,0.0016,,30.0,100.0
+N015,3,fig1,a,ClO2-,29.916,100.19,x: mM; y: %,raster,0.0016,exceeds 100% within digitising error,30.0,100.0
 N015,3,fig1,a,ClO3-,0.45144,0.14961,x: mM; y: %,raster,0.0076,,0.0,0.0
 N015,3,fig1,a,ClO3-,2.3085,68.134,x: mM; y: %,raster,0.0052,,2.0,68.1
 N015,3,fig1,a,ClO3-,5.322,100.83,x: mM; y: %,raster,0.0067,,5.2,100.0
 N015,3,fig1,a,ClO3-,10.227,99.632,x: mM; y: %,raster,0.0038,,10.0,100.0
 N015,3,fig1,a,ClO3-,15.1,100.2,x: mM; y: %,raster,0.0017,,15.0,100.0
 N015,3,fig1,a,ClO3-,20.067,100.21,x: mM; y: %,raster,0.0017,,20.0,100.0
-N015,3,fig1,a,ClO3-,29.916,100.19,x: mM; y: %,raster,0.0016,,30.0,100.0
+N015,3,fig1,a,ClO3-,29.916,100.19,x: mM; y: %,raster,0.0016,exceeds 100% within digitising error,30.0,100.0
 N015,3,fig1,a,ClO4-,0.0,0.0,x: mM; y: %,reading,,not measured: no mark found at the reader's position,0.0,0.0
 N015,3,fig1,a,ClO4-,2.3032,0.52831,x: mM; y: %,raster,0.0051,,2.0,0.6
 N015,3,fig1,a,ClO4-,5.3121,0.67368,x: mM; y: %,raster,0.0052,,5.0,0.6
@@ -33,7 +33,7 @@ N015,3,fig1,a,mixture of ClOx-,5.3121,71.617,x: mM; y: %,raster,0.0052,,5.0,71.4
 N015,3,fig1,a,mixture of ClOx-,10.227,99.632,x: mM; y: %,raster,0.0038,,10.0,100.0
 N015,3,fig1,a,mixture of ClOx-,15.1,100.2,x: mM; y: %,raster,0.0017,,15.0,100.0
 N015,3,fig1,a,mixture of ClOx-,20.067,100.21,x: mM; y: %,raster,0.0017,,20.0,100.0
-N015,3,fig1,a,mixture of ClOx-,29.916,100.19,x: mM; y: %,raster,0.0016,,30.0,100.0
+N015,3,fig1,a,mixture of ClOx-,29.916,100.19,x: mM; y: %,raster,0.0016,exceeds 100% within digitising error,30.0,100.0
 N015,3,fig1,b,ClO-,2.9181,98.16,x: mM; y: mg L-1,raster,0.0077,,3.0,96.7
 N015,3,fig1,b,ClO-,4.9412,94.667,x: mM; y: mg L-1,raster,0.0107,,5.1,96.7
 N015,3,fig1,b,ClO-,9.9632,90.859,x: mM; y: mg L-1,raster,0.0045,,10.1,90.7

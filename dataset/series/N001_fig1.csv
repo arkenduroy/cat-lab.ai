@@ -20,7 +20,7 @@ N001,3,fig1,a,Ni/ATO,30.039,0.12193,x: min; y: –,vector,0.0028,,30,0.125
 N001,3,fig1,a,Ni/ATO,45.032,-0.0017041,x: min; y: –,vector,0.0015,,45,0
 N001,3,fig1,a,Ni/ATO,60.024,-0.0017041,x: min; y: –,vector,0.0015,,60,0
 N001,3,fig1,a,Ni/ATO,75.016,-0.0017045,x: min; y: –,vector,0.0015,,75,0
-N001,3,fig1,a,Ni/ATO,90.008,-0.0017045,x: min; y: –,vector,0.0015,,90,0
+N001,3,fig1,a,Ni/ATO,90.008,-0.0017045,x: min; y: –,vector,0.0015,exceeds 100% within digitising error,90,0
 N001,3,fig1,a,Co/ATO,0.054299,0.99854,x: min; y: –,vector,0.0013,,0,1
 N001,3,fig1,a,Co/ATO,3.0629,0.98889,x: min; y: –,vector,0.0010,,3,0.99
 N001,3,fig1,a,Co/ATO,6.0473,0.98048,x: min; y: –,vector,0.0005,,6,0.98
