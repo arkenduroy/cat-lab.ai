@@ -134,8 +134,8 @@
   "conditions": "The run the value belongs to: current density, potential, pH, temperature, initial concentration, electrolyte, cell mode.",
   "page": "Page of the paper where the value is printed; p.S… is the supporting information.",
   "figure_table": "Figure or table that holds the value, when the extraction names one.",
-  "provenance": "reported: the paper's own result. cited: a number the paper attributes to another work. digitised (in data: digitized): read off a figure, under review.",
-  "dispute": "Under review: a second model read this value differently and blinded arbiters judged it; the review batch is pending; the value shown is unchanged.",
+  "provenance": "reported: the paper's own result. cited: a number the paper attributes to another work. digitised (data: digitized): from a figure; approved unless marked under review.",
+  "dispute": "Under review: a second model read this value differently and blinded arbiters judged it; the owner's decision is pending; the value shown is unchanged.",
   "qualifier": "Words from the paper's unit cell that are not a unit ('decrease', 'pKa', 'x higher'); the unit column keeps only the unit, if any.",
   "quote": "A verbatim snippet of at most 25 words from that page containing the number, where one could be served."
  },
