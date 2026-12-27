@@ -460,7 +460,8 @@ def test_sync_refuses_missing_or_broken_files(tmp_path):
 def test_validator_accepts_the_optional_keys_and_works_without_them():
     values, papers, meta = _dataset()
     assert _errors(values, papers, meta) == []                         # none of them present
-    papers[0]["authors"] = ["Iniesta J", "González-García J", "Expósito E"] + [f"Author{i} A" for i in range(40)]
+    papers[0]["authors"] = (["Iniesta J", "González-García J", "Expósito E", "Kötz R"]
+                            + [f"Author{i} A" for i in range(40)])
     meta["columns"] = {k: f"What the {k} column shows." for k in sync.META_COLUMNS}
     meta["condition_fields"] = {k: {"unit": None, "description": f"the {k} of the run"}
                                 for k in sync.META_CONDITION_FIELDS}
@@ -479,6 +480,7 @@ def test_validator_accepts_the_optional_keys_and_works_without_them():
     (["x" * 61], "not a short name"),
     ([" ".join(["Name"] * 6)] * 51, "words in all (max 300)"),
     ([""], "empty name"),
+    (["K\ufffdtz R", "Stucki S"], "U+FFFD"),
 ])
 def test_validator_rejects_bad_authors(bad, expect):
     values, papers, meta = _dataset()
@@ -976,6 +978,37 @@ def test_series_csv_files_are_validated():
         assert any(expect.strip() in e for e in errs), (expect, errs)
 
 
+def test_validator_refuses_a_replacement_character_in_every_served_file():
+    """U+FFFD is what is left of a letter lost in decoding (Crossref serves 'K\ufffdtz' for Kötz): never served."""
+    def errs(change):
+        values, papers, meta, figures, series = _digitised_dataset()
+        change(values, papers, meta, figures["figures"][0], series)
+        return _dig_errors(values, papers, meta, figures, series)
+
+    assert errs(lambda *_: None) == []
+    damaged_csv = _series_csv().replace(b"SnO2,0.08", "SnO\ufffd,0.08".encode())
+    cases = {
+        "values.json[0].run_label: U+FFFD": lambda v, p, m, f, s: v[0].update(run_label="SnO\ufffd anode"),
+        "papers.json[0].title: U+FFFD": lambda v, p, m, f, s: p[0].update(title="Waste water treatment, R. K\ufffdtz"),
+        "papers.json[0].authors[0]: U+FFFD": lambda v, p, m, f, s: p[0].update(authors=["K\ufffdtz R", "Stucki S"]),
+        "meta.json.disclaimer: U+FFFD": lambda v, p, m, f, s: m.update(disclaimer="Reference extracti\ufffdns."),
+        "figures.json.figures[0].panels[0].x.title: U+FFFD":
+            lambda v, p, m, f, s: f["panels"][0]["x"].update(title="Ch\ufffdrge"),
+        "series/X001_fig10.csv: row 2, series: U+FFFD": lambda v, p, m, f, s: s.update({"X001_fig10.csv": damaged_csv}),
+    }
+    for expect, change in cases.items():
+        got = errs(change)
+        assert any(expect in e for e in got), (expect, got)
+    # a key, and the QA summary (which the pages show under "Known issues")
+    got = errs(lambda v, p, m, f, s: m["flag_batch"].update({"st\ufffdtus": "queued"}))
+    assert any("meta.json.flag_batch.st\ufffdtus: U+FFFD in a key" in e for e in got), got
+    values, papers, meta = _dataset()
+    qa = _qa()
+    qa["categories"][0]["label"] = "Duplic\ufffdte values"
+    got = sync.validate(values, papers, meta, qa)[0]
+    assert any("qa.json.categories[0].label: U+FFFD" in e for e in got), got
+
+
 def test_sync_copies_figures_and_series_and_removes_what_is_no_longer_exported(tmp_path, capsys):
     values, papers, meta, figures, series = _digitised_dataset()
     src = _write_digitised(tmp_path / "src", values, papers, meta, figures, series)
@@ -1202,8 +1235,8 @@ def test_page_exists_with_csp_local_scripts_and_nav(page):
     for href in ('href="/"', 'href="/browse/"', 'href="/papers/"', 'href="/methods/"'):
         assert href in header, f"{page}: nav link {href} missing"
     footer = re.search(r'<footer class="site">(.*?)</footer>', html, flags=re.S).group(1)
-    for href in ('href="https://kb.cat-lab.ai/">Owner sign-in', 'href="https://github.com/arkenduroy/cat-lab.ai">'
-                 'Site source', 'href="/browse/"', 'href="/papers/"', 'href="/methods/"'):
+    for href in ('href="https://github.com/arkenduroy/cat-lab.ai">Site source', 'href="/browse/"', 'href="/papers/"',
+                 'href="/methods/"'):
         assert href in footer, f"{page}: footer link {href} missing"
 
 
@@ -1247,7 +1280,7 @@ def test_assets_exist_and_never_parse_html():
             assert not hits, f"{name}: {hits}"
             # the SVG namespace is a name passed to createElementNS, not an address that is ever fetched
             src = src.replace("var SVG_NS = 'http://www.w3.org/2000/svg';", "")
-            assert not re.search(r"https?://(?!doi\.org/|kb\.cat-lab\.ai/|localhost)", src), f"{name}: remote URL"
+            assert not re.search(r"https?://(?!doi\.org/|localhost)", src), f"{name}: remote URL"
             assert not re.search(r"setAttribute\(\s*['\"]style|\.cssText|['\"]?style['\"]?\s*:", src), \
                 f"{name}: inline style (blocked by the CSP; use a class)"
 
@@ -1461,6 +1494,9 @@ def test_every_public_page_is_noindex_and_free_of_trackers(page):
     for tracker in ("googletagmanager", "google-analytics", "gtag(", "plausible", "matomo", "hotjar",
                     'type="email"', 'type="password"', "sign up", "sign-up", "subscribe", "newsletter"):
         assert tracker not in lowered, (page, tracker)
+    # The private app is not deployed and kb.cat-lab.ai does not resolve: no published page links to it.
+    for dead in ("kb.cat-lab.ai", "owner sign-in"):
+        assert dead not in lowered, (page, dead)
     assert not re.search(r'<script[^>]+src="https?://', html), page
     # Filter forms submit nowhere; the home search is a plain GET into the browser on this site.
     for action in re.findall(r'<form[^>]+action="([^"]*)"', html):
