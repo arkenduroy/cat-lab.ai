@@ -11,7 +11,8 @@ Refuses (exit 1, nothing copied) unless every file parses as strict JSON (no NaN
 record carries only the contract's keys (an allow-list) with the contract's types, value ids are unique, every value's
 doc_id is a paper, every DOI starts with "10.", no key is named like full text (abstract, pdf, page_text, chunk, …),
 every string and key is at most 25 words and 400 characters (a quote whose text layer lost its spaces is counted by an
-estimate), no value or paper string carries a vault-internal remark (the reader-visible descriptions in meta.json and
+estimate), no string, key or series cell holds U+FFFD (what is left of a letter lost before the export), no value or
+paper string carries a vault-internal remark (the reader-visible descriptions in meta.json and
 the qa.json labels are held to the remarks about a note; a file name there is a warning), units are not cut from a
 sentence, qa.json describes this export (its snapshot and counts match meta.json), and the quotes of one paper do not
 overlap so that, joined, they rebuild more than 25 consecutive words of the paper. Prints the counts. Standard library
@@ -53,6 +54,7 @@ SERIES_DIR = "series"           # series/<figure id>.csv, one per figure of figu
 MAX_WORDS = 25
 MAX_CHARS = 400           # per string: a "word" without spaces (lost spacing in a PDF text layer) cannot be a page
 MAX_KEY_CHARS = 64
+DAMAGED = "\ufffd"        # U+FFFD: what is left of a letter lost in decoding before the text reached the export
 MAX_LIST_ITEMS = 60       # per list inside a record
 MAX_LIST_WORDS = 150      # all strings of one list together
 MAX_ERRORS = 60
@@ -299,6 +301,8 @@ def check_serving_rule(name: str, obj) -> list[str]:
                 errors.append(f"{path}: key {key!r} is not allowed (no full text, abstracts, PDFs or page text)")
             if word_count(key) > MAX_WORDS or len(key) > MAX_KEY_CHARS:
                 errors.append(f"{path}: key of {len(key)} characters is too long: {key[:40]!r}…")
+            if DAMAGED in key:
+                errors.append(f"{path}: U+FFFD in a key, a letter lost before the export (correct it in the engine)")
         if s is not None:
             n = word_count(s)
             if n > MAX_WORDS:
@@ -306,6 +310,8 @@ def check_serving_rule(name: str, obj) -> list[str]:
                 errors.append(f"{path}: string of {n} words (max {MAX_WORDS}){hint}: {s[:60]!r}…")
             if len(s) > MAX_CHARS:
                 errors.append(f"{path}: string of {len(s)} characters (max {MAX_CHARS}): {s[:40]!r}…")
+            if DAMAGED in s:
+                errors.append(f"{path}: U+FFFD, a letter lost before the export (correct it in the engine): {s[:60]!r}")
     return errors
 
 
@@ -736,6 +742,8 @@ def check_figure_strings(name: str, obj) -> list[str]:
                 errors.append(f"{path}: key {key!r} is not allowed (no full text, abstracts, PDFs or page text)")
             if len(key) > MAX_KEY_CHARS:
                 errors.append(f"{path}: key of {len(key)} characters is too long: {key[:40]!r}…")
+            if DAMAGED in key:
+                errors.append(f"{path}: U+FFFD in a key, a letter lost before the export (correct it in the engine)")
         if s is not None:
             if len(s) > MAX_CHARS:
                 errors.append(f"{path}: string of {len(s)} characters (max {MAX_CHARS}): {s[:40]!r}…")
@@ -744,6 +752,8 @@ def check_figure_strings(name: str, obj) -> list[str]:
                               f"{s[:60]!r}")
             elif m := _LINK.search(s):
                 errors.append(f"{path}: {m.group(0)!r} is a link; figures.json carries none: {s[:60]!r}")
+            if DAMAGED in s:
+                errors.append(f"{path}: U+FFFD, a letter lost before the export (correct it in the engine): {s[:60]!r}")
     return errors
 
 
@@ -972,6 +982,9 @@ def check_series_csv(name: str, raw: bytes, fig: dict | None = None) -> list[str
                             f"(max {MAX_WORDS} words, {MAX_CHARS} characters)")
             if m := _IMAGE_REF.search(cell) or _LINK.search(cell):
                 errs.append(f"{where}: row {n}, {col}: {m.group(0)!r} looks like a path or link (never served)")
+            if DAMAGED in cell:
+                errs.append(f"{where}: row {n}, {col}: U+FFFD, a letter lost before the export (correct it in the "
+                            f"engine): {cell[:60]!r}")
         if doc is not None and row[0] != doc:
             errs.append(f"{where}: row {n}: doc_id {row[0]!r} is not the figure's paper {doc!r}")
     return errs

@@ -18,7 +18,7 @@ site/               redirects from the first version's addresses (/site/, /site/
                     query string and hash; site/qa/ holds the QA report and screenshots
 tools/sync_site_data.py  validates the engine's site export and copies it into dataset/
 catlab_site/        the private app: FastAPI + Jinja + HTMX, owner login, pages over the knowledge base, /v1 passthrough
-api/index.py        Vercel serverless entry point (free Hobby tier; kb.cat-lab.ai)
+api/index.py        Vercel serverless entry point (free Hobby tier; for kb.cat-lab.ai, which is not set up yet)
 data/kb.json        serving-rule-compliant export of the engine store (tools/export_kb.py) — stop-gap until the engine API is live
 tools/export_kb.py  makes data/kb.json from a store (values, documents, figure caption snippets, ≤ 25-word evidence)
 lab/                instrument scripts (syringe pump, Modbus controller) with their own requirements
@@ -66,7 +66,9 @@ The sync tool reads each file once, validates those bytes and copies exactly the
 copied) if a file is not strict JSON (`NaN` and `Infinity` break browsers), a record has a key outside the contract's
 allow-list or a key named like full text (`abstract`, `pdf`, `page_text`, `chunk`, …), any string is longer than
 25 words or 400 characters (zero-width characters count as word breaks; in a quote, a run of more than 20 letters
-from a text layer that lost its spaces counts as one word per 8 letters), the quotes of one paper overlap so that
+from a text layer that lost its spaces counts as one word per 8 letters), any string, key or series cell holds U+FFFD
+(what is left of a letter lost before the export, as in an author name Crossref serves damaged: correct it in the
+engine), the quotes of one paper overlap so that
 joined they rebuild more than 25 consecutive words, a string carries a vault-internal remark ("see Notes on
 structure", "no ontology metric", …), a unit is cut from a sentence (unbalanced brackets, `see `, `;`, a trailing
 `/`), `quote_status` is not `withheld`, `not_located` or `no_text` (or is set beside a quote), a DOI does not start
@@ -157,10 +159,12 @@ Without the two variables the app shows a setup page and serves nothing.
    never commit them). Redeploy.
 2. **Domain**: Vercel → Settings → Domains → add `kb.cat-lab.ai`; at your DNS provider add
    `CNAME kb → cname.vercel-dns.com`. The apex `cat-lab.ai` stays on GitHub Pages (the `CNAME` file) and serves the
-   static site (home, `/browse/`, `/papers/`, `/paper/`, `/methods/`); the footer's "Owner sign-in" link goes to
-   `kb.cat-lab.ai`.
+   static site (home, `/browse/`, `/papers/`, `/paper/`, `/methods/`). The public pages do not link to
+   `kb.cat-lab.ai`: the app is not deployed there yet, and a test keeps the dead link out. Add an "Owner sign-in"
+   link to the footers (and change that test) once it is.
 3. **Refresh the data**: `python tools/export_kb.py ../catlab-kb-engine/fixtures/sample.db` (or any store the engine
    builds), commit `data/kb.json`, push — Vercel redeploys. When the engine's read-only API is deployed, set
    `CATLAB_API_URL` and the site proxies it instead.
 
-Every push to `main` redeploys both GitHub Pages (the static site) and Vercel (app).
+Every push to `main` redeploys GitHub Pages (the static site), and the Vercel app too once the repository is imported
+there.
