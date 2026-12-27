@@ -1,0 +1,93 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N015,3,fig1,a,ClO-,2.3067,0.53368,x: mM; y: %,raster,0.0387,"reading and measurement differ by 3.9 % of the axis range: read (0, 0), measured (2.307, 0.5337)",0.0,0.0
+N015,3,fig1,a,ClO-,2.521,20.627,x: mM; y: %,raster,0.0087,,2.0,20.7
+N015,3,fig1,a,ClO-,5.3138,50.085,x: mM; y: %,raster,0.0053,,5.0,50.1
+N015,3,fig1,a,ClO-,10.231,99.933,x: mM; y: %,raster,0.0039,,10.0,100.0
+N015,3,fig1,a,ClO-,15.0,100.0,x: mM; y: %,reading,,not measured: no mark found at the reader's position,15.0,100.0
+N015,3,fig1,a,ClO-,20.204,99.7,x: mM; y: %,raster,0.0034,,20.0,100.0
+N015,3,fig1,a,ClO-,30.0,100.0,x: mM; y: %,reading,,not measured: no mark found at the reader's position,30.0,100.0
+N015,3,fig1,a,ClO2-,0.45144,0.14961,x: mM; y: %,raster,0.0076,,0.0,0.0
+N015,3,fig1,a,ClO2-,2.8678,41.831,x: mM; y: %,raster,0.0129,,2.1,42.6
+N015,3,fig1,a,ClO2-,5.3112,100.45,x: mM; y: %,raster,0.0150,,5.0,98.6
+N015,3,fig1,a,ClO2-,10.227,99.632,x: mM; y: %,raster,0.0038,,10.0,100.0
+N015,3,fig1,a,ClO2-,15.1,100.2,x: mM; y: %,raster,0.0017,,15.0,100.0
+N015,3,fig1,a,ClO2-,20.067,100.21,x: mM; y: %,raster,0.0017,,20.0,100.0
+N015,3,fig1,a,ClO2-,29.916,100.19,x: mM; y: %,raster,0.0016,exceeds 100% within digitising error,30.0,100.0
+N015,3,fig1,a,ClO3-,0.45144,0.14961,x: mM; y: %,raster,0.0076,,0.0,0.0
+N015,3,fig1,a,ClO3-,2.3085,68.134,x: mM; y: %,raster,0.0052,,2.0,68.1
+N015,3,fig1,a,ClO3-,5.322,100.83,x: mM; y: %,raster,0.0067,,5.2,100.0
+N015,3,fig1,a,ClO3-,10.227,99.632,x: mM; y: %,raster,0.0038,,10.0,100.0
+N015,3,fig1,a,ClO3-,15.1,100.2,x: mM; y: %,raster,0.0017,,15.0,100.0
+N015,3,fig1,a,ClO3-,20.067,100.21,x: mM; y: %,raster,0.0017,,20.0,100.0
+N015,3,fig1,a,ClO3-,29.916,100.19,x: mM; y: %,raster,0.0016,exceeds 100% within digitising error,30.0,100.0
+N015,3,fig1,a,ClO4-,0.0,0.0,x: mM; y: %,reading,,not measured: no mark found at the reader's position,0.0,0.0
+N015,3,fig1,a,ClO4-,2.3032,0.52831,x: mM; y: %,raster,0.0051,,2.0,0.6
+N015,3,fig1,a,ClO4-,5.3121,0.67368,x: mM; y: %,raster,0.0052,,5.0,0.6
+N015,3,fig1,a,ClO4-,10.193,0.67958,x: mM; y: %,raster,0.0032,,10.0,0.6
+N015,3,fig1,a,ClO4-,15.1,0.92589,x: mM; y: %,raster,0.0026,,15.0,0.6
+N015,3,fig1,a,ClO4-,20.067,0.83638,x: mM; y: %,raster,0.0019,,20.0,0.6
+N015,3,fig1,a,ClO4-,29.916,0.83191,x: mM; y: %,raster,0.0019,,30.0,0.6
+N015,3,fig1,a,mixture of ClOx-,0.45144,0.14961,x: mM; y: %,raster,0.0076,,0.0,0.0
+N015,3,fig1,a,mixture of ClOx-,2.1333,34.451,x: mM; y: %,raster,0.0022,,2.0,34.5
+N015,3,fig1,a,mixture of ClOx-,5.3121,71.617,x: mM; y: %,raster,0.0052,,5.0,71.4
+N015,3,fig1,a,mixture of ClOx-,10.227,99.632,x: mM; y: %,raster,0.0038,,10.0,100.0
+N015,3,fig1,a,mixture of ClOx-,15.1,100.2,x: mM; y: %,raster,0.0017,,15.0,100.0
+N015,3,fig1,a,mixture of ClOx-,20.067,100.21,x: mM; y: %,raster,0.0017,,20.0,100.0
+N015,3,fig1,a,mixture of ClOx-,29.916,100.19,x: mM; y: %,raster,0.0016,exceeds 100% within digitising error,30.0,100.0
+N015,3,fig1,b,ClO-,2.9181,98.16,x: mM; y: mg L-1,raster,0.0077,,3.0,96.7
+N015,3,fig1,b,ClO-,4.9412,94.667,x: mM; y: mg L-1,raster,0.0107,,5.1,96.7
+N015,3,fig1,b,ClO-,9.9632,90.859,x: mM; y: mg L-1,raster,0.0045,,10.1,90.7
+N015,3,fig1,b,ClO-,14.99,88.53,x: mM; y: mg L-1,raster,0.0036,,15.1,88.1
+N015,3,fig1,b,ClO-,19.99,84.276,x: mM; y: mg L-1,raster,0.0036,,20.1,83.8
+N015,3,fig1,b,ClO-,29.972,75.068,x: mM; y: mg L-1,raster,0.0009,,30.0,75.2
+N015,3,fig1,b,ClO2-,2.9767,90.852,x: mM; y: mg L-1,raster,0.0013,,3.0,91.1
+N015,3,fig1,b,ClO2-,4.9836,89.363,x: mM; y: mg L-1,raster,0.0038,,5.1,89.4
+N015,3,fig1,b,ClO2-,9.9435,75.384,x: mM; y: mg L-1,raster,0.0059,,10.1,76.5
+N015,3,fig1,b,ClO2-,14.976,66.176,x: mM; y: mg L-1,raster,0.0040,,15.1,66.7
+N015,3,fig1,b,ClO2-,20.021,64.152,x: mM; y: mg L-1,raster,0.0045,,20.1,65.0
+N015,3,fig1,b,ClO2-,29.963,58.166,x: mM; y: mg L-1,raster,0.0086,,30.0,59.8
+N015,3,fig1,b,ClO3-,2.9773,91.903,x: mM; y: mg L-1,raster,0.0042,,3.0,91.1
+N015,3,fig1,b,ClO3-,4.995,80.755,x: mM; y: mg L-1,raster,0.0034,,5.1,80.8
+N015,3,fig1,b,ClO3-,9.9679,55.242,x: mM; y: mg L-1,raster,0.0043,,10.1,55.1
+N015,3,fig1,b,ClO3-,14.992,46.208,x: mM; y: mg L-1,raster,0.0035,,15.1,46.1
+N015,3,fig1,b,ClO3-,19.986,32.867,x: mM; y: mg L-1,raster,0.0037,,20.1,32.8
+N015,3,fig1,b,ClO3-,29.968,21.228,x: mM; y: mg L-1,raster,0.0010,,30.0,21.3
+N015,3,fig1,b,ClO4-,2.9785,146.51,x: mM; y: mg L-1,raster,0.0015,,3.0,146.8
+N015,3,fig1,b,ClO4-,4.993,149.5,x: mM; y: mg L-1,raster,0.0053,,5.1,148.5
+N015,3,fig1,b,ClO4-,9.9633,148.67,x: mM; y: mg L-1,raster,0.0045,,10.1,148.5
+N015,3,fig1,b,ClO4-,14.977,149.15,x: mM; y: mg L-1,raster,0.0040,,15.1,148.9
+N015,3,fig1,b,ClO4-,19.991,146.74,x: mM; y: mg L-1,raster,0.0036,,20.1,146.3
+N015,3,fig1,b,ClO4-,29.971,148.99,x: mM; y: mg L-1,raster,0.0010,,30.0,148.9
+N015,3,fig1,b,mixture of ClOx-,2.976,105.53,x: mM; y: mg L-1,raster,0.0017,,3.0,105.2
+N015,3,fig1,b,mixture of ClOx-,4.9995,98.404,x: mM; y: mg L-1,raster,0.0033,,5.1,97.9
+N015,3,fig1,b,mixture of ClOx-,9.9756,82.281,x: mM; y: mg L-1,raster,0.0041,,10.1,81.7
+N015,3,fig1,b,mixture of ClOx-,14.991,76.639,x: mM; y: mg L-1,raster,0.0036,,15.1,76.5
+N015,3,fig1,b,mixture of ClOx-,19.99,68.408,x: mM; y: mg L-1,raster,0.0036,,20.1,68.0
+N015,3,fig1,b,mixture of ClOx-,29.968,63.496,x: mM; y: mg L-1,raster,0.0058,,30.0,62.4
+N015,3,fig1,c,sample only with ClOx- mixtures,0.0,63.5,x: mM; y: mg L-1,reading,,not measured: no mark found at the reader's position,0.0,63.5
+N015,3,fig1,c,sample only with ClOx- mixtures,0.95018,65.834,x: mM; y: mg L-1,raster,0.0016,,1.0,65.8
+N015,3,fig1,c,sample only with ClOx- mixtures,1.9697,66.533,x: mM; y: mg L-1,raster,0.0031,,2.0,66.3
+N015,3,fig1,c,sample only with ClOx- mixtures,2.9633,65.634,x: mM; y: mg L-1,raster,0.0031,,3.0,65.4
+N015,3,fig1,c,sample only with ClOx- mixtures,4.967,66.107,x: mM; y: mg L-1,raster,0.0027,,5.0,65.9
+N015,3,fig1,c,sample only with ClOx- mixtures,9.9816,67.749,x: mM; y: mg L-1,raster,0.0033,,10.0,67.5
+N015,3,fig1,c,sample only with ClOx- mixtures,14.999,66.777,x: mM; y: mg L-1,raster,0.0023,,15.0,66.6
+N015,3,fig1,c,sample only with ClOx- mixtures,19.975,65.19,x: mM; y: mg L-1,raster,0.0024,,19.9,65.1
+N015,3,fig1,c,sample only with ClOx- mixtures,29.991,67.121,x: mM; y: mg L-1,raster,0.0042,,29.9,66.8
+N015,3,fig1,c,after adding digestion reagents,0.0,63.5,x: mM; y: mg L-1,reading,,not measured: no mark found at the reader's position,0.0,63.5
+N015,3,fig1,c,after adding digestion reagents,0.95807,60.406,x: mM; y: mg L-1,raster,0.0014,,1.0,60.3
+N015,3,fig1,c,after adding digestion reagents,1.984,50.919,x: mM; y: mg L-1,raster,0.0029,,2.0,50.7
+N015,3,fig1,c,after adding digestion reagents,2.9883,42.463,x: mM; y: mg L-1,raster,0.0021,,3.0,42.3
+N015,3,fig1,c,after adding digestion reagents,4.9691,31.435,x: mM; y: mg L-1,raster,0.0018,,5.0,31.3
+N015,3,fig1,c,after adding digestion reagents,9.9806,25.808,x: mM; y: mg L-1,raster,0.0040,,10.0,25.5
+N015,3,fig1,c,after adding digestion reagents,14.997,24.352,x: mM; y: mg L-1,raster,0.0007,,15.0,24.3
+N015,3,fig1,c,after adding digestion reagents,19.974,23.684,x: mM; y: mg L-1,raster,0.0024,,19.9,23.5
+N015,3,fig1,c,after adding digestion reagents,29.993,21.344,x: mM; y: mg L-1,raster,0.0030,,29.9,21.2
+N015,3,fig1,c,after heat digestion at 165 C,0.092121,63.749,x: mM; y: mg L-1,raster,0.0033,,0.0,63.5
+N015,3,fig1,c,after heat digestion at 165 C,0.97405,54.215,x: mM; y: mg L-1,raster,0.0015,,1.0,54.1
+N015,3,fig1,c,after heat digestion at 165 C,1.9685,45.012,x: mM; y: mg L-1,raster,0.0041,,2.0,44.7
+N015,3,fig1,c,after heat digestion at 165 C,2.9801,35.154,x: mM; y: mg L-1,raster,0.0033,,3.0,34.9
+N015,3,fig1,c,after heat digestion at 165 C,4.9648,16.02,x: mM; y: mg L-1,raster,0.0029,,5.0,15.8
+N015,3,fig1,c,after heat digestion at 165 C,9.9696,13.158,x: mM; y: mg L-1,raster,0.0021,,10.0,13.0
+N015,3,fig1,c,after heat digestion at 165 C,15.002,12.942,x: mM; y: mg L-1,raster,0.0019,,15.0,12.8
+N015,3,fig1,c,after heat digestion at 165 C,19.973,10.185,x: mM; y: mg L-1,raster,0.0024,,19.9,10.1
+N015,3,fig1,c,after heat digestion at 165 C,29.995,8.3794,x: mM; y: mg L-1,raster,0.0031,,29.9,8.2

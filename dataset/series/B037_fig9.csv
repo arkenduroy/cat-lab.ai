@@ -1,0 +1,21 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B037,8,fig9,,color removal,-0.0036855,0.0091287,x: min; y: %,vector,0.0001,,0,0
+B037,8,fig9,,color removal,10.008,59.311,x: min; y: %,vector,0.0001,,10,59.3
+B037,8,fig9,,color removal,19.977,93.149,x: min; y: %,vector,0.0014,,20,93
+B037,8,fig9,,color removal,29.989,98.235,x: min; y: %,vector,0.0003,,30,98.2
+B037,8,fig9,,color removal,40.0,98.371,x: min; y: %,vector,0.0003,,40,98.4
+B037,8,fig9,,color removal,49.97,98.642,x: min; y: %,vector,0.0005,,50,98.7
+B037,8,fig9,,color removal,59.982,99.795,x: min; y: %,vector,0.0001,,60,99.8
+B037,8,fig9,,color removal,69.994,99.862,x: min; y: %,vector,0.0003,,70,99.9
+B037,8,fig9,,color removal,80.005,99.862,x: min; y: %,vector,0.0003,,80,99.9
+B037,8,fig9,,color removal,89.975,99.862,x: min; y: %,vector,0.0003,,90,99.9
+B037,8,fig9,,COD removal,-0.0047077,0.0087112,x: min; y: %,vector,0.0001,,0,0
+B037,8,fig9,,COD removal,19.977,10.249,x: min; y: %,vector,0.0004,,20,10.2
+B037,8,fig9,,COD removal,40.0,20.522,x: min; y: %,vector,0.0002,,40,20.5
+B037,8,fig9,,COD removal,59.982,32.051,x: min; y: %,vector,0.0005,,60,32
+B037,8,fig9,,COD removal,80.005,44.867,x: min; y: %,vector,0.0006,,80,44.8
+B037,8,fig9,,COD removal,99.986,61.515,x: min; y: %,vector,0.0010,,100,61.4
+B037,8,fig9,,COD removal,119.97,73.043,x: min; y: %,vector,0.0004,,120,73
+B037,8,fig9,,COD removal,139.99,79.451,x: min; y: %,vector,0.0004,,140,79.5
+B037,8,fig9,,COD removal,159.97,89.725,x: min; y: %,vector,0.0011,,160,89.6
+B037,8,fig9,,COD removal,180.0,93.556,x: min; y: %,vector,0.0005,,180,93.5

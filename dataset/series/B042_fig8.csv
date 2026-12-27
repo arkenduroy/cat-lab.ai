@@ -1,0 +1,22 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B042,5,fig8,,circle series,-2.1049,5.5515,x: min; y: KWh/kgCOD,raster,0.0324,"reading and measurement differ by 3.2 % of the axis range: read (0, 0), measured (-2.105, 5.551)",0,0
+B042,5,fig8,,circle series,10.003,143.04,x: min; y: KWh/kgCOD,raster,0.0000,,10,143
+B042,5,fig8,,circle series,19.989,242.95,x: min; y: KWh/kgCOD,raster,0.0002,,20,243
+B042,5,fig8,,circle series,29.97,336.5,x: min; y: KWh/kgCOD,raster,0.0005,,30,336
+B042,5,fig8,,circle series,39.98,522.89,x: min; y: KWh/kgCOD,raster,0.0003,,40,523
+B042,5,fig8,,circle series,49.952,646.98,x: min; y: KWh/kgCOD,raster,0.0010,,50,646
+B042,5,fig8,,circle series,59.985,909.86,x: min; y: KWh/kgCOD,raster,0.0009,,60,909
+B042,5,fig8,,square series,-2.1049,5.5515,x: min; y: KWh/kgCOD,raster,0.0324,"reading and measurement differ by 3.2 % of the axis range: read (0, 0), measured (-2.105, 5.551); hidden behind another marker (the reader's note)",0,0
+B042,5,fig8,,square series,10.003,143.04,x: min; y: KWh/kgCOD,raster,0.0451,"reading and measurement differ by 4.5 % of the axis range: read (10, 98), measured (10, 143)",10,98
+B042,5,fig8,,square series,19.934,101.45,x: min; y: KWh/kgCOD,raster,0.0036,,20,105
+B042,5,fig8,,square series,30.063,231.49,x: min; y: KWh/kgCOD,raster,0.0015,,30,233
+B042,5,fig8,,square series,39.993,296.78,x: min; y: KWh/kgCOD,raster,0.0032,,40,300
+B042,5,fig8,,square series,49.952,646.98,x: min; y: KWh/kgCOD,raster,0.0340,"reading and measurement differ by 3.4 % of the axis range: read (50, 613), measured (49.95, 647)",50,613
+B042,5,fig8,,square series,59.971,792.89,x: min; y: KWh/kgCOD,raster,0.0009,,60,792
+B042,5,fig8,,triangle series,-2.0891,5.6791,x: min; y: KWh/kgCOD,raster,0.0322,"reading and measurement differ by 3.2 % of the axis range: read (0, 0), measured (-2.089, 5.679); hidden behind another marker (the reader's note)",0,0
+B042,5,fig8,,triangle series,10.017,81.336,x: min; y: KWh/kgCOD,raster,0.0063,,10,75
+B042,5,fig8,,triangle series,19.879,98.238,x: min; y: KWh/kgCOD,raster,0.0062,,20,92
+B042,5,fig8,,triangle series,30.026,228.79,x: min; y: KWh/kgCOD,raster,0.0048,,30,224
+B042,5,fig8,,triangle series,39.783,287.78,x: min; y: KWh/kgCOD,raster,0.0048,,40,283
+B042,5,fig8,,triangle series,49.966,603.3,x: min; y: KWh/kgCOD,raster,0.0033,,50,600
+B042,5,fig8,,triangle series,59.89,664.62,x: min; y: KWh/kgCOD,raster,0.0017,,60,663

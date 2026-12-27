@@ -3,7 +3,8 @@
  * pollutants, probes, tags, flags on its categories, and its values grouped by field (metric fields in meta.fields
  * order, then other quantities), each with its run, page, figure / table, provenance, dispute badge and note, and
  * the quote in the row's details. The head (title, authors, DOI, facets, flags) is drawn as soon as papers.json and
- * meta.json are in; values.json is fetched after them and the values follow when it arrives.
+ * meta.json are in; values.json is fetched after them and the values follow when it arrives. When the snapshot has
+ * digitised figures of the paper (dataset/figures.json), a short section lists them with links to their pages.
  */
 (function () {
   'use strict';
@@ -91,12 +92,31 @@
     return h('section', { class: 'panel', 'aria-labelledby': 'flags-h' }, [
       h('h2', { id: 'flags-h', text: 'Under review: this paper’s categories' }),
       h('p', { class: 'muted small', text: '“Under review” flags from arbitration on categorical fields (not on a '
-        + 'number); the review batch is pending. The knowledge base’s entries above are shown unchanged.' }),
+        + 'number), still queued for review. The knowledge base’s entries above are shown unchanged.' }),
       h('ul', { class: 'disputes' }, disputes.map(function (d) {
         return h('li', null, [
           U.disputeBadgeEl(d), ' ', h('code', { text: d.field || '?' }), ' — ',
           h('span', { text: C.clipWords(d.note) }), d.item ? h('span', { class: 'muted', text: ' (' + d.item + ')' })
             : null
+        ]);
+      }))
+    ]);
+  }
+
+  // "Digitised figures": the paper's figures that have a figure page, in natural order; null when it has none.
+  function figuresSection(paper, figures) {
+    var list = C.figuresOfPaper(figures, paper.doc_id);
+    if (!list.length) return null;
+    return h('section', { class: 'panel', id: 'digitised-figures', 'aria-labelledby': 'figs-h' }, [
+      h('h2', { id: 'figs-h', text: 'Digitised figures' }),
+      h('p', { class: 'muted small', text: 'Figures of this paper whose points the digitiser read off. Each page '
+        + 're-plots the points from the numbers; values taken from them are marked “digitised”, and the owner has '
+        + 'approved them unless the badge says “under review”. The figures themselves are not served.' }),
+      h('ul', { class: 'fig-links' }, list.map(function (f) {
+        return h('li', null, [
+          h('a', { href: C.figureHref(f.id), text: C.clipWords(f.figure, 6) || f.id }),
+          h('span', { class: 'muted small', text: (Number.isInteger(f.page) ? ' p.' + f.page + ' · ' : ' ')
+            + C.figureCountsText(f) + (f.status ? ' · ' + C.clipWords(String(f.status), 3) : '') })
         ]);
       }))
     ]);
@@ -120,8 +140,7 @@
     if (pending) pending.parentNode.removeChild(pending);
     var counts = document.getElementById('paper-counts');
     if (counts) {
-      counts.textContent = countText(values.length, values.filter(function (v) { return v.disputed === true; }).length,
-        C.isValidDoi(paper.doi));
+      counts.textContent = countText(values.length, values.filter(C.isUnderReview).length, C.isValidDoi(paper.doi));
     }
 
     if (!values.length) {
@@ -198,9 +217,16 @@
       paper = renderHead(data);
     } catch (err) { failed(err, 'render'); return; }
     if (!paper) { document.body.setAttribute('data-ready', 'true'); return; }
-    return afterPaint().then(function () { return U.fetchJson('/dataset/values.json'); }).then(function (values) {
+    // The digitised figures come with the values (only when meta.json counts some), so the section is in place
+    // before the tables are drawn below it; without figures.json the page is the same as before.
+    return afterPaint().then(function () {
+      return Promise.all([U.fetchJson('/dataset/values.json'), U.loadFigures(data.meta)]);
+    }).then(function (res) {
+      var values = res[0];
       if (!Array.isArray(values)) throw new Error('values.json is not a list');
       try {
+        var figs = figuresSection(paper, res[1]);
+        if (figs) main.insertBefore(figs, document.getElementById('values-pending'));
         renderValues(paper, values, data.meta);
         document.body.setAttribute('data-ready', 'true');
       } catch (err) { failed(err, 'render'); }

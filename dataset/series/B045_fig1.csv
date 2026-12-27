@@ -1,0 +1,40 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B045,3,fig1,,photo-assisted electrochemical in 0.10 mol L-1 NaCl,0.0033348,19.999,x: min; y: mg/L,vector,0.0000,,0,20
+B045,3,fig1,,photo-assisted electrochemical in 0.10 mol L-1 NaCl,4.9633,3.5907,x: min; y: mg/L,vector,0.0204,,5,4.1
+B045,3,fig1,,photo-assisted electrochemical in 0.10 mol L-1 NaCl,9.941,1.4226,x: min; y: mg/L,vector,0.0089,,10,1.2
+B045,3,fig1,,photo-assisted electrochemical in 0.10 mol L-1 NaCl,15.035,0.65657,x: min; y: mg/L,vector,0.0263,,15,0
+B045,3,fig1,,photo-assisted electrochemical in 0.10 mol L-1 NaCl,29.934,0.034787,x: min; y: mg/L,vector,0.0014,,30,0
+B045,3,fig1,,photo-assisted electrochemical in 0.10 mol L-1 NaCl,59.999,0.034787,x: min; y: mg/L,vector,0.0014,,60,0
+B045,3,fig1,,photo-assisted electrochemical in 0.10 mol L-1 NaCl,90.066,0.034787,x: min; y: mg/L,vector,0.0014,,90,0
+B045,3,fig1,,photo-assisted electrochemical in 0.10 mol L-1 NaCl,120.02,0.034787,x: min; y: mg/L,vector,0.0014,,120,0
+B045,3,fig1,,photo-assisted electrochemical in 0.10 mol L-1 NaCl,180.03,0.034787,x: min; y: mg/L,vector,0.0014,,180,0
+B045,3,fig1,,electrochemical in 0.10 mol L-1 NaCl,0.0033348,19.999,x: min; y: mg/L,vector,0.0000,hidden behind another marker (the reader's note),0,20
+B045,3,fig1,,electrochemical in 0.10 mol L-1 NaCl,4.9633,3.5907,x: min; y: mg/L,vector,0.0016,,5,3.55
+B045,3,fig1,,electrochemical in 0.10 mol L-1 NaCl,9.941,1.4226,x: min; y: mg/L,vector,0.0029,,10,1.35
+B045,3,fig1,,electrochemical in 0.10 mol L-1 NaCl,15.035,0.65657,x: min; y: mg/L,vector,0.0023,,15,0.6
+B045,3,fig1,,electrochemical in 0.10 mol L-1 NaCl,29.934,0.034787,x: min; y: mg/L,vector,0.0014,hidden behind another marker (the reader's note),30,0
+B045,3,fig1,,electrochemical in 0.10 mol L-1 NaCl,59.999,0.034787,x: min; y: mg/L,vector,0.0014,hidden behind another marker (the reader's note),60,0
+B045,3,fig1,,electrochemical in 0.10 mol L-1 NaCl,90.066,0.034787,x: min; y: mg/L,vector,0.0014,hidden behind another marker (the reader's note),90,0
+B045,3,fig1,,electrochemical in 0.10 mol L-1 NaCl,120.02,0.034787,x: min; y: mg/L,vector,0.0014,hidden behind another marker (the reader's note),120,0
+B045,3,fig1,,electrochemical in 0.10 mol L-1 NaCl,180.03,0.034787,x: min; y: mg/L,vector,0.0014,hidden behind another marker (the reader's note),180,0
+B045,3,fig1,,photo-assisted electrochemical in 0.033 mol L-1 Na2SO4,0.0021023,19.999,x: min; y: mg/L,vector,0.0000,,0,20
+B045,3,fig1,,photo-assisted electrochemical in 0.033 mol L-1 Na2SO4,15.035,10.27,x: min; y: mg/L,vector,0.0008,,15,10.25
+B045,3,fig1,,photo-assisted electrochemical in 0.033 mol L-1 Na2SO4,29.953,5.209,x: min; y: mg/L,vector,0.0004,,30,5.2
+B045,3,fig1,,photo-assisted electrochemical in 0.033 mol L-1 Na2SO4,59.999,2.2318,x: min; y: mg/L,vector,0.0013,,60,2.2
+B045,3,fig1,,photo-assisted electrochemical in 0.033 mol L-1 Na2SO4,90.066,1.5233,x: min; y: mg/L,vector,0.0009,,90,1.5
+B045,3,fig1,,photo-assisted electrochemical in 0.033 mol L-1 Na2SO4,120.02,0.13559,x: min; y: mg/L,vector,0.0034,,120,0.05
+B045,3,fig1,,photo-assisted electrochemical in 0.033 mol L-1 Na2SO4,180.03,0.07797,x: min; y: mg/L,vector,0.0011,,180,0.05
+B045,3,fig1,,electrochemical in 0.033 mol L-1 Na2SO4,0.0021023,19.999,x: min; y: mg/L,vector,0.0000,hidden behind another marker (the reader's note),0,20
+B045,3,fig1,,electrochemical in 0.033 mol L-1 Na2SO4,14.881,17.799,x: min; y: mg/L,raster,0.0006,,15,17.8
+B045,3,fig1,,electrochemical in 0.033 mol L-1 Na2SO4,29.953,16.806,x: min; y: mg/L,vector,0.0002,,30,16.8
+B045,3,fig1,,electrochemical in 0.033 mol L-1 Na2SO4,60.0,16.472,x: min; y: mg/L,vector,0.0011,,60,16.5
+B045,3,fig1,,electrochemical in 0.033 mol L-1 Na2SO4,90.066,15.461,x: min; y: mg/L,vector,0.0015,,90,15.5
+B045,3,fig1,,electrochemical in 0.033 mol L-1 Na2SO4,120.02,13.509,x: min; y: mg/L,vector,0.0004,,120,13.5
+B045,3,fig1,,electrochemical in 0.033 mol L-1 Na2SO4,180.03,12.873,x: min; y: mg/L,vector,0.0029,,180,12.8
+B045,3,fig1,,Photochemical in 0.033 mol L-1 Na2SO4,-0.055411,20.17,x: min; y: mg/L,vector,0.0068,,0,20
+B045,3,fig1,,Photochemical in 0.033 mol L-1 Na2SO4,14.978,19.173,x: min; y: mg/L,vector,0.0069,,15,19.0
+B045,3,fig1,,Photochemical in 0.033 mol L-1 Na2SO4,29.896,17.685,x: min; y: mg/L,vector,0.0074,,30,17.5
+B045,3,fig1,,Photochemical in 0.033 mol L-1 Na2SO4,59.961,16.688,x: min; y: mg/L,vector,0.0035,,60,16.6
+B045,3,fig1,,Photochemical in 0.033 mol L-1 Na2SO4,90.028,15.675,x: min; y: mg/L,vector,0.0070,,90,15.5
+B045,3,fig1,,Photochemical in 0.033 mol L-1 Na2SO4,119.98,14.676,x: min; y: mg/L,vector,0.0071,,120,14.5
+B045,3,fig1,,Photochemical in 0.033 mol L-1 Na2SO4,180.0,13.68,x: min; y: mg/L,vector,0.0072,,180,13.5

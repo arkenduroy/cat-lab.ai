@@ -1,0 +1,7 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B054,4,fig2,,R-d,2.0297,4.7525,x: eV; y: eV,raster,0.0006,,2.03,4.75
+B054,4,fig2,,R-p,2.0295,3.6923,x: eV; y: eV,raster,0.0017,,2.03,3.7
+B054,4,fig2,,A-d,2.2691,4.825,x: eV; y: eV,raster,0.0031,,2.28,4.83
+B054,4,fig2,,A-p,2.2691,3.9125,x: eV; y: eV,raster,0.0031,,2.28,3.91
+B054,4,fig2,,B-d,2.3777,4.9139,x: eV; y: eV,raster,0.0035,,2.39,4.92
+B054,4,fig2,,B-p,2.3773,4.0542,x: eV; y: eV,raster,0.0036,,2.39,4.05

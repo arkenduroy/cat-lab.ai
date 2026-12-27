@@ -1,0 +1,27 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B031,7,fig4,,10 mA/cm2,0,1,x: min; y: –,reading,,not measured: no mark found at the reader's position,0,1
+B031,7,fig4,,10 mA/cm2,6.1417,0.61158,x: min; y: –,raster,0.0083,,6,0.62
+B031,7,fig4,,10 mA/cm2,10.143,0.36879,x: min; y: –,raster,0.0061,,10,0.375
+B031,7,fig4,,10 mA/cm2,14.769,0.24388,x: min; y: –,raster,0.0045,,15,0.24
+B031,7,fig4,,10 mA/cm2,20.31,0.14717,x: min; y: –,raster,0.0061,,20,0.15
+B031,7,fig4,,10 mA/cm2,29.995,0.070664,x: min; y: –,raster,0.0007,,30,0.07
+B031,7,fig4,,10 mA/cm2,39.99,0.023726,x: min; y: –,raster,0.0007,,40,0.023
+B031,7,fig4,,10 mA/cm2,49.91,0.0044354,x: min; y: –,raster,0.0018,,50,0.005
+B031,7,fig4,,20 mA/cm2,0.0082665,1.0012,x: min; y: –,raster,0.0011,,0,1
+B031,7,fig4,,20 mA/cm2,5.0569,0.41463,x: min; y: –,raster,0.0011,,5,0.415
+B031,7,fig4,,20 mA/cm2,10.01,0.18261,x: min; y: –,raster,0.0004,,10,0.183
+B031,7,fig4,,20 mA/cm2,19.872,0.040177,x: min; y: –,raster,0.0025,,20,0.038
+B031,7,fig4,,20 mA/cm2,30.027,0.0051906,x: min; y: –,raster,0.0005,,30,0.005
+B031,7,fig4,,20 mA/cm2,39.992,-0.00056547,x: min; y: –,raster,0.0006,,40,0
+B031,7,fig4,,40 mA/cm2,0.048692,0.98529,x: min; y: –,raster,0.0144,,0,1
+B031,7,fig4,,40 mA/cm2,5.0723,0.22509,x: min; y: –,raster,0.0050,,5,0.22
+B031,7,fig4,,40 mA/cm2,10.028,0.05517,x: min; y: –,raster,0.0005,,10,0.055
+B031,7,fig4,,40 mA/cm2,16.757,0.0085602,x: min; y: –,raster,0.0345,"reading and measurement differ by 3.4 % of the axis range: read (15, 0.01), measured (16.76, 0.00856)",15,0.01
+B031,7,fig4,,40 mA/cm2,20.759,0.0017805,x: min; y: –,raster,0.0149,,20,0.002
+B031,7,fig4,,40 mA/cm2,24.989,-0.0015181,x: min; y: –,raster,0.0015,,25,0
+B031,7,fig4,,60 mA/cm2,0.01944,1.0009,x: min; y: –,raster,0.0009,,0,1
+B031,7,fig4,,60 mA/cm2,1.9797,0.53829,x: min; y: –,raster,0.0004,,2,0.538
+B031,7,fig4,,60 mA/cm2,5.1178,0.11947,x: min; y: –,raster,0.0054,,5,0.125
+B031,7,fig4,,60 mA/cm2,10.029,0.022366,x: min; y: –,raster,0.0006,,10,0.023
+B031,7,fig4,,60 mA/cm2,15.017,0.0032976,x: min; y: –,raster,0.0003,,15,0.003
+B031,7,fig4,,60 mA/cm2,20.102,0.037929,x: min; y: –,raster,0.0362,"reading and measurement differ by 3.6 % of the axis range: read (20, 0.001), measured (20.1, 0.03793)",20,0.001

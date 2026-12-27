@@ -1,0 +1,5 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N008,5,fig3,a,Δk = k(O2) - k(N2),P@PF,2.2818,x: –; y: h-1,raster,0.0005,,P@PF,2.28
+N008,5,fig3,a,Δk = k(O2) - k(N2),PPF,-0.13856,x: –; y: h-1,raster,0.0004,,PPF,-0.14
+N008,5,fig3,a,Δk = k(O2) - k(N2),PDAF,-0.10161,x: –; y: h-1,raster,0.0005,,PDAF,-0.1
+N008,5,fig3,a,Δk = k(O2) - k(N2),Control,-0.11084,x: –; y: h-1,raster,0.0003,,Control,-0.11

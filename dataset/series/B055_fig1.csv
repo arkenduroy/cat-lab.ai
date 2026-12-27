@@ -1,0 +1,19 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B055,2,fig1,,H2O2 evolution,0.82039,2.6967,x: eV; y: V,raster,0.0020,,0.82,2.7
+B055,2,fig1,,H2O2 evolution,1.2,2.3203,x: eV; y: V,raster,0.0002,,1.2,2.32
+B055,2,fig1,,H2O2 evolution,1.4987,2.0233,x: eV; y: V,raster,0.0020,,1.5,2.02
+B055,2,fig1,,H2O2 evolution,1.7607,1.7652,x: eV; y: V,raster,0.0032,,1.76,1.76
+B055,2,fig1,,H2O2 evolution,2.02,2.02,x: eV; y: V,reading,,not measured: no mark found at the reader's position,2.02,2.02
+B055,2,fig1,,H2O2 evolution,2.2946,2.3042,x: eV; y: V,raster,0.0147,,2.28,2.28
+B055,2,fig1,,H2O2 evolution,2.679,2.698,x: eV; y: V,raster,0.0012,,2.68,2.7
+B055,2,fig1,,O2 evolution,0.63796,2.3203,x: eV; y: V,raster,0.0174,,0.6,2.32
+B055,2,fig1,,O2 evolution,0.95,2.0,x: eV; y: V,reading,,not measured: no mark found at the reader's position,0.95,2.0
+B055,2,fig1,,O2 evolution,1.32,1.6,x: eV; y: V,reading,,not measured: no mark found at the reader's position,1.32,1.6
+B055,2,fig1,,O2 evolution,1.5991,1.8848,x: eV; y: V,raster,0.0090,,1.6,1.87
+B055,2,fig1,,O2 evolution,1.9003,2.1846,x: eV; y: V,raster,0.0215,,1.9,2.22
+B055,2,fig1,,O2 evolution,2.1991,2.4803,x: eV; y: V,raster,0.0241,,2.2,2.52
+B055,2,fig1,,O2 evolution,2.4023,2.6913,x: eV; y: V,raster,0.0068,,2.4,2.68
+B055,2,fig1,,WO3,1.6995,1.827,x: eV; y: V,raster,0.0018,,1.7,1.83
+B055,2,fig1,,SnO2,2.0191,2.0233,x: eV; y: V,raster,0.0020,,2.02,2.02
+B055,2,fig1,,TiO2,2.2787,2.2814,x: eV; y: V,raster,0.0008,,2.28,2.28
+B055,2,fig1,,BiVO4,1.9485,1.9535,x: eV; y: V,raster,0.0021,,1.95,1.95

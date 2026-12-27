@@ -1,0 +1,16 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N009,7,fig6,a,k,HPC,0.49396,x: –; y: h-1,raster,0.0068,,HPC,0.47
+N009,7,fig6,a,k,FeN4-HPC,0.60977,x: –; y: h-1,raster,0.0056,,FeN4-HPC,0.59
+N009,7,fig6,a,k,FeN2O2-HPC,2.0399,x: –; y: h-1,raster,0.0028,,FeN2O2-HPC,2.03
+N009,7,fig6,b,k,FeN2O2-HPC Hetero-EF pH 3,2.231,x: –; y: h-1,raster,0.0031,,FeN2O2-HPC Hetero-EF pH 3,2.22
+N009,7,fig6,b,k,FeN2O2-HPC Hetero-EF pH 7,2.0805,x: –; y: h-1,raster,0.0058,,FeN2O2-HPC Hetero-EF pH 7,2.06
+N009,7,fig6,b,k,Homogeneous Fenton pH 3,0.34342,x: –; y: h-1,raster,0.0067,,Homogeneous Fenton pH 3,0.32
+N009,7,fig6,c,FeN2O2-HPC Hetero-EF k vs pH,pH 1,2.368,x: –; y: h-1,raster,0.0007,,pH 1,2.37
+N009,7,fig6,c,FeN2O2-HPC Hetero-EF k vs pH,pH 3,2.2244,x: –; y: h-1,raster,0.0015,,pH 3,2.22
+N009,7,fig6,c,FeN2O2-HPC Hetero-EF k vs pH,pH 7,2.0609,x: –; y: h-1,raster,0.0036,,pH 7,2.05
+N009,7,fig6,c,FeN2O2-HPC Hetero-EF k vs pH,pH 10,0.90194,x: –; y: h-1,raster,0.0006,,pH 10,0.9
+N009,7,fig6,d,TOC removal,Phenol,75.089,x: –; y: %,raster,0.0029,,Phenol,74.8
+N009,7,fig6,d,TOC removal,BPA,58.528,x: –; y: %,raster,0.0043,,BPA,58.1
+N009,7,fig6,d,TOC removal,SMX,68.299,x: –; y: %,raster,0.0030,,SMX,68.0
+N009,7,fig6,d,TOC removal,ATZ,67.968,x: –; y: %,raster,0.0027,,ATZ,67.7
+N009,7,fig6,d,TOC removal,RHB,75.917,x: –; y: %,raster,0.0042,,RHB,75.5

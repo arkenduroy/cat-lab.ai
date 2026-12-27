@@ -1,0 +1,34 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B087,4,fig3,a,IrO2-TiO2-245,0.45541,1.4398,x: A g-1Ir; y: V,raster,0.0055,,0.44,1.44
+B087,4,fig3,a,IrO2-TiO2-245,1.3388,1.4593,x: A g-1Ir; y: V,raster,0.0060,,1.29,1.459
+B087,4,fig3,a,IrO2-TiO2-245,4.2712,1.4778,x: A g-1Ir; y: V,raster,0.0042,,4.16,1.478
+B087,4,fig3,a,IrO2-TiO2-245,11.801,1.4942,x: A g-1Ir; y: V,raster,0.0042,,11.5,1.494
+B087,4,fig3,a,IrO2-TiO2-245,25.732,1.5073,x: A g-1Ir; y: V,raster,0.0047,,24.99,1.507
+B087,4,fig3,a,IrO2-150,0.36243,1.4398,x: A g-1Ir; y: V,raster,0.0056,,0.35,1.44
+B087,4,fig3,a,IrO2-150,1.1425,1.4595,x: A g-1Ir; y: V,raster,0.0046,,1.11,1.46
+B087,4,fig3,a,IrO2-150,3.5112,1.4784,x: A g-1Ir; y: V,raster,0.0057,,3.39,1.478
+B087,4,fig3,a,IrO2-150,9.5657,1.4955,x: A g-1Ir; y: V,raster,0.0051,,9.27,1.496
+B087,4,fig3,a,IrO2-150,21.273,1.5102,x: A g-1Ir; y: V,raster,0.0028,,20.91,1.51
+B087,4,fig3,a,IrO2-TiO2-Umicore,0.48523,1.4598,x: A g-1Ir; y: V,raster,0.0051,,0.47,1.46
+B087,4,fig3,a,IrO2-TiO2-Umicore,1.1644,1.4794,x: A g-1Ir; y: V,raster,0.0063,,1.12,1.48
+B087,4,fig3,a,IrO2-TiO2-Umicore,2.848,1.4985,x: A g-1Ir; y: V,raster,0.0068,,2.73,1.499
+B087,4,fig3,a,IrO2-TiO2-Umicore,6.7913,1.5167,x: A g-1Ir; y: V,raster,0.0057,,6.57,1.516
+B087,4,fig3,a,IrO2-TiO2-Umicore,14.539,1.5328,x: A g-1Ir; y: V,raster,0.0029,,14.28,1.533
+B087,4,fig3,b,IrO2-TiO2-245,0,1.0,x: –; y: –,reading,,not measured: no mark found at the reader's position,0,1.0
+B087,4,fig3,b,IrO2-TiO2-245,99.818,0.98817,x: –; y: –,raster,0.0047,,98,0.987
+B087,4,fig3,b,IrO2-TiO2-245,199.69,0.94877,x: –; y: –,raster,0.0013,,199,0.949
+B087,4,fig3,b,IrO2-TiO2-245,299.56,0.96071,x: –; y: –,raster,0.0026,,301,0.961
+B087,4,fig3,b,IrO2-TiO2-245,399.43,0.93982,x: –; y: –,raster,0.0029,,401,0.94
+B087,4,fig3,b,IrO2-TiO2-245,499.87,0.88997,x: –; y: –,raster,0.0057,,503,0.89
+B087,4,fig3,b,IrO2-150,2.45,0.99878,x: –; y: –,raster,0.0049,hidden behind another marker (the reader's note),0,1.0
+B087,4,fig3,b,IrO2-150,99.818,0.90788,x: –; y: –,raster,0.0033,,98,0.908
+B087,4,fig3,b,IrO2-150,199.69,0.88639,x: –; y: –,raster,0.0056,,199,0.885
+B087,4,fig3,b,IrO2-150,299.56,0.87833,x: –; y: –,raster,0.0026,,301,0.878
+B087,4,fig3,b,IrO2-150,399.43,0.87147,x: –; y: –,raster,0.0029,,401,0.871
+B087,4,fig3,b,IrO2-150,499.31,0.85595,x: –; y: –,raster,0.0067,,503,0.856
+B087,4,fig3,b,IrO2-TiO2-Umicore,0,1.0,x: –; y: –,reading,,not measured: hidden behind another marker,0,1.0
+B087,4,fig3,b,IrO2-TiO2-Umicore,99.818,0.88759,x: –; y: –,raster,0.0033,,98,0.887
+B087,4,fig3,b,IrO2-TiO2-Umicore,199.69,0.86072,x: –; y: –,raster,0.0029,,199,0.86
+B087,4,fig3,b,IrO2-TiO2-Umicore,299.56,0.83744,x: –; y: –,raster,0.0026,,301,0.837
+B087,4,fig3,b,IrO2-TiO2-Umicore,399.78,0.81013,x: –; y: –,raster,0.0022,,401,0.81
+B087,4,fig3,b,IrO2-TiO2-Umicore,499.31,0.79028,x: –; y: –,raster,0.0067,,503,0.79

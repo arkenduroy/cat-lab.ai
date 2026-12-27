@@ -1,0 +1,25 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N015,4,fig2,a,COD of open ClOx--sulfite system,0.018384,151.94,x: min; y: mg L-1,raster,0.0050,,0,150
+N015,4,fig2,a,COD of open ClOx--sulfite system,10.019,360.69,x: min; y: mg L-1,raster,0.0018,,10,360
+N015,4,fig2,a,COD of open ClOx--sulfite system,20.01,186.19,x: min; y: mg L-1,raster,0.0030,,20,185
+N015,4,fig2,a,COD of open ClOx--sulfite system,29.999,143.37,x: min; y: mg L-1,raster,0.0042,,30,145
+N015,4,fig2,a,COD of open ClOx--sulfite system,39.995,133.59,x: min; y: mg L-1,raster,0.0015,,40,133
+N015,4,fig2,a,COD of open ClOx--sulfite system,59.903,131.35,x: min; y: mg L-1,raster,0.0015,,60,131
+N015,4,fig2,a,COD of sealed ClOx--sulfite system,0.35972,152.07,x: min; y: mg L-1,raster,0.0057,,0,150
+N015,4,fig2,a,COD of sealed ClOx--sulfite system,10.02,288.4,x: min; y: mg L-1,raster,0.0015,,10,289
+N015,4,fig2,a,COD of sealed ClOx--sulfite system,20.949,165.74,x: min; y: mg L-1,raster,0.0151,,20,167
+N015,4,fig2,a,COD of sealed ClOx--sulfite system,29.998,154.62,x: min; y: mg L-1,raster,0.0067,,30,152
+N015,4,fig2,a,COD of sealed ClOx--sulfite system,39.762,149.44,x: min; y: mg L-1,raster,0.0038,,40,148
+N015,4,fig2,a,COD of sealed ClOx--sulfite system,58.85,150.3,x: min; y: mg L-1,raster,0.0183,,60,150
+N015,4,fig2,a,TOC of sealed ClOx--sulfite system,0.1036,63.089,x: min; y: mg L-1,raster,0.0016,,0,63
+N015,4,fig2,a,TOC of sealed ClOx--sulfite system,10.021,62.366,x: min; y: mg L-1,raster,0.0009,,10,62
+N015,4,fig2,a,TOC of sealed ClOx--sulfite system,20.019,63.799,x: min; y: mg L-1,raster,0.0005,,20,64
+N015,4,fig2,a,TOC of sealed ClOx--sulfite system,30.016,63.922,x: min; y: mg L-1,raster,0.0003,,30,64
+N015,4,fig2,a,TOC of sealed ClOx--sulfite system,40.019,62.338,x: min; y: mg L-1,raster,0.0009,,40,62
+N015,4,fig2,a,TOC of sealed ClOx--sulfite system,59.907,63.434,x: min; y: mg L-1,raster,0.0015,,60,63
+N015,4,fig2,b,sealed ClOx--sulfite system,ClO−-sulfite,1.05,x: –; y: mol/mol,raster,0.0000,,ClO−-sulfite,1.05
+N015,4,fig2,b,sealed ClOx--sulfite system,ClO2−-sulfite,1.9809,x: –; y: mol/mol,raster,0.0013,,ClO2−-sulfite,1.99
+N015,4,fig2,b,sealed ClOx--sulfite system,ClO3−-sulfite,3.0266,x: –; y: mol/mol,raster,0.0005,,ClO3−-sulfite,3.03
+N015,4,fig2,b,open ClOx--sulfite system,ClO−-sulfite,0.97344,x: –; y: mol/mol,raster,0.0009,,ClO−-sulfite,0.98
+N015,4,fig2,b,open ClOx--sulfite system,ClO2−-sulfite,2.1084,x: –; y: mol/mol,raster,0.0002,,ClO2−-sulfite,2.11
+N015,4,fig2,b,open ClOx--sulfite system,ClO3−-sulfite,6.3167,x: –; y: mol/mol,raster,0.0033,,ClO3−-sulfite,6.34

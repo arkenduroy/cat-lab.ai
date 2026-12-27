@@ -1,0 +1,57 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B077,7,fig4,a,BSCF,17.419,2.1965,x: s; y: –,raster,0.0057,,25,2.198
+B077,7,fig4,a,BSCF,527.05,2.1835,x: s; y: –,raster,0.0131,,534,2.187
+B077,7,fig4,a,BSCF,1086.4,2.2014,x: s; y: –,raster,0.0210,,1093,2.207
+B077,7,fig4,a,BSCF,1583.6,2.1997,x: s; y: –,raster,0.0064,,1590,2.198
+B077,7,fig4,a,BSCF,1993.8,2.2412,x: s; y: –,raster,0.0513,"reading and measurement differ by 5.1 % of the axis range: read (2000, 2.255), measured (1994, 2.241)",2000,2.255
+B077,7,fig4,a,BSCF,2453.7,2.229,x: s; y: –,raster,0.0409,"reading and measurement differ by 4.1 % of the axis range: read (2460, 2.218), measured (2454, 2.229)",2460,2.218
+B077,7,fig4,a,BSCF,3199.5,2.2827,x: s; y: –,raster,0.0199,,3205,2.288
+B077,7,fig4,a,BSCF,3945.3,2.2453,x: s; y: –,raster,0.0121,,3950,2.242
+B077,7,fig4,a,BSCF,4504.7,2.3257,x: s; y: –,raster,0.0158,,4509,2.33
+B077,7,fig4,a,BSCF,5188.3,2.2672,x: s; y: –,raster,0.0082,,5193,2.265
+B077,7,fig4,a,BSCF,5934.1,2.377,x: s; y: –,raster,0.0113,,5938,2.38
+B077,7,fig4,a,BSCF,6742.1,2.2867,x: s; y: –,raster,0.0048,,6745,2.288
+B077,7,fig4,a,BSCF,7425.7,2.3924,x: s; y: –,raster,0.0022,,7429,2.393
+B077,7,fig4,a,BSCF,7699.2,2.3461,x: s; y: –,raster,0.0003,,7702,2.346
+B077,7,fig4,b,BSCM,17.419,2.2561,x: s; y: –,raster,0.0008,,25,2.256
+B077,7,fig4,b,BSCM,527.05,2.2167,x: s; y: –,raster,0.0013,,534,2.217
+B077,7,fig4,b,BSCM,1086.4,2.2545,x: s; y: –,raster,0.0018,,1093,2.255
+B077,7,fig4,b,BSCM,1484.2,2.2326,x: s; y: –,raster,0.0023,,1491,2.232
+B077,7,fig4,b,BSCM,2018.7,2.2924,x: s; y: –,raster,0.0017,,2025,2.292
+B077,7,fig4,b,BSCM,2702.3,2.2394,x: s; y: –,raster,0.0016,,2708,2.239
+B077,7,fig4,b,BSCM,3236.8,2.3167,x: s; y: –,raster,0.0053,,3242,2.318
+B077,7,fig4,b,BSCM,3945.3,2.2447,x: s; y: –,raster,0.0012,,3950,2.245
+B077,7,fig4,b,BSCM,4541.9,2.3386,x: s; y: –,raster,0.0094,,4547,2.341
+B077,7,fig4,b,BSCM,5287.8,2.2523,x: s; y: –,raster,0.0109,,5292,2.255
+B077,7,fig4,b,BSCM,5934.1,2.378,x: s; y: –,raster,0.0039,,5938,2.379
+B077,7,fig4,b,BSCM,6779.4,2.2629,x: s; y: –,raster,0.0085,,6783,2.265
+B077,7,fig4,b,BSCM,7400.9,2.3833,x: s; y: –,raster,0.0186,,7404,2.388
+B077,7,fig4,b,BSCM,7699.2,2.3492,x: s; y: –,raster,0.0030,,7702,2.35
+B077,7,fig4,c,BSCF/LSM,17.419,2.2375,x: s; y: –,raster,0.0012,,25,2.238
+B077,7,fig4,c,BSCF/LSM,489.76,2.0713,x: s; y: –,raster,0.0199,,497,2.063
+B077,7,fig4,c,BSCF/LSM,1024.3,2.1513,x: s; y: –,raster,0.0030,,1031,2.15
+B077,7,fig4,c,BSCF/LSM,1521.5,2.065,x: s; y: –,raster,0.0007,,1528,2.065
+B077,7,fig4,c,BSCF/LSM,2018.7,2.2412,x: s; y: –,raster,0.0042,,2025,2.243
+B077,7,fig4,c,BSCF/LSM,2578.0,2.115,x: s; y: –,raster,0.0241,,2584,2.105
+B077,7,fig4,c,BSCF/LSM,3174.6,2.2625,x: s; y: –,raster,0.0494,"reading and measurement differ by 4.9 % of the axis range: read (3180, 2.283), measured (3175, 2.262)",3180,2.283
+B077,7,fig4,c,BSCF/LSM,4007.5,2.11,x: s; y: –,raster,0.0072,,4012,2.113
+B077,7,fig4,c,BSCF/LSM,4566.8,2.3075,x: s; y: –,raster,0.0012,,4571,2.308
+B077,7,fig4,c,BSCF/LSM,5312.6,2.125,x: s; y: –,raster,0.0005,,5317,2.125
+B077,7,fig4,c,BSCF/LSM,5971.4,2.3512,x: s; y: –,raster,0.0139,,5975,2.357
+B077,7,fig4,c,BSCF/LSM,6866.4,2.1513,x: s; y: –,raster,0.0030,,6870,2.15
+B077,7,fig4,c,BSCF/LSM,7450.6,2.3587,x: s; y: –,raster,0.0030,,7453,2.36
+B077,7,fig4,c,BSCF/LSM,7699.2,2.325,x: s; y: –,raster,0.0120,,7702,2.32
+B077,7,fig4,d,LBSCM,9.9611,2.1719,x: s; y: –,raster,0.0049,,25,2.174
+B077,7,fig4,d,LBSCM,520.23,2.0173,x: s; y: –,raster,0.0085,,534,2.021
+B077,7,fig4,d,LBSCM,1055.4,2.0836,x: s; y: –,raster,0.0014,,1068,2.083
+B077,7,fig4,d,LBSCM,1515.9,2.0134,x: s; y: –,raster,0.0079,,1528,2.01
+B077,7,fig4,d,LBSCM,2075.9,2.1485,x: s; y: –,raster,0.0012,,2087,2.148
+B077,7,fig4,d,LBSCM,2573.7,2.0472,x: s; y: –,raster,0.0374,"reading and measurement differ by 3.7 % of the axis range: read (2584, 2.031), measured (2574, 2.047)",2584,2.031
+B077,7,fig4,d,LBSCM,3258.2,2.1965,x: s; y: –,raster,0.0149,,3267,2.203
+B077,7,fig4,d,LBSCM,4005.0,2.0602,x: s; y: –,raster,0.0042,,4012,2.062
+B077,7,fig4,d,LBSCM,4565.0,2.2407,x: s; y: –,raster,0.0077,,4571,2.244
+B077,7,fig4,d,LBSCM,5311.8,2.0862,x: s; y: –,raster,0.0006,,5317,2.086
+B077,7,fig4,d,LBSCM,5971.4,2.29,x: s; y: –,raster,0.0022,,5975,2.291
+B077,7,fig4,d,LBSCM,6805.2,2.1108,x: s; y: –,raster,0.0042,,6807,2.109
+B077,7,fig4,d,LBSCM,7427.5,2.3043,x: s; y: –,raster,0.0039,,7429,2.306
+B077,7,fig4,d,LBSCM,7701.3,2.2874,x: s; y: –,raster,0.0013,,7702,2.288

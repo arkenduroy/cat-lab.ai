@@ -1,0 +1,74 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N031,6,fig4,a,TiO2 NT,395.05,1.0708,x: nm; y: –,vector,0.0230,,395,1.15
+N031,6,fig4,a,TiO2 NT,400.04,1.6537,x: nm; y: –,vector,0.0156,,400,1.6
+N031,6,fig4,a,TiO2 NT,405.03,2.2562,x: nm; y: –,vector,0.0163,,405,2.2
+N031,6,fig4,a,TiO2 NT,410.02,2.7184,x: nm; y: –,vector,0.0198,,410,2.65
+N031,6,fig4,a,TiO2 NT,415.01,2.8907,x: nm; y: –,vector,0.0172,,415,2.95
+N031,6,fig4,a,TiO2 NT,419.01,2.7741,x: nm; y: –,vector,0.0365,"reading and measurement differ by 3.7 % of the axis range: read (420, 2.9), measured (419, 2.774)",420,2.9
+N031,6,fig4,a,TiO2 NT,425,2.7,x: nm; y: –,reading,,not measured: no mark found at the reader's position,425,2.7
+N031,6,fig4,a,TiO2 NT,430,2.45,x: nm; y: –,reading,,not measured: no mark found at the reader's position,430,2.45
+N031,6,fig4,a,TiO2 NT,435,2.0,x: nm; y: –,reading,,not measured: no mark found at the reader's position,435,2.0
+N031,6,fig4,a,TiO2 NT,440,1.5,x: nm; y: –,reading,,not measured: no mark found at the reader's position,440,1.5
+N031,6,fig4,a,TiO2 NT,445,0.8,x: nm; y: –,reading,,not measured: no mark found at the reader's position,445,0.8
+N031,6,fig4,a,TiO2 NT,449.96,0.11024,x: nm; y: –,vector,0.0115,,450,0.15
+N031,6,fig4,a,TiO2 NP,395.05,0.64745,x: nm; y: –,vector,0.0009,,395,0.65
+N031,6,fig4,a,TiO2 NP,399.04,0.89817,x: nm; y: –,vector,0.0174,,400,0.85
+N031,6,fig4,a,TiO2 NP,404.03,1.2304,x: nm; y: –,vector,0.0233,,405,1.15
+N031,6,fig4,a,TiO2 NP,409.02,1.5048,x: nm; y: –,vector,0.0178,,410,1.45
+N031,6,fig4,a,TiO2 NP,415.01,1.6348,x: nm; y: –,vector,0.0043,,415,1.62
+N031,6,fig4,a,TiO2 NP,420.0,1.5337,x: nm; y: –,vector,0.0192,,420,1.6
+N031,6,fig4,a,TiO2 NP,423.99,1.3346,x: nm; y: –,vector,0.0335,"reading and measurement differ by 3.3 % of the axis range: read (425, 1.45), measured (424, 1.335)",425,1.45
+N031,6,fig4,a,TiO2 NP,430,1.25,x: nm; y: –,reading,,not measured: no mark found at the reader's position,430,1.25
+N031,6,fig4,a,TiO2 NP,435,1.0,x: nm; y: –,reading,,not measured: no mark found at the reader's position,435,1.0
+N031,6,fig4,a,TiO2 NP,440,0.75,x: nm; y: –,reading,,not measured: no mark found at the reader's position,440,0.75
+N031,6,fig4,a,TiO2 NP,445,0.4,x: nm; y: –,reading,,not measured: no mark found at the reader's position,445,0.4
+N031,6,fig4,a,TiO2 NP,449.95,0.097548,x: nm; y: –,vector,0.0008,,450,0.1
+N031,6,fig4,a,TiO2 film,395.05,0.53191,x: nm; y: –,vector,0.0052,,395,0.55
+N031,6,fig4,a,TiO2 film,400.04,0.79599,x: nm; y: –,vector,0.0133,,400,0.75
+N031,6,fig4,a,TiO2 film,405.03,1.0683,x: nm; y: –,vector,0.0198,,405,1.0
+N031,6,fig4,a,TiO2 film,410.02,1.2767,x: nm; y: –,vector,0.0077,,410,1.25
+N031,6,fig4,a,TiO2 film,415.01,1.351,x: nm; y: –,vector,0.0055,,415,1.37
+N031,6,fig4,a,TiO2 film,420.0,1.2643,x: nm; y: –,vector,0.0190,,420,1.33
+N031,6,fig4,a,TiO2 film,423.99,1.0972,x: nm; y: –,vector,0.0298,,425,1.2
+N031,6,fig4,a,TiO2 film,430,1.0,x: nm; y: –,reading,,not measured: no mark found at the reader's position,430,1.0
+N031,6,fig4,a,TiO2 film,435,0.8,x: nm; y: –,reading,,not measured: no mark found at the reader's position,435,0.8
+N031,6,fig4,a,TiO2 film,440,0.55,x: nm; y: –,reading,,not measured: no mark found at the reader's position,440,0.55
+N031,6,fig4,a,TiO2 film,445,0.3,x: nm; y: –,reading,,not measured: no mark found at the reader's position,445,0.3
+N031,6,fig4,a,TiO2 film,449.95,0.059415,x: nm; y: –,vector,0.0027,,450,0.05
+N031,6,fig4,a,Initial,395.05,0.20947,x: nm; y: –,vector,0.0027,,395,0.2
+N031,6,fig4,a,Initial,400.04,0.099085,x: nm; y: –,vector,0.0061,,400,0.12
+N031,6,fig4,a,Initial,410.02,0.053684,x: nm; y: –,vector,0.0076,,410,0.08
+N031,6,fig4,a,Initial,420.01,0.050581,x: nm; y: –,vector,0.0056,,420,0.07
+N031,6,fig4,a,Initial,430.0,0.043329,x: nm; y: –,vector,0.0048,,430,0.06
+N031,6,fig4,a,Initial,439.98,0.025784,x: nm; y: –,vector,0.0041,,440,0.04
+N031,6,fig4,a,Initial,449.97,0.012387,x: nm; y: –,vector,0.0022,,450,0.02
+N031,6,fig4,b,TiO2 NT,1.3876,0.1225,x: s; y: mA,raster,0.0077,,0,0.12
+N031,6,fig4,b,TiO2 NT,30.322,0.10274,x: s; y: mA,raster,0.0019,,30,0.11
+N031,6,fig4,b,TiO2 NT,59.257,0.10274,x: s; y: mA,raster,0.0046,,59,0.12
+N031,6,fig4,b,TiO2 NT,61.065,3.1019,x: s; y: mA,raster,0.0005,,61,3.1
+N031,6,fig4,b,TiO2 NT,61.608,2.0034,x: s; y: mA,raster,0.0077,,63,2.0
+N031,6,fig4,b,TiO2 NT,66.491,1.3079,x: s; y: mA,raster,0.0027,,66,1.3
+N031,6,fig4,b,TiO2 NT,70.469,0.98786,x: s; y: mA,raster,0.0101,,70,0.95
+N031,6,fig4,b,TiO2 NT,80.235,0.62433,x: s; y: mA,raster,0.0065,,80,0.6
+N031,6,fig4,b,TiO2 NT,100.49,0.37144,x: s; y: mA,raster,0.0027,,100,0.37
+N031,6,fig4,b,TiO2 NT,120.38,0.29241,x: s; y: mA,raster,0.0033,,120,0.28
+N031,6,fig4,b,TiO2 NT,150.4,0.21338,x: s; y: mA,raster,0.0071,,150,0.24
+N031,6,fig4,b,TiO2 NT,178.61,0.20548,x: s; y: mA,raster,0.0077,,180,0.22
+N031,6,fig4,b,TiO2 NP,1.3876,0.24104,x: s; y: mA,raster,0.0157,,0,0.3
+N031,6,fig4,b,TiO2 NP,10.43,0.16991,x: s; y: mA,raster,0.0080,,10,0.2
+N031,6,fig4,b,TiO2 NP,58.895,0.15806,x: s; y: mA,raster,0.0059,,59,0.18
+N031,6,fig4,b,TiO2 NP,60.885,0.85747,x: s; y: mA,raster,0.0020,,61,0.85
+N031,6,fig4,b,TiO2 NP,64.32,0.65199,x: s; y: mA,raster,0.0272,,64,0.55
+N031,6,fig4,b,TiO2 NP,70.469,0.407,x: s; y: mA,raster,0.0026,,70,0.4
+N031,6,fig4,b,TiO2 NP,80.235,0.31217,x: s; y: mA,raster,0.0032,,80,0.3
+N031,6,fig4,b,TiO2 NP,100.49,0.27265,x: s; y: mA,raster,0.0034,,100,0.26
+N031,6,fig4,b,TiO2 NP,140.27,0.24894,x: s; y: mA,raster,0.0024,,140,0.24
+N031,6,fig4,b,TiO2 NP,178.61,0.23709,x: s; y: mA,raster,0.0077,,180,0.23
+N031,6,fig4,b,TiO2 film,1.3876,0.24104,x: s; y: mA,raster,0.0077,,0,0.25
+N031,6,fig4,b,TiO2 film,10.43,0.16991,x: s; y: mA,raster,0.0054,,10,0.19
+N031,6,fig4,b,TiO2 film,58.895,0.15806,x: s; y: mA,raster,0.0032,,59,0.17
+N031,6,fig4,b,TiO2 film,60.704,0.25685,x: s; y: mA,raster,0.0072,,62,0.25
+N031,6,fig4,b,TiO2 film,70.469,0.3912,x: s; y: mA,raster,0.0457,"reading and measurement differ by 4.6 % of the axis range: read (70, 0.22), measured (70.47, 0.3912)",70,0.22
+N031,6,fig4,b,TiO2 film,100.49,0.27265,x: s; y: mA,raster,0.0194,,100,0.2
+N031,6,fig4,b,TiO2 film,140.27,0.24894,x: s; y: mA,raster,0.0184,,140,0.18
+N031,6,fig4,b,TiO2 film,178.61,0.19362,x: s; y: mA,raster,0.0077,,180,0.17

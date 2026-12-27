@@ -1,0 +1,42 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B018,5,fig5,,1600 A cm-2,0.29751,0.16509,x: h; y: mol m-3,raster,0.0031,,0.27,0.162
+B018,5,fig5,,1600 A cm-2,0.59426,0.29441,x: h; y: mol m-3,raster,0.0024,,0.59,0.292
+B018,5,fig5,,1600 A cm-2,0.91477,0.41994,x: h; y: mol m-3,raster,0.0019,,0.91,0.418
+B018,5,fig5,,1600 A cm-2,1.22,0.51488,x: h; y: mol m-3,raster,0.0033,,1.17,0.513
+B018,5,fig5,,1600 A cm-2,1.5194,0.58246,x: h; y: mol m-3,raster,0.0015,,1.5,0.581
+B018,5,fig5,,1600 A cm-2,1.8196,0.64094,x: h; y: mol m-3,raster,0.0019,,1.8,0.639
+B018,5,fig5,,1600 A cm-2,3.6255,0.8571,x: h; y: mol m-3,raster,0.0021,,3.62,0.855
+B018,5,fig5,,1600 A cm-2,5.6683,0.86446,x: h; y: mol m-3,raster,0.0015,,5.66,0.863
+B018,5,fig5,,1600 A cm-2,7.229,0.87668,x: h; y: mol m-3,raster,0.0017,,7.22,0.875
+B018,5,fig5,,1600 A cm-2,9.6357,0.88018,x: h; y: mol m-3,raster,0.0012,,9.62,0.879
+B018,5,fig5,,950 A cm-2,0.53092,0.15686,x: h; y: mol m-3,raster,0.0014,hidden behind another marker (the reader's note),0.51,0.156
+B018,5,fig5,,950 A cm-2,0.98705,0.28646,x: h; y: mol m-3,raster,0.0015,,1.0,0.285
+B018,5,fig5,,950 A cm-2,1.5262,0.37969,x: h; y: mol m-3,raster,0.0017,,1.53,0.378
+B018,5,fig5,,950 A cm-2,2.0116,0.44317,x: h; y: mol m-3,raster,0.0012,,2.03,0.443
+B018,5,fig5,,950 A cm-2,2.5308,0.49424,x: h; y: mol m-3,raster,0.0006,,2.54,0.494
+B018,5,fig5,,950 A cm-2,3.0436,0.52384,x: h; y: mol m-3,raster,0.0004,,3.05,0.524
+B018,5,fig5,,950 A cm-2,4.5122,0.55168,x: h; y: mol m-3,raster,0.0013,,4.51,0.553
+B018,5,fig5,,950 A cm-2,5.9892,0.57662,x: h; y: mol m-3,raster,0.0026,,5.95,0.575
+B018,5,fig5,,950 A cm-2,9.0192,0.58068,x: h; y: mol m-3,raster,0.0003,,9.02,0.581
+B018,5,fig5,,950 A cm-2,15.008,0.59303,x: h; y: mol m-3,raster,0.0010,,15.0,0.592
+B018,5,fig5,,470 A cm-2,0.0,0.008,x: h; y: mol m-3,reading,,not measured: no mark found at the reader's position,0.0,0.008
+B018,5,fig5,,470 A cm-2,0.51,0.111,x: h; y: mol m-3,reading,,not measured: no mark found at the reader's position,0.51,0.111
+B018,5,fig5,,470 A cm-2,1.0,0.188,x: h; y: mol m-3,reading,,not measured: no mark found at the reader's position,1.0,0.188
+B018,5,fig5,,470 A cm-2,1.5,0.249,x: h; y: mol m-3,reading,,not measured: no mark found at the reader's position,1.5,0.249
+B018,5,fig5,,470 A cm-2,2.01,0.291,x: h; y: mol m-3,reading,,not measured: no mark found at the reader's position,2.01,0.291
+B018,5,fig5,,470 A cm-2,2.5,0.325,x: h; y: mol m-3,reading,,not measured: no mark found at the reader's position,2.5,0.325
+B018,5,fig5,,470 A cm-2,2.99,0.347,x: h; y: mol m-3,reading,,not measured: no mark found at the reader's position,2.99,0.347
+B018,5,fig5,,470 A cm-2,5.14,0.37781,x: h; y: mol m-3,raster,0.0411,"reading and measurement differ by 4.1 % of the axis range: read (4.51, 0.379), measured (5.14, 0.3778)",4.51,0.379
+B018,5,fig5,,470 A cm-2,5.95,0.398,x: h; y: mol m-3,reading,,not measured: no mark found at the reader's position,5.95,0.398
+B018,5,fig5,,470 A cm-2,9.02,0.397,x: h; y: mol m-3,reading,,not measured: no mark found at the reader's position,9.02,0.397
+B018,5,fig5,,470 A cm-2,15.0,0.406,x: h; y: mol m-3,reading,,not measured: no mark found at the reader's position,15.0,0.406
+B018,5,fig5,,230 A cm-2,0.015601,0.026845,x: h; y: mol m-3,raster,0.0018,,0.0,0.025
+B018,5,fig5,,230 A cm-2,1.0077,0.19096,x: h; y: mol m-3,raster,0.0060,hidden behind another marker (the reader's note),1.0,0.185
+B018,5,fig5,,230 A cm-2,1.4996,0.23979,x: h; y: mol m-3,raster,0.0038,,1.5,0.236
+B018,5,fig5,,230 A cm-2,1.9443,0.26616,x: h; y: mol m-3,raster,0.0062,,2.01,0.26
+B018,5,fig5,,230 A cm-2,2.492,0.2828,x: h; y: mol m-3,raster,0.0038,,2.5,0.279
+B018,5,fig5,,230 A cm-2,2.992,0.29967,x: h; y: mol m-3,raster,0.0027,,2.99,0.297
+B018,5,fig5,,230 A cm-2,4.5002,0.32273,x: h; y: mol m-3,raster,0.0037,,4.51,0.319
+B018,5,fig5,,230 A cm-2,5.9933,0.33178,x: h; y: mol m-3,raster,0.0048,,5.95,0.327
+B018,5,fig5,,230 A cm-2,9.0142,0.32567,x: h; y: mol m-3,raster,0.0037,,9.02,0.322
+B018,5,fig5,,230 A cm-2,15.004,0.33695,x: h; y: mol m-3,raster,0.0039,,15.0,0.333

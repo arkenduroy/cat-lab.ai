@@ -1,0 +1,70 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N011,5,fig2,a,purple diamond,6.4307,1.0836e-11,x: –; y: M,vector,0.0072,,6.43,1.12e-11
+N011,5,fig2,a,purple diamond,6.971,1.55e-11,x: –; y: M,vector,0.0055,,6.96,1.59e-11
+N011,5,fig2,a,purple diamond,7.6317,2.4016e-11,x: –; y: M,vector,0.0025,,7.63,2.43e-11
+N011,5,fig2,a,purple diamond,8.0422,2.5169e-11,x: –; y: M,vector,0.0044,,8.03,2.56e-11
+N011,5,fig2,a,purple diamond,8.6036,3.5318e-11,x: –; y: M,vector,0.0060,,8.62,3.59e-11
+N011,5,fig2,a,grey square,6.4299,7.6419e-13,x: –; y: M,vector,0.0002,,6.43,7.65e-13
+N011,5,fig2,a,grey square,6.9701,7.6208e-13,x: –; y: M,vector,0.0017,,6.97,7.56e-13
+N011,5,fig2,a,grey square,7.6308,7.4547e-13,x: –; y: M,vector,0.0003,,7.63,7.46e-13
+N011,5,fig2,a,grey square,8.0413,7.3731e-13,x: –; y: M,vector,0.0005,,8.04,7.37e-13
+N011,5,fig2,a,grey square,8.6027,7.2523e-13,x: –; y: M,vector,0.0011,,8.6,7.29e-13
+N011,5,fig2,b,green triangle down,0.5307,1.9878e-12,x: mM; y: M,vector,0.0094,,0.51,2.16e-12
+N011,5,fig2,b,green triangle down,1.0328,2.7003e-12,x: mM; y: M,vector,0.0069,,1.02,2.87e-12
+N011,5,fig2,b,green triangle down,2.55,5.2278e-12,x: mM; y: M,vector,0.0119,,2.51,5.81e-12
+N011,5,fig2,b,green triangle down,5.0714,1.0443e-11,x: mM; y: M,vector,0.0089,,5.05,1.13e-11
+N011,5,fig2,b,green triangle down,10.12,2.2705e-11,x: mM; y: M,vector,0.0166,,10.09,2.63e-11
+N011,5,fig2,b,red circle,0.53065,1.661e-12,x: mM; y: M,vector,0.0059,,0.51,1.75e-12
+N011,5,fig2,b,red circle,1.0329,9e-13,x: mM; y: M,vector,0.0030,,1.02,9.24e-13
+N011,5,fig2,b,red circle,2.55,1.8347e-13,x: mM; y: M,vector,0.0018,,2.53,1.82e-13
+N011,5,fig2,b,red circle,5.0714,1.4698e-13,x: mM; y: M,vector,0.0055,,5.05,1.4e-13
+N011,5,fig2,b,blue triangle up,0.5307,7.8382e-14,x: mM; y: M,vector,0.0062,,0.51,7.42e-14
+N011,5,fig2,b,blue triangle up,1.0328,6.6189e-14,x: mM; y: M,vector,0.0031,,1.02,6.44e-14
+N011,5,fig2,b,blue triangle up,2.55,5.924e-14,x: mM; y: M,vector,0.0054,,2.49,5.72e-14
+N011,5,fig2,b,blue triangle up,5.0714,5.1638e-14,x: mM; y: M,vector,0.0043,,5.05,4.97e-14
+N011,5,fig2,b,blue triangle up,10.12,4.3378e-14,x: mM; y: M,vector,0.0061,,10.09,4.11e-14
+N011,5,fig2,c,purple diamond,0.5047,2.2796e-10,x: mM; y: M,vector,0.0027,,0.5,2.35e-10
+N011,5,fig2,c,purple diamond,0.75558,2.5249e-10,x: mM; y: M,vector,0.0049,,0.75,2.68e-10
+N011,5,fig2,c,purple diamond,1.0065,3.6374e-10,x: mM; y: M,vector,0.0038,,1.0,3.81e-10
+N011,5,fig2,c,purple diamond,1.5084,4.4293e-10,x: mM; y: M,vector,0.0034,,1.51,4.62e-10
+N011,5,fig2,c,purple diamond,2.0102,4.9059e-10,x: mM; y: M,vector,0.0004,,2.01,4.93e-10
+N011,5,fig2,c,green triangle down,0.50439,2.5046e-12,x: mM; y: M,vector,0.0073,,0.5,2.29e-12
+N011,5,fig2,c,green triangle down,0.75526,2.3118e-12,x: mM; y: M,vector,0.0086,,0.76,2.08e-12
+N011,5,fig2,c,green triangle down,1.0062,1.7258e-12,x: mM; y: M,vector,0.0035,,1.0,1.72e-12
+N011,5,fig2,c,green triangle down,1.508,1.3273e-12,x: mM; y: M,vector,0.0056,,1.51,1.24e-12
+N011,5,fig2,c,green triangle down,2.0099,9.9086e-13,x: mM; y: M,vector,0.0077,,2.01,9.02e-13
+N011,5,fig2,c,red circle,0.50427,8.1702e-13,x: mM; y: M,vector,0.0024,,0.5,7.93e-13
+N011,5,fig2,c,red circle,0.75517,8.1702e-13,x: mM; y: M,vector,0.0028,,0.76,7.93e-13
+N011,5,fig2,c,red circle,1.0061,7.377e-13,x: mM; y: M,vector,0.0035,,1.0,7.44e-13
+N011,5,fig2,c,red circle,1.5079,7.3236e-13,x: mM; y: M,vector,0.0014,,1.51,7.2e-13
+N011,5,fig2,c,red circle,2.0098,7.165e-13,x: mM; y: M,vector,0.0031,,2.01,7.44e-13
+N011,5,fig2,c,blue triangle up,0.50439,4.6541e-14,x: mM; y: M,vector,0.0057,,0.5,4.99e-14
+N011,5,fig2,c,blue triangle up,0.75526,4.6541e-14,x: mM; y: M,vector,0.0057,,0.75,4.99e-14
+N011,5,fig2,c,blue triangle up,1.0062,4.0816e-14,x: mM; y: M,vector,0.0060,,1.0,4.39e-14
+N011,5,fig2,c,blue triangle up,1.508,3.9652e-14,x: mM; y: M,vector,0.0057,,1.51,4.25e-14
+N011,5,fig2,c,blue triangle up,2.0099,3.9371e-14,x: mM; y: M,vector,0.0037,,2.01,4.12e-14
+N011,5,fig2,d,purple diamond,0.45992,6.4604e-11,x: mM; y: M,vector,0.0058,,0.47,6.81e-11
+N011,5,fig2,d,purple diamond,0.71413,7.9973e-11,x: mM; y: M,vector,0.0068,,0.72,8.63e-11
+N011,5,fig2,d,purple diamond,0.92118,9.8354e-11,x: mM; y: M,vector,0.0067,,0.93,1.06e-10
+N011,5,fig2,d,purple diamond,1.3766,1.0727e-10,x: mM; y: M,vector,0.0093,,1.38,1.19e-10
+N011,5,fig2,d,purple diamond,1.8319,1.1238e-10,x: mM; y: M,vector,0.0109,,1.84,1.27e-10
+N011,5,fig2,d,green triangle down,0.4595,8.9526e-13,x: mM; y: M,vector,0.0099,,0.47,1e-12
+N011,5,fig2,d,green triangle down,0.71371,7.8342e-13,x: mM; y: M,vector,0.0060,,0.72,8.38e-13
+N011,5,fig2,d,green triangle down,0.92076,6.7205e-13,x: mM; y: M,vector,0.0053,,0.93,7.02e-13
+N011,5,fig2,d,green triangle down,1.3762,4.1028e-13,x: mM; y: M,vector,0.0048,,1.38,3.89e-13
+N011,5,fig2,d,green triangle down,1.8315,2.9193e-13,x: mM; y: M,vector,0.0123,,1.84,3.35e-13
+N011,5,fig2,d,red circle,0.45952,3.6385e-13,x: mM; y: M,vector,0.0060,,0.47,3.78e-13
+N011,5,fig2,d,red circle,0.7137,3.427e-13,x: mM; y: M,vector,0.0093,,0.73,3.56e-13
+N011,5,fig2,d,red circle,0.92075,3.2479e-13,x: mM; y: M,vector,0.0053,,0.93,3.35e-13
+N011,5,fig2,d,red circle,1.3761,3.205e-13,x: mM; y: M,vector,0.0040,,1.38,3.35e-13
+N011,5,fig2,d,red circle,1.8315,3.205e-13,x: mM; y: M,vector,0.0048,hidden behind another marker (the reader's note),1.84,3.35e-13
+N011,5,fig2,d,grey square,0.45952,1.3466e-13,x: mM; y: M,vector,0.0060,,0.47,1.34e-13
+N011,5,fig2,d,grey square,0.71371,1.3555e-13,x: mM; y: M,vector,0.0093,,0.73,1.34e-13
+N011,5,fig2,d,grey square,0.92075,1.3199e-13,x: mM; y: M,vector,0.0053,,0.93,1.34e-13
+N011,5,fig2,d,grey square,1.3761,1.3024e-13,x: mM; y: M,vector,0.0022,,1.38,1.3e-13
+N011,5,fig2,d,grey square,1.8315,1.2183e-13,x: mM; y: M,vector,0.0048,,1.84,1.23e-13
+N011,5,fig2,d,blue triangle up,0.45951,5.4363e-14,x: mM; y: M,vector,0.0060,,0.47,5.22e-14
+N011,5,fig2,d,blue triangle up,0.71371,5.0185e-14,x: mM; y: M,vector,0.0093,,0.73,4.64e-14
+N011,5,fig2,d,blue triangle up,0.92076,4.7574e-14,x: mM; y: M,vector,0.0053,,0.93,4.64e-14
+N011,5,fig2,d,blue triangle up,1.3762,4.5405e-14,x: mM; y: M,vector,0.0087,,1.38,4.12e-14
+N011,5,fig2,d,blue triangle up,1.8315,4.1908e-14,x: mM; y: M,vector,0.0048,,1.84,4.12e-14

@@ -1,0 +1,16 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B042,6,fig11,,pH 11,-2.0978,0.42078,x: min; y: %,raster,0.0323,"reading and measurement differ by 3.2 % of the axis range: read (0, 0), measured (-2.098, 0.4208)",0,0
+B042,6,fig11,,pH 11,15.003,22.0,x: min; y: %,raster,0.0001,,15,22
+B042,6,fig11,,pH 11,29.922,34.972,x: min; y: %,raster,0.0012,,30,35
+B042,6,fig11,,pH 11,45.018,61.026,x: min; y: %,raster,0.0003,,45,61
+B042,6,fig11,,pH 11,59.929,74.961,x: min; y: %,raster,0.0011,,60,75
+B042,6,fig11,,pH 7,-2.1061,0.41631,x: min; y: %,raster,0.0324,"reading and measurement differ by 3.2 % of the axis range: read (0, 0), measured (-2.106, 0.4163)",0,0
+B042,6,fig11,,pH 7,14.996,15.156,x: min; y: %,raster,0.0018,,15,15
+B042,6,fig11,,pH 7,29.946,30.166,x: min; y: %,raster,0.0020,,30,30
+B042,6,fig11,,pH 7,44.973,43.148,x: min; y: %,raster,0.0017,,45,43
+B042,6,fig11,,pH 7,59.846,53.154,x: min; y: %,raster,0.0024,,60,53
+B042,6,fig11,,pH 3,-2.0978,0.42078,x: min; y: %,raster,0.0323,"reading and measurement differ by 3.2 % of the axis range: read (0, 0), measured (-2.098, 0.4208)",0,0
+B042,6,fig11,,pH 3,14.983,11.962,x: min; y: %,raster,0.0004,,15,12
+B042,6,fig11,,pH 3,30.021,22.018,x: min; y: %,raster,0.0003,,30,22
+B042,6,fig11,,pH 3,44.998,29.011,x: min; y: %,raster,0.0001,,45,29
+B042,6,fig11,,pH 3,59.872,34.948,x: min; y: %,raster,0.0020,,60,35

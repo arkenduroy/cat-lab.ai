@@ -1,0 +1,41 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B061,3,fig5,inset,30 mA/cm2,29.912,0.2977,x: min; y: –,raster,0.0057,,30,0.3
+B061,3,fig5,inset,30 mA/cm2,61.133,0.21963,x: min; y: –,raster,0.0028,,60,0.22
+B061,3,fig5,inset,30 mA/cm2,119.47,0.12966,x: min; y: –,raster,0.0013,,120,0.13
+B061,3,fig5,inset,30 mA/cm2,180.16,0.11009,x: min; y: –,raster,0.0004,,180,0.11
+B061,3,fig5,inset,30 mA/cm2,241.59,0.088319,x: min; y: –,raster,0.0042,,240,0.09
+B061,3,fig5,inset,30 mA/cm2,299.98,0.075221,x: min; y: –,raster,0.0119,,300,0.08
+B061,3,fig5,inset,50 mA/cm2,30.071,0.18773,x: min; y: –,raster,0.0068,,30,0.185
+B061,3,fig5,inset,50 mA/cm2,53.952,0.15505,x: min; y: –,raster,0.0224,,45,0.16
+B061,3,fig5,inset,50 mA/cm2,60,0.15,x: min; y: –,reading,,not measured: no mark found at the reader's position,60,0.15
+B061,3,fig5,inset,50 mA/cm2,119.63,0.090186,x: min; y: –,raster,0.0009,,120,0.09
+B061,3,fig5,inset,50 mA/cm2,179.74,0.066911,x: min; y: –,raster,0.0048,,180,0.065
+B061,3,fig5,inset,50 mA/cm2,242.03,0.066777,x: min; y: –,raster,0.0051,,240,0.065
+B061,3,fig5,inset,50 mA/cm2,299.98,0.05314,x: min; y: –,raster,0.0078,,300,0.05
+B061,3,fig5,inset,100 mA/cm2,30,0.06,x: min; y: –,reading,,not measured: no mark found at the reader's position,30,0.06
+B061,3,fig5,inset,100 mA/cm2,45.323,0.054111,x: min; y: –,raster,0.0022,,45,0.055
+B061,3,fig5,inset,100 mA/cm2,60,0.05,x: min; y: –,reading,,not measured: no mark found at the reader's position,60,0.05
+B061,3,fig5,inset,100 mA/cm2,119.63,0.032891,x: min; y: –,raster,0.0053,,120,0.035
+B061,3,fig5,inset,100 mA/cm2,186.48,0.01465,x: min; y: –,raster,0.0259,,180,0.025
+B061,3,fig5,inset,100 mA/cm2,238.67,0.012974,x: min; y: –,raster,0.0176,,240,0.02
+B061,3,fig5,inset,100 mA/cm2,295.81,0.016563,x: min; y: –,raster,0.0105,,300,0.013
+B061,3,fig5,,30 mA/cm2,29.833,0.69923,x: min; y: –,raster,0.0008,,30,0.7
+B061,3,fig5,,30 mA/cm2,59.925,0.52272,x: min; y: –,raster,0.0027,,60,0.52
+B061,3,fig5,,30 mA/cm2,119.97,0.39733,x: min; y: –,raster,0.0027,,120,0.4
+B061,3,fig5,,30 mA/cm2,179.92,0.27326,x: min; y: –,raster,0.0033,,180,0.27
+B061,3,fig5,,30 mA/cm2,240.25,0.21162,x: min; y: –,raster,0.0016,,240,0.21
+B061,3,fig5,,30 mA/cm2,300.2,0.12832,x: min; y: –,raster,0.0017,,300,0.13
+B061,3,fig5,,50 mA/cm2,29.185,0.65128,x: min; y: –,raster,0.0020,,30,0.65
+B061,3,fig5,,50 mA/cm2,44.677,0.55283,x: min; y: –,raster,0.0028,,45,0.55
+B061,3,fig5,,50 mA/cm2,59.302,0.45207,x: min; y: –,raster,0.0021,,60,0.45
+B061,3,fig5,,50 mA/cm2,119.71,0.33047,x: min; y: –,raster,0.0007,,120,0.33
+B061,3,fig5,,50 mA/cm2,179.32,0.21875,x: min; y: –,raster,0.0017,,180,0.22
+B061,3,fig5,,50 mA/cm2,239.86,0.09491,x: min; y: –,raster,0.0049,,240,0.09
+B061,3,fig5,,50 mA/cm2,299.55,0.044537,x: min; y: –,raster,0.0011,,300,0.045
+B061,3,fig5,,100 mA/cm2,29.904,0.82403,x: min; y: –,raster,0.0060,,30,0.83
+B061,3,fig5,,100 mA/cm2,45.062,0.65951,x: min; y: –,raster,0.0005,,45,0.66
+B061,3,fig5,,100 mA/cm2,59.991,0.59782,x: min; y: –,raster,0.0022,,60,0.6
+B061,3,fig5,,100 mA/cm2,120.17,0.48695,x: min; y: –,raster,0.0031,,120,0.49
+B061,3,fig5,,100 mA/cm2,179.42,0.39396,x: min; y: –,raster,0.0061,,180,0.4
+B061,3,fig5,,100 mA/cm2,240.28,0.32511,x: min; y: –,raster,0.0049,,240,0.33
+B061,3,fig5,,100 mA/cm2,299.54,0.28577,x: min; y: –,raster,0.0042,,300,0.29

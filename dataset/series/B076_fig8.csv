@@ -1,0 +1,124 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B076,7,fig8,a,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,-0.0037915,-0.868,x: min; y: uA cm-2,raster,0.0014,,0.0,0.0
+B076,7,fig8,a,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,4.6897,0.045745,x: min; y: uA cm-2,raster,0.0001,,4.69,0.0
+B076,7,fig8,a,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,4.7273,0.045745,x: min; y: uA cm-2,raster,0.0177,,5.01,0.0
+B076,7,fig8,a,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,5.03,600.0,x: min; y: uA cm-2,reading,,not measured: no mark found at the reader's position,5.03,600.0
+B076,7,fig8,a,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,5.0277,516.31,x: min; y: uA cm-2,raster,0.0039,,5.09,515.2
+B076,7,fig8,a,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,5.1779,482.5,x: min; y: uA cm-2,raster,0.0013,,5.18,483.3
+B076,7,fig8,a,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,5.4407,466.97,x: min; y: uA cm-2,raster,0.0042,,5.44,469.6
+B076,7,fig8,a,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,6.1917,453.72,x: min; y: uA cm-2,raster,0.0035,,6.19,455.9
+B076,7,fig8,a,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,8.0691,435.9,x: min; y: uA cm-2,raster,0.0029,,8.07,437.7
+B076,7,fig8,a,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,9.9465,420.83,x: min; y: uA cm-2,raster,0.0022,,9.95,422.2
+B076,7,fig8,a,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,11.824,407.12,x: min; y: uA cm-2,raster,0.0050,,11.83,404.0
+B076,7,fig8,a,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,14.997,383.82,x: min; y: uA cm-2,raster,0.0013,,15.0,383.0
+B076,7,fig8,a,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,0.0,0.0,x: min; y: uA cm-2,reading,,not measured: no mark found at the reader's position,0.0,0.0
+B076,7,fig8,a,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,4.69,0.0,x: min; y: uA cm-2,reading,,not measured: no mark found at the reader's position,4.69,0.0
+B076,7,fig8,a,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,5.01,0.0,x: min; y: uA cm-2,reading,,not measured: no mark found at the reader's position,5.01,0.0
+B076,7,fig8,a,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,5.03,296.4,x: min; y: uA cm-2,reading,,not measured: no mark found at the reader's position,5.03,296.4
+B076,7,fig8,a,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,5.1591,207.92,x: min; y: uA cm-2,raster,0.0174,,5.16,218.8
+B076,7,fig8,a,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,5.4407,201.98,x: min; y: uA cm-2,raster,0.0051,,5.44,205.2
+B076,7,fig8,a,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,6.1917,195.13,x: min; y: uA cm-2,raster,0.0014,,6.19,196.0
+B076,7,fig8,a,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,8.0691,181.88,x: min; y: uA cm-2,raster,0.0051,,8.07,185.1
+B076,7,fig8,a,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,9.9465,172.29,x: min; y: uA cm-2,raster,0.0016,,9.95,173.3
+B076,7,fig8,a,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,11.824,165.43,x: min; y: uA cm-2,raster,0.0021,,11.83,164.1
+B076,7,fig8,a,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,14.997,154.93,x: min; y: uA cm-2,raster,0.0013,,15.0,154.1
+B076,7,fig8,a,GC/Sibunit,-0.41682,0.045745,x: min; y: uA cm-2,raster,0.0261,,0.0,0.0
+B076,7,fig8,a,GC/Sibunit,4.69,0.0,x: min; y: uA cm-2,reading,,not measured: no mark found at the reader's position,4.69,0.0
+B076,7,fig8,a,GC/Sibunit,5.01,86.6,x: min; y: uA cm-2,reading,,not measured: no mark found at the reader's position,5.01,86.6
+B076,7,fig8,a,GC/Sibunit,5.1591,55.784,x: min; y: uA cm-2,raster,0.0056,,5.16,59.3
+B076,7,fig8,a,GC/Sibunit,5.4407,52.129,x: min; y: uA cm-2,raster,0.0027,,5.44,53.8
+B076,7,fig8,a,GC/Sibunit,6.1917,48.474,x: min; y: uA cm-2,raster,0.0012,,6.19,49.2
+B076,7,fig8,a,GC/Sibunit,9.9465,42.535,x: min; y: uA cm-2,raster,0.0035,,9.95,44.7
+B076,7,fig8,a,GC/Sibunit,14.997,39.337,x: min; y: uA cm-2,raster,0.0002,,15.0,39.2
+B076,7,fig8,a,GC,0.0,0.0,x: min; y: uA cm-2,reading,,not measured: no mark found at the reader's position,0.0,0.0
+B076,7,fig8,a,GC,4.69,0.0,x: min; y: uA cm-2,reading,,not measured: no mark found at the reader's position,4.69,0.0
+B076,7,fig8,a,GC,5.084,37.052,x: min; y: uA cm-2,raster,0.0154,,5.16,27.4
+B076,7,fig8,a,GC,6.1166,27.001,x: min; y: uA cm-2,raster,0.0046,,6.19,27.4
+B076,7,fig8,a,GC,10.247,22.889,x: min; y: uA cm-2,raster,0.0186,,9.95,22.8
+B076,7,fig8,a,GC,14.997,20.605,x: min; y: uA cm-2,raster,0.0006,,15.0,21.0
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,-0.0037915,-7.2218,x: min; y: uA cm-2,raster,0.0138,,0.0,-8.0
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,0.18395,-4.5842,x: min; y: uA cm-2,raster,0.0038,,0.19,-4.8
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,0.55943,-3.1417,x: min; y: uA cm-2,raster,0.0007,,0.56,-3.1
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,2.4368,-1.1222,x: min; y: uA cm-2,raster,0.0067,,2.44,-1.5
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,4.8775,-0.0094194,x: min; y: uA cm-2,raster,0.0002,,4.88,0.0
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,5.0465,-30.508,x: min; y: uA cm-2,raster,0.0105,,5.07,-31.1
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,5.4407,-52.516,x: min; y: uA cm-2,raster,0.0033,,5.44,-52.7
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,6.1917,-52.475,x: min; y: uA cm-2,raster,0.0066,,6.19,-52.1
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,6.9426,-51.032,x: min; y: uA cm-2,raster,0.0023,,6.95,-50.9
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,8.0691,-49.013,x: min; y: uA cm-2,raster,0.0051,,8.07,-49.3
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,9.0078,-47.24,x: min; y: uA cm-2,raster,0.0149,,9.01,-46.4
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,9.9465,-44.314,x: min; y: uA cm-2,raster,0.0144,,9.95,-43.5
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,10.885,-43.943,x: min; y: uA cm-2,raster,0.0291,,10.89,-42.3
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,11.824,-41.512,x: min; y: uA cm-2,raster,0.0091,,11.83,-41.0
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,12.763,-38.709,x: min; y: uA cm-2,raster,0.0250,,12.77,-37.3
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,13.701,-37.39,x: min; y: uA cm-2,raster,0.0122,,13.7,-36.7
+B076,7,fig8,b,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,14.997,-37.638,x: min; y: uA cm-2,raster,0.0007,,15.0,-37.6
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,0.0055956,-28.777,x: min; y: uA cm-2,raster,0.0004,,0.0,-28.8
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,0.043144,-19.957,x: min; y: uA cm-2,raster,0.0029,,0.09,-20.0
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,0.27782,-8.417,x: min; y: uA cm-2,raster,0.0280,,0.28,-10.0
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,0.93492,-3.9659,x: min; y: uA cm-2,raster,0.0183,,0.94,-5.0
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,2.8123,-1.2458,x: min; y: uA cm-2,raster,0.0134,,2.82,-2.0
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,4.8775,-0.33913,x: min; y: uA cm-2,raster,0.0060,,4.88,0.0
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,5.0465,-16.907,x: min; y: uA cm-2,raster,0.0391,"reading and measurement differ by 3.9 % of the axis range: read (5.07, -14.7), measured (5.046, -16.91)",5.07,-14.7
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,5.253,-21.935,x: min; y: uA cm-2,raster,0.0272,,5.26,-20.4
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,6.0039,-22.966,x: min; y: uA cm-2,raster,0.0024,,6.01,-23.1
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,8.0691,-21.688,x: min; y: uA cm-2,raster,0.0073,,8.07,-22.1
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,9.9465,-20.575,x: min; y: uA cm-2,raster,0.0164,,9.95,-21.5
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,11.824,-19.627,x: min; y: uA cm-2,raster,0.0066,,11.83,-20.0
+B076,7,fig8,b,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,14.997,-18.061,x: min; y: uA cm-2,raster,0.0007,,15.0,-18.1
+B076,7,fig8,b,GC/Sibunit,-0.0037915,-1.9465,x: min; y: uA cm-2,raster,0.0187,,0.0,-3.0
+B076,7,fig8,b,GC/Sibunit,0.18395,-0.38034,x: min; y: uA cm-2,raster,0.0057,,0.19,-0.7
+B076,7,fig8,b,GC/Sibunit,0.55943,-0.2567,x: min; y: uA cm-2,raster,0.0008,,0.56,-0.3
+B076,7,fig8,b,GC/Sibunit,4.8775,0.15544,x: min; y: uA cm-2,raster,0.0028,,4.88,0.0
+B076,7,fig8,b,GC/Sibunit,5.4407,-3.1417,x: min; y: uA cm-2,raster,0.0028,,5.44,-3.3
+B076,7,fig8,b,GC/Sibunit,6.1917,-3.6362,x: min; y: uA cm-2,raster,0.0006,,6.19,-3.6
+B076,7,fig8,b,GC/Sibunit,9.9465,-3.5126,x: min; y: uA cm-2,raster,0.0015,,9.95,-3.6
+B076,7,fig8,b,GC/Sibunit,14.997,-3.389,x: min; y: uA cm-2,raster,0.0020,,15.0,-3.5
+B076,7,fig8,b,GC,-0.0037915,-2.8944,x: min; y: uA cm-2,raster,0.0019,,0.0,-3.0
+B076,7,fig8,b,GC,0.56,-0.3,x: min; y: uA cm-2,reading,,not measured: no mark found at the reader's position,0.56,-0.3
+B076,7,fig8,b,GC,4.88,0.0,x: min; y: uA cm-2,reading,,not measured: no mark found at the reader's position,4.88,0.0
+B076,7,fig8,b,GC,5.497,-1.6992,x: min; y: uA cm-2,raster,0.0036,,5.44,-1.7
+B076,7,fig8,b,GC,6.0978,-1.9465,x: min; y: uA cm-2,raster,0.0058,,6.19,-2.1
+B076,7,fig8,b,GC,9.9465,-1.9053,x: min; y: uA cm-2,raster,0.0034,,9.95,-2.1
+B076,7,fig8,b,GC,14.696,-1.8228,x: min; y: uA cm-2,raster,0.0190,,15.0,-1.9
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,0.0,0.0,x: min; y: %,reading,,not measured: no mark found at the reader's position,0.0,0.0
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,4.9338,0.90191,x: min; y: %,raster,0.0086,,4.94,0.0
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,5.0558,78.647,x: min; y: %,raster,0.0024,,5.07,78.4
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,5.0934,84.775,x: min; y: %,raster,0.0042,,5.16,84.5
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,5.4407,91.975,x: min; y: %,raster,0.0274,,5.44,89.1
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,5.8162,93.89,x: min; y: %,raster,0.0047,,5.82,93.4
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,6.1917,94.349,x: min; y: %,raster,0.0005,,6.19,94.3
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,6.9426,93.43,x: min; y: %,raster,0.0054,,6.95,94.0
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,8.0691,91.898,x: min; y: %,raster,0.0047,,8.07,91.4
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,9.0078,90.213,x: min; y: %,raster,0.0173,,9.01,88.4
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,9.9465,85.924,x: min; y: %,raster,0.0017,,9.95,86.1
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,10.885,87.073,x: min; y: %,raster,0.0312,"reading and measurement differ by 3.1 % of the axis range: read (10.89, 83.8), measured (10.89, 87.07) — the reader's own position agrees with …",10.89,83.8
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,11.824,83.319,x: min; y: %,raster,0.0030,,11.83,83.0
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,12.763,79.413,x: min; y: %,raster,0.0046,,12.77,79.9
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,13.701,77.651,x: min; y: %,raster,0.0005,,13.7,77.6
+B076,7,fig8,c,GC/La0.75Sr0.25Mn0.5Co0.5O3/Sibunit,14.997,79.872,x: min; y: %,raster,0.0003,,15.0,79.9
+B076,7,fig8,c,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,0.0,0.0,x: min; y: %,reading,,not measured: no mark found at the reader's position,0.0,0.0
+B076,7,fig8,c,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,4.94,0.0,x: min; y: %,reading,,not measured: no mark found at the reader's position,4.94,0.0
+B076,7,fig8,c,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,5.084,75.43,x: min; y: %,raster,0.0441,"reading and measurement differ by 4.4 % of the axis range: read (5.07, 70.8), measured (5.084, 75.43)",5.07,70.8
+B076,7,fig8,c,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,5.4407,90.902,x: min; y: %,raster,0.0124,,5.44,92.2
+B076,7,fig8,c,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,6.1917,96.187,x: min; y: %,raster,0.0018,,6.19,96.0
+B076,7,fig8,c,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,7.1304,96.57,x: min; y: %,raster,0.0060,,7.13,97.2
+B076,7,fig8,c,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,9.9465,97.107,x: min; y: %,raster,0.0002,,9.95,97.1
+B076,7,fig8,c,GC/La0.5Sr0.5Mn0.5Co0.5O3/Sibunit,14.997,95.115,x: min; y: %,raster,0.0020,,15.0,94.9
+B076,7,fig8,c,GC/Sibunit,-0.0037915,-1.396,x: min; y: %,raster,0.0133,,0.0,0.0
+B076,7,fig8,c,GC/Sibunit,4.9338,-4.23,x: min; y: %,raster,0.0403,"reading and measurement differ by 4.0 % of the axis range: read (4.94, 0), measured (4.934, -4.23)",4.94,0.0
+B076,7,fig8,c,GC/Sibunit,5.0652,28.553,x: min; y: %,raster,0.0376,"reading and measurement differ by 3.8 % of the axis range: read (5.07, 32.5), measured (5.065, 28.55)",5.07,32.5
+B076,7,fig8,c,GC/Sibunit,5.4407,49.234,x: min; y: %,raster,0.0301,"reading and measurement differ by 3.0 % of the axis range: read (5.44, 52.4), measured (5.441, 49.23)",5.44,52.4
+B076,7,fig8,c,GC/Sibunit,6.1917,59.804,x: min; y: %,raster,0.0314,"reading and measurement differ by 3.1 % of the axis range: read (6.19, 63.1), measured (6.192, 59.8)",6.19,63.1
+B076,7,fig8,c,GC/Sibunit,7.1304,65.166,x: min; y: %,raster,0.0213,,7.13,67.4
+B076,7,fig8,c,GC/Sibunit,8.0691,66.085,x: min; y: %,raster,0.0268,,8.07,68.9
+B076,7,fig8,c,GC/Sibunit,9.9465,68.153,x: min; y: %,raster,0.0033,,9.95,68.5
+B076,7,fig8,c,GC/Sibunit,14.828,69.455,x: min; y: %,raster,0.0108,,15.0,69.2
+B076,7,fig8,c,GC,0.0,0.0,x: min; y: %,reading,,not measured: no mark found at the reader's position,0.0,0.0
+B076,7,fig8,c,GC,4.94,0.0,x: min; y: %,reading,,not measured: no mark found at the reader's position,4.94,0.0
+B076,7,fig8,c,GC,5.0652,32.383,x: min; y: %,raster,0.0011,,5.07,32.5
+B076,7,fig8,c,GC,5.4407,51.838,x: min; y: %,raster,0.0053,,5.44,52.4
+B076,7,fig8,c,GC,6.1917,60.417,x: min; y: %,raster,0.0227,,6.19,62.8
+B076,7,fig8,c,GC,8.0691,67.004,x: min; y: %,raster,0.0181,,8.07,68.9
+B076,7,fig8,c,GC,11.824,70.681,x: min; y: %,raster,0.0011,,11.83,70.8
+B076,7,fig8,c,GC,14.978,73.438,x: min; y: %,raster,0.0137,,15.0,72.0

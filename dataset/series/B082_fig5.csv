@@ -1,0 +1,6 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B082,7,fig5,,DMPO-OH vs HTA,0.033274,0.10908,x: –; y: –,raster,0.0131,,0.034,0.096
+B082,7,fig5,,DMPO-OH vs HTA,0.19668,0.2308,x: –; y: –,raster,0.0182,,0.197,0.249
+B082,7,fig5,,DMPO-OH vs HTA,0.42206,0.44912,x: –; y: –,raster,0.0169,,0.422,0.466
+B082,7,fig5,,DMPO-OH vs HTA,0.60048,0.74666,x: –; y: –,raster,0.0163,,0.6,0.763
+B082,7,fig5,,DMPO-OH vs HTA,0.9517,0.93407,x: –; y: –,raster,0.0151,,0.951,0.919

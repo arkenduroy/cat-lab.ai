@@ -1,0 +1,10 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B097,7,fig8,,"Holding time 2 min, 0.1 M HClO4",0.046617,1.2,x: mA; y: V_RHE,raster,0.0002,,0.0466,1.2
+B097,7,fig8,,"Holding time 2 min, 0.1 M HClO4",0.04765,1.2996,x: mA; y: V_RHE,raster,0.0010,,0.0476,1.3
+B097,7,fig8,,"Holding time 2 min, 0.1 M HClO4",0.055992,1.3993,x: mA; y: V_RHE,raster,0.0008,,0.056,1.399
+B097,7,fig8,,"Holding time 2 min, 0.1 M HClO4",0.056946,1.4193,x: mA; y: V_RHE,raster,0.0018,,0.057,1.42
+B097,7,fig8,,"Holding time 2 min, 0.1 M HClO4",0.070601,1.4388,x: mA; y: V_RHE,raster,0.0007,,0.0705,1.439
+B097,7,fig8,,"Holding time 2 min, 0.1 M HClO4",0.097071,1.458,x: mA; y: V_RHE,raster,0.0026,,0.0971,1.457
+B097,7,fig8,,"Holding time 2 min, 0.1 M HClO4",0.13862,1.4763,x: mA; y: V_RHE,raster,0.0007,,0.1387,1.476
+B097,7,fig8,,"Holding time 2 min, 0.1 M HClO4",0.18571,1.4942,x: mA; y: V_RHE,raster,0.0006,,0.1858,1.494
+B097,7,fig8,,"Holding time 2 min, 0.1 M HClO4",0.23535,1.511,x: mA; y: V_RHE,raster,0.0003,,0.2352,1.511

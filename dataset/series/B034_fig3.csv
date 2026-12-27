@@ -1,0 +1,12 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B034,3,fig3,,Pt,0.0020388,98.505,x: mol; y: %,raster,0.0125,,0,100
+B034,3,fig3,,Pt,0.024822,75.744,x: mol; y: %,raster,0.0021,,0.024,76
+B034,3,fig3,,Pt,0.055345,39.455,x: mol; y: %,raster,0.0045,,0.054,40
+B034,3,fig3,,Pt,0.10818,11.361,x: mol; y: %,raster,0.0053,,0.109,12
+B034,3,fig3,,SnO2,0.0019332,98.901,x: mol; y: %,raster,0.0092,hidden behind another marker (the reader's note),0,100
+B034,3,fig3,,SnO2,0.038717,86.896,x: mol; y: %,raster,0.0018,,0.038,87
+B034,3,fig3,,SnO2,0.065972,86.796,x: mol; y: %,raster,0.0024,,0.065,87
+B034,3,fig3,,SnO2,0.11982,78.439,x: mol; y: %,raster,0.0047,,0.12,79
+B034,3,fig3,,SnO2,0.1302,82.423,x: mol; y: %,raster,0.0048,,0.13,83
+B034,3,fig3,,SnO2,0.23989,54.399,x: mol; y: %,raster,0.0033,,0.24,54
+B034,3,fig3,,SnO2,0.34862,40.144,x: mol; y: %,raster,0.0071,,0.35,41

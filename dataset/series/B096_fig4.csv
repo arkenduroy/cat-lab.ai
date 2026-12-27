@@ -1,0 +1,165 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B096,6,fig4,a,0 degradation cycles,0.04294,238300.0,x: nm-1; y: counts s-1,raster,0.0052,,0.0419,256000.0
+B096,6,fig4,a,0 degradation cycles,0.0693,39400.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0693,39400.0
+B096,6,fig4,a,0 degradation cycles,0.0967,14400.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0967,14400.0
+B096,6,fig4,a,0 degradation cycles,0.12766,6871.4,x: nm-1; y: counts s-1,raster,0.0088,,0.126,6090.0
+B096,6,fig4,a,0 degradation cycles,0.19338,1845.1,x: nm-1; y: counts s-1,raster,0.0126,,0.177,1720.0
+B096,6,fig4,a,0 degradation cycles,0.265,487.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.265,487.0
+B096,6,fig4,a,0 degradation cycles,0.42466,195.23,x: nm-1; y: counts s-1,raster,0.0096,,0.397,177.0
+B096,6,fig4,a,0 degradation cycles,0.63311,75.175,x: nm-1; y: counts s-1,raster,0.0091,,0.594,73.2
+B096,6,fig4,a,0 degradation cycles,1.0297,34.072,x: nm-1; y: counts s-1,raster,0.0066,,0.983,34.3
+B096,6,fig4,a,0 degradation cycles,1.702,14.279,x: nm-1; y: counts s-1,raster,0.0087,,1.63,16.1
+B096,6,fig4,a,0 degradation cycles,2.9858,10.516,x: nm-1; y: counts s-1,raster,0.0058,,2.98,9.71
+B096,6,fig4,a,0 degradation cycles,4.94,7.54,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,4.94,7.54
+B096,6,fig4,a,0 degradation cycles,8.17,6.65,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,8.17,6.65
+B096,6,fig4,a,50 degradation cycles,0.0419,256000.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0419,256000.0
+B096,6,fig4,a,50 degradation cycles,0.0693,39400.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0693,39400.0
+B096,6,fig4,a,50 degradation cycles,0.0967,14400.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0967,14400.0
+B096,6,fig4,a,50 degradation cycles,0.126,6090.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.126,6090.0
+B096,6,fig4,a,50 degradation cycles,0.177,1720.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.177,1720.0
+B096,6,fig4,a,50 degradation cycles,0.265,487.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.265,487.0
+B096,6,fig4,a,50 degradation cycles,0.397,177.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.397,177.0
+B096,6,fig4,a,50 degradation cycles,0.594,73.2,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.594,73.2
+B096,6,fig4,a,50 degradation cycles,0.983,34.3,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.983,34.3
+B096,6,fig4,a,50 degradation cycles,1.63,16.1,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,1.63,16.1
+B096,6,fig4,a,50 degradation cycles,2.98,9.71,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,2.98,9.71
+B096,6,fig4,a,50 degradation cycles,4.94,7.54,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,4.94,7.54
+B096,6,fig4,a,50 degradation cycles,8.17,6.65,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,8.17,6.65
+B096,6,fig4,a,100 degradation cycles,0.0419,256000.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0419,256000.0
+B096,6,fig4,a,100 degradation cycles,0.0693,39400.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0693,39400.0
+B096,6,fig4,a,100 degradation cycles,0.099672,14890.0,x: nm-1; y: counts s-1,raster,0.0043,,0.0967,14400.0
+B096,6,fig4,a,100 degradation cycles,0.13342,5759.6,x: nm-1; y: counts s-1,raster,0.0082,,0.126,6090.0
+B096,6,fig4,a,100 degradation cycles,0.19202,1765.6,x: nm-1; y: counts s-1,raster,0.0116,,0.177,1720.0
+B096,6,fig4,a,100 degradation cycles,0.28385,556.3,x: nm-1; y: counts s-1,raster,0.0098,,0.265,487.0
+B096,6,fig4,a,100 degradation cycles,0.41685,190.08,x: nm-1; y: counts s-1,raster,0.0070,,0.397,177.0
+B096,6,fig4,a,100 degradation cycles,0.61144,79.143,x: nm-1; y: counts s-1,raster,0.0057,,0.594,73.2
+B096,6,fig4,a,100 degradation cycles,0.92182,39.027,x: nm-1; y: counts s-1,raster,0.0094,,0.983,34.3
+B096,6,fig4,a,100 degradation cycles,1.6772,16.971,x: nm-1; y: counts s-1,raster,0.0041,,1.63,16.1
+B096,6,fig4,a,100 degradation cycles,2.9699,11.273,x: nm-1; y: counts s-1,raster,0.0108,,2.98,9.71
+B096,6,fig4,a,100 degradation cycles,4.8356,8.1531,x: nm-1; y: counts s-1,raster,0.0057,,4.94,7.54
+B096,6,fig4,a,100 degradation cycles,8.17,6.65,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,8.17,6.65
+B096,6,fig4,a,1000 degradation cycles,0.04319,257710.0,x: nm-1; y: counts s-1,raster,0.0043,,0.0419,256000.0
+B096,6,fig4,a,1000 degradation cycles,0.071911,37461.0,x: nm-1; y: counts s-1,raster,0.0053,,0.0693,39400.0
+B096,6,fig4,a,1000 degradation cycles,0.096239,14168.0,x: nm-1; y: counts s-1,raster,0.0012,,0.0967,14400.0
+B096,6,fig4,a,1000 degradation cycles,0.12506,6003.4,x: nm-1; y: counts s-1,raster,0.0011,,0.126,6090.0
+B096,6,fig4,a,1000 degradation cycles,0.18364,1697.1,x: nm-1; y: counts s-1,raster,0.0052,,0.177,1720.0
+B096,6,fig4,a,1000 degradation cycles,0.27156,544.33,x: nm-1; y: counts s-1,raster,0.0081,,0.265,487.0
+B096,6,fig4,a,1000 degradation cycles,0.40921,171.34,x: nm-1; y: counts s-1,raster,0.0043,,0.397,177.0
+B096,6,fig4,a,1000 degradation cycles,0.60343,69.31,x: nm-1; y: counts s-1,raster,0.0040,,0.594,73.2
+B096,6,fig4,a,1000 degradation cycles,0.983,34.3,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.983,34.3
+B096,6,fig4,a,1000 degradation cycles,1.63,16.1,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,1.63,16.1
+B096,6,fig4,a,1000 degradation cycles,3.2126,10.746,x: nm-1; y: counts s-1,raster,0.0107,,2.98,9.71
+B096,6,fig4,a,1000 degradation cycles,4.94,7.54,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,4.94,7.54
+B096,6,fig4,a,1000 degradation cycles,8.17,6.65,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,8.17,6.65
+B096,6,fig4,b,0h,0.043152,467960.0,x: nm-1; y: counts s-1,raster,0.0015,,0.0436,469000.0
+B096,6,fig4,b,0h,0.069763,55441.0,x: nm-1; y: counts s-1,raster,0.0064,,0.0729,51100.0
+B096,6,fig4,b,0h,0.10216,14501.0,x: nm-1; y: counts s-1,raster,0.0034,,0.102,15200.0
+B096,6,fig4,b,0h,0.12585,6685.0,x: nm-1; y: counts s-1,raster,0.0047,,0.13,6460.0
+B096,6,fig4,b,0h,0.16557,2877.1,x: nm-1; y: counts s-1,raster,0.0093,,0.167,3270.0
+B096,6,fig4,b,0h,0.19746,1767.7,x: nm-1; y: counts s-1,raster,0.0089,,0.21,1660.0
+B096,6,fig4,b,0h,0.27034,850.68,x: nm-1; y: counts s-1,raster,0.0066,,0.276,777.0
+B096,6,fig4,b,0h,0.37911,446.19,x: nm-1; y: counts s-1,raster,0.0023,,0.373,435.0
+B096,6,fig4,b,0h,0.53759,278.43,x: nm-1; y: counts s-1,raster,0.0078,,0.559,250.0
+B096,6,fig4,b,0h,0.92397,185.44,x: nm-1; y: counts s-1,raster,0.0022,,0.926,180.0
+B096,6,fig4,b,0h,1.412,122.16,x: nm-1; y: counts s-1,raster,0.0031,,1.39,117.0
+B096,6,fig4,b,0h,2.1183,56.077,x: nm-1; y: counts s-1,raster,0.0033,,2.07,55.1
+B096,6,fig4,b,0h,3.1736,23.049,x: nm-1; y: counts s-1,raster,0.0034,,3.1,22.8
+B096,6,fig4,b,0h,5.1271,11.2,x: nm-1; y: counts s-1,raster,0.0068,,4.89,11.5
+B096,6,fig4,b,1h,0.0436,469000.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0436,469000.0
+B096,6,fig4,b,1h,0.0729,51100.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0729,51100.0
+B096,6,fig4,b,1h,0.102,15200.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.102,15200.0
+B096,6,fig4,b,1h,0.13,6460.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.13,6460.0
+B096,6,fig4,b,1h,0.167,3270.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.167,3270.0
+B096,6,fig4,b,1h,0.21,1660.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.21,1660.0
+B096,6,fig4,b,1h,0.276,777.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.276,777.0
+B096,6,fig4,b,1h,0.373,435.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.373,435.0
+B096,6,fig4,b,1h,0.559,250.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.559,250.0
+B096,6,fig4,b,1h,0.926,180.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.926,180.0
+B096,6,fig4,b,1h,1.39,117.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,1.39,117.0
+B096,6,fig4,b,1h,2.07,55.1,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,2.07,55.1
+B096,6,fig4,b,1h,3.1,22.8,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,3.1,22.8
+B096,6,fig4,b,1h,4.89,11.5,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,4.89,11.5
+B096,6,fig4,b,2h,0.0436,469000.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0436,469000.0
+B096,6,fig4,b,2h,0.0729,51100.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0729,51100.0
+B096,6,fig4,b,2h,0.102,15200.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.102,15200.0
+B096,6,fig4,b,2h,0.13,6460.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.13,6460.0
+B096,6,fig4,b,2h,0.167,3270.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.167,3270.0
+B096,6,fig4,b,2h,0.21,1660.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.21,1660.0
+B096,6,fig4,b,2h,0.276,777.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.276,777.0
+B096,6,fig4,b,2h,0.39457,400.96,x: nm-1; y: counts s-1,raster,0.0081,,0.373,435.0
+B096,6,fig4,b,2h,0.559,250.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.559,250.0
+B096,6,fig4,b,2h,0.926,180.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.926,180.0
+B096,6,fig4,b,2h,1.39,117.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,1.39,117.0
+B096,6,fig4,b,2h,2.07,55.1,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,2.07,55.1
+B096,6,fig4,b,2h,3.1,22.8,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,3.1,22.8
+B096,6,fig4,b,2h,4.9532,13.16,x: nm-1; y: counts s-1,raster,0.0098,,4.89,11.5
+B096,6,fig4,b,3h,0.042857,484640.0,x: nm-1; y: counts s-1,raster,0.0025,,0.0436,469000.0
+B096,6,fig4,b,3h,0.071485,50674.0,x: nm-1; y: counts s-1,raster,0.0028,,0.0729,51100.0
+B096,6,fig4,b,3h,0.1,15470.0,x: nm-1; y: counts s-1,raster,0.0029,,0.102,15200.0
+B096,6,fig4,b,3h,0.12872,6604.0,x: nm-1; y: counts s-1,raster,0.0016,,0.13,6460.0
+B096,6,fig4,b,3h,0.15727,3329.5,x: nm-1; y: counts s-1,raster,0.0087,,0.167,3270.0
+B096,6,fig4,b,3h,0.21457,1470.4,x: nm-1; y: counts s-1,raster,0.0088,,0.21,1660.0
+B096,6,fig4,b,3h,0.29149,750.97,x: nm-1; y: counts s-1,raster,0.0079,,0.276,777.0
+B096,6,fig4,b,3h,0.38778,470.88,x: nm-1; y: counts s-1,raster,0.0057,,0.373,435.0
+B096,6,fig4,b,3h,0.53845,305.35,x: nm-1; y: counts s-1,raster,0.0145,,0.559,250.0
+B096,6,fig4,b,3h,0.92487,184.63,x: nm-1; y: counts s-1,raster,0.0018,,0.926,180.0
+B096,6,fig4,b,3h,1.3739,112.96,x: nm-1; y: counts s-1,raster,0.0025,,1.39,117.0
+B096,6,fig4,b,3h,2.1351,48.701,x: nm-1; y: counts s-1,raster,0.0089,,2.07,55.1
+B096,6,fig4,b,3h,2.9959,21.464,x: nm-1; y: counts s-1,raster,0.0049,,3.1,22.8
+B096,6,fig4,b,3h,4.6954,11.297,x: nm-1; y: counts s-1,raster,0.0059,,4.89,11.5
+B096,6,fig4,b,4h,0.0436,469000.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0436,469000.0
+B096,6,fig4,b,4h,0.0729,51100.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0729,51100.0
+B096,6,fig4,b,4h,0.102,15200.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.102,15200.0
+B096,6,fig4,b,4h,0.13,6460.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.13,6460.0
+B096,6,fig4,b,4h,0.167,3270.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.167,3270.0
+B096,6,fig4,b,4h,0.21,1660.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.21,1660.0
+B096,6,fig4,b,4h,0.276,777.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.276,777.0
+B096,6,fig4,b,4h,0.373,435.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.373,435.0
+B096,6,fig4,b,4h,0.559,250.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.559,250.0
+B096,6,fig4,b,4h,0.926,180.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.926,180.0
+B096,6,fig4,b,4h,1.39,117.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,1.39,117.0
+B096,6,fig4,b,4h,2.07,55.1,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,2.07,55.1
+B096,6,fig4,b,4h,3.1,22.8,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,3.1,22.8
+B096,6,fig4,b,4h,4.89,11.5,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,4.89,11.5
+B096,6,fig4,b,5h,0.0436,469000.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0436,469000.0
+B096,6,fig4,b,5h,0.0729,51100.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.0729,51100.0
+B096,6,fig4,b,5h,0.102,15200.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.102,15200.0
+B096,6,fig4,b,5h,0.13,6460.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.13,6460.0
+B096,6,fig4,b,5h,0.167,3270.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.167,3270.0
+B096,6,fig4,b,5h,0.21,1660.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.21,1660.0
+B096,6,fig4,b,5h,0.276,777.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.276,777.0
+B096,6,fig4,b,5h,0.39457,400.96,x: nm-1; y: counts s-1,raster,0.0081,,0.373,435.0
+B096,6,fig4,b,5h,0.559,250.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.559,250.0
+B096,6,fig4,b,5h,0.926,180.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,0.926,180.0
+B096,6,fig4,b,5h,1.39,117.0,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,1.39,117.0
+B096,6,fig4,b,5h,2.07,55.1,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,2.07,55.1
+B096,6,fig4,b,5h,3.1,22.8,x: nm-1; y: counts s-1,reading,,not measured: no mark found at the reader's position,3.1,22.8
+B096,6,fig4,b,5h,4.9532,13.16,x: nm-1; y: counts s-1,raster,0.0098,,4.89,11.5
+B096,6,fig4,b,6h,0.043079,472280.0,x: nm-1; y: counts s-1,raster,0.0017,,0.0436,469000.0
+B096,6,fig4,b,6h,0.071823,50070.0,x: nm-1; y: counts s-1,raster,0.0021,,0.0729,51100.0
+B096,6,fig4,b,6h,0.10028,14998.0,x: nm-1; y: counts s-1,raster,0.0025,,0.102,15200.0
+B096,6,fig4,b,6h,0.12828,6338.2,x: nm-1; y: counts s-1,raster,0.0019,,0.13,6460.0
+B096,6,fig4,b,6h,0.15729,3240.4,x: nm-1; y: counts s-1,raster,0.0087,,0.167,3270.0
+B096,6,fig4,b,6h,0.21381,1452.1,x: nm-1; y: counts s-1,raster,0.0097,,0.21,1660.0
+B096,6,fig4,b,6h,0.26799,851.21,x: nm-1; y: counts s-1,raster,0.0066,,0.276,777.0
+B096,6,fig4,b,6h,0.37626,462.07,x: nm-1; y: counts s-1,raster,0.0044,,0.373,435.0
+B096,6,fig4,b,6h,0.56878,274.41,x: nm-1; y: counts s-1,raster,0.0067,,0.559,250.0
+B096,6,fig4,b,6h,0.94966,174.23,x: nm-1; y: counts s-1,raster,0.0036,,0.926,180.0
+B096,6,fig4,b,6h,1.3392,116.98,x: nm-1; y: counts s-1,raster,0.0054,,1.39,117.0
+B096,6,fig4,b,6h,2.0273,52.118,x: nm-1; y: counts s-1,raster,0.0040,,2.07,55.1
+B096,6,fig4,b,6h,3.1232,20.046,x: nm-1; y: counts s-1,raster,0.0093,,3.1,22.8
+B096,6,fig4,b,6h,4.8321,12.036,x: nm-1; y: counts s-1,raster,0.0033,,4.89,11.5
+B096,6,fig4,b,7h,0.043079,472280.0,x: nm-1; y: counts s-1,raster,0.0017,,0.0436,469000.0
+B096,6,fig4,b,7h,0.071823,50070.0,x: nm-1; y: counts s-1,raster,0.0021,,0.0729,51100.0
+B096,6,fig4,b,7h,0.10028,14998.0,x: nm-1; y: counts s-1,raster,0.0025,,0.102,15200.0
+B096,6,fig4,b,7h,0.12828,6338.2,x: nm-1; y: counts s-1,raster,0.0019,,0.13,6460.0
+B096,6,fig4,b,7h,0.15729,3240.4,x: nm-1; y: counts s-1,raster,0.0087,,0.167,3270.0
+B096,6,fig4,b,7h,0.21381,1452.1,x: nm-1; y: counts s-1,raster,0.0097,,0.21,1660.0
+B096,6,fig4,b,7h,0.26799,851.21,x: nm-1; y: counts s-1,raster,0.0066,,0.276,777.0
+B096,6,fig4,b,7h,0.37626,462.07,x: nm-1; y: counts s-1,raster,0.0044,,0.373,435.0
+B096,6,fig4,b,7h,0.56878,274.41,x: nm-1; y: counts s-1,raster,0.0067,,0.559,250.0
+B096,6,fig4,b,7h,0.94966,174.23,x: nm-1; y: counts s-1,raster,0.0036,,0.926,180.0
+B096,6,fig4,b,7h,1.3392,116.98,x: nm-1; y: counts s-1,raster,0.0054,,1.39,117.0
+B096,6,fig4,b,7h,2.0273,52.118,x: nm-1; y: counts s-1,raster,0.0040,,2.07,55.1
+B096,6,fig4,b,7h,3.1232,20.046,x: nm-1; y: counts s-1,raster,0.0093,,3.1,22.8
+B096,6,fig4,b,7h,4.8321,12.036,x: nm-1; y: counts s-1,raster,0.0033,,4.89,11.5

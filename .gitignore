@@ -8,3 +8,5 @@ __pycache__/
 .ruff_cache/
 .vercel/
 *.db
+# local review copies of the papers' figures (page images): never committed, never deployed
+figure/snaps/

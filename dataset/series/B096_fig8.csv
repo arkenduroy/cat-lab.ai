@@ -1,0 +1,57 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B096,8,fig8,a,0 degradation cycles,-0.068346,-0.041502,x: nm; y: nm-1,raster,0.0415,"reading and measurement differ by 4.1 % of the axis range: read (0, 0), measured (-0.06835, -0.0415)",0,0
+B096,8,fig8,a,0 degradation cycles,0.5,0.01,x: nm; y: nm-1,reading,,not measured: no mark found at the reader's position,0.5,0.01
+B096,8,fig8,a,0 degradation cycles,1,0.12,x: nm; y: nm-1,reading,,not measured: no mark found at the reader's position,1,0.12
+B096,8,fig8,a,0 degradation cycles,1.4925,0.78563,x: nm; y: nm-1,raster,0.0044,,1.5,0.79
+B096,8,fig8,a,0 degradation cycles,2.1003,0.4196,x: nm; y: nm-1,raster,0.0083,,2,0.42
+B096,8,fig8,a,0 degradation cycles,2.5111,0.20015,x: nm; y: nm-1,raster,0.0009,,2.5,0.2
+B096,8,fig8,a,0 degradation cycles,3.004,0.068664,x: nm; y: nm-1,raster,0.0187,,3,0.05
+B096,8,fig8,a,0 degradation cycles,4.0062,0.0073623,x: nm; y: nm-1,raster,0.0026,,4,0.01
+B096,8,fig8,a,0 degradation cycles,6.0106,-0.037059,x: nm; y: nm-1,raster,0.0370,"reading and measurement differ by 3.7 % of the axis range: read (6, 0), measured (6.011, -0.03706)",6,0
+B096,8,fig8,a,50 degradation cycles,0,0,x: nm; y: nm-1,reading,,not measured: no mark found at the reader's position,0,0
+B096,8,fig8,a,50 degradation cycles,0.50669,0.018024,x: nm; y: nm-1,raster,0.0080,,0.5,0.01
+B096,8,fig8,a,50 degradation cycles,0.74491,0.11931,x: nm; y: nm-1,raster,0.0212,,1,0.12
+B096,8,fig8,a,50 degradation cycles,1.4925,0.64526,x: nm; y: nm-1,raster,0.0006,,1.5,0.645
+B096,8,fig8,a,50 degradation cycles,2.0018,0.4729,x: nm; y: nm-1,raster,0.0129,,2,0.46
+B096,8,fig8,a,50 degradation cycles,3.004,0.12108,x: nm; y: nm-1,raster,0.0089,,3,0.13
+B096,8,fig8,a,50 degradation cycles,4.0062,0.023354,x: nm; y: nm-1,raster,0.0166,,4,0.04
+B096,8,fig8,a,50 degradation cycles,6,0,x: nm; y: nm-1,reading,,not measured: no mark found at the reader's position,6,0
+B096,8,fig8,a,100 degradation cycles,0,0,x: nm; y: nm-1,reading,,not measured: no mark found at the reader's position,0,0
+B096,8,fig8,a,100 degradation cycles,0.50669,0.0082508,x: nm; y: nm-1,raster,0.0017,,0.5,0.01
+B096,8,fig8,a,100 degradation cycles,0.74491,0.078437,x: nm; y: nm-1,raster,0.0212,,1,0.08
+B096,8,fig8,a,100 degradation cycles,1.6075,0.57507,x: nm; y: nm-1,raster,0.0006,,1.6,0.575
+B096,8,fig8,a,100 degradation cycles,2.0018,0.50311,x: nm; y: nm-1,raster,0.0031,,2,0.5
+B096,8,fig8,a,100 degradation cycles,2.6425,0.26856,x: nm; y: nm-1,raster,0.0297,,3,0.27
+B096,8,fig8,a,100 degradation cycles,4.0062,0.045565,x: nm; y: nm-1,raster,0.0444,"reading and measurement differ by 4.4 % of the axis range: read (4, 0.09), measured (4.006, 0.04557)",4,0.09
+B096,8,fig8,a,100 degradation cycles,6,0.01,x: nm; y: nm-1,reading,,not measured: no mark found at the reader's position,6,0.01
+B096,8,fig8,a,500 degradation cycles,0.99957,0.0073623,x: nm; y: nm-1,raster,0.0074,,1,0
+B096,8,fig8,a,500 degradation cycles,1.4925,0.058892,x: nm; y: nm-1,raster,0.0211,,1.5,0.08
+B096,8,fig8,a,500 degradation cycles,2.0018,0.19127,x: nm; y: nm-1,raster,0.0087,,2,0.2
+B096,8,fig8,a,500 degradation cycles,3.004,0.33964,x: nm; y: nm-1,raster,0.0004,,3,0.34
+B096,8,fig8,a,500 degradation cycles,4.0062,0.24457,x: nm; y: nm-1,raster,0.0354,"reading and measurement differ by 3.5 % of the axis range: read (4, 0.28), measured (4.006, 0.2446)",4,0.28
+B096,8,fig8,a,500 degradation cycles,6.0106,0.054449,x: nm; y: nm-1,raster,0.0355,"reading and measurement differ by 3.6 % of the axis range: read (6, 0.09), measured (6.011, 0.05445)",6,0.09
+B096,8,fig8,a,500 degradation cycles,8.015,0.010028,x: nm; y: nm-1,raster,0.0100,,8,0.02
+B096,8,fig8,a,500 degradation cycles,10,0,x: nm; y: nm-1,reading,,not measured: no mark found at the reader's position,10,0
+B096,8,fig8,a,1000 degradation cycles,1.4925,0.027796,x: nm; y: nm-1,raster,0.0178,,1.5,0.01
+B096,8,fig8,a,1000 degradation cycles,1.9525,0.094429,x: nm; y: nm-1,raster,0.0444,"reading and measurement differ by 4.4 % of the axis range: read (2, 0.05), measured (1.952, 0.09443)",2,0.05
+B096,8,fig8,a,1000 degradation cycles,3.004,0.27567,x: nm; y: nm-1,raster,0.0257,,3,0.25
+B096,8,fig8,a,1000 degradation cycles,3.3983,0.289,x: nm; y: nm-1,raster,0.0010,,3.4,0.29
+B096,8,fig8,a,1000 degradation cycles,4.0062,0.26145,x: nm; y: nm-1,raster,0.0085,,4,0.27
+B096,8,fig8,a,1000 degradation cycles,6.0106,0.090875,x: nm; y: nm-1,raster,0.0091,,6,0.1
+B096,8,fig8,a,1000 degradation cycles,8.015,0.020689,x: nm; y: nm-1,raster,0.0193,,8,0.04
+B096,8,fig8,a,1000 degradation cycles,9.9701,0.0073623,x: nm; y: nm-1,raster,0.0026,,10,0.01
+B096,8,fig8,b,D average Pt,-1.5274,1.8033,x: –; y: nm,raster,0.0012,,0,1.8
+B096,8,fig8,b,D average Pt,48.841,1.8439,x: –; y: nm,raster,0.0014,,50,1.84
+B096,8,fig8,b,D average Pt,97.96,2.0964,x: –; y: nm,raster,0.0015,,100,2.1
+B096,8,fig8,b,D average Pt,498.21,3.6073,x: –; y: nm,raster,0.0013,,500,3.61
+B096,8,fig8,b,D average Pt,999.94,4.1182,x: –; y: nm,raster,0.0006,,1000,4.12
+B096,8,fig8,b,m_Pt,0.27575,100.0,x: –; y: %,raster,0.0002,,0,100
+B096,8,fig8,b,m_Pt,49.367,109.98,x: –; y: %,raster,0.0005,,50,110
+B096,8,fig8,b,m_Pt,98.844,94.666,x: –; y: %,raster,0.0026,,100,95
+B096,8,fig8,b,m_Pt,498.92,56.026,x: –; y: %,raster,0.0008,,500,56
+B096,8,fig8,b,m_Pt,1000.7,47.197,x: –; y: %,raster,0.0015,,1000,47
+B096,8,fig8,b,N_Pt,0.89286,99.857,x: –; y: %,raster,0.0011,hidden behind another marker (the reader's note),0,100
+B096,8,fig8,b,N_Pt,51.071,86.303,x: –; y: %,raster,0.0023,,50,86
+B096,8,fig8,b,N_Pt,100.13,50.08,x: –; y: %,raster,0.0006,,100,50
+B096,8,fig8,b,N_Pt,500.45,5.5805,x: –; y: %,raster,0.0045,,500,5
+B096,8,fig8,b,N_Pt,1002.2,2.9417,x: –; y: %,raster,0.0016,,1000,3

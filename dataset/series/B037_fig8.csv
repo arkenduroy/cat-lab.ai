@@ -1,0 +1,71 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B037,7,fig8,a,80 mg/L,-0.00691,83.026,x: min; y: mg L-1,vector,0.0098,,0,78.7
+B037,7,fig8,a,80 mg/L,9.9851,18.988,x: min; y: mg L-1,vector,0.0115,,10,13.9
+B037,7,fig8,a,80 mg/L,19.978,6.4035,x: min; y: mg L-1,vector,0.0088,,20,2.5
+B037,7,fig8,a,80 mg/L,29.989,5.6597,x: min; y: mg L-1,vector,0.0110,,30,0.8
+B037,7,fig8,a,200 mg/L,-0.00691,201.4,x: min; y: mg L-1,vector,0.0050,,0,199.2
+B037,7,fig8,a,200 mg/L,9.9852,132.73,x: min; y: mg L-1,vector,0.0073,,10,129.5
+B037,7,fig8,a,200 mg/L,19.978,24.718,x: min; y: mg L-1,vector,0.0113,,20,19.7
+B037,7,fig8,a,200 mg/L,29.988,11.51,x: min; y: mg L-1,vector,0.0093,,30,7.4
+B037,7,fig8,a,200 mg/L,39.981,8.0239,x: min; y: mg L-1,vector,0.0107,,40,3.3
+B037,7,fig8,a,200 mg/L,49.974,7.0261,x: min; y: mg L-1,vector,0.0123,,50,1.6
+B037,7,fig8,a,200 mg/L,59.966,7.0261,x: min; y: mg L-1,vector,0.0141,,60,0.8
+B037,7,fig8,a,200 mg/L,69.958,7.0261,x: min; y: mg L-1,vector,0.0141,,70,0.8
+B037,7,fig8,a,200 mg/L,79.97,6.8998,x: min; y: mg L-1,vector,0.0138,,80,0.8
+B037,7,fig8,a,200 mg/L,89.962,6.8998,x: min; y: mg L-1,vector,0.0120,,90,1.6
+B037,7,fig8,a,300 mg/L,-0.0040496,300.02,x: min; y: mg L-1,vector,0.0001,,0,300.0
+B037,7,fig8,a,300 mg/L,9.9875,206.57,x: min; y: mg L-1,vector,0.0001,,10,206.6
+B037,7,fig8,a,300 mg/L,19.981,181.76,x: min; y: mg L-1,vector,0.0033,,20,180.3
+B037,7,fig8,a,300 mg/L,29.991,92.683,x: min; y: mg L-1,vector,0.0056,,30,90.2
+B037,7,fig8,a,300 mg/L,39.984,21.54,x: min; y: mg L-1,vector,0.0080,,40,18.0
+B037,7,fig8,a,300 mg/L,49.976,13.059,x: min; y: mg L-1,vector,0.0092,,50,9.0
+B037,7,fig8,a,300 mg/L,59.971,10.838,x: min; y: mg L-1,vector,0.0116,,60,5.7
+B037,7,fig8,a,300 mg/L,69.962,8.0783,x: min; y: mg L-1,vector,0.0108,,70,3.3
+B037,7,fig8,a,300 mg/L,79.974,6.8331,x: min; y: mg L-1,vector,0.0118,,80,1.6
+B037,7,fig8,a,300 mg/L,89.965,6.2273,x: min; y: mg L-1,vector,0.0123,,90,0.8
+B037,7,fig8,a,400 mg/L,-0.0040496,398.68,x: min; y: mg L-1,vector,0.0012,,0,399.2
+B037,7,fig8,a,400 mg/L,9.9875,287.19,x: min; y: mg L-1,vector,0.0045,,10,285.2
+B037,7,fig8,a,400 mg/L,19.981,266.26,x: min; y: mg L-1,vector,0.0071,,20,263.1
+B037,7,fig8,a,400 mg/L,29.991,181.75,x: min; y: mg L-1,vector,0.0087,,30,177.9
+B037,7,fig8,a,400 mg/L,39.984,141.88,x: min; y: mg L-1,vector,0.0095,,40,137.7
+B037,7,fig8,a,400 mg/L,49.976,115.59,x: min; y: mg L-1,vector,0.0111,,50,110.7
+B037,7,fig8,a,400 mg/L,59.971,90.933,x: min; y: mg L-1,vector,0.0109,,60,86.1
+B037,7,fig8,a,400 mg/L,69.962,63.898,x: min; y: mg L-1,vector,0.0111,,70,59.0
+B037,7,fig8,a,400 mg/L,79.974,55.418,x: min; y: mg L-1,vector,0.0123,,80,50.0
+B037,7,fig8,a,400 mg/L,89.965,36.874,x: min; y: mg L-1,vector,0.0131,,90,31.1
+B037,7,fig8,b,80 mg/L,9.9558,81.035,x: min; y: %,vector,0.0022,,10,80.8
+B037,7,fig8,b,80 mg/L,19.972,96.936,x: min; y: %,vector,0.0012,,20,96.8
+B037,7,fig8,b,80 mg/L,29.971,97.947,x: min; y: %,vector,0.0013,,30,97.8
+B037,7,fig8,b,80 mg/L,39.97,98.548,x: min; y: %,vector,0.0014,hidden behind another marker (the reader's note),40,98.4
+B037,7,fig8,b,80 mg/L,49.986,98.876,x: min; y: %,vector,0.0025,hidden behind another marker (the reader's note),50,98.6
+B037,7,fig8,b,80 mg/L,59.985,98.876,x: min; y: %,vector,0.0025,hidden behind another marker (the reader's note),60,98.6
+B037,7,fig8,b,80 mg/L,69.983,98.876,x: min; y: %,vector,0.0025,hidden behind another marker (the reader's note),70,98.6
+B037,7,fig8,b,80 mg/L,79.999,98.876,x: min; y: %,vector,0.0025,hidden behind another marker (the reader's note),80,98.6
+B037,7,fig8,b,80 mg/L,89.998,98.876,x: min; y: %,vector,0.0025,hidden behind another marker (the reader's note),90,98.6
+B037,7,fig8,b,200 mg/L,9.9561,34.757,x: min; y: %,vector,0.0024,,10,34.5
+B037,7,fig8,b,200 mg/L,19.972,89.505,x: min; y: %,vector,0.0019,,20,89.3
+B037,7,fig8,b,200 mg/L,29.971,96.171,x: min; y: %,vector,0.0034,,30,95.8
+B037,7,fig8,b,200 mg/L,39.969,97.975,x: min; y: %,vector,0.0034,,40,97.6
+B037,7,fig8,b,200 mg/L,49.986,98.466,x: min; y: %,vector,0.0024,,50,98.2
+B037,7,fig8,b,200 mg/L,59.985,98.466,x: min; y: %,vector,0.0024,,60,98.2
+B037,7,fig8,b,200 mg/L,69.983,98.466,x: min; y: %,vector,0.0006,,70,98.4
+B037,7,fig8,b,200 mg/L,79.999,98.52,x: min; y: %,vector,0.0011,,80,98.4
+B037,7,fig8,b,200 mg/L,89.998,98.52,x: min; y: %,vector,0.0011,,90,98.4
+B037,7,fig8,b,300 mg/L,9.9596,31.555,x: min; y: %,vector,0.0013,,10,31.7
+B037,7,fig8,b,300 mg/L,19.975,39.913,x: min; y: %,vector,0.0017,,20,40.1
+B037,7,fig8,b,300 mg/L,29.975,70.023,x: min; y: %,vector,0.0003,,30,70.0
+B037,7,fig8,b,300 mg/L,39.973,94.039,x: min; y: %,vector,0.0015,,40,94.2
+B037,7,fig8,b,300 mg/L,49.988,96.932,x: min; y: %,vector,0.0006,,50,97.0
+B037,7,fig8,b,300 mg/L,59.988,97.668,x: min; y: %,vector,0.0012,,60,97.8
+B037,7,fig8,b,300 mg/L,69.987,98.599,x: min; y: %,vector,0.0018,,70,98.4
+B037,7,fig8,b,300 mg/L,80.003,99.388,x: min; y: %,vector,0.0017,,80,99.2
+B037,7,fig8,b,300 mg/L,90.0,99.197,x: min; y: %,vector,0.0018,,90,99.0
+B037,7,fig8,b,400 mg/L,9.9579,28.235,x: min; y: %,vector,0.0040,,10,27.8
+B037,7,fig8,b,400 mg/L,19.975,33.534,x: min; y: %,vector,0.0040,,20,33.1
+B037,7,fig8,b,400 mg/L,29.973,54.921,x: min; y: %,vector,0.0048,,30,54.4
+B037,7,fig8,b,400 mg/L,39.973,65.032,x: min; y: %,vector,0.0049,,40,64.5
+B037,7,fig8,b,400 mg/L,49.988,71.695,x: min; y: %,vector,0.0045,,50,71.2
+B037,7,fig8,b,400 mg/L,59.988,77.929,x: min; y: %,vector,0.0030,,60,77.6
+B037,7,fig8,b,400 mg/L,69.987,84.782,x: min; y: %,vector,0.0063,,70,84.1
+B037,7,fig8,b,400 mg/L,80.003,86.94,x: min; y: %,vector,0.0040,,80,86.5
+B037,7,fig8,b,400 mg/L,90.0,91.644,x: min; y: %,vector,0.0032,,90,91.3

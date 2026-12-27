@@ -1,0 +1,111 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B093,3,fig2,b,Alkaline,0.99936,-1.3769,x: V; y: A g-1,vector,0.0020,,1.0,-1.24
+B093,3,fig2,b,Alkaline,1.0718,1.0757,x: V; y: A g-1,vector,0.0022,,1.07,0.97
+B093,3,fig2,b,Alkaline,1.1353,2.3429,x: V; y: A g-1,vector,0.0058,,1.14,2.07
+B093,3,fig2,b,Alkaline,1.2052,4.1175,x: V; y: A g-1,vector,0.0060,,1.21,4.14
+B093,3,fig2,b,Alkaline,1.2751,3.0958,x: V; y: A g-1,vector,0.0061,,1.28,3.45
+B093,3,fig2,b,Alkaline,1.3513,3.2294,x: V; y: A g-1,vector,0.0067,,1.35,2.76
+B093,3,fig2,b,Alkaline,1.4149,5.866,x: V; y: A g-1,vector,0.0188,,1.42,4.55
+B093,3,fig2,b,Alkaline,1.4657,11.634,x: V; y: A g-1,vector,0.0421,"reading and measurement differ by 4.2 % of the axis range: read (1.47, 8.69), measured (1.466, 11.63)",1.47,8.69
+B093,3,fig2,b,Alkaline,1.4862,17.592,x: V; y: A g-1,vector,0.0173,,1.5,16.97
+B093,3,fig2,b,Alkaline,1.5165,19.932,x: V; y: A g-1,vector,0.0050,,1.52,20.28
+B093,3,fig2,b,Alkaline,1.5546,16.04,x: V; y: A g-1,vector,0.0064,,1.55,15.59
+B093,3,fig2,b,Alkaline,1.5801,14.134,x: V; y: A g-1,vector,0.0029,,1.58,13.93
+B093,3,fig2,b,Alkaline,1.6118,17.854,x: V; y: A g-1,vector,0.0069,,1.61,18.34
+B093,3,fig2,b,Alkaline,1.6258,23.705,x: V; y: A g-1,vector,0.0062,,1.63,24.14
+B093,3,fig2,b,Alkaline,1.5955,3.49,x: V; y: A g-1,vector,0.0181,,1.61,3.17
+B093,3,fig2,b,Alkaline,1.5488,-5.9274,x: V; y: A g-1,vector,0.0276,,1.57,-7.86
+B093,3,fig2,b,Alkaline,1.52,-14.07,x: V; y: A g-1,reading,,not measured: no mark found at the reader's position,1.52,-14.07
+B093,3,fig2,b,Alkaline,1.4492,-15.091,x: V; y: A g-1,vector,0.0010,,1.45,-15.03
+B093,3,fig2,b,Alkaline,1.3895,-10.171,x: V; y: A g-1,vector,0.0064,,1.39,-10.62
+B093,3,fig2,b,Alkaline,1.3132,-5.8717,x: V; y: A g-1,vector,0.0040,,1.31,-5.93
+B093,3,fig2,b,Alkaline,1.2497,-4.5441,x: V; y: A g-1,vector,0.0004,,1.25,-4.55
+B093,3,fig2,b,Alkaline,1.1989,-4.7803,x: V; y: A g-1,vector,0.0033,,1.2,-4.55
+B093,3,fig2,b,Alkaline,1.1353,-3.7136,x: V; y: A g-1,vector,0.0198,,1.14,-5.1
+B093,3,fig2,b,Alkaline,0.99936,-1.3769,x: V; y: A g-1,vector,0.0059,,1.0,-1.79
+B093,3,fig2,b,Neutral,1.1008,-0.74368,x: V; y: A g-1,vector,0.0048,,1.1,-0.41
+B093,3,fig2,b,Neutral,1.1989,0.44204,x: V; y: A g-1,vector,0.0134,,1.2,1.38
+B093,3,fig2,b,Neutral,1.3259,2.107,x: V; y: A g-1,vector,0.0093,,1.33,2.76
+B093,3,fig2,b,Neutral,1.453,2.8564,x: V; y: A g-1,vector,0.0037,,1.45,2.9
+B093,3,fig2,b,Neutral,1.5292,4.7853,x: V; y: A g-1,vector,0.0034,,1.53,4.55
+B093,3,fig2,b,Neutral,1.5991,14.533,x: V; y: A g-1,vector,0.0011,,1.6,14.48
+B093,3,fig2,b,Neutral,1.6436,11.689,x: V; y: A g-1,vector,0.0163,,1.64,12.83
+B093,3,fig2,b,Neutral,1.6881,9.3436,x: V; y: A g-1,vector,0.0035,,1.69,9.1
+B093,3,fig2,b,Neutral,1.7008,10.51,x: V; y: A g-1,vector,0.0134,,1.7,11.45
+B093,3,fig2,b,Neutral,1.7351,22.104,x: V; y: A g-1,vector,0.0062,,1.74,22.21
+B093,3,fig2,b,Neutral,1.6955,1.7178,x: V; y: A g-1,vector,0.0182,,1.71,1.1
+B093,3,fig2,b,Neutral,1.6436,-4.2309,x: V; y: A g-1,vector,0.0322,"reading and measurement differ by 3.2 % of the axis range: read (1.64, -6.48), measured (1.644, -4.231)",1.64,-6.48
+B093,3,fig2,b,Neutral,1.5801,-9.1901,x: V; y: A g-1,vector,0.0204,,1.58,-10.62
+B093,3,fig2,b,Neutral,1.5292,-12.949,x: V; y: A g-1,vector,0.0037,,1.53,-12.69
+B093,3,fig2,b,Neutral,1.4911,-9.2848,x: V; y: A g-1,vector,0.0290,,1.49,-11.31
+B093,3,fig2,b,Neutral,1.4712,-6.4448,x: V; y: A g-1,vector,0.0301,"reading and measurement differ by 3.0 % of the axis range: read (1.45, -8.55), measured (1.471, -6.445)",1.45,-8.55
+B093,3,fig2,b,Neutral,1.39,-6.48,x: V; y: A g-1,reading,,not measured: no mark found at the reader's position,1.39,-6.48
+B093,3,fig2,b,Neutral,1.3259,-2.4466,x: V; y: A g-1,vector,0.0182,,1.33,-3.72
+B093,3,fig2,b,Neutral,1.1989,-1.1801,x: V; y: A g-1,vector,0.0166,,1.2,-2.34
+B093,3,fig2,b,Neutral,1.1008,-0.74368,x: V; y: A g-1,vector,0.0010,,1.1,-0.69
+B093,3,fig2,b,Acidic,1.0012,-0.82462,x: V; y: A g-1,vector,0.0059,,1.0,-0.41
+B093,3,fig2,b,Acidic,1.1989,0.40354,x: V; y: A g-1,vector,0.0014,,1.2,0.41
+B093,3,fig2,b,Acidic,1.3895,2.4202,x: V; y: A g-1,vector,0.0189,,1.39,1.1
+B093,3,fig2,b,Acidic,1.5165,2.9327,x: V; y: A g-1,vector,0.0044,,1.52,3.17
+B093,3,fig2,b,Acidic,1.5801,5.3073,x: V; y: A g-1,vector,0.0108,,1.58,4.55
+B093,3,fig2,b,Acidic,1.6061,14.643,x: V; y: A g-1,vector,0.0174,,1.62,14.21
+B093,3,fig2,b,Acidic,1.6271,21.566,x: V; y: A g-1,vector,0.0037,,1.63,21.38
+B093,3,fig2,b,Acidic,1.6563,17.369,x: V; y: A g-1,vector,0.0057,,1.66,16.97
+B093,3,fig2,b,Acidic,1.6753,14.306,x: V; y: A g-1,vector,0.0058,,1.68,14.21
+B093,3,fig2,b,Acidic,1.6944,18.282,x: V; y: A g-1,vector,0.0206,,1.69,19.72
+B093,3,fig2,b,Acidic,1.68,-10.62,x: V; y: A g-1,reading,,not measured: no mark found at the reader's position,1.68,-10.62
+B093,3,fig2,b,Acidic,1.66,-16.14,x: V; y: A g-1,reading,,not measured: no mark found at the reader's position,1.66,-16.14
+B093,3,fig2,b,Acidic,1.6055,-19.702,x: V; y: A g-1,vector,0.0057,,1.61,-19.59
+B093,3,fig2,b,Acidic,1.5801,-12.354,x: V; y: A g-1,vector,0.0344,"reading and measurement differ by 3.4 % of the axis range: read (1.58, -14.76), measured (1.58, -12.35)",1.58,-14.76
+B093,3,fig2,b,Acidic,1.5673,-7.097,x: V; y: A g-1,vector,0.0286,,1.57,-5.1
+B093,3,fig2,b,Acidic,1.5292,-3.0149,x: V; y: A g-1,vector,0.0010,,1.53,-3.03
+B093,3,fig2,b,Acidic,1.453,-2.5923,x: V; y: A g-1,vector,0.0037,,1.45,-2.62
+B093,3,fig2,b,Acidic,1.3259,-1.7855,x: V; y: A g-1,vector,0.0051,,1.33,-2.07
+B093,3,fig2,b,Acidic,1.1989,-1.0217,x: V; y: A g-1,vector,0.0031,,1.2,-1.24
+B093,3,fig2,d,lower segment top,Alkaline,245.33,x: –; y: mV,vector,0.0033,,Alkaline,243
+B093,3,fig2,d,lower segment top,Neutral,336.33,x: –; y: mV,vector,0.0033,,Neutral,334
+B093,3,fig2,d,lower segment top,Acidic,385.0,x: –; y: mV,vector,0.0043,,Acidic,382
+B093,3,fig2,d,total bar top,Alkaline,376.31,x: –; y: mV,vector,0.0019,,Alkaline,375
+B093,3,fig2,d,total bar top,Neutral,531.05,x: –; y: mV,vector,0.0015,,Neutral,530
+B093,3,fig2,d,total bar top,Acidic,500.19,x: –; y: mV,vector,0.0017,,Acidic,499
+B093,3,fig2,e,Alkaline,-0.73736,0.25459,x: A g-1; y: V,vector,0.0044,,-0.739,0.256
+B093,3,fig2,e,Alkaline,-0.68088,0.26746,x: A g-1; y: V,vector,0.0047,,-0.695,0.269
+B093,3,fig2,e,Alkaline,-0.62441,0.28015,x: A g-1; y: V,vector,0.0119,,-0.638,0.284
+B093,3,fig2,e,Alkaline,-0.44588,0.29303,x: A g-1; y: V,vector,0.0091,,-0.453,0.296
+B093,3,fig2,e,Alkaline,-0.18175,0.3059,x: A g-1; y: V,vector,0.0126,,-0.193,0.31
+B093,3,fig2,e,Alkaline,0.11158,0.31877,x: A g-1; y: V,vector,0.0099,,0.106,0.322
+B093,3,fig2,e,Alkaline,0.3994,0.33165,x: A g-1; y: V,vector,0.0103,,0.392,0.335
+B093,3,fig2,e,Alkaline,0.6836,0.34452,x: A g-1; y: V,vector,0.0107,,0.672,0.348
+B093,3,fig2,e,Alkaline,0.9678,0.35739,x: A g-1; y: V,vector,0.0111,,0.97,0.361
+B093,3,fig2,e,Alkaline,1.2483,0.37027,x: A g-1; y: V,vector,0.0115,,1.237,0.374
+B093,3,fig2,e,Alkaline,1.5307,0.38314,x: A g-1; y: V,vector,0.0119,,1.523,0.387
+B093,3,fig2,e,Alkaline,1.819,0.4,x: A g-1; y: V,raster,0.0007,,1.822,0.4
+B093,3,fig2,e,Neutral,-1.0963,0.31602,x: A g-1; y: V,vector,0.0123,,-1.102,0.32
+B093,3,fig2,e,Neutral,-0.95601,0.33165,x: A g-1; y: V,vector,0.0103,,-0.956,0.335
+B093,3,fig2,e,Neutral,-0.91411,0.34729,x: A g-1; y: V,vector,0.0114,,-0.911,0.351
+B093,3,fig2,e,Neutral,-0.93959,0.3631,x: A g-1; y: V,vector,0.0120,,-0.949,0.367
+B093,3,fig2,e,Neutral,-0.9159,0.37874,x: A g-1; y: V,vector,0.0070,,-0.924,0.381
+B093,3,fig2,e,Neutral,-0.66269,0.39455,x: A g-1; y: V,vector,0.0075,,-0.669,0.397
+B093,3,fig2,e,Neutral,-0.46044,0.41019,x: A g-1; y: V,vector,0.0086,,-0.466,0.413
+B093,3,fig2,e,Neutral,-0.23042,0.4298,x: A g-1; y: V,raster,0.0055,,-0.231,0.428
+B093,3,fig2,e,Neutral,0.022349,0.44164,x: A g-1; y: V,vector,0.0073,,0.023,0.444
+B093,3,fig2,e,Neutral,0.27734,0.45746,x: A g-1; y: V,vector,0.0109,,0.271,0.461
+B093,3,fig2,e,Neutral,0.52698,0.47309,x: A g-1; y: V,vector,0.0120,,0.532,0.477
+B093,3,fig2,e,Neutral,0.75462,0.48872,x: A g-1; y: V,vector,0.0101,,0.754,0.492
+B093,3,fig2,e,Neutral,0.97507,0.50454,x: A g-1; y: V,vector,0.0106,,0.977,0.508
+B093,3,fig2,e,Neutral,1.1882,0.52017,x: A g-1; y: V,vector,0.0087,,1.186,0.523
+B093,3,fig2,e,Neutral,1.3905,0.53599,x: A g-1; y: V,vector,0.0092,,1.39,0.539
+B093,3,fig2,e,Acidic,-0.92502,0.32392,x: A g-1; y: V,vector,0.0090,,-0.924,0.321
+B093,3,fig2,e,Acidic,-0.93045,0.33809,x: A g-1; y: V,vector,0.0176,,-0.86,0.335
+B093,3,fig2,e,Acidic,-0.84665,0.35243,x: A g-1; y: V,vector,0.0233,,-0.816,0.36
+B093,3,fig2,e,Acidic,-0.52605,0.38094,x: A g-1; y: V,vector,0.0152,,-0.542,0.376
+B093,3,fig2,e,Acidic,-0.32017,0.39529,x: A g-1; y: V,vector,0.0207,,-0.403,0.392
+B093,3,fig2,e,Acidic,-0.18902,0.40963,x: A g-1; y: V,vector,0.0081,,-0.186,0.407
+B093,3,fig2,e,Acidic,0.0095611,0.4238,x: A g-1; y: V,vector,0.0109,,-0.034,0.424
+B093,3,fig2,e,Acidic,0.21723,0.43814,x: A g-1; y: V,vector,0.0121,,0.169,0.436
+B093,3,fig2,e,Acidic,0.42489,0.45249,x: A g-1; y: V,vector,0.0107,,0.405,0.449
+B093,3,fig2,e,Acidic,0.63991,0.46665,x: A g-1; y: V,vector,0.0143,,0.646,0.462
+B093,3,fig2,e,Acidic,0.87484,0.481,x: A g-1; y: V,vector,0.0154,,0.869,0.476
+B093,3,fig2,e,Acidic,1.13,0.49534,x: A g-1; y: V,vector,0.0164,,1.123,0.49
+B093,3,fig2,e,Acidic,1.3828,0.50546,x: A g-1; y: V,raster,0.0017,,1.377,0.506
+B093,3,fig2,e,Acidic,1.6309,0.52385,x: A g-1; y: V,vector,0.0149,,1.631,0.519

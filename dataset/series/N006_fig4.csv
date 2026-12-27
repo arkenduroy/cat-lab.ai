@@ -1,0 +1,32 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N006,5,fig4,a,H*/GDE,0,0.83205,x: mM; y: h-1,raster,0.0017,,0,0.83
+N006,5,fig4,a,H*/GDE,10,0.54163,x: mM; y: h-1,raster,0.0014,,10,0.54
+N006,5,fig4,a,H*/GDE,20,0.41946,x: mM; y: h-1,raster,0.0005,,20,0.42
+N006,5,fig4,a,H*/H2O2,0,0.04292,x: mM; y: h-1,raster,0.0025,,0,0.04
+N006,5,fig4,a,H*/H2O2,10,0.23519,x: mM; y: h-1,raster,0.0044,,10,0.23
+N006,5,fig4,a,H*/H2O2,20,0.11703,x: mM; y: h-1,raster,0.0025,,20,0.12
+N006,5,fig4,b,H* + H2O2 (20 mM),0,0,x: min; y: mM,reading,,not measured: no mark found at the reader's position,0,0
+N006,5,fig4,b,H* + H2O2 (20 mM),29.928,3.6931,x: min; y: mM,raster,0.0006,,30,3.7
+N006,5,fig4,b,H* + H2O2 (20 mM),60.072,5.7372,x: min; y: mM,raster,0.0006,,60,5.73
+N006,5,fig4,b,H* + H2O2 (20 mM),90.123,6.9006,x: min; y: mM,raster,0.0009,,90,6.9
+N006,5,fig4,b,H* + H2O2 (20 mM),120.17,7.4796,x: min; y: mM,raster,0.0021,,120,7.45
+N006,5,fig4,b,H* + H2O2 (10 mM),0,0,x: min; y: mM,reading,,not measured: no mark found at the reader's position,0,0
+N006,5,fig4,b,H* + H2O2 (10 mM),30.008,1.452,x: min; y: mM,raster,0.0001,,30,1.45
+N006,5,fig4,b,H* + H2O2 (10 mM),60.057,2.1482,x: min; y: mM,raster,0.0004,,60,2.15
+N006,5,fig4,b,H* + H2O2 (10 mM),90.136,2.3686,x: min; y: mM,raster,0.0010,,90,2.37
+N006,5,fig4,b,H* + H2O2 (10 mM),120.18,2.4543,x: min; y: mM,raster,0.0014,,120,2.45
+N006,5,fig4,b,H*/GDE + H2O2 (20 mM),0,0,x: min; y: mM,reading,,not measured: no mark found at the reader's position,0,0
+N006,5,fig4,b,H*/GDE + H2O2 (20 mM),30.203,0.90611,x: min; y: mM,raster,0.0026,,30,0.87
+N006,5,fig4,b,H*/GDE + H2O2 (20 mM),59.991,0.37645,x: min; y: mM,raster,0.0055,,60,0.3
+N006,5,fig4,b,H*/GDE + H2O2 (20 mM),90,0.05,x: min; y: mM,reading,,not measured: no mark found at the reader's position,90,0.05
+N006,5,fig4,b,H*/GDE + H2O2 (20 mM),120,0.1,x: min; y: mM,reading,,not measured: no mark found at the reader's position,120,0.1
+N006,5,fig4,b,H*/GDE + H2O2 (10 mM),-0.04587,0.0067907,x: min; y: mM,raster,0.0005,,0,0
+N006,5,fig4,b,H*/GDE + H2O2 (10 mM),29.995,0.54448,x: min; y: mM,raster,0.0004,,30,0.55
+N006,5,fig4,b,H*/GDE + H2O2 (10 mM),60.06,0.021403,x: min; y: mM,raster,0.0021,,60,0.05
+N006,5,fig4,b,H*/GDE + H2O2 (10 mM),90.127,0.038743,x: min; y: mM,raster,0.0010,,90,0.03
+N006,5,fig4,b,H*/GDE + H2O2 (10 mM),120.18,0.026173,x: min; y: mM,raster,0.0053,,120,0.1
+N006,5,fig4,b,H*/GDE,-0.04587,0.0067907,x: min; y: mM,raster,0.0005,,0,0
+N006,5,fig4,b,H*/GDE,29.938,0.021523,x: min; y: mM,raster,0.0015,,30,0
+N006,5,fig4,b,H*/GDE,60.06,0.021403,x: min; y: mM,raster,0.0015,,60,0
+N006,5,fig4,b,H*/GDE,90.127,0.038743,x: min; y: mM,raster,0.0028,,90,0
+N006,5,fig4,b,H*/GDE,120.18,0.026173,x: min; y: mM,raster,0.0019,,120,0

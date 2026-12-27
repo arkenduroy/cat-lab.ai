@@ -1,0 +1,21 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B042,4,fig6,,Ti/Co/SnO2-Sb2O5 + AC,0.36039,0.39982,x: min; y: %,raster,0.0055,,0,0
+B042,4,fig6,,Ti/Co/SnO2-Sb2O5 + AC,15.053,22.005,x: min; y: %,raster,0.0008,,15,22
+B042,4,fig6,,Ti/Co/SnO2-Sb2O5 + AC,29.979,34.974,x: min; y: %,raster,0.0003,,30,35
+B042,4,fig6,,Ti/Co/SnO2-Sb2O5 + AC,45.113,61.049,x: min; y: %,raster,0.0017,,45,61
+B042,4,fig6,,Ti/Co/SnO2-Sb2O5 + AC,59.984,74.988,x: min; y: %,raster,0.0003,,60,75
+B042,4,fig6,,AC,0.30436,0.31383,x: min; y: %,raster,0.0047,,0,0
+B042,4,fig6,,AC,14.962,10.993,x: min; y: %,raster,0.0006,,15,11
+B042,4,fig6,,AC,29.962,23.025,x: min; y: %,raster,0.0006,,30,23
+B042,4,fig6,,AC,45.038,39.046,x: min; y: %,raster,0.0006,,45,39
+B042,4,fig6,,AC,60.0,52.093,x: min; y: %,raster,0.0011,,60,52
+B042,4,fig6,,Ti/Co/SnO2-Sb2O5,0.3785,0.39447,x: min; y: %,raster,0.0058,,0,0
+B042,4,fig6,,Ti/Co/SnO2-Sb2O5,14.977,4.9844,x: min; y: %,raster,0.0004,,15,5
+B042,4,fig6,,Ti/Co/SnO2-Sb2O5,29.928,11.969,x: min; y: %,raster,0.0011,,30,12
+B042,4,fig6,,Ti/Co/SnO2-Sb2O5,44.98,16.987,x: min; y: %,raster,0.0003,,45,17
+B042,4,fig6,,Ti/Co/SnO2-Sb2O5,59.971,21.985,x: min; y: %,raster,0.0004,,60,22
+B042,4,fig6,,AC (only adsorption reaction),0.38055,0.39799,x: min; y: %,raster,0.0059,,0,0
+B042,4,fig6,,AC (only adsorption reaction),14.731,1.8673,x: min; y: %,raster,0.0041,,15,2
+B042,4,fig6,,AC (only adsorption reaction),29.769,2.9488,x: min; y: %,raster,0.0036,,30,3
+B042,4,fig6,,AC (only adsorption reaction),45.038,2.9488,x: min; y: %,raster,0.0006,,45,3
+B042,4,fig6,,AC (only adsorption reaction),59.346,3.8952,x: min; y: %,raster,0.0101,,60,4

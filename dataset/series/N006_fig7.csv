@@ -1,0 +1,44 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N006,8,fig7,a,Formate,0,1,x: min; y: –,reading,,not measured: hidden behind another marker,0,1
+N006,8,fig7,a,Formate,30.174,0.66181,x: min; y: –,raster,0.0075,,30,0.67
+N006,8,fig7,a,Formate,60.052,0.40145,x: min; y: –,raster,0.0013,,60,0.4
+N006,8,fig7,a,Formate,89.957,0.22068,x: min; y: –,raster,0.0006,,90,0.22
+N006,8,fig7,a,Formate,120.0,0.098977,x: min; y: –,raster,0.0009,,120,0.1
+N006,8,fig7,a,Phenol,0,1,x: min; y: –,reading,,not measured: hidden behind another marker,0,1
+N006,8,fig7,a,Phenol,30.036,0.57626,x: min; y: –,raster,0.0034,,30,0.58
+N006,8,fig7,a,Phenol,59.982,0.25788,x: min; y: –,raster,0.0019,,60,0.26
+N006,8,fig7,a,Phenol,90.011,0.10022,x: min; y: –,raster,0.0002,,90,0.1
+N006,8,fig7,a,Phenol,120.0,0.032834,x: min; y: –,raster,0.0026,,120,0.03
+N006,8,fig7,a,Methyl orange,0,1,x: min; y: –,reading,,not measured: hidden behind another marker,0,1
+N006,8,fig7,a,Methyl orange,20.302,0.36412,x: min; y: –,raster,0.0023,hidden behind another marker (the reader's note),20,0.365
+N006,8,fig7,a,Methyl orange,30.018,0.11171,x: min; y: –,raster,0.0030,,30,0.115
+N006,8,fig7,a,Methyl orange,59.82,0.020243,x: min; y: –,raster,0.0016,,60,0.022
+N006,8,fig7,a,Methyl orange,89.923,0.010844,x: min; y: –,raster,0.0008,,90,0.01
+N006,8,fig7,a,Methyl orange,119.94,0.0095907,x: min; y: –,raster,0.0042,,120,0.005
+N006,8,fig7,a,Oxalate,-0.08338,0.99936,x: min; y: –,raster,0.0006,hidden behind another marker (the reader's note),0,1
+N006,8,fig7,a,Oxalate,9.9255,0.70939,x: min; y: –,raster,0.0006,,10,0.71
+N006,8,fig7,a,Oxalate,19.943,0.36548,x: min; y: –,raster,0.0004,hidden behind another marker (the reader's note),20,0.365
+N006,8,fig7,a,Oxalate,29.939,0.13895,x: min; y: –,raster,0.0009,,30,0.138
+N006,8,fig7,a,Oxalate,44.891,0.040692,x: min; y: –,raster,0.0025,,45,0.038
+N006,8,fig7,a,Oxalate,59.958,0.040302,x: min; y: –,raster,0.0003,,60,0.04
+N006,8,fig7,b,Phenol,0,1,x: min; y: –,reading,,not measured: hidden behind another marker,0,1
+N006,8,fig7,b,Phenol,29.915,0.93835,x: min; y: –,raster,0.0015,,30,0.94
+N006,8,fig7,b,Phenol,60.011,0.87837,x: min; y: –,raster,0.0015,,60,0.88
+N006,8,fig7,b,Phenol,89.978,0.80405,x: min; y: –,raster,0.0009,,90,0.805
+N006,8,fig7,b,Phenol,119.86,0.65778,x: min; y: –,raster,0.0066,hidden behind another marker (the reader's note),120,0.665
+N006,8,fig7,b,Methyl orange,0,1,x: min; y: –,reading,,not measured: hidden behind another marker,0,1
+N006,8,fig7,b,Methyl orange,29.804,0.87664,x: min; y: –,raster,0.0015,,30,0.877
+N006,8,fig7,b,Methyl orange,59.957,0.79225,x: min; y: –,raster,0.0007,,60,0.793
+N006,8,fig7,b,Methyl orange,89.982,0.70396,x: min; y: –,raster,0.0009,,90,0.705
+N006,8,fig7,b,Methyl orange,119.96,0.67893,x: min; y: –,raster,0.0008,,120,0.678
+N006,8,fig7,b,Formate,0,1,x: min; y: –,reading,,not measured: hidden behind another marker,0,1
+N006,8,fig7,b,Formate,29.909,0.74046,x: min; y: –,raster,0.0007,,30,0.74
+N006,8,fig7,b,Formate,60.0,0.49923,x: min; y: –,raster,0.0007,,60,0.5
+N006,8,fig7,b,Formate,89.983,0.28756,x: min; y: –,raster,0.0004,,90,0.288
+N006,8,fig7,b,Formate,119.95,0.17348,x: min; y: –,raster,0.0004,,120,0.173
+N006,8,fig7,b,Oxalate,-0.061219,0.99881,x: min; y: –,raster,0.0011,hidden behind another marker (the reader's note),0,1
+N006,8,fig7,b,Oxalate,9.9733,0.68125,x: min; y: –,raster,0.0007,,10,0.682
+N006,8,fig7,b,Oxalate,19.937,0.42204,x: min; y: –,raster,0.0019,,20,0.42
+N006,8,fig7,b,Oxalate,29.909,0.32925,x: min; y: –,raster,0.0011,,30,0.328
+N006,8,fig7,b,Oxalate,44.92,0.12621,x: min; y: –,raster,0.0011,,45,0.125
+N006,8,fig7,b,Oxalate,60.018,0.084896,x: min; y: –,raster,0.0017,,60,0.083

@@ -1,0 +1,114 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B079,4,fig3,a,COU (replicate 1),0.047469,0.99927,x: min; y: –,raster,0.0015,,0,1
+B079,4,fig3,a,COU (replicate 1),29.701,0.98704,x: min; y: –,raster,0.0041,,30,0.985
+B079,4,fig3,a,COU (replicate 1),60.978,0.9713,x: min; y: –,raster,0.0026,,60,0.97
+B079,4,fig3,a,COU (replicate 1),90.694,0.96529,x: min; y: –,raster,0.0046,,90,0.963
+B079,4,fig3,a,COU (replicate 1),120.82,0.95179,x: min; y: –,raster,0.0021,,120,0.952
+B079,4,fig3,a,COU (replicate 1),150.65,0.93953,x: min; y: –,raster,0.0016,,150,0.94
+B079,4,fig3,a,COU (replicate 1),180.7,0.92792,x: min; y: –,raster,0.0022,,180,0.929
+B079,4,fig3,a,COU (replicate 1),210.65,0.91862,x: min; y: –,raster,0.0016,,210,0.919
+B079,4,fig3,a,COU (replicate 1),240.58,0.90373,x: min; y: –,raster,0.0015,,240,0.903
+B079,4,fig3,a,COU (replicate 1),300.22,0.89969,x: min; y: –,raster,0.0094,,300,0.895
+B079,4,fig3,a,COU (replicate 1),360.68,0.88869,x: min; y: –,raster,0.0017,,360,0.889
+B079,4,fig3,a,COU (replicate 2),30.718,0.95508,x: min; y: –,raster,0.0018,,30,0.955
+B079,4,fig3,a,COU (replicate 2),60.353,0.94012,x: min; y: –,raster,0.0009,,60,0.94
+B079,4,fig3,a,COU (replicate 2),90.553,0.9239,x: min; y: –,raster,0.0022,,90,0.925
+B079,4,fig3,a,COU (replicate 2),120.44,0.91234,x: min; y: –,raster,0.0011,,120,0.912
+B079,4,fig3,a,COU (replicate 2),150.57,0.8994,x: min; y: –,raster,0.0014,,150,0.9
+B079,4,fig3,a,COU (replicate 2),180.48,0.89209,x: min; y: –,raster,0.0012,,180,0.892
+B079,4,fig3,a,COU (replicate 2),210.66,0.87764,x: min; y: –,raster,0.0016,,210,0.878
+B079,4,fig3,a,COU (replicate 2),240.6,0.87075,x: min; y: –,raster,0.0015,,240,0.87
+B079,4,fig3,a,COU (replicate 2),300.66,0.84234,x: min; y: –,raster,0.0016,,300,0.843
+B079,4,fig3,a,COU (replicate 2),360.4,0.82206,x: min; y: –,raster,0.0010,,360,0.822
+B079,4,fig3,a,7-OH COU,0.50268,-5.5977e-07,x: min; y: mM,raster,0.0013,,0,0.0
+B079,4,fig3,a,7-OH COU,30.365,5.5203e-05,x: min; y: mM,raster,0.0009,,30,5.5e-05
+B079,4,fig3,a,7-OH COU,30.365,2.0046e-05,x: min; y: mM,raster,0.0009,,30,2e-05
+B079,4,fig3,a,7-OH COU,60.488,8.9806e-05,x: min; y: mM,raster,0.0012,,60,9e-05
+B079,4,fig3,a,7-OH COU,60.488,7.9762e-05,x: min; y: mM,raster,0.0012,,60,8e-05
+B079,4,fig3,a,7-OH COU,90.479,0.00015635,x: min; y: mM,raster,0.0027,,90,0.000155
+B079,4,fig3,a,7-OH COU,90.479,0.00013312,x: min; y: mM,raster,0.0038,,90,0.000135
+B079,4,fig3,a,7-OH COU,120.75,0.00018774,x: min; y: mM,raster,0.0045,,120,0.00019
+B079,4,fig3,a,7-OH COU,120.75,0.00017393,x: min; y: mM,raster,0.0021,,120,0.000175
+B079,4,fig3,a,7-OH COU,150.59,0.00022427,x: min; y: mM,raster,0.0015,,150,0.000225
+B079,4,fig3,a,7-OH COU,150.59,0.00020634,x: min; y: mM,raster,0.0027,,150,0.000205
+B079,4,fig3,a,7-OH COU,180.43,0.00024103,x: min; y: mM,raster,0.0021,,180,0.00024
+B079,4,fig3,a,7-OH COU,210.29,0.00027693,x: min; y: mM,raster,0.0021,,210,0.000278
+B079,4,fig3,a,7-OH COU,240.52,0.00033015,x: min; y: mM,raster,0.0043,,240,0.000328
+B079,4,fig3,a,7-OH COU,240.54,0.00030396,x: min; y: mM,raster,0.0019,,240,0.000303
+B079,4,fig3,a,7-OH COU,300.38,0.00037428,x: min; y: mM,raster,0.0114,,300,0.00038
+B079,4,fig3,a,7-OH COU,300,0.000365,x: min; y: mM,reading,,not measured: no mark found at the reader's position,300,0.000365
+B079,4,fig3,a,7-OH COU,360.33,0.00045134,x: min; y: mM,raster,0.0027,,360,0.00045
+B079,4,fig3,a,7-OH COU,360.33,0.00041877,x: min; y: mM,raster,0.0025,,360,0.00042
+B079,4,fig3,b,COU (replicate 1),0.053267,0.99943,x: min; y: –,raster,0.0011,,0,1
+B079,4,fig3,b,COU (replicate 1),31.528,0.98057,x: min; y: –,raster,0.0038,,30,0.981
+B079,4,fig3,b,COU (replicate 1),60.261,0.96204,x: min; y: –,raster,0.0041,,60,0.96
+B079,4,fig3,b,COU (replicate 1),90.788,0.94097,x: min; y: –,raster,0.0020,,90,0.94
+B079,4,fig3,b,COU (replicate 1),120.69,0.93029,x: min; y: –,raster,0.0017,,120,0.93
+B079,4,fig3,b,COU (replicate 1),150.31,0.90837,x: min; y: –,raster,0.0027,,150,0.907
+B079,4,fig3,b,COU (replicate 1),180.54,0.88869,x: min; y: –,raster,0.0014,,180,0.888
+B079,4,fig3,b,COU (replicate 1),210.71,0.87597,x: min; y: –,raster,0.0019,,210,0.875
+B079,4,fig3,b,COU (replicate 1),240.63,0.85043,x: min; y: –,raster,0.0049,,240,0.848
+B079,4,fig3,b,COU (replicate 1),300.65,0.80183,x: min; y: –,raster,0.0037,,300,0.8
+B079,4,fig3,b,COU (replicate 1),360.64,0.77235,x: min; y: –,raster,0.0053,,360,0.775
+B079,4,fig3,b,COU (replicate 2),30.452,0.94883,x: min; y: –,raster,0.0017,,30,0.948
+B079,4,fig3,b,COU (replicate 2),60.631,0.92631,x: min; y: –,raster,0.0026,,60,0.925
+B079,4,fig3,b,COU (replicate 2),90.291,0.91131,x: min; y: –,raster,0.0026,,90,0.91
+B079,4,fig3,b,COU (replicate 2),120.69,0.89381,x: min; y: –,raster,0.0017,,120,0.894
+B079,4,fig3,b,COU (replicate 2),150.38,0.87763,x: min; y: –,raster,0.0009,,150,0.878
+B079,4,fig3,b,COU (replicate 2),180.45,0.86395,x: min; y: –,raster,0.0019,,180,0.863
+B079,4,fig3,b,COU (replicate 2),210.17,0.84588,x: min; y: –,raster,0.0022,,210,0.847
+B079,4,fig3,b,COU (replicate 2),300.69,0.78042,x: min; y: –,raster,0.0017,,300,0.78
+B079,4,fig3,b,COU (replicate 2),360.64,0.77235,x: min; y: –,raster,0.0047,,360,0.77
+B079,4,fig3,b,7-OH COU,0.24934,-8.7248e-07,x: min; y: mM,raster,0.0015,,0,0.0
+B079,4,fig3,b,7-OH COU,30.498,8.4924e-05,x: min; y: mM,raster,0.0049,,30,8.2e-05
+B079,4,fig3,b,7-OH COU,60.715,0.000128,x: min; y: mM,raster,0.0067,,60,0.000132
+B079,4,fig3,b,7-OH COU,90.544,0.00018001,x: min; y: mM,raster,0.0014,,90,0.00018
+B079,4,fig3,b,7-OH COU,120.42,0.00021685,x: min; y: mM,raster,0.0186,,120,0.000228
+B079,4,fig3,b,7-OH COU,150.24,0.00027427,x: min; y: mM,raster,0.0029,,150,0.000276
+B079,4,fig3,b,7-OH COU,180.12,0.00030973,x: min; y: mM,raster,0.0038,,180,0.000312
+B079,4,fig3,b,7-OH COU,210.39,0.00035634,x: min; y: mM,raster,0.0039,,210,0.000354
+B079,4,fig3,b,7-OH COU,239.97,0.00039693,x: min; y: mM,raster,0.0016,,240,0.000396
+B079,4,fig3,b,7-OH COU,300.33,0.00045968,x: min; y: mM,raster,0.0061,,300,0.000456
+B079,4,fig3,b,7-OH COU,360.42,0.00050791,x: min; y: mM,raster,0.0065,,360,0.000504
+B079,4,fig3,c,COU (replicate 1),0.21623,0.99936,x: min; y: –,raster,0.0013,,0,1
+B079,4,fig3,c,COU (replicate 1),30.891,0.98669,x: min; y: –,raster,0.0022,,30,0.986
+B079,4,fig3,c,COU (replicate 1),60.412,0.96954,x: min; y: –,raster,0.0011,,60,0.969
+B079,4,fig3,c,COU (replicate 1),90.575,0.95643,x: min; y: –,raster,0.0029,,90,0.955
+B079,4,fig3,c,COU (replicate 1),120.66,0.94032,x: min; y: –,raster,0.0016,,120,0.94
+B079,4,fig3,c,COU (replicate 1),150.53,0.92188,x: min; y: –,raster,0.0013,,150,0.922
+B079,4,fig3,c,COU (replicate 1),180.36,0.91145,x: min; y: –,raster,0.0011,,180,0.912
+B079,4,fig3,c,COU (replicate 1),210.55,0.89004,x: min; y: –,raster,0.0014,,210,0.89
+B079,4,fig3,c,COU (replicate 1),240.42,0.87156,x: min; y: –,raster,0.0011,,240,0.872
+B079,4,fig3,c,COU (replicate 1),300.48,0.82362,x: min; y: –,raster,0.0012,,300,0.824
+B079,4,fig3,c,COU (replicate 1),360.38,0.7745,x: min; y: –,raster,0.0010,,360,0.775
+B079,4,fig3,c,COU (replicate 2),30.725,0.94501,x: min; y: –,raster,0.0020,,30,0.944
+B079,4,fig3,c,COU (replicate 2),60.385,0.92408,x: min; y: –,raster,0.0010,,60,0.924
+B079,4,fig3,c,COU (replicate 2),90.483,0.90418,x: min; y: –,raster,0.0012,,90,0.904
+B079,4,fig3,c,COU (replicate 2),120.38,0.88141,x: min; y: –,raster,0.0012,,120,0.882
+B079,4,fig3,c,COU (replicate 2),150.53,0.85898,x: min; y: –,raster,0.0013,,150,0.859
+B079,4,fig3,c,COU (replicate 2),180.44,0.8358,x: min; y: –,raster,0.0016,,180,0.835
+B079,4,fig3,c,COU (replicate 2),210.53,0.8213,x: min; y: –,raster,0.0013,,210,0.821
+B079,4,fig3,c,COU (replicate 2),300.46,0.75519,x: min; y: –,raster,0.0011,,300,0.755
+B079,4,fig3,c,COU (replicate 2),360.21,0.71135,x: min; y: –,raster,0.0007,,360,0.711
+B079,4,fig3,c,7-OH COU,0.58838,-6.3269e-07,x: min; y: mM,raster,0.0015,,0,0.0
+B079,4,fig3,c,7-OH COU,30.426,9.4165e-05,x: min; y: mM,raster,0.0011,,30,9.4e-05
+B079,4,fig3,c,7-OH COU,60.675,0.00015314,x: min; y: mM,raster,0.0017,,60,0.000154
+B079,4,fig3,c,7-OH COU,60,0.000147,x: min; y: mM,reading,,not measured: no mark found at the reader's position,60,0.000147
+B079,4,fig3,c,7-OH COU,90.487,0.00019768,x: min; y: mM,raster,0.0176,,90,0.00021
+B079,4,fig3,c,7-OH COU,90,0.000182,x: min; y: mM,reading,,not measured: no mark found at the reader's position,90,0.000182
+B079,4,fig3,c,7-OH COU,120.69,0.00030755,x: min; y: mM,raster,0.0017,,120,0.000308
+B079,4,fig3,c,7-OH COU,120.74,0.00022225,x: min; y: mM,raster,0.0025,,120,0.000224
+B079,4,fig3,c,7-OH COU,150.55,0.00031592,x: min; y: mM,raster,0.0014,,150,0.000315
+B079,4,fig3,c,7-OH COU,150.52,0.00026333,x: min; y: mM,raster,0.0013,,150,0.000263
+B079,4,fig3,c,7-OH COU,180.36,0.00034857,x: min; y: mM,raster,0.0022,,180,0.000347
+B079,4,fig3,c,7-OH COU,180.36,0.00031338,x: min; y: mM,raster,0.0034,,180,0.000311
+B079,4,fig3,c,7-OH COU,210.2,0.00039843,x: min; y: mM,raster,0.0006,,210,0.000398
+B079,4,fig3,c,7-OH COU,210.17,0.000359,x: min; y: mM,raster,0.0014,,210,0.000358
+B079,4,fig3,c,7-OH COU,240.25,0.0004385,x: min; y: mM,raster,0.0036,,240,0.000441
+B079,4,fig3,c,7-OH COU,240.32,0.00041423,x: min; y: mM,raster,0.0025,,240,0.000416
+B079,4,fig3,c,7-OH COU,300.44,0.00051449,x: min; y: mM,raster,0.0011,,300,0.000514
+B079,4,fig3,c,7-OH COU,300,0.000518,x: min; y: mM,reading,,not measured: no mark found at the reader's position,300,0.000518
+B079,4,fig3,c,7-OH COU,360.1,0.00058467,x: min; y: mM,raster,0.0005,,360,0.000585
+B079,4,fig3,d,ln(rate constant) with error bars,0.0032454,-11.391,x: K^-1; y: –,raster,0.0053,,0.003247,-11.395
+B079,4,fig3,d,ln(rate constant) with error bars,0.0033545,-11.528,x: K^-1; y: –,raster,0.0021,,0.003355,-11.53
+B079,4,fig3,d,ln(rate constant) with error bars,0.0034704,-11.847,x: K^-1; y: –,raster,0.0033,,0.00347,-11.85

@@ -1,0 +1,9 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B052,3,fig2,,IrO2,0.25487,1.6885,x: eV; y: eV,raster,0.0015,,0.26,1.68
+B052,3,fig2,,RhO2,1.0299,2.7193,x: eV; y: eV,raster,0.0029,,1.04,2.72
+B052,3,fig2,,PtO2,1.1453,3.2296,x: eV; y: eV,raster,0.0013,,1.15,3.23
+B052,3,fig2,,WO3,1.7038,3.8223,x: eV; y: eV,raster,0.0018,,1.71,3.82
+B052,3,fig2,,MnO2,1.9017,3.6082,x: eV; y: eV,raster,0.0005,,1.9,3.61
+B052,3,fig2,,SnO2,2.018,4.2732,x: eV; y: eV,raster,0.0012,,2.02,4.28
+B052,3,fig2,,BiVO4,1.9566,4.3708,x: eV; y: eV,raster,0.0010,,1.96,4.37
+B052,3,fig2,,TiO2,2.2849,4.8629,x: eV; y: eV,raster,0.0015,,2.29,4.87

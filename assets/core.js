@@ -2,7 +2,8 @@
  * Cat Lab static site: pure logic, no DOM.
  * In the browser this attaches to window.CatLab; in Node it is module.exports (tests/js/core.test.mjs).
  * Filtering, sorting, pagination, URL-state encode/decode, CSV export, column and condition descriptions, display
- * formatting, dispute badges, DOI validation, grouping for the paper page.
+ * formatting, dispute and provenance badges, DOI validation, grouping for the paper page, and the scales, ticks and
+ * lookups of the digitised-figure pages.
  */
 (function (root, factory) {
   'use strict';
@@ -30,7 +31,9 @@
     q: '', type: '', adjacent: true, withValues: false, anode: '', sort: 'paper', dir: 'asc'
   });
   var MAX_AUTHORS_SHOWN = 10;
-  var PROVENANCES = ['reported', 'cited'];
+  var DIGITIZED = 'digitized';      // the data's token for a value read off a figure; the pages say "digitised"
+  var PROVENANCES = ['reported', 'cited', DIGITIZED];
+  var ID_PREFIX = 'id:';            // search token "id:<value id>": that one value (the link from a figure page)
   var PAPER_TYPES = ['paper', 'review', 'context'];
 
   var collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
@@ -297,6 +300,7 @@
   }
 
   function noQuoteText(v) {
+    if (isDigitised(v) || v.quote_status === 'figure') return 'Read off the figure: there is no sentence to quote.';
     var pl = pageLabel(v);
     var at = pl ? pl : 'the page in the paper';
     switch (v.quote_status) {
@@ -315,6 +319,145 @@
     if (!isBlank(v.pollutant)) return { name: String(v.pollutant), probe: isBlank(v.probe) ? '' : String(v.probe) };
     if (!isBlank(v.probe)) return { name: String(v.probe), probeOnly: true, probe: String(v.probe) };
     return { name: '' };
+  }
+
+  /* ---------- provenance ---------- */
+
+  var PROVENANCE_INFO = {
+    cited: { label: 'cited', cls: 'cited', title: 'Attributed by the paper to another work',
+      detail: 'cited (attributed by the paper to another work)' },
+    digitized: { label: 'digitised', cls: 'digitised',
+      title: 'Read off a figure by the digitiser; approved by the owner',
+      detail: 'digitised (read off a figure by the digitiser; approved by the owner)' }
+  };
+  var APPROVED = 'approved';
+  var UNDER_REVIEW = 'under review';
+  var SECOND_PASS = 'second-pass';
+
+  function isDigitised(v) { return !!v && v.provenance === DIGITIZED; }
+
+  // Where a digitised value stands with the owner: 'approved' only when its status says so, 'under review' for
+  // anything else (a status this page does not know is never shown as approved); '' for every other value.
+  function digitisedStatus(v) {
+    if (!isDigitised(v)) return '';
+    var d = v.digitised;
+    return d && typeof d === 'object' && d.status === APPROVED ? APPROVED : UNDER_REVIEW;
+  }
+
+  function isDigitisedReview(v) { return digitisedStatus(v) === UNDER_REVIEW; }
+
+  // Under review: an arbitration flag on the value or on its run, or a digitised value the owner has not approved.
+  function isUnderReview(v) { return !!v && (v.disputed === true || isDigitisedReview(v)); }
+
+  // The owner's short note on a digitised value (why it stays under review); '' when there is none.
+  function digitisedNoteText(v) {
+    var d = isDigitised(v) && v.digitised && typeof v.digitised === 'object' ? v.digitised : null;
+    return d && !isBlank(d.note) ? clipWords(d.note) : '';
+  }
+
+  // {label, cls, title, detail} for a provenance shown as a badge (cited, digitised); null for reported or unknown.
+  // A digitised value the owner keeps under review says so on its badge, with the owner's note in the title.
+  function provenanceBadge(v) {
+    var p = v && v.provenance;
+    if (typeof p !== 'string' || !own(PROVENANCE_INFO, p)) return null;
+    if (!isDigitisedReview(v)) return PROVENANCE_INFO[p];
+    var note = digitisedNoteText(v);
+    var text = 'read off a figure by the digitiser; under review' + (note ? ': ' + note : '');
+    return { label: 'digitised · under review', cls: 'digitised review',
+      title: text.charAt(0).toUpperCase() + text.slice(1), detail: 'digitised (' + text + ')' };
+  }
+
+  // One sentence on a digitised value for its details: which figure it was read off and where it stands with the
+  // owner — approved, approved on the second pass over the flagged proposals (with the measurement, or with the
+  // reader's value where nothing was measured), or under review with the owner's note. '' for every other value.
+  function digitisedSentence(v) {
+    if (!isDigitised(v)) return '';
+    var d = v.digitised && typeof v.digitised === 'object' ? v.digitised : {};
+    var s = 'Read off ' + (isBlank(v.figure) ? 'a figure' : clipWords(v.figure, 6)) + ' by the digitiser';
+    var second = d.pass === SECOND_PASS;
+    var how = d.method === 'reading' ? 'with the reader’s value and no measurement' : 'with the measurement';
+    if (digitisedStatus(v) === APPROVED) {
+      return s + (second ? '; approved by the owner on the second pass over the flagged proposals, ' + how + '.'
+        : ' and approved by the owner.');
+    }
+    var note = digitisedNoteText(v);
+    return s + (second ? '; taken up on the owner’s second pass over the flagged proposals, ' + how : '')
+      + '; under review' + (note ? ': ' + note : '') + '.';
+  }
+
+  var DIGITISE_METHODS = {
+    vector: 'vector (measured on the figure’s drawing in the PDF)',
+    raster: 'raster (measured on the image of the figure)',
+    reading: 'reading (read off the figure by eye; not measured)'
+  };
+
+  function methodText(m) { return own(DIGITISE_METHODS, m) ? DIGITISE_METHODS[m] : clipWords(str(m), 4); }
+
+  // A number at 4 significant digits ("59.32", "0.01031", "1235000"); '' for anything else.
+  function fmtSig(x, digits) {
+    if (!isNum(x)) return '';
+    return x === 0 ? '0' : String(Number(x.toPrecision(digits || 4)));
+  }
+
+  // A residual (reading against measurement, as a fraction of the axis range) as a percentage: 0.0054 → "0.54 %".
+  function fmtPct(r) { return isNum(r) ? String(Number((r * 100).toPrecision(2))) + ' %' : ''; }
+
+  // {label, cls, title, note} for where a digitised value stands with the owner, as a badge on its figure's page:
+  // "approved", "approved · second pass" or "under review" (with the owner's note); null for every other value.
+  function digitisedStanding(v) {
+    if (!isDigitised(v)) return null;
+    var review = isDigitisedReview(v);
+    var second = !!v.digitised && typeof v.digitised === 'object' && v.digitised.pass === SECOND_PASS;
+    return { label: review ? UNDER_REVIEW : APPROVED + (second ? ' · second pass' : ''),
+      cls: review ? 'dispute-warn' : 'digitised', title: digitisedSentence(v), note: digitisedNoteText(v) };
+  }
+
+  // The digitised values taken from one figure, out of a parsed values.json; null when the values are not known.
+  function figureValues(values, figureId) {
+    if (!Array.isArray(values) || isBlank(figureId)) return null;
+    return values.filter(function (v) {
+      return isDigitised(v) && !!v.digitised && typeof v.digitised === 'object' && v.digitised.figure_id === figureId;
+    });
+  }
+
+  // "3 values taken from this figure: 2 approved by the owner, 1 under review" for figureValues(); says so when the
+  // values are not known, and when no value is taken from the figure.
+  function figureValuesText(values) {
+    if (!Array.isArray(values)) return 'where this figure’s values stand with the owner could not be loaded';
+    if (!values.length) return 'no value is taken from this figure';
+    var review = values.filter(isDigitisedReview).length;
+    var approved = values.length - review;
+    var parts = [];
+    if (approved) parts.push(approved + ' approved by the owner');
+    if (review) parts.push(review + ' under review');
+    return values.length + (values.length === 1 ? ' value' : ' values') + ' taken from this figure: '
+      + parts.join(', ');
+  }
+
+  // A digitised value's own details as [label, text] rows: where on the figure it was read, how, how far the reading
+  // and the measurement are apart, the plotted value and the arithmetic when the value is derived from it, the
+  // reader's estimate and the number the paper prints, when there are any, and where it stands with the owner.
+  // [] for every other value.
+  function digitisedRows(v) {
+    var d = v && v.digitised;
+    if (!isDigitised(v) || !d || typeof d !== 'object') return [];
+    var out = [];
+    if (!isBlank(d.where)) out.push(['where on the figure', clipWords(d.where)]);
+    if (!isBlank(d.method)) out.push(['method', methodText(d.method)]);
+    if (isNum(d.residual)) {
+      out.push(['residual', fmtPct(d.residual) + ' of the axis range between reading and measurement']);
+    }
+    if (!isBlank(d.derivation)) {
+      if (isNum(d.plotted)) out.push(['plotted value', fmtSig(d.plotted, 6)]);
+      out.push(['arithmetic', clipWords(d.derivation)]);
+    }
+    if (isNum(d.estimate)) out.push(['reader’s estimate', fmtSig(d.estimate, 6)]);
+    if (isNum(d.printed)) out.push(['printed in the paper', fmtSig(d.printed, 6)]);
+    var note = digitisedNoteText(v);
+    out.push(['review', digitisedStatus(v) === APPROVED
+      ? 'approved by the owner' + (d.pass === SECOND_PASS ? ' on the second pass over the flagged proposals' : '')
+      : 'under review' + (note ? ': ' + note : '')]);
+    return out;
   }
 
   /* ---------- disputes ---------- */
@@ -391,35 +534,69 @@
     return v.pollutant === sel;
   }
 
+  // {ids, text} of a search: "id:<value id>" tokens name values outright (any of them); the rest searches as usual.
+  function splitQuery(q) {
+    var ids = [];
+    var rest = [];
+    str(q).split(/\s+/).filter(Boolean).forEach(function (t) {
+      if (t.length > ID_PREFIX.length && t.slice(0, ID_PREFIX.length).toLowerCase() === ID_PREFIX) {
+        ids.push(t.slice(ID_PREFIX.length));
+      } else rest.push(t);
+    });
+    return { ids: ids, text: rest.join(' ') };
+  }
+
+  // The browser address that shows one value by its id; null without an id.
+  function valueHref(id) { return isBlank(id) ? null : '/browse/?q=' + encodeURIComponent(ID_PREFIX + id); }
+
   function filterRows(rows, state) {
     var s = state || DEFAULT_STATE;
-    var res = tokenMatchers(s.q);
+    var sq = splitQuery(s.q);
+    var res = tokenMatchers(sq.text);
     return rows.filter(function (r) {
       var v = r.v;
+      if (sq.ids.length && sq.ids.indexOf(v.id) < 0) return false;
       if (!matchAnode(v, s.anode)) return false;
       if (!matchPollutant(v, s.pollutant)) return false;
       if (s.field && v.field !== s.field) return false;
       if (s.prov && v.provenance !== s.prov) return false;
-      if (s.disputed && v.disputed !== true) return false;
+      if (s.disputed && !isUnderReview(v)) return false;
       if (s.adjacent === false && r.adjacent) return false;
       return !res.length || matchesAll(hayOf(r), res);
     });
   }
 
-  // Counts for the status line; disputed values split into flags on the number and flags on the run's setup.
+  // Counts for the status line. underReview: values with an arbitration flag or a digitised value the owner has not
+  // approved (a value with both counts once). disputed: the arbitration flags, split into flags on the number and
+  // flags on the run's setup. digitisedReview: the digitised values under review.
   function summarize(rows) {
     var docs = Object.create(null);
     var n = 0;
     var disputed = 0;
     var setup = 0;
+    var digitisedReview = 0;
+    var underReview = 0;
     rows.forEach(function (r) {
       if (!docs[r.v.doc_id]) { docs[r.v.doc_id] = true; n++; }
       if (r.v.disputed === true) {
         disputed++;
         if (isSetupScope(r.v.dispute)) setup++;
       }
+      if (isDigitisedReview(r.v)) digitisedReview++;
+      if (isUnderReview(r.v)) underReview++;
     });
-    return { values: rows.length, papers: n, disputed: disputed, disputedValue: disputed - setup, disputedSetup: setup };
+    return { values: rows.length, papers: n, underReview: underReview, disputed: disputed,
+      disputedValue: disputed - setup, disputedSetup: setup, digitisedReview: digitisedReview };
+  }
+
+  // "548 under review (104 on the number, 439 on the run’s setup, 5 digitised)" from summarize(); '' when none is.
+  function underReviewText(s) {
+    if (!s || !s.underReview) return '';
+    var fmt = function (k) { return s[k].toLocaleString('en-US'); };
+    var parts = [];
+    if (s.disputed) parts.push(fmt('disputedValue') + ' on the number', fmt('disputedSetup') + ' on the run’s setup');
+    if (s.digitisedReview) parts.push(fmt('digitisedReview') + ' digitised');
+    return fmt('underReview') + ' under review (' + parts.join(', ') + ')';
   }
 
   // [[name, count], …] of the distinct non-empty results of get(v), sorted by name.
@@ -749,9 +926,10 @@
       + 'electrolyte. Hover or expand for all conditions.',
     page: 'Page of the paper the number is printed on; p.S… is a page of the supporting information.',
     figure_table: 'Figure or table the number was read from, when it is not only in the text.',
-    provenance: 'Reported: measured in this paper. Cited: the paper attributes the number to another work.',
-    dispute: 'Under review: blinded arbitration between two independent extractions flagged this value; the review '
-      + 'batch is pending, and the value shown is the knowledge base’s, unchanged.',
+    provenance: 'Reported: measured in this paper. Cited: attributed to another work. Digitised: read off a figure; '
+      + 'approved by the owner unless marked under review.',
+    dispute: 'Under review: blinded arbitration between two independent extractions flagged this value; the flag '
+      + 'is still queued, and the value shown is the knowledge base’s, unchanged.',
     quote: 'Expand for a verbatim quote of at most 25 words from the cited page, and every recorded condition.',
     source: 'Link to the paper by its DOI; the full text is not served here.',
     run: 'The paper’s own label for the run, and its operating conditions.'
@@ -815,13 +993,254 @@
     return lines.join('\n');
   }
 
+  /* ---------- digitised figures (dataset/figures.json, the /figure/ pages) ---------- */
+
+  var FIGURE_ID = /^[A-Za-z0-9]+(?:[_-][A-Za-z0-9]+)*$/;   // as in tools/sync_site_data.py: an address and a file name
+  var POINT_FLAGS = ['accepted', 'flagged', 'reading only'];   // a point's code 0, 1, 2
+  var FIGURE_SOURCES = {
+    vector: 'vector (the figure is a drawing in the PDF)',
+    raster: 'raster (the figure is an image in the PDF)',
+    scanned: 'scanned (the page is a scan)'
+  };
+  var SERIES_COLOURS = 8;           // .c0 – .c7 in style.css, in the palette's fixed order
+  var SERIES_SHAPES = ['circle', 'square', 'triangle', 'diamond'];
+
+  function isFigureId(id) { return typeof id === 'string' && id.length <= 64 && FIGURE_ID.test(id); }
+
+  function figureHref(id) { return isFigureId(id) ? '/figure/?id=' + encodeURIComponent(id) : null; }
+
+  // Where a figure's points are served as a table: only under the name the data contract gives the file.
+  function figureCsvHref(fig) {
+    return fig && isFigureId(fig.id) && fig.csv === 'series/' + fig.id + '.csv' ? '/dataset/series/' + fig.id + '.csv'
+      : null;
+  }
+
+  // The local review copy of the paper's figure. It is never part of the published site (git-ignored, not deployed).
+  function figureSnapSrc(id) { return isFigureId(id) ? '/figure/snaps/' + id + '/whole.png' : null; }
+
+  // True for this machine or a private network (localhost, 127.x, 10.x, 192.168.x, 172.16–31.x, *.local): the only
+  // places where the figure page looks for a review copy of the paper's figure.
+  function isLocalHost(hostname) {
+    var hn = str(hostname).toLowerCase().replace(/^\[|\]$/g, '');
+    if (hn === 'localhost' || hn === '::1' || /\.local(host)?$/.test(hn)) return true;
+    var m = /^(\d{1,3})\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/.exec(hn);
+    if (!m) return false;
+    var a = parseInt(m[1], 10);
+    var b = parseInt(m[2], 10);
+    return a === 127 || a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31);
+  }
+
+  // The figure records of a parsed figures.json that have a usable id; [] for anything else.
+  function figureList(data) {
+    var list = data && Array.isArray(data.figures) ? data.figures : [];
+    return list.filter(function (f) { return !!f && typeof f === 'object' && isFigureId(f.id); });
+  }
+
+  // The figure for /figure/?id=<figure id>; null when there is no id or no such figure.
+  function findFigure(figures, search) {
+    var id = str(new URLSearchParams(search || '').get('id')).trim();
+    if (!id) return null;
+    for (var i = 0; i < (figures || []).length; i++) if (figures[i].id === id) return figures[i];
+    return null;
+  }
+
+  function byFigureId(a, b) { return collator.compare(str(a.id), str(b.id)); }
+
+  // A paper's figures in natural order (fig2 before fig10).
+  function figuresOfPaper(figures, docId) {
+    return (figures || []).filter(function (f) { return f.doc_id === docId; }).sort(byFigureId);
+  }
+
+  // [{doc_id, paper, figures}], one per paper, in the paper list's order (first author, year, id).
+  function groupFiguresByPaper(figures, papers) {
+    var by = indexPapers(papers);
+    var groups = Object.create(null);
+    var order = [];
+    (figures || []).forEach(function (f) {
+      var k = str(f.doc_id);
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(f);
+    });
+    var out = order.map(function (k) {
+      return { doc_id: k, paper: by[k] || null, figures: groups[k].slice().sort(byFigureId) };
+    });
+    var key = function (g) { return PAPER_SORTS.paper(g.paper || { doc_id: g.doc_id }); };
+    return out.sort(function (a, b) {
+      var ka = key(a);
+      var kb = key(b);
+      for (var i = 0; i < ka.length; i++) {
+        var c = cmpOne(ka[i], kb[i], 1);
+        if (c) return c;
+      }
+      return 0;
+    });
+  }
+
+  // "70 points: 64 accepted, 6 flagged" — the counts that are not zero.
+  function figureCountsText(f) {
+    var n = Number.isInteger(f && f.points) ? f.points : 0;
+    var parts = [];
+    [['accepted', f && f.accepted], ['flagged', f && f.flagged], ['reading only', f && f.reading_only]]
+      .forEach(function (p) { if (Number.isInteger(p[1]) && p[1] > 0) parts.push(p[1] + ' ' + p[0]); });
+    return n + (n === 1 ? ' point' : ' points') + (parts.length ? ': ' + parts.join(', ') : '');
+  }
+
+  // An axis as text: "Charge (Ah)"; the unit is left out when the title already carries it ("% colour removal").
+  function axisLabel(axis, fallback) {
+    var t = clipWords(str(axis && axis.title).trim());
+    var u = clipWords(str(axis && axis.unit).trim(), 8);
+    if (t && u) return hasUnit(t, u) ? t : t + ' (' + u + ')';
+    return t || u || fallback || '';
+  }
+
+  // Colour and marker of the i-th series of a panel: eight colours in fixed order; the marker changes with every
+  // series and again when the colours come round, so no two of 32 series share both.
+  function seriesStyle(i) {
+    var n = Number.isInteger(i) && i >= 0 ? i : 0;
+    return { colour: n % SERIES_COLOURS,
+      shape: SERIES_SHAPES[(n + Math.floor(n / SERIES_COLOURS)) % SERIES_SHAPES.length] };
+  }
+
+  // A panel as the charts to draw, one per y axis in use (a second axis gets its own chart, never a second scale on
+  // the first): [{key, axis, series: [{s, index}]}], index being the series' place in the panel (its colour).
+  function panelCharts(panel) {
+    var out = [];
+    var all = panel && Array.isArray(panel.series) ? panel.series : [];
+    ['y', 'y2'].forEach(function (key) {
+      var list = [];
+      all.forEach(function (s, i) {
+        if (s && typeof s === 'object' && (s.axis === key || (key === 'y' && s.axis !== 'y2'))) {
+          list.push({ s: s, index: i });
+        }
+      });
+      if (list.length && panel[key]) out.push({ key: key, axis: panel[key], series: list });
+    });
+    return out;
+  }
+
+  // About n round tick values (steps of 1, 2 or 5 × 10^k) inside [lo, hi]; a tick within 1 % of the span beyond an
+  // end counts as inside (a frame measured as 14.98 still gets its 15).
+  function niceTicks(lo, hi, n) {
+    if (!isNum(lo) || !isNum(hi)) return [];
+    if (lo === hi) return [lo];
+    var a = Math.min(lo, hi);
+    var b = Math.max(lo, hi);
+    var raw = (b - a) / Math.max(1, n || 5);
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var f = raw / mag;
+    var step = (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * mag;
+    var slack = (b - a) * 0.01;
+    var out = [];
+    for (var k = Math.ceil((a - slack) / step); k * step <= b + slack && out.length < 60; k++) {
+      out.push(Number((k * step).toPrecision(12)));
+    }
+    return out;
+  }
+
+  // Ticks of a log axis: the powers of ten inside [lo, hi]; 1-2-5 steps when fewer than two fall inside.
+  function logTicks(lo, hi) {
+    if (!(lo > 0) || !(hi > 0) || !isNum(lo) || !isNum(hi)) return [];
+    var a = Math.min(lo, hi) * (1 - 1e-9);
+    var b = Math.max(lo, hi) * (1 + 1e-9);
+    var e0 = Math.floor(Math.log10(a));
+    var e1 = Math.ceil(Math.log10(b));
+    var out = [];
+    var e;
+    for (e = e0; e <= e1; e++) if (Math.pow(10, e) >= a && Math.pow(10, e) <= b) out.push(Math.pow(10, e));
+    if (out.length < 2) {
+      out = [];
+      for (e = e0 - 1; e <= e1; e++) {
+        [1, 2, 5].forEach(function (m) {
+          var v = Number((m * Math.pow(10, e)).toPrecision(12));
+          if (v >= a && v <= b) out.push(v);
+        });
+      }
+    }
+    while (out.length > 9) out = out.filter(function (_v, i) { return i % 2 === 0; });
+    return out;
+  }
+
+  var SUPERSCRIPT = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+
+  // A tick value as text: "0", "0.4", "−20", "1500"; a power of ten from 10⁵ up and below 10⁻³ ("10⁻⁴", "2×10⁵").
+  function fmtTick(x) {
+    if (!isNum(x)) return '';
+    if (x === 0) return '0';
+    var a = Math.abs(x);
+    if (a >= 1e5 || a < 1e-3) {
+      var e = Math.floor(Math.log10(a) + 1e-9);
+      var m = Number((a / Math.pow(10, e)).toPrecision(3));
+      if (m >= 10) { m = m / 10; e += 1; }
+      var exp = String(e).split('').map(function (ch) { return SUPERSCRIPT[ch] || ch; }).join('');
+      return (x < 0 ? '−' : '') + (m === 1 ? '' : m + '×') + '10' + exp;
+    }
+    return String(Number(x.toPrecision(6))).replace('-', '−');
+  }
+
+  // The numbers an axis has to span in the re-plot: its printed range when the export gives one, widened to hold
+  // every point (a point outside the range is still drawn), or the points alone, with a little room. A log axis
+  // keeps positive numbers only. {lo, hi, log}; null when there is nothing to draw.
+  function axisDomain(axis, vals) {
+    var log = !!axis && axis.scale === 'log';
+    var ok = function (x) { return isNum(x) && (!log || x > 0); };
+    var rng = axis && Array.isArray(axis.range) && axis.range.length === 2 && axis.range.every(ok) ? axis.range : [];
+    var lo = Infinity;
+    var hi = -Infinity;
+    (vals || []).concat(rng).forEach(function (x) {
+      if (!ok(x)) return;
+      if (x < lo) lo = x;
+      if (x > hi) hi = x;
+    });
+    if (lo > hi) return null;
+    if (lo === hi) {
+      var pad = log ? null : Math.abs(lo) * 0.1 || 1;
+      return log ? { lo: lo / 2, hi: hi * 2, log: true } : { lo: lo - pad, hi: hi + pad, log: false };
+    }
+    var rlo = rng.length ? Math.min(rng[0], rng[1]) : null;
+    var rhi = rng.length ? Math.max(rng[0], rng[1]) : null;
+    var room = log ? Math.pow(hi / lo, 0.04) : (hi - lo) * 0.04;
+    if (rlo === null || lo < rlo) lo = log ? lo / room : lo - room;
+    if (rhi === null || hi > rhi) hi = log ? hi * room : hi + room;
+    return { lo: lo, hi: hi, log: log };
+  }
+
+  // Where v falls in a domain, 0 at lo and 1 at hi; null when it cannot be placed (not a number; ≤ 0 on a log axis).
+  function scaleFrac(dom, v) {
+    if (!dom || !isNum(v) || (dom.log && !(v > 0))) return null;
+    return dom.log ? Math.log(v / dom.lo) / Math.log(dom.hi / dom.lo) : (v - dom.lo) / (dom.hi - dom.lo);
+  }
+
+  function axisTicks(dom, n) {
+    if (!dom) return [];
+    return dom.log ? logTicks(dom.lo, dom.hi) : niceTicks(dom.lo, dom.hi, n);
+  }
+
+  // A point's place on a category axis: its x as text; a category without a name takes its place in its series.
+  function categoryKey(x, i) { return isBlank(x) ? '#' + (i + 1) : String(x); }
+
+  // The categories of a category axis, in order of first appearance over the series.
+  function categoryList(series) {
+    var seen = Object.create(null);
+    var out = [];
+    (series || []).forEach(function (s) {
+      (s && Array.isArray(s.points) ? s.points : []).forEach(function (pt, i) {
+        var k = categoryKey(Array.isArray(pt) ? pt[0] : null, i);
+        if (!seen[k]) { seen[k] = true; out.push(k); }
+      });
+    });
+    return out;
+  }
+
+  // "accepted", "flagged" or "reading only" for a point's code; '' for anything else.
+  function pointFlag(code) { return own(POINT_FLAGS, code) && Number.isInteger(code) ? POINT_FLAGS[code] : ''; }
+
   /* ---------- CSV of the filtered view ---------- */
 
   var CSV_COLUMNS = [
     'id', 'doi', 'doi_url', 'first_author', 'year', 'journal', 'anode', 'dopant', 'pollutant', 'probe', 'field',
     'quantity', 'value', 'value_min', 'value_max', 'value_text', 'unit', 'qualifier', 'page', 'figure', 'table',
-    'provenance', 'under_review', 'review_class', 'cid', 'j_mA_cm2', 'E_V', 'E_ref', 'cell_voltage_V', 'pH', 'temperature_C', 'c0_mg_L',
-    'electrolyte', 'supporting_ion', 'cell_mode', 'context'
+    'provenance', 'digitised_status', 'under_review', 'review_class', 'cid', 'j_mA_cm2', 'E_V', 'E_ref',
+    'cell_voltage_V', 'pH', 'temperature_C', 'c0_mg_L', 'electrolyte', 'supporting_ion', 'cell_mode', 'context'
   ];
   var PLAIN_NUMBER = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
   var FORMULA_START = /^\s*[=+\-@]|^[\t\r]/;
@@ -847,7 +1266,8 @@
       probe: textCell(v.probe), field: textCell(v.field), quantity: textCell(v.quantity), value: numCell(v.value),
       value_min: numCell(v.value_min), value_max: numCell(v.value_max), value_text: textCell(v.value_text),
       unit: textCell(v.unit), qualifier: textCell(v.qualifier), page: csvPage(v), figure: textCell(v.figure),
-      table: textCell(v.table), provenance: textCell(v.provenance), under_review: v.disputed === true ? 'true' : 'false',
+      table: textCell(v.table), provenance: textCell(v.provenance), digitised_status: digitisedStatus(v),
+      under_review: isUnderReview(v) ? 'true' : 'false',
       review_class: v.dispute && typeof v.dispute === 'object' ? textCell(v.dispute.class) : '',
       cid: textCell(c.cid), j_mA_cm2: fmtNum(c.j_mA_cm2), E_V: fmtNum(c.E_V), E_ref: textCell(c.E_ref),
       cell_voltage_V: fmtNum(c.cell_voltage_V), pH: fmtNum(c.pH), temperature_C: fmtNum(c.temperature_C),
@@ -952,6 +1372,17 @@
     hayOf: hayOf, indexRows: indexRows, paginate: paginate, pageForRow: pageForRow,
     COLUMN_HELP: COLUMN_HELP, CONDITION_HELP: CONDITION_HELP, columnHelp: columnHelp, conditionHelp: conditionHelp,
     fieldHelp: fieldHelp, conditionTooltip: conditionTooltip, placeTip: placeTip,
-    CSV_COLUMNS: CSV_COLUMNS, csvRecord: csvRecord, csvCell: csvCell, toCsv: toCsv, csvFilename: csvFilename
+    CSV_COLUMNS: CSV_COLUMNS, csvRecord: csvRecord, csvCell: csvCell, toCsv: toCsv, csvFilename: csvFilename,
+    DIGITIZED: DIGITIZED, PROVENANCES: PROVENANCES, isDigitised: isDigitised, provenanceBadge: provenanceBadge,
+    digitisedStatus: digitisedStatus, isDigitisedReview: isDigitisedReview, isUnderReview: isUnderReview,
+    digitisedSentence: digitisedSentence, underReviewText: underReviewText, digitisedStanding: digitisedStanding,
+    figureValues: figureValues, figureValuesText: figureValuesText,
+    digitisedRows: digitisedRows, methodText: methodText, fmtSig: fmtSig, fmtPct: fmtPct, splitQuery: splitQuery,
+    valueHref: valueHref, FIGURE_SOURCES: FIGURE_SOURCES, isFigureId: isFigureId, figureHref: figureHref,
+    figureCsvHref: figureCsvHref, figureSnapSrc: figureSnapSrc, isLocalHost: isLocalHost, figureList: figureList,
+    findFigure: findFigure, figuresOfPaper: figuresOfPaper, groupFiguresByPaper: groupFiguresByPaper,
+    figureCountsText: figureCountsText, axisLabel: axisLabel, seriesStyle: seriesStyle, panelCharts: panelCharts,
+    niceTicks: niceTicks, logTicks: logTicks, fmtTick: fmtTick, axisDomain: axisDomain, scaleFrac: scaleFrac,
+    axisTicks: axisTicks, categoryKey: categoryKey, categoryList: categoryList, pointFlag: pointFlag
   };
 });

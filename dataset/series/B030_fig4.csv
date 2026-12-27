@@ -1,0 +1,13 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B030,4,fig4,a,O-BDD pH 7.4,O pH 7.4,0.04213,x: –; y: µM min-1,raster,0.0026,,O pH 7.4,0.042
+B030,4,fig4,a,H-BDD pH 7.4,H pH 7.4,0.03469,x: –; y: µM min-1,raster,0.0063,,H pH 7.4,0.035
+B030,4,fig4,a,PF-BDD pH 7.4,PF pH 7.4,0.041787,x: –; y: µM min-1,raster,0.0078,,PF pH 7.4,0.0414
+B030,4,fig4,a,O-BDD pH 9.2,O pH 9.2,0.01386,x: –; y: µM min-1,raster,0.0069,,O pH 9.2,0.0142
+B030,4,fig4,a,H-BDD pH 9.2,H pH 9.2,0.01489,x: –; y: µM min-1,raster,0.0079,,H pH 9.2,0.0145
+B030,4,fig4,a,PF-BDD pH 9.2,PF pH 9.2,0.018095,x: –; y: µM min-1,raster,0.0080,,PF pH 9.2,0.0177
+B030,4,fig4,b,O-BDD pH 7.4,O pH 7.4,2.4718,x: –; y: mA cm-2,raster,0.0128,,O pH 7.4,2.44
+B030,4,fig4,b,H-BDD pH 7.4,H pH 7.4,1.4307,x: –; y: mA cm-2,raster,0.0084,,H pH 7.4,1.41
+B030,4,fig4,b,PF-BDD pH 7.4,PF pH 7.4,0.70022,x: –; y: mA cm-2,raster,0.0082,,PF pH 7.4,0.68
+B030,4,fig4,b,O-BDD pH 9.2,O pH 9.2,1.2121,x: –; y: mA cm-2,raster,0.0089,,O pH 9.2,1.19
+B030,4,fig4,b,H-BDD pH 9.2,H pH 9.2,1.2236,x: –; y: mA cm-2,raster,0.0095,,H pH 9.2,1.2
+B030,4,fig4,b,PF-BDD pH 9.2,PF pH 9.2,0.31485,x: –; y: mA cm-2,raster,0.0060,,PF pH 9.2,0.3

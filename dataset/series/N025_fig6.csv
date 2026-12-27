@@ -1,0 +1,31 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+N025,7,fig6,,E_A of Ni(OH)2,0.11573,2.5066,x: V; y: kJ mol-1,raster,0.0006,,0.116,2.5
+N025,7,fig6,,E_A of Ni(OH)2,0.14,16.109,x: V; y: kJ mol-1,raster,0.0022,,0.139,16.1
+N025,7,fig6,,E_A of Ni(OH)2,0.16109,22.398,x: V; y: kJ mol-1,raster,0.0024,,0.16,22.3
+N025,7,fig6,,E_A of Ni(OH)2,0.1821,29.789,x: V; y: kJ mol-1,raster,0.0024,,0.181,29.7
+N025,7,fig6,,E_A of Ni(OH)2,0.20326,35.122,x: V; y: kJ mol-1,raster,0.0040,,0.203,34.9
+N025,7,fig6,,E_A of Ni(OH)2,0.22436,35.758,x: V; y: kJ mol-1,raster,0.0029,,0.224,35.6
+N025,7,fig6,,E_A of Ni(OH)2,0.24543,37.218,x: V; y: kJ mol-1,raster,0.0040,,0.245,37.0
+N025,7,fig6,,E_A of Ni(OH)2,0.26655,38.383,x: V; y: kJ mol-1,raster,0.0051,,0.266,38.1
+N025,7,fig6,,E_A of Ni(OH)2,0.28749,39.596,x: V; y: kJ mol-1,raster,0.0054,,0.287,39.3
+N025,7,fig6,,E_A of Ni(OH)2,0.30875,41.467,x: V; y: kJ mol-1,raster,0.0048,,0.308,41.2
+N025,7,fig6,,E_A of Ni(OH)2,0.32984,42.839,x: V; y: kJ mol-1,raster,0.0062,,0.329,42.5
+N025,7,fig6,,E_A of Ni(OH)2,0.35073,42.756,x: V; y: kJ mol-1,raster,0.0046,,0.35,42.5
+N025,7,fig6,,E_A of Ni(OH)2,0.37219,42.245,x: V; y: kJ mol-1,raster,0.0045,,0.371,42.0
+N025,7,fig6,,E_A of Ni(OH)2,0.39251,41.826,x: V; y: kJ mol-1,raster,0.0096,,0.392,41.3
+N025,7,fig6,,E_A of Ni(OH)2,0.41421,39.877,x: V; y: kJ mol-1,raster,0.0050,,0.413,39.6
+N025,7,fig6,,Ni oxidation state,0.069723,0.017185,x: V; y: –,raster,0.0023,,0.069,0.02
+N025,7,fig6,,Ni oxidation state,0.11987,0.017183,x: V; y: –,raster,0.0023,,0.12,0.02
+N025,7,fig6,,Ni oxidation state,0.123,0.04,x: V; y: –,reading,,not measured: no mark found at the reader's position,0.123,0.04
+N025,7,fig6,,Ni oxidation state,0.22,0.42142,x: V; y: –,raster,0.0022,,0.219,0.42
+N025,7,fig6,,Ni oxidation state,0.26996,0.69004,x: V; y: –,raster,0.0021,,0.269,0.69
+N025,7,fig6,,Ni oxidation state,0.32012,0.80597,x: V; y: –,raster,0.0050,,0.32,0.8
+N025,7,fig6,,Ni oxidation state,0.37018,0.97845,x: V; y: –,raster,0.0026,,0.369,0.98
+N025,7,fig6,,Ni oxidation state,0.42011,0.97856,x: V; y: –,raster,0.0025,,0.419,0.98
+N025,7,fig6,,No. of water O atoms facing PVD-NiOx,0.12004,-0.0081133,x: V; y: –,raster,0.0068,,0.12,0.0
+N025,7,fig6,,No. of water O atoms facing PVD-NiOx,0.1217,0.050861,x: V; y: –,raster,0.0174,,0.123,0.03
+N025,7,fig6,,No. of water O atoms facing PVD-NiOx,0.12586,0.094552,x: V; y: –,raster,0.0038,,0.125,0.09
+N025,7,fig6,,No. of water O atoms facing PVD-NiOx,0.13385,0.28773,x: V; y: –,raster,0.0019,,0.133,0.29
+N025,7,fig6,,No. of water O atoms facing PVD-NiOx,0.23417,0.59817,x: V; y: –,raster,0.0026,,0.233,0.6
+N025,7,fig6,,No. of water O atoms facing PVD-NiOx,0.33522,0.83338,x: V; y: –,raster,0.0028,,0.334,0.83
+N025,7,fig6,,No. of water O atoms facing PVD-NiOx,0.43424,0.95497,x: V; y: –,raster,0.0041,,0.434,0.95

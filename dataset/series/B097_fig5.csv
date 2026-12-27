@@ -1,0 +1,31 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B097,5,fig5,,after 10th cycle,0.10136,41.847,x: nm-1; y: –,raster,0.0040,,0.1,43.1
+B097,5,fig5,,after 10th cycle,0.11599,28.375,x: nm-1; y: –,raster,0.0018,,0.116,27.9
+B097,5,fig5,,after 10th cycle,0.13849,17.488,x: nm-1; y: –,raster,0.0110,,0.141,15.8
+B097,5,fig5,,after 10th cycle,0.17385,9.3411,x: nm-1; y: –,raster,0.0106,,0.174,10.3
+B097,5,fig5,,after 10th cycle,0.23211,4.6606,x: nm-1; y: –,raster,0.0011,,0.233,4.64
+B097,5,fig5,,after 10th cycle,0.30398,2.5236,x: nm-1; y: –,raster,0.0032,,0.305,2.45
+B097,5,fig5,,after 10th cycle,0.39811,1.3852,x: nm-1; y: –,raster,0.0077,,0.4,1.29
+B097,5,fig5,,after 10th cycle,0.545,0.613,x: nm-1; y: –,reading,,not measured: no mark found at the reader's position,0.545,0.613
+B097,5,fig5,,after 10th cycle,0.67238,0.35678,x: nm-1; y: –,raster,0.0075,,0.687,0.333
+B097,5,fig5,,after 10th cycle,0.82793,0.18045,x: nm-1; y: –,raster,0.0044,,0.834,0.188
+B097,5,fig5,,after 10th cycle,1.0155,0.092524,x: nm-1; y: –,raster,0.0095,,1.0,0.101
+B097,5,fig5,,after 10th cycle,1.276,0.0497,x: nm-1; y: –,reading,,not measured: no mark found at the reader's position,1.276,0.0497
+B097,5,fig5,,after 10th cycle,1.7218,0.024158,x: nm-1; y: –,raster,0.0028,,1.738,0.0239
+B097,5,fig5,,after 10th cycle,2.3436,0.014788,x: nm-1; y: –,raster,0.0029,,2.367,0.0146
+B097,5,fig5,,after 10th cycle,2.9418,0.01157,x: nm-1; y: –,raster,0.0088,,3.031,0.0116
+B097,5,fig5,,after 500th cycle,0.10136,44.193,x: nm-1; y: –,raster,0.0040,,0.1,43.1
+B097,5,fig5,,after 500th cycle,0.1151,30.17,x: nm-1; y: –,raster,0.0085,,0.116,27.9
+B097,5,fig5,,after 500th cycle,0.14064,16.336,x: nm-1; y: –,raster,0.0036,,0.141,15.8
+B097,5,fig5,,after 500th cycle,0.1644,10.56,x: nm-1; y: –,raster,0.0167,,0.174,10.3
+B097,5,fig5,,after 500th cycle,0.2339,4.3833,x: nm-1; y: –,raster,0.0062,,0.233,4.64
+B097,5,fig5,,after 500th cycle,0.30751,2.3896,x: nm-1; y: –,raster,0.0027,,0.305,2.45
+B097,5,fig5,,after 500th cycle,0.40429,1.2939,x: nm-1; y: –,raster,0.0031,,0.4,1.29
+B097,5,fig5,,after 500th cycle,0.54187,0.63251,x: nm-1; y: –,raster,0.0034,,0.545,0.613
+B097,5,fig5,,after 500th cycle,0.68283,0.32652,x: nm-1; y: –,raster,0.0021,,0.687,0.333
+B097,5,fig5,,after 500th cycle,0.84403,0.16291,x: nm-1; y: –,raster,0.0156,,0.834,0.188
+B097,5,fig5,,after 500th cycle,0.99232,0.1011,x: nm-1; y: –,raster,0.0023,,1.0,0.101
+B097,5,fig5,,after 500th cycle,1.265,0.049758,x: nm-1; y: –,raster,0.0025,,1.276,0.0497
+B097,5,fig5,,after 500th cycle,1.702,0.025339,x: nm-1; y: –,raster,0.0063,,1.738,0.0239
+B097,5,fig5,,after 500th cycle,2.4639,0.014588,x: nm-1; y: –,raster,0.0118,,2.367,0.0146
+B097,5,fig5,,after 500th cycle,2.9532,0.012136,x: nm-1; y: –,raster,0.0076,,3.031,0.0116

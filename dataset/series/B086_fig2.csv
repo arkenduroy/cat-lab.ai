@@ -1,0 +1,12 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B086,2,fig2,,antimony,0.80703,1.9024,x: mol%; y: mOhm cm,raster,0.0081,,0.4,1.8
+B086,2,fig2,,antimony,1.099,1.5933,x: mol%; y: mOhm cm,raster,0.0040,,1.3,1.6
+B086,2,fig2,,antimony,2.7261,1.1786,x: mol%; y: mOhm cm,raster,0.0060,,2.9,1.1
+B086,2,fig2,,antimony,8.8823,7.9093,x: mol%; y: mOhm cm,raster,0.0270,hidden behind another marker (the reader's note),8.6,5.8
+B086,2,fig2,,antimony,17.161,979.1,x: mol%; y: mOhm cm,raster,0.0103,,17,870
+B086,2,fig2,,antimony,26.949,11195.0,x: mol%; y: mOhm cm,raster,0.0098,,27,10000
+B086,2,fig2,,fluorine,0.10981,39.197,x: mol%; y: mOhm cm,raster,0.0177,,0,32
+B086,2,fig2,,fluorine,4.615,39.618,x: mol%; y: mOhm cm,raster,0.0083,,4.4,36
+B086,2,fig2,,fluorine,8.8362,6.3888,x: mol%; y: mOhm cm,raster,0.0084,hidden behind another marker (the reader's note),8.6,5.8
+B086,2,fig2,,fluorine,18.669,0.57894,x: mol%; y: mOhm cm,raster,0.0045,,18.5,0.55
+B086,2,fig2,,fluorine,46.903,0.58592,x: mol%; y: mOhm cm,raster,0.0055,,46.7,0.55

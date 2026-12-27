@@ -1,0 +1,7 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B099,4,fig3,,As prepared,450°C,0.74043,x: °C; y: –,raster,0.0017,,450°C,0.73
+B099,4,fig3,,As prepared,550°C,0.71773,x: °C; y: –,raster,0.0004,,550°C,0.72
+B099,4,fig3,,As prepared,650°C,0.54752,x: °C; y: –,raster,0.0013,,650°C,0.54
+B099,4,fig3,,After water immersion,450°C,3.1518,x: °C; y: –,raster,0.0003,,450°C,3.15
+B099,4,fig3,,After water immersion,550°C,4.6043,x: °C; y: –,raster,0.0007,,550°C,4.6
+B099,4,fig3,,After water immersion,650°C,2.539,x: °C; y: –,raster,0.0002,,650°C,2.54

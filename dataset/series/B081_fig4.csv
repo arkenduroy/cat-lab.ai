@@ -1,0 +1,160 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B081,5,fig4,a,S0(omega-gamma B0),0.025751,0.0085141,x: GHz; y: –,vector,0.0115,,0.03,0.02
+B081,5,fig4,a,S0(omega-gamma B0),0.28326,0.14962,x: GHz; y: –,vector,0.0304,"reading and measurement differ by 3.0 % of the axis range: read (0.28, 0.18), measured (0.2833, 0.1496)",0.28,0.18
+B081,5,fig4,a,S0(omega-gamma B0),0.51502,0.47213,x: GHz; y: –,vector,0.0021,,0.51,0.47
+B081,5,fig4,a,S0(omega-gamma B0),0.6824,0.53795,x: GHz; y: –,vector,0.0021,,0.68,0.54
+B081,5,fig4,a,S0(omega-gamma B0),0.86266,0.56589,x: GHz; y: –,vector,0.0341,"reading and measurement differ by 3.4 % of the axis range: read (0.86, 0.6), measured (0.8627, 0.5659)",0.86,0.6
+B081,5,fig4,a,S0(omega-gamma B0),1.0687,0.74602,x: GHz; y: –,vector,0.0060,,1.06,0.74
+B081,5,fig4,a,S0(omega-gamma B0),1.3133,0.57628,x: GHz; y: –,vector,0.0263,,1.31,0.55
+B081,5,fig4,a,S0(omega-gamma B0),1.5193,0.53899,x: GHz; y: –,vector,0.0031,,1.51,0.54
+B081,5,fig4,a,S0(omega-gamma B0),1.6996,0.44173,x: GHz; y: –,vector,0.0717,"reading and measurement differ by 7.2 % of the axis range: read (1.69, 0.37), measured (1.7, 0.4417)",1.69,0.37
+B081,5,fig4,a,S0(omega-gamma B0),1.8927,0.1669,x: GHz; y: –,vector,0.0369,"reading and measurement differ by 3.7 % of the axis range: read (1.88, 0.13), measured (1.893, 0.1669)",1.88,0.13
+B081,5,fig4,a,S0(omega-gamma B0),2.1502,0.021299,x: GHz; y: –,vector,0.0034,,2.14,0.02
+B081,5,fig4,a,S0(omega-gamma B0),2.6009,0.00021662,x: GHz; y: –,vector,0.0036,,2.59,0.0
+B081,5,fig4,a,G(omega),0.00085845,0.0021737,x: GHz; y: –,vector,0.0022,,0.0,0.0
+B081,5,fig4,a,G(omega),1.0558,0.014461,x: GHz; y: –,vector,0.0145,,1.05,0.0
+B081,5,fig4,a,G(omega),1.4421,0.068887,x: GHz; y: –,vector,0.0589,"reading and measurement differ by 5.9 % of the axis range: read (1.44, 0.01), measured (1.442, 0.06889)",1.44,0.01
+B081,5,fig4,a,G(omega),1.6352,0.24671,x: GHz; y: –,vector,0.0767,"reading and measurement differ by 7.7 % of the axis range: read (1.63, 0.17), measured (1.635, 0.2467)",1.63,0.17
+B081,5,fig4,a,G(omega),1.7124,0.51806,x: GHz; y: –,vector,0.0181,,1.71,0.5
+B081,5,fig4,a,G(omega),1.7768,0.77659,x: GHz; y: –,vector,0.0134,,1.77,0.79
+B081,5,fig4,a,G(omega),1.8541,0.56165,x: GHz; y: –,vector,0.0317,"reading and measurement differ by 3.2 % of the axis range: read (1.85, 0.53), measured (1.854, 0.5617) — the reader's own position agrees with …",1.85,0.53
+B081,5,fig4,a,G(omega),1.9571,0.2142,x: GHz; y: –,vector,0.0142,,1.95,0.2
+B081,5,fig4,a,G(omega),2.1116,0.076377,x: GHz; y: –,vector,0.0164,,2.1,0.06
+B081,5,fig4,a,G(omega),2.4077,0.023006,x: GHz; y: –,vector,0.0130,,2.4,0.01
+B081,5,fig4,a,G(omega),2.9871,0.0052147,x: GHz; y: –,vector,0.0057,,2.97,0.0
+B081,5,fig4,b,S0(omega-gamma B0),0.13519,0.00858,x: GHz; y: –,vector,0.0214,,0.13,0.03
+B081,5,fig4,b,S0(omega-gamma B0),0.50637,0.21095,x: GHz; y: –,vector,0.0421,"reading and measurement differ by 4.2 % of the axis range: read (0.38, 0.23), measured (0.5064, 0.211)",0.38,0.23
+B081,5,fig4,b,S0(omega-gamma B0),0.71899,0.49855,x: GHz; y: –,vector,0.0263,,0.64,0.51
+B081,5,fig4,b,S0(omega-gamma B0),0.9721,0.53225,x: GHz; y: –,vector,0.0177,,0.96,0.55
+B081,5,fig4,b,S0(omega-gamma B0),1.2682,0.74661,x: GHz; y: –,vector,0.0066,,1.26,0.74
+B081,5,fig4,b,S0(omega-gamma B0),1.4871,0.57726,x: GHz; y: –,vector,0.0273,,1.47,0.55
+B081,5,fig4,b,S0(omega-gamma B0),1.7189,0.53896,x: GHz; y: –,vector,0.0090,,1.71,0.53
+B081,5,fig4,b,S0(omega-gamma B0),1.9372,0.35584,x: GHz; y: –,vector,0.0176,,1.99,0.37
+B081,5,fig4,b,S0(omega-gamma B0),2.1414,0.092669,x: GHz; y: –,vector,0.0373,"reading and measurement differ by 3.7 % of the axis range: read (2.24, 0.13), measured (2.141, 0.09267)",2.24,0.13
+B081,5,fig4,b,S0(omega-gamma B0),2.5815,-0.00030917,x: GHz; y: –,vector,0.0203,,2.56,0.02
+B081,5,fig4,b,S0(omega-gamma B0),3.0056,0.00027864,x: GHz; y: –,vector,0.0019,,3.0,0.0
+B081,5,fig4,b,G(omega),0.0064378,0.0030939,x: GHz; y: –,vector,0.0031,,0.0,0.0
+B081,5,fig4,b,G(omega),1.2296,0.052701,x: GHz; y: –,vector,0.0427,"reading and measurement differ by 4.3 % of the axis range: read (1.22, 0.01), measured (1.23, 0.0527)",1.22,0.01
+B081,5,fig4,b,G(omega),1.3462,0.096444,x: GHz; y: –,vector,0.0264,,1.41,0.07
+B081,5,fig4,b,G(omega),1.5258,0.44326,x: GHz; y: –,vector,0.0733,"reading and measurement differ by 7.3 % of the axis range: read (1.51, 0.37), measured (1.526, 0.4433)",1.51,0.37
+B081,5,fig4,b,G(omega),1.6159,0.7969,x: GHz; y: –,vector,0.0069,,1.6,0.79
+B081,5,fig4,b,G(omega),1.706,0.44617,x: GHz; y: –,vector,0.0162,,1.69,0.43
+B081,5,fig4,b,G(omega),1.809,0.1879,x: GHz; y: –,vector,0.0179,,1.79,0.17
+B081,5,fig4,b,G(omega),2.0021,0.058469,x: GHz; y: –,vector,0.0085,,1.99,0.05
+B081,5,fig4,b,G(omega),2.3884,0.013157,x: GHz; y: –,vector,0.0061,,2.37,0.01
+B081,5,fig4,b,G(omega),3.0056,0.0040415,x: GHz; y: –,vector,0.0040,,3.0,0.0
+B081,5,fig4,c,S0(omega-gamma B0),0.045064,0.00027864,x: GHz; y: –,vector,0.0050,,0.03,0.0
+B081,5,fig4,c,S0(omega-gamma B0),0.45708,0.027699,x: GHz; y: –,vector,0.0077,,0.44,0.02
+B081,5,fig4,c,S0(omega-gamma B0),0.68068,0.21467,x: GHz; y: –,vector,0.0164,,0.73,0.2
+B081,5,fig4,c,S0(omega-gamma B0),0.9721,0.53557,x: GHz; y: –,vector,0.0256,,0.95,0.51
+B081,5,fig4,c,S0(omega-gamma B0),1.2039,0.56101,x: GHz; y: –,vector,0.0090,,1.18,0.57
+B081,5,fig4,c,S0(omega-gamma B0),1.4227,0.74708,x: GHz; y: –,vector,0.0171,,1.4,0.73
+B081,5,fig4,c,S0(omega-gamma B0),1.706,0.54597,x: GHz; y: –,vector,0.0240,,1.69,0.57
+B081,5,fig4,c,S0(omega-gamma B0),2.0408,0.45257,x: GHz; y: –,vector,0.0474,"reading and measurement differ by 4.7 % of the axis range: read (2.02, 0.5), measured (2.041, 0.4526)",2.02,0.5
+B081,5,fig4,c,S0(omega-gamma B0),2.41,0.51,x: GHz; y: –,reading,,not measured: no mark found at the reader's position,2.41,0.51
+B081,5,fig4,c,S0(omega-gamma B0),2.63,0.23,x: GHz; y: –,reading,,not measured: no mark found at the reader's position,2.63,0.23
+B081,5,fig4,c,S0(omega-gamma B0),2.8391,0.00048462,x: GHz; y: –,vector,0.0495,"reading and measurement differ by 5.0 % of the axis range: read (2.82, 0.05), measured (2.839, 0.0004846)",2.82,0.05
+B081,5,fig4,c,S0(omega-gamma B0),3.0063,0.00027864,x: GHz; y: –,vector,0.0021,,3.0,0.0
+B081,5,fig4,c,G(omega),0.045064,0.0042014,x: GHz; y: –,vector,0.0050,,0.03,0.0
+B081,5,fig4,c,G(omega),0.77897,0.02202,x: GHz; y: –,vector,0.0120,,0.76,0.01
+B081,5,fig4,c,G(omega),1.1009,0.082188,x: GHz; y: –,vector,0.0322,"reading and measurement differ by 3.2 % of the axis range: read (1.08, 0.05), measured (1.101, 0.08219)",1.08,0.05
+B081,5,fig4,c,G(omega),1.2682,0.22704,x: GHz; y: –,vector,0.0730,"reading and measurement differ by 7.3 % of the axis range: read (1.25, 0.3), measured (1.268, 0.227)",1.25,0.3
+B081,5,fig4,c,G(omega),1.4356,0.78171,x: GHz; y: –,vector,0.0117,,1.42,0.77
+B081,5,fig4,c,G(omega),1.5901,0.25755,x: GHz; y: –,vector,0.0424,"reading and measurement differ by 4.2 % of the axis range: read (1.57, 0.3), measured (1.59, 0.2576)",1.57,0.3
+B081,5,fig4,c,G(omega),1.7446,0.085933,x: GHz; y: –,vector,0.0359,"reading and measurement differ by 3.6 % of the axis range: read (1.73, 0.05), measured (1.745, 0.08593)",1.73,0.05
+B081,5,fig4,c,G(omega),2.0665,0.019795,x: GHz; y: –,vector,0.0098,,2.05,0.01
+B081,5,fig4,c,G(omega),3.0063,0.0030939,x: GHz; y: –,vector,0.0031,,3.0,0.0
+B081,5,fig4,d,S0(omega-gamma B0),0.038544,0.00027864,x: GHz; y: –,vector,0.0028,,0.03,0.0
+B081,5,fig4,d,S0(omega-gamma B0),0.56531,0.014704,x: GHz; y: –,vector,0.0153,,0.55,0.03
+B081,5,fig4,d,S0(omega-gamma B0),0.82227,0.16861,x: GHz; y: –,vector,0.0614,"reading and measurement differ by 6.1 % of the axis range: read (0.81, 0.23), measured (0.8223, 0.1686)",0.81,0.23
+B081,5,fig4,d,S0(omega-gamma B0),0.97645,0.39209,x: GHz; y: –,vector,0.0779,"reading and measurement differ by 7.8 % of the axis range: read (0.96, 0.47), measured (0.9764, 0.3921)",0.96,0.47
+B081,5,fig4,d,S0(omega-gamma B0),1.1435,0.53553,x: GHz; y: –,vector,0.0355,"reading and measurement differ by 3.6 % of the axis range: read (1.13, 0.5), measured (1.143, 0.5355)",1.13,0.5
+B081,5,fig4,d,S0(omega-gamma B0),1.434,0.60808,x: GHz; y: –,vector,0.0380,"reading and measurement differ by 3.8 % of the axis range: read (1.32, 0.63), measured (1.434, 0.6081)",1.32,0.63
+B081,5,fig4,d,S0(omega-gamma B0),1.606,0.74867,x: GHz; y: –,vector,0.0087,,1.59,0.74
+B081,5,fig4,d,S0(omega-gamma B0),1.8501,0.56443,x: GHz; y: –,vector,0.0356,"reading and measurement differ by 3.6 % of the axis range: read (1.83, 0.6), measured (1.85, 0.5644)",1.83,0.6
+B081,5,fig4,d,S0(omega-gamma B0),2.0814,0.53771,x: GHz; y: –,vector,0.0077,,2.06,0.53
+B081,5,fig4,d,S0(omega-gamma B0),2.285,0.35346,x: GHz; y: –,vector,0.0217,,2.35,0.37
+B081,5,fig4,d,S0(omega-gamma B0),2.6852,0.010329,x: GHz; y: –,vector,0.0597,"reading and measurement differ by 6.0 % of the axis range: read (2.67, 0.07), measured (2.685, 0.01033)",2.67,0.07
+B081,5,fig4,d,S0(omega-gamma B0),3.0048,0.00027864,x: GHz; y: –,vector,0.0016,,3.0,0.0
+B081,5,fig4,d,G(omega),0.038544,0.0050617,x: GHz; y: –,vector,0.0051,,0.03,0.0
+B081,5,fig4,d,G(omega),0.82227,0.046105,x: GHz; y: –,vector,0.0361,"reading and measurement differ by 3.6 % of the axis range: read (0.81, 0.01), measured (0.8223, 0.04611)",0.81,0.01
+B081,5,fig4,d,G(omega),0.98633,0.10556,x: GHz; y: –,vector,0.0356,"reading and measurement differ by 3.6 % of the axis range: read (1.06, 0.07), measured (0.9863, 0.1056)",1.06,0.07
+B081,5,fig4,d,G(omega),1.1362,0.30596,x: GHz; y: –,vector,0.0113,,1.17,0.3
+B081,5,fig4,d,G(omega),1.2719,0.79679,x: GHz; y: –,vector,0.0068,,1.26,0.79
+B081,5,fig4,d,G(omega),1.3619,0.44286,x: GHz; y: –,vector,0.0129,,1.35,0.43
+B081,5,fig4,d,G(omega),1.4647,0.17194,x: GHz; y: –,vector,0.0419,"reading and measurement differ by 4.2 % of the axis range: read (1.45, 0.13), measured (1.465, 0.1719)",1.45,0.13
+B081,5,fig4,d,G(omega),1.6574,0.052745,x: GHz; y: –,vector,0.0227,,1.64,0.03
+B081,5,fig4,d,G(omega),2.2355,0.0084513,x: GHz; y: –,vector,0.0052,,2.22,0.01
+B081,5,fig4,d,G(omega),3.0048,0.0021737,x: GHz; y: –,vector,0.0022,,3.0,0.0
+B081,5,fig4,e,S0(omega-gamma B0),0.038627,0.0021737,x: GHz; y: –,vector,0.0029,,0.03,0.0
+B081,5,fig4,e,S0(omega-gamma B0),0.87554,0.061593,x: GHz; y: –,vector,0.0316,"reading and measurement differ by 3.2 % of the axis range: read (0.86, 0.03), measured (0.8755, 0.06159) — the reader's own position agrees with …",0.86,0.03
+B081,5,fig4,e,S0(omega-gamma B0),1.133,0.36891,x: GHz; y: –,vector,0.0689,"reading and measurement differ by 6.9 % of the axis range: read (1.12, 0.3), measured (1.133, 0.3689)",1.12,0.3
+B081,5,fig4,e,S0(omega-gamma B0),1.3262,0.53826,x: GHz; y: –,vector,0.0283,,1.31,0.51
+B081,5,fig4,e,S0(omega-gamma B0),1.5193,0.54282,x: GHz; y: –,vector,0.0328,"reading and measurement differ by 3.3 % of the axis range: read (1.51, 0.51), measured (1.519, 0.5428) — the reader's own position agrees with …",1.51,0.51
+B081,5,fig4,e,S0(omega-gamma B0),1.7768,0.74809,x: GHz; y: –,vector,0.0081,,1.76,0.74
+B081,5,fig4,e,S0(omega-gamma B0),2.0343,0.55669,x: GHz; y: –,vector,0.0733,"reading and measurement differ by 7.3 % of the axis range: read (2.02, 0.63), measured (2.034, 0.5567)",2.02,0.63
+B081,5,fig4,e,S0(omega-gamma B0),2.2661,0.5381,x: GHz; y: –,vector,0.0281,,2.25,0.51
+B081,5,fig4,e,S0(omega-gamma B0),2.485,0.31483,x: GHz; y: –,vector,0.0552,"reading and measurement differ by 5.5 % of the axis range: read (2.47, 0.37), measured (2.485, 0.3148)",2.47,0.37
+B081,5,fig4,e,S0(omega-gamma B0),2.6781,0.091231,x: GHz; y: –,vector,0.0388,"reading and measurement differ by 3.9 % of the axis range: read (2.67, 0.13), measured (2.678, 0.09123)",2.67,0.13
+B081,5,fig4,e,S0(omega-gamma B0),2.8712,0.018843,x: GHz; y: –,vector,0.0037,,2.86,0.02
+B081,5,fig4,e,S0(omega-gamma B0),3.0087,0.0021737,x: GHz; y: –,vector,0.0029,,3.0,0.0
+B081,5,fig4,e,G(omega),0.038627,0.0087518,x: GHz; y: –,vector,0.0088,,0.03,0.0
+B081,5,fig4,e,G(omega),0.74678,0.060975,x: GHz; y: –,vector,0.0510,"reading and measurement differ by 5.1 % of the axis range: read (0.73, 0.01), measured (0.7468, 0.06098)",0.73,0.01
+B081,5,fig4,e,G(omega),0.93991,0.22844,x: GHz; y: –,vector,0.0584,"reading and measurement differ by 5.8 % of the axis range: read (0.93, 0.17), measured (0.9399, 0.2284)",0.93,0.17
+B081,5,fig4,e,G(omega),1.0172,0.47733,x: GHz; y: –,vector,0.0227,,1.0,0.5
+B081,5,fig4,e,G(omega),1.0944,0.78584,x: GHz; y: –,vector,0.0058,,1.08,0.78
+B081,5,fig4,e,G(omega),1.1942,0.43615,x: GHz; y: –,vector,0.0114,,1.16,0.43
+B081,5,fig4,e,G(omega),1.2876,0.18188,x: GHz; y: –,vector,0.0119,,1.27,0.17
+B081,5,fig4,e,G(omega),1.5193,0.055948,x: GHz; y: –,vector,0.0059,,1.51,0.05
+B081,5,fig4,e,G(omega),2.0343,0.010647,x: GHz; y: –,vector,0.0048,,2.02,0.01
+B081,5,fig4,e,G(omega),3.0087,0.0040687,x: GHz; y: –,vector,0.0041,,3.0,0.0
+B081,5,fig4,f,M(Omega_0),-2.8782,0.004769,x: GHz; y: –,vector,0.0203,,-3.0,0.0
+B081,5,fig4,f,M(Omega_0),-2.2425,0.0086438,x: GHz; y: –,vector,0.0086,,-2.25,0.0
+B081,5,fig4,f,M(Omega_0),-1.6476,0.019908,x: GHz; y: –,vector,0.0099,,-1.66,0.01
+B081,5,fig4,f,M(Omega_0),-1.3076,0.039004,x: GHz; y: –,vector,0.0190,,-1.32,0.02
+B081,5,fig4,f,M(Omega_0),-1.0952,0.08096,x: GHz; y: –,vector,0.0310,"reading and measurement differ by 3.1 % of the axis range: read (-1.1, 0.05), measured (-1.095, 0.08096) — the reader's own position agrees with …",-1.1,0.05
+B081,5,fig4,f,M(Omega_0),-0.92518,0.16987,x: GHz; y: –,vector,0.0299,,-0.93,0.14
+B081,5,fig4,f,M(Omega_0),-0.79769,0.30809,x: GHz; y: –,vector,0.0119,,-0.81,0.32
+B081,5,fig4,f,M(Omega_0),-0.68721,0.46729,x: GHz; y: –,vector,0.0073,,-0.7,0.46
+B081,5,fig4,f,M(Omega_0),-0.54272,0.6528,x: GHz; y: –,vector,0.0428,"reading and measurement differ by 4.3 % of the axis range: read (-0.55, 0.61), measured (-0.5427, 0.6528)",-0.55,0.61
+B081,5,fig4,f,M(Omega_0),-0.33875,0.77456,x: GHz; y: –,vector,0.0046,,-0.35,0.77
+B081,5,fig4,f,M(Omega_0),-0.23676,0.82968,x: GHz; y: –,vector,0.0203,,-0.25,0.85
+B081,5,fig4,f,M(Omega_0),0.0012141,0.96208,x: GHz; y: –,vector,0.0021,,-0.01,0.96
+B081,5,fig4,f,M(Omega_0),0.23919,0.83149,x: GHz; y: –,vector,0.0285,,0.23,0.86
+B081,5,fig4,f,M(Omega_0),0.34967,0.77204,x: GHz; y: –,vector,0.0020,,0.34,0.77
+B081,5,fig4,f,M(Omega_0),0.58765,0.61076,x: GHz; y: –,vector,0.0013,,0.58,0.61
+B081,5,fig4,f,M(Omega_0),0.68963,0.47162,x: GHz; y: –,vector,0.0116,,0.68,0.46
+B081,5,fig4,f,M(Omega_0),0.84262,0.25959,x: GHz; y: –,vector,0.0104,,0.83,0.27
+B081,5,fig4,f,M(Omega_0),1.412,0.029824,x: GHz; y: –,vector,0.0098,,1.4,0.02
+B081,5,fig4,f,M(Omega_0),2.4319,0.0056682,x: GHz; y: –,vector,0.0057,,2.42,0.0
+B081,5,fig4,f,M(Omega_0),2.8837,0.0027164,x: GHz; y: –,vector,0.0177,,2.99,0.0
+B081,5,fig4,f,circles a-e,-0.69271,0.46443,x: GHz; y: –,vector,0.0044,,-0.7,0.46
+B081,5,fig4,f,circles a-e,-0.34275,0.77267,x: GHz; y: –,vector,0.0027,,-0.35,0.77
+B081,5,fig4,f,circles a-e,0.0030023,0.96243,x: GHz; y: –,vector,0.0024,,-0.01,0.96
+B081,5,fig4,f,circles a-e,0.34813,0.77267,x: GHz; y: –,vector,0.0027,,0.34,0.77
+B081,5,fig4,f,circles a-e,0.69507,0.46443,x: GHz; y: –,vector,0.0044,,0.68,0.46
+B081,5,fig4,g,S0(omega),-2.8774,-0.00054116,x: GHz; y: –,vector,0.0204,,-3.0,0.0
+B081,5,fig4,g,S0(omega),-1.2146,0.00054162,x: GHz; y: –,vector,0.0009,,-1.22,0.0
+B081,5,fig4,g,S0(omega),-0.95964,0.044754,x: GHz; y: –,vector,0.0252,,-0.97,0.07
+B081,5,fig4,g,S0(omega),-0.7047,0.36627,x: GHz; y: –,vector,0.0237,,-0.71,0.39
+B081,5,fig4,g,S0(omega),-0.46677,0.67321,x: GHz; y: –,vector,0.0068,,-0.48,0.68
+B081,5,fig4,g,S0(omega),-0.27982,0.67289,x: GHz; y: –,vector,0.0129,,-0.29,0.66
+B081,5,fig4,g,S0(omega),-0.13536,0.82157,x: GHz; y: –,vector,0.0316,"reading and measurement differ by 3.2 % of the axis range: read (-0.14, 0.79), measured (-0.1354, 0.8216)",-0.14,0.79
+B081,5,fig4,g,S0(omega),0.0091047,0.93799,x: GHz; y: –,vector,0.0020,,0.0,0.94
+B081,5,fig4,g,S0(omega),0.16206,0.79387,x: GHz; y: –,vector,0.0061,,0.15,0.8
+B081,5,fig4,g,S0(omega),0.33202,0.66301,x: GHz; y: –,vector,0.0270,,0.32,0.69
+B081,5,fig4,g,S0(omega),0.46798,0.67439,x: GHz; y: –,vector,0.0056,,0.46,0.68
+B081,5,fig4,g,S0(omega),0.5323,0.64414,x: GHz; y: –,vector,0.0080,,0.58,0.65
+B081,5,fig4,g,S0(omega),0.69913,0.38849,x: GHz; y: –,vector,0.0118,,0.77,0.39
+B081,5,fig4,g,S0(omega),0.89557,0.091494,x: GHz; y: –,vector,0.0085,,0.94,0.1
+B081,5,fig4,g,S0(omega),1.1223,0.0050934,x: GHz; y: –,vector,0.0149,,1.11,0.02
+B081,5,fig4,g,S0(omega),2.8836,-0.00054116,x: GHz; y: –,vector,0.0194,,3.0,0.0
+B081,5,fig4,g,G(omega),-0.17523,0.0026963,x: GHz; y: –,vector,0.0041,,-0.2,0.0
+B081,5,fig4,g,G(omega),0.99484,0.0044257,x: GHz; y: –,vector,0.0044,,0.99,0.0
+B081,5,fig4,g,G(omega),1.8446,0.010908,x: GHz; y: –,vector,0.0009,,1.84,0.01
+B081,5,fig4,g,G(omega),2.4395,0.050887,x: GHz; y: –,vector,0.0309,"reading and measurement differ by 3.1 % of the axis range: read (2.43, 0.02), measured (2.439, 0.05089)",2.43,0.02
+B081,5,fig4,g,G(omega),2.5619,0.092225,x: GHz; y: –,vector,0.0222,,2.69,0.07
+B081,5,fig4,g,G(omega),2.7853,0.53984,x: GHz; y: –,vector,0.0041,,2.81,0.54
+B081,5,fig4,g,G(omega),2.8813,0.99137,x: GHz; y: –,vector,0.0086,,2.87,1.0
+B081,5,fig4,g,G(omega),2.9385,0.7356,x: GHz; y: –,vector,0.0048,,2.91,0.74
+B081,5,fig4,g,G(omega),2.9977,0.41638,x: GHz; y: –,vector,0.0036,,3.0,0.42

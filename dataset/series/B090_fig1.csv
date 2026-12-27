@@ -1,0 +1,51 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B090,3,fig1,a,without Fe,1.9218,1.5307,x: A g_Ni-1; y: V_RHE,raster,0.0029,,1.92,1.531
+B090,3,fig1,a,without Fe,2.4416,1.5544,x: A g_Ni-1; y: V_RHE,raster,0.0015,,2.437,1.5545
+B090,3,fig1,a,without Fe,2.9339,1.5761,x: A g_Ni-1; y: V_RHE,raster,0.0003,,2.934,1.5761
+B090,3,fig1,a,without Fe,3.3838,1.5943,x: A g_Ni-1; y: V_RHE,raster,0.0016,,3.379,1.5944
+B090,3,fig1,a,without Fe,3.75,1.6092,x: A g_Ni-1; y: V_RHE,raster,0.0010,,3.752,1.6091
+B090,3,fig1,a,0.05 ppm Fe,1.514,1.5056,x: A g_Ni-1; y: V_RHE,raster,0.0058,,1.511,1.5063
+B090,3,fig1,a,0.05 ppm Fe,2.162,1.5298,x: A g_Ni-1; y: V_RHE,raster,0.0025,,2.156,1.5301
+B090,3,fig1,a,0.05 ppm Fe,2.738,1.5519,x: A g_Ni-1; y: V_RHE,raster,0.0034,,2.737,1.5523
+B090,3,fig1,a,0.05 ppm Fe,3.258,1.5701,x: A g_Ni-1; y: V_RHE,raster,0.0029,,3.255,1.5704
+B090,3,fig1,a,0.05 ppm Fe,3.704,1.5842,x: A g_Ni-1; y: V_RHE,raster,0.0024,,3.699,1.5845
+B090,3,fig1,a,0.05 ppm Fe,4.04,1.5955,x: A g_Ni-1; y: V_RHE,raster,0.0011,,4.04,1.5956
+B090,3,fig1,a,0.05 ppm Fe,4.348,1.6054,x: A g_Ni-1; y: V_RHE,raster,0.0023,,4.349,1.6057
+B090,3,fig1,a,0.1 ppm Fe,1.746,1.5056,x: A g_Ni-1; y: V_RHE,raster,0.0025,,1.747,1.5059
+B090,3,fig1,a,0.1 ppm Fe,3.01,1.5487,x: A g_Ni-1; y: V_RHE,raster,0.0067,,3.03,1.549
+B090,3,fig1,a,0.1 ppm Fe,3.588,1.5643,x: A g_Ni-1; y: V_RHE,raster,0.0023,,3.595,1.5641
+B090,3,fig1,a,0.1 ppm Fe,4.0,1.5755,x: A g_Ni-1; y: V_RHE,raster,0.0031,,3.996,1.5751
+B090,3,fig1,a,1 ppm Fe,1.746,1.5056,x: A g_Ni-1; y: V_RHE,raster,0.0050,,1.731,1.5059
+B090,3,fig1,a,1 ppm Fe,2.38,1.5287,x: A g_Ni-1; y: V_RHE,raster,0.0057,,2.377,1.5294
+B090,3,fig1,a,1 ppm Fe,2.9748,1.5503,x: A g_Ni-1; y: V_RHE,raster,0.0015,,2.978,1.5505
+B090,3,fig1,a,1 ppm Fe,3.466,1.5676,x: A g_Ni-1; y: V_RHE,raster,0.0030,,3.475,1.5676
+B090,3,fig1,a,1 ppm Fe,3.832,1.5819,x: A g_Ni-1; y: V_RHE,raster,0.0027,,3.84,1.5819
+B090,3,fig1,a,1 ppm Fe,4.076,1.5935,x: A g_Ni-1; y: V_RHE,raster,0.0013,,4.08,1.5934
+B090,3,fig1,a,1 ppm Fe,4.266,1.6054,x: A g_Ni-1; y: V_RHE,raster,0.0023,,4.273,1.6054
+B090,3,fig1,a,1 ppm Fe,4.452,1.6153,x: A g_Ni-1; y: V_RHE,raster,0.0030,,4.461,1.6153
+B090,3,fig1,a,5 ppm Fe,1.572,1.5059,x: A g_Ni-1; y: V_RHE,raster,0.0137,,1.531,1.5059
+B090,3,fig1,a,5 ppm Fe,2.308,1.5284,x: A g_Ni-1; y: V_RHE,raster,0.0025,,2.301,1.5287
+B090,3,fig1,a,5 ppm Fe,3.046,1.5468,x: A g_Ni-1; y: V_RHE,raster,0.0027,,3.038,1.5469
+B090,3,fig1,a,5 ppm Fe,3.816,1.5592,x: A g_Ni-1; y: V_RHE,raster,0.0027,,3.808,1.5592
+B090,3,fig1,a,5 ppm Fe,4.264,1.5678,x: A g_Ni-1; y: V_RHE,raster,0.0023,,4.257,1.5678
+B090,3,fig1,c,without Fe,7.3894,553.29,x: –; y: A g_Ni-1,raster,0.0101,,14,597
+B090,3,fig1,c,without Fe,45.787,1028.0,x: –; y: A g_Ni-1,raster,0.0060,,53,1019
+B090,3,fig1,c,without Fe,109.78,999.69,x: –; y: A g_Ni-1,raster,0.0060,,117,1013
+B090,3,fig1,c,without Fe,197.78,958.82,x: –; y: A g_Ni-1,raster,0.0052,,204,975
+B090,3,fig1,c,without Fe,397.77,908.52,x: –; y: A g_Ni-1,raster,0.0052,,404,912
+B090,3,fig1,c,without Fe,605.75,773.34,x: –; y: A g_Ni-1,raster,0.0291,,612,899
+B090,3,fig1,c,without Fe,797.74,807.92,x: –; y: A g_Ni-1,raster,0.0065,,804,836
+B090,3,fig1,c,without Fe,989.73,801.64,x: –; y: A g_Ni-1,raster,0.0044,,995,799
+B090,3,fig1,c,without Fe,1189.7,741.91,x: –; y: A g_Ni-1,raster,0.0086,,1200,742
+B090,3,fig1,c,5 ppm Fe,7.3894,3039.9,x: –; y: A g_Ni-1,raster,0.0097,,14,3082
+B090,3,fig1,c,5 ppm Fe,48.187,4130.8,x: –; y: A g_Ni-1,raster,0.0027,,45,4132
+B090,3,fig1,c,5 ppm Fe,125.78,3957.9,x: –; y: A g_Ni-1,raster,0.0230,,133,4057
+B090,3,fig1,c,5 ppm Fe,216.18,3929.6,x: –; y: A g_Ni-1,raster,0.0035,,212,3931
+B090,3,fig1,c,5 ppm Fe,234.58,3917.0,x: –; y: A g_Ni-1,raster,0.0212,,260,3918
+B090,3,fig1,c,5 ppm Fe,391.37,3741.0,x: –; y: A g_Ni-1,raster,0.0105,,404,3742
+B090,3,fig1,c,5 ppm Fe,518.56,3627.8,x: –; y: A g_Ni-1,raster,0.0021,,516,3629
+B090,3,fig1,c,5 ppm Fe,676,3541,x: –; y: A g_Ni-1,reading,,not measured: no mark found at the reader's position,676,3541
+B090,3,fig1,c,5 ppm Fe,835,3365,x: –; y: A g_Ni-1,reading,,not measured: no mark found at the reader's position,835,3365
+B090,3,fig1,c,5 ppm Fe,984.13,3093.4,x: –; y: A g_Ni-1,raster,0.0091,,995,3094
+B090,3,fig1,c,5 ppm Fe,1154.5,2892.2,x: –; y: A g_Ni-1,raster,0.0004,,1155,2893
+B090,3,fig1,c,5 ppm Fe,1187.3,2785.3,x: –; y: A g_Ni-1,raster,0.0106,,1200,2786

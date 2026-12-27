@@ -36,9 +36,11 @@
     <p>Only extracted values with their units and conditions, verbatim snippets of at most 25 words, page / figure /
       table references and DOI links. Never full text, abstracts, PDFs or page images. The site is a set of static
       files: no server, no accounts, no model calls.</p>
+    <p>For a digitised figure the site serves the points read off it, as numbers and as a re-plot drawn from them; no
+      figure image is served.</p>
     <p class="small muted snapshot-line pending" id="snapshot-line">This snapshot: <span data-meta="n_values">…</span> values from
       <span data-meta="n_papers">…</span> papers (<span data-meta="n_papers_with_values">…</span> with values),
-      <span data-meta="n_disputed">…</span> of them under review<span id="disputed-split"> (<span
+      <span data-meta="n_disputed">…</span> of them under review after arbitration<span id="disputed-split"> (<span
       data-meta="n_disputed_value_scope">…</span> on the number, <span data-meta="n_disputed_setup_scope">…</span> on
       the run’s setup)</span>; generated <span data-meta="generated_at">…</span> from
       vault commit <code data-meta="vault_commit">…</code>, ontology v<span data-meta="ontology_version">…</span>.
@@ -86,9 +88,10 @@
     itself on 96.7 % (95.9–97.4 %).</p>
 
   <h2 id="disputes">Arbitration and “under review” flags</h2>
-  <p class="panel"><strong>The review batch is pending:</strong> every flag below is queued for the owner’s review and
-    none has yet been applied to the notes, so each flagged value is marked “under review” and shown as first
-    extracted.</p>
+  <p class="panel"><strong>The review batch is partly applied.</strong> Of the 499 flags queued in October, 92 have
+    been applied to the notes and 170 rejected (December 2026), each after two further independent readings of the
+    PDF agreed with the earlier arbiters. 237 are still queued for the owner’s review: each of those values is marked
+    “under review” and shown as first extracted.</p>
   <p>516 disagreements (455 conflicts Qwen repeated in both runs, and 61 knowledge-base statements the Qwen verifier
     rejected in both runs) were each judged blind by two arbiters, Qwen3.5-397B and an isolated Claude Sonnet agent.
     Each saw the field definition, the relevant page text and page images, and the two candidates in random order
@@ -111,6 +114,35 @@
   <p>Every value under review carries a badge and a one-line note; the value shown is always the knowledge base’s,
     unchanged, never silently corrected. The flags come from the batch <code data-meta="flag_batch.name">…</code>
     (<span data-meta="flag_batch.status">…</span>; <span data-meta="flag_batch.n_pending">…</span> pending flags).</p>
+
+  <h2 id="digitised">Digitised values</h2>
+  <p><span class="badge digitised">digitised</span> values are read off figures in the paper’s PDF by the digitiser.
+    The figure is located on its PDF page and cropped. A model reads the axes, the tick labels, the legend and a
+    rough value for every point. The points are then measured independently — from the PDF’s drawing operators where
+    the figure is vector, from the pixels otherwise — on axes calibrated at the tick marks. At the first pass a value
+    is offered only when the reading and its measurement agree within 3 % of the axis range; anything else is flagged
+    and left to the owner.</p>
+  <p>On 48 synthetic plots with known truth the median error is 0.09 % of the axis range from vector PDFs (90th
+    percentile 0.15 %), and 0.21 % and 0.24 % from rasters at 300 and 150 dpi (90th percentile 0.82 % and 0.86 %).
+    With a model reading 16 of those plots end to end, none of the 360 accepted points was more than 3 % from the
+    truth (median 0.16 %). 118 digitised numbers that the papers also print differ from the printed number by a
+    median of 0.44 %; 104 of them are within 3 % of the axis range.</p>
+  <p>As an independent check, 60 of the 752 first-pass values were drawn at random and read again by a reader that had
+    not seen the digitiser’s output. 59 agreed within 3 % of the axis range at first reading. The other reading was
+    of a different point of the plot, not a different value of the same point; a second blind reader of the labelled
+    point agreed.</p>
+  <p>The snapshot holds 801 digitised values from 208 figures: 796 approved by the owner and 5 under review. 752
+    passed the agreement test at the first pass, and the owner approved that batch on 2026-12-20. The approval rests
+    on the audit of 60 values drawn at random, described above, not on a hand check of every value. 5 of the 752
+    stay under review: removals of 100.1–100.2 %, kept as measured, which exceed 100 % by less than the digitising
+    error.</p>
+  <p>88 further proposals were flagged at the first pass — the point could not be measured or compared, the
+    measurement differs from the reading, or the paper prints a different number. On a second pass over them the
+    owner approved 49 where a second blind reading agreed with the first, 13 with the measurement and 36 with the
+    reader’s value; these say “second pass” in their details. 14 were rejected and 25 still wait for the owner;
+    neither are published as values. The figures themselves are not served: each figure page re-plots every point
+    read off the figure, with flagged points and readings that were not measured marked as such, and links to the
+    paper.</p>
 
   <h2>Validation status</h2>
   <p>These are reference extractions, not gold, and not yet fully hand-validated: an owner hand-check of 40 sampled

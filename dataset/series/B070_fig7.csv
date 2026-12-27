@@ -1,0 +1,17 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B070,6,fig7,a,Bi-Ir,Bi-Ir,25.796,x: –; y: A g_Ir-1,raster,0.0016,,Bi-Ir,25.7
+B070,6,fig7,a,Y-Ir,Y-Ir,34.291,x: –; y: A g_Ir-1,raster,0.0049,,Y-Ir,34
+B070,6,fig7,a,Pb-Ir,Pb-Ir,8.9491,x: –; y: A g_Ir-1,raster,0.0025,,Pb-Ir,8.8
+B070,6,fig7,a,BiY-Ir,BiY-Ir,18.452,x: –; y: A g_Ir-1,raster,0.0043,,BiY-Ir,18.2
+B070,6,fig7,a,BiPb-Ir,BiPb-Ir,12.693,x: –; y: A g_Ir-1,raster,0.0033,,BiPb-Ir,12.5
+B070,6,fig7,a,YPb-Ir,YPb-Ir,12.981,x: –; y: A g_Ir-1,raster,0.0031,,YPb-Ir,12.8
+B070,6,fig7,a,IrO2 150 m2/g,IrO2 150 m2/g,45.234,x: –; y: A g_Ir-1,raster,0.0040,,IrO2 150 m2/g,45
+B070,6,fig7,a,IrO2 30 m2/g,IrO2 30 m2/g,3.9096,x: –; y: A g_Ir-1,raster,0.0036,,IrO2 30 m2/g,3.7
+B070,6,fig7,b,Bi-Ir,Bi-Ir,0.028657,x: –; y: mA cm_oxide-2,raster,0.0054,,Bi-Ir,0.028
+B070,6,fig7,b,Y-Ir,Y-Ir,0.08209,x: –; y: mA cm_oxide-2,raster,0.0007,,Y-Ir,0.082
+B070,6,fig7,b,Pb-Ir,Pb-Ir,0.015522,x: –; y: mA cm_oxide-2,raster,0.0002,,Pb-Ir,0.0155
+B070,6,fig7,b,BiY-Ir,BiY-Ir,0.028358,x: –; y: mA cm_oxide-2,raster,0.0029,,BiY-Ir,0.028
+B070,6,fig7,b,BiPb-Ir,BiPb-Ir,0.013134,x: –; y: mA cm_oxide-2,raster,0.0027,,BiPb-Ir,0.0128
+B070,6,fig7,b,YPb-Ir,YPb-Ir,0.047761,x: –; y: mA cm_oxide-2,raster,0.0021,,YPb-Ir,0.0475
+B070,6,fig7,b,IrO2 150 m2/g,IrO2 150 m2/g,0.026269,x: –; y: mA cm_oxide-2,raster,0.0022,,IrO2 150 m2/g,0.026
+B070,6,fig7,b,IrO2 30 m2/g,IrO2 30 m2/g,0.012239,x: –; y: mA cm_oxide-2,raster,0.0020,,IrO2 30 m2/g,0.012

@@ -1,0 +1,22 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B082,8,fig6,a,•OH concentration,0.49153,28.115,x: min; y: µM,raster,0.0077,,0.5,28.5
+B082,8,fig6,a,•OH concentration,0.96854,32.871,x: min; y: µM,raster,0.0066,,1,33.2
+B082,8,fig6,a,•OH concentration,3.0328,39.283,x: min; y: µM,raster,0.0023,,3,39.4
+B082,8,fig6,a,•OH concentration,4.9946,50.568,x: min; y: µM,raster,0.0006,,5,50.6
+B082,8,fig6,a,•OH concentration,9.9466,57.841,x: min; y: µM,raster,0.0022,,10,57.9
+B082,8,fig6,a,•OH concentration,14.989,61.052,x: min; y: µM,raster,0.0010,,15,61.1
+B082,8,fig6,a,•OH concentration,19.952,58.729,x: min; y: µM,raster,0.0020,,20,58.8
+B082,8,fig6,b,•OH concentration,3.3143,9.3686,x: mA cm-2; y: µM,raster,0.0079,,3.3,10
+B082,8,fig6,b,•OH concentration,4.9409,17.162,x: mA cm-2; y: µM,raster,0.0020,,5,17.3
+B082,8,fig6,b,•OH concentration,10.002,50.552,x: mA cm-2; y: µM,raster,0.0019,,10,50.7
+B082,8,fig6,b,•OH concentration,12.432,56.261,x: mA cm-2; y: µM,raster,0.0023,,12.5,56.3
+B082,8,fig6,b,•OH concentration,16.632,64.186,x: mA cm-2; y: µM,raster,0.0048,,16.7,63.8
+B082,8,fig6,b,•OH concentration,20.715,69.762,x: mA cm-2; y: µM,raster,0.0028,,20.8,69.7
+B082,8,fig6,b,•OH concentration,24.933,65.822,x: mA cm-2; y: µM,raster,0.0022,,25,65.7
+B082,8,fig6,c,•OH concentration,1.7965,0.22773,x: V vs SHE; y: µM,raster,0.0028,,1.8,0
+B082,8,fig6,c,•OH concentration,2.2015,10.95,x: V vs SHE; y: µM,raster,0.0006,,2.2,11
+B082,8,fig6,c,•OH concentration,2.5007,32.829,x: V vs SHE; y: µM,raster,0.0016,,2.5,32.7
+B082,8,fig6,c,•OH concentration,3.0001,49.15,x: V vs SHE; y: µM,raster,0.0044,,3,49.5
+B082,8,fig6,c,•OH concentration,3.5006,57.684,x: V vs SHE; y: µM,raster,0.0002,,3.5,57.7
+B082,8,fig6,c,•OH concentration,4.0053,72.026,x: V vs SHE; y: µM,raster,0.0028,,4,71.8
+B082,8,fig6,c,•OH concentration,4.5072,67.971,x: V vs SHE; y: µM,raster,0.0021,,4.5,67.9

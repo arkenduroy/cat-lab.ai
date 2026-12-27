@@ -1,0 +1,19 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B096,7,fig7,,RF(SAXS) Pt-Vc2,0,100.0,x: –; y: %,reading,,not measured: hidden behind another marker,0,100.0
+B096,7,fig7,,RF(SAXS) Pt-Vc2,49.553,96.393,x: –; y: %,raster,0.0004,,50,96.4
+B096,7,fig7,,RF(SAXS) Pt-Vc2,97.079,72.603,x: –; y: %,raster,0.0016,,99,72.6
+B096,7,fig7,,RF(SAXS) Pt-Vc2,500.0,25.389,x: –; y: %,raster,0.0001,,500,25.4
+B096,7,fig7,,RF(SAXS) Pt-Vc2,1000.2,17.52,x: –; y: %,raster,0.0080,,999,18.4
+B096,7,fig7,,RF(ECSA) Pt-Vc2,0,100.0,x: –; y: %,reading,,not measured: hidden behind another marker,0,100.0
+B096,7,fig7,,RF(ECSA) Pt-Vc2,50.281,92.052,x: –; y: %,raster,0.0059,,50,91.4
+B096,7,fig7,,RF(ECSA) Pt-Vc2,99.898,72.684,x: –; y: %,raster,0.0355,"reading and measurement differ by 3.6 % of the axis range: read (99, 76.6), measured (99.9, 72.68); hidden behind another marker (the reader's note)",99,76.6
+B096,7,fig7,,RF(ECSA) Pt-Vc2,499.93,25.459,x: –; y: %,raster,0.0403,"reading and measurement differ by 4.0 % of the axis range: read (500, 29.9), measured (499.9, 25.46); hidden behind another marker (the reader's note)",500,29.9
+B096,7,fig7,,RF(ECSA) Pt-Vc2,1000.2,17.542,x: –; y: %,raster,0.0085,,999,16.6
+B096,7,fig7,,RF(SAXS) Pt-Vc3,-0.61084,99.974,x: –; y: %,raster,0.0005,hidden behind another marker (the reader's note),0,100.0
+B096,7,fig7,,RF(SAXS) Pt-Vc3,50.114,82.676,x: –; y: %,raster,0.0002,,50,82.7
+B096,7,fig7,,RF(SAXS) Pt-Vc3,100.14,63.162,x: –; y: %,raster,0.0013,,99,63.3
+B096,7,fig7,,RF(SAXS) Pt-Vc3,499.78,29.79,x: –; y: %,raster,0.0108,,500,28.6
+B096,7,fig7,,RF(ECSA) Pt-Vc3,-0.61084,99.974,x: –; y: %,raster,0.0005,,0,100.0
+B096,7,fig7,,RF(ECSA) Pt-Vc3,50.17,89.56,x: –; y: %,raster,0.0004,,50,89.6
+B096,7,fig7,,RF(ECSA) Pt-Vc3,100.8,76.724,x: –; y: %,raster,0.0015,,99,76.6
+B096,7,fig7,,RF(ECSA) Pt-Vc3,499.78,29.79,x: –; y: %,raster,0.0128,,500,31.2

@@ -1,0 +1,38 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B081,6,fig5,a,Field variance,2.6866,0.71065,x: nm; y: –,vector,0.0019,,2.68,0.711
+B081,6,fig5,a,Field variance,3.5815,0.83716,x: nm; y: –,vector,0.0005,,3.58,0.837
+B081,6,fig5,a,Field variance,4.1797,0.88731,x: nm; y: –,vector,0.0009,,4.18,0.887
+B081,6,fig5,a,Field variance,4.6439,0.91386,x: nm; y: –,vector,0.0017,,4.65,0.914
+B081,6,fig5,a,Field variance,5.0307,0.93024,x: nm; y: –,vector,0.0007,,5.03,0.93
+B081,6,fig5,a,Field variance,5.366,0.94171,x: nm; y: –,vector,0.0011,,5.37,0.942
+B081,6,fig5,a,Field variance,5.6625,0.94958,x: nm; y: –,vector,0.0021,,5.67,0.95
+B081,6,fig5,a,Field variance,5.9333,0.95581,x: nm; y: –,vector,0.0048,,5.95,0.956
+B081,6,fig5,a,Population decay,2.687,0.6951,x: nm; y: –,vector,0.0020,,2.68,0.695
+B081,6,fig5,a,Population decay,3.5815,0.84521,x: nm; y: –,vector,0.0023,,3.58,0.846
+B081,6,fig5,a,Population decay,4.1788,0.90859,x: nm; y: –,vector,0.0012,,4.18,0.909
+B081,6,fig5,a,Population decay,4.6435,0.93841,x: nm; y: –,vector,0.0019,,4.65,0.939
+B081,6,fig5,a,Population decay,5.0303,0.95491,x: nm; y: –,vector,0.0003,,5.03,0.955
+B081,6,fig5,a,Population decay,5.3652,0.96504,x: nm; y: –,vector,0.0014,,5.37,0.965
+B081,6,fig5,a,Population decay,5.6634,0.97187,x: nm; y: –,vector,0.0019,,5.67,0.972
+B081,6,fig5,a,Population decay,5.9329,0.97687,x: nm; y: –,vector,0.0049,,5.95,0.977
+B081,6,fig5,b,N=1,0.0012078,0.96194,x: x2Gamma/B^2; y: –,vector,0.0018,,0.003,0.962
+B081,6,fig5,b,N=1,0.058273,0.76117,x: x2Gamma/B^2; y: –,vector,0.0013,,0.057,0.761
+B081,6,fig5,b,N=1,0.20072,0.6643,x: x2Gamma/B^2; y: –,vector,0.0034,,0.2,0.666
+B081,6,fig5,b,N=1,0.40072,0.61275,x: x2Gamma/B^2; y: –,vector,0.0017,,0.399,0.612
+B081,6,fig5,b,N=1,0.60072,0.58613,x: x2Gamma/B^2; y: –,vector,0.0063,,0.599,0.583
+B081,6,fig5,b,N=1,0.80072,0.56894,x: x2Gamma/B^2; y: –,vector,0.0019,,0.799,0.568
+B081,6,fig5,b,N=1,1.0005,0.55717,x: x2Gamma/B^2; y: –,vector,0.0017,,1.0,0.558
+B081,6,fig5,b,N=2,0.0011342,0.96194,x: x2Gamma/B^2; y: –,vector,0.0019,,0.003,0.962
+B081,6,fig5,b,N=2,0.058273,0.71115,x: x2Gamma/B^2; y: –,vector,0.0037,,0.057,0.713
+B081,6,fig5,b,N=2,0.20072,0.6052,x: x2Gamma/B^2; y: –,vector,0.0044,,0.2,0.603
+B081,6,fig5,b,N=2,0.40072,0.55671,x: x2Gamma/B^2; y: –,vector,0.0086,,0.399,0.561
+B081,6,fig5,b,N=2,0.60072,0.53571,x: x2Gamma/B^2; y: –,vector,0.0126,,0.599,0.542
+B081,6,fig5,b,N=2,0.80072,0.52464,x: x2Gamma/B^2; y: –,vector,0.0107,,0.799,0.53
+B081,6,fig5,b,N=2,1.0005,0.51779,x: x2Gamma/B^2; y: –,vector,0.0005,,1.0,0.518
+B081,6,fig5,b,N=inf (lowest cluster),0.0011195,0.96195,x: x2Gamma/B^2; y: –,vector,0.0019,,0.003,0.962
+B081,6,fig5,b,N=inf (lowest cluster),0.058273,0.68899,x: x2Gamma/B^2; y: –,vector,0.0160,,0.057,0.697
+B081,6,fig5,b,N=inf (lowest cluster),0.20072,0.57737,x: x2Gamma/B^2; y: –,vector,0.0133,,0.2,0.584
+B081,6,fig5,b,N=inf (lowest cluster),0.40072,0.53294,x: x2Gamma/B^2; y: –,vector,0.0019,,0.399,0.532
+B081,6,fig5,b,N=inf (lowest cluster),0.60072,0.51687,x: x2Gamma/B^2; y: –,vector,0.0037,,0.599,0.515
+B081,6,fig5,b,N=inf (lowest cluster),0.80072,0.50972,x: x2Gamma/B^2; y: –,vector,0.0074,,0.799,0.506
+B081,6,fig5,b,N=inf (lowest cluster),1.0005,0.5059,x: x2Gamma/B^2; y: –,vector,0.0058,,1.0,0.503

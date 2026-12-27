@@ -1,0 +1,17 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B046,5,fig7,,methylparathion,0.043208,0.24948,x: min; y: mg L-1,raster,0.0021,,0,0.248
+B046,5,fig7,,methylparathion,5.0072,0.17073,x: min; y: mg L-1,raster,0.0010,,5,0.17
+B046,5,fig7,,methylparathion,9.992,0.10978,x: min; y: mg L-1,raster,0.0025,,10,0.108
+B046,5,fig7,,methylparathion,14.97,0.060659,x: min; y: mg L-1,raster,0.0024,,15,0.059
+B046,5,fig7,,methylparathion,19.956,0.0083592,x: min; y: mg L-1,raster,0.0023,hidden behind another marker (the reader's note),20,0.01
+B046,5,fig7,,parathion,0.055883,0.61973,x: min; y: mg L-1,raster,0.0016,,0,0.62
+B046,5,fig7,,parathion,5.0279,0.4597,x: min; y: mg L-1,raster,0.0010,,5,0.459
+B046,5,fig7,,parathion,10.01,0.31971,x: min; y: mg L-1,raster,0.0004,,10,0.32
+B046,5,fig7,,parathion,14.992,0.18885,x: min; y: mg L-1,raster,0.0012,,15,0.188
+B046,5,fig7,,parathion,20.037,0.060281,x: min; y: mg L-1,raster,0.0033,,20,0.058
+B046,5,fig7,,parathion,29.988,0.0090496,x: min; y: mg L-1,raster,0.0014,,30,0.01
+B046,5,fig7,,malathion,0.026592,0.12148,x: min; y: mg L-1,raster,0.0021,,0,0.12
+B046,5,fig7,,malathion,5.0279,0.080191,x: min; y: mg L-1,raster,0.0031,,5,0.078
+B046,5,fig7,,malathion,10.029,0.05055,x: min; y: mg L-1,raster,0.0036,,10,0.048
+B046,5,fig7,,malathion,15.011,0.032025,x: min; y: mg L-1,raster,0.0029,,15,0.03
+B046,5,fig7,,malathion,19.972,0.008476,x: min; y: mg L-1,raster,0.0022,hidden behind another marker (the reader's note),20,0.01

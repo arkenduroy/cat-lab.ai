@@ -1,0 +1,9 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B079,7,fig5,,COU ECE free-energy levels,+ OH- + H2O,0.54976,x: –; y: kJ mol-1,raster,0.0008,,+ OH- + H2O,1
+B079,7,fig5,,COU ECE free-energy levels,+ OH- + H2O,0.88546,x: –; y: kJ mol-1,raster,0.0002,,+ OH- + H2O,1
+B079,7,fig5,,COU ECE free-energy levels,+ OH- + H2O + e-,0.54976,x: –; y: kJ mol-1,raster,0.0008,,+ OH- + H2O + e-,1
+B079,7,fig5,,COU ECE free-energy levels,+ OH- + H2O + e-,0.54976,x: –; y: kJ mol-1,raster,0.0008,,+ OH- + H2O + e-,1
+B079,7,fig5,,COU ECE free-energy levels,+ H2O + e-,-102.51,x: –; y: kJ mol-1,raster,0.0027,,+ H2O + e-,-101
+B079,7,fig5,,COU ECE free-energy levels,+ H2O + e-,-103.52,x: –; y: kJ mol-1,raster,0.0046,,+ H2O + e-,-101
+B079,7,fig5,,COU ECE free-energy levels,+ H3O+ + 2e-,-340.52,x: –; y: kJ mol-1,raster,0.0028,,+ H3O+ + 2e-,-339
+B079,7,fig5,,COU ECE free-energy levels,+ H3O+ + 2e-,-340.52,x: –; y: kJ mol-1,raster,0.0028,,+ H3O+ + 2e-,-339

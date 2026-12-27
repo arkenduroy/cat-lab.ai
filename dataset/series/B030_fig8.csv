@@ -1,0 +1,26 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B030,7,fig8,a,O,1,0.042281,x: –; y: µM min-1,raster,0.0058,,1,0.042
+B030,7,fig8,a,H,1,0.035489,x: –; y: µM min-1,raster,0.0039,,1,0.0353
+B030,7,fig8,a,H,2,0.02417,x: –; y: µM min-1,raster,0.0097,,2,0.0237
+B030,7,fig8,a,H,3,0.031641,x: –; y: µM min-1,raster,0.0132,,3,0.031
+B030,7,fig8,a,PF,1,0.041828,x: –; y: µM min-1,raster,0.0068,,1,0.0415
+B030,7,fig8,a,PF,2,0.035942,x: –; y: µM min-1,raster,0.0050,,2,0.0357
+B030,7,fig8,a,PF,3,0.039564,x: –; y: µM min-1,raster,0.0116,,3,0.039
+B030,7,fig8,a,PF LT,LT,0.025302,x: –; y: µM min-1,raster,0.0062,,LT,0.025
+B030,7,fig8,a,OC,OC,0.0013047,x: –; y: µM min-1,raster,0.0269,,OC,0.0
+B030,7,fig8,b,O,1,2.4015,x: –; y: mA cm-2,raster,0.0329,"reading and measurement differ by 3.3 % of the axis range: read (1, 2.48), measured (1, 2.401) — the reader's own position agrees with …",1,2.48
+B030,7,fig8,b,H,1,1.3559,x: –; y: mA cm-2,raster,0.0310,"reading and measurement differ by 3.1 % of the axis range: read (1, 1.43), measured (1, 1.356) — the reader's own position agrees with …",1,1.43
+B030,7,fig8,b,H,2,1.2547,x: –; y: mA cm-2,raster,0.0022,,2,1.26
+B030,7,fig8,b,H,3,1.1423,x: –; y: mA cm-2,raster,0.0242,,3,1.2
+B030,7,fig8,b,PF,1,0.62507,x: –; y: mA cm-2,raster,0.0272,,1,0.69
+B030,7,fig8,b,PF,2,0.78248,x: –; y: mA cm-2,raster,0.0283,,2,0.85
+B030,7,fig8,b,PF,3,0.97361,x: –; y: mA cm-2,raster,0.0236,,3,1.03
+B030,7,fig8,b,PF LT,LT,0.74875,x: –; y: mA cm-2,raster,0.0005,,LT,0.75
+B030,7,fig8,c,O,1,0.0078908,x: –; y: %,raster,0.0100,,1,0.0076
+B030,7,fig8,c,H,1,0.011664,x: –; y: %,raster,0.0091,,1,0.0114
+B030,7,fig8,c,H,2,0.0091038,x: –; y: %,raster,0.0070,,2,0.0089
+B030,7,fig8,c,H,3,0.0086995,x: –; y: %,raster,0.0103,,3,0.0084
+B030,7,fig8,c,PF,1,0.027028,x: –; y: %,raster,0.0078,,1,0.0268
+B030,7,fig8,c,PF,2,0.018942,x: –; y: %,raster,0.0117,,2,0.0186
+B030,7,fig8,c,PF,3,0.017594,x: –; y: %,raster,0.0135,,3,0.0172
+B030,7,fig8,c,PF LT,LT,0.015438,x: –; y: %,raster,0.0116,,LT,0.0151

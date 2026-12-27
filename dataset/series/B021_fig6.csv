@@ -1,0 +1,17 @@
+doc_id,page,figure,panel,series,x,y,units,method,residual,review_flag,x_read,y_read
+B021,5,fig6,,phenol concentration,-0.033499,5.0199,x: Ah dm-3; y: mmol dm-3,raster,0.0021,,0.0,5.01
+B021,5,fig6,,phenol concentration,1.9719,3.796,x: Ah dm-3; y: mmol dm-3,raster,0.0023,,2.0,3.81
+B021,5,fig6,,phenol concentration,4.0316,2.9268,x: Ah dm-3; y: mmol dm-3,raster,0.0061,,4.06,2.89
+B021,5,fig6,,phenol concentration,6.1202,2.2365,x: Ah dm-3; y: mmol dm-3,raster,0.0022,,6.15,2.25
+B021,5,fig6,,phenol concentration,8.2442,1.7869,x: Ah dm-3; y: mmol dm-3,raster,0.0055,,8.24,1.82
+B021,5,fig6,,phenol concentration,10.428,1.0855,x: Ah dm-3; y: mmol dm-3,raster,0.0057,,10.41,1.12
+B021,5,fig6,,phenol concentration,12.627,0.69141,x: Ah dm-3; y: mmol dm-3,raster,0.0048,,12.61,0.72
+B021,5,fig6,,phenol concentration,14.656,0.55725,x: Ah dm-3; y: mmol dm-3,raster,0.0055,,14.61,0.59
+B021,5,fig6,,TOC,0.079695,381.04,x: Ah dm-3; y: mg dm-3,raster,0.0050,,0.0,382.0
+B021,5,fig6,,TOC,1.9586,280.25,x: Ah dm-3; y: mg dm-3,raster,0.0026,,2.0,280.0
+B021,5,fig6,,TOC,4.0033,228.23,x: Ah dm-3; y: mg dm-3,raster,0.0039,,4.06,230.0
+B021,5,fig6,,TOC,6.1632,171.08,x: Ah dm-3; y: mg dm-3,raster,0.0008,,6.15,171.0
+B021,5,fig6,,TOC,8.2438,130.32,x: Ah dm-3; y: mg dm-3,raster,0.0037,,8.24,132.0
+B021,5,fig6,,TOC,10.438,98.192,x: Ah dm-3; y: mg dm-3,raster,0.0017,,10.41,98.0
+B021,5,fig6,,TOC,12.644,73.793,x: Ah dm-3; y: mg dm-3,raster,0.0021,,12.61,74.0
+B021,5,fig6,,TOC,14.696,57.061,x: Ah dm-3; y: mg dm-3,raster,0.0065,,14.65,60.0
